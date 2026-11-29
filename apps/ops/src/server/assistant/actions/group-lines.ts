@@ -10,6 +10,7 @@ import {
   SYSTEM_PARTS,
 } from '../prompts/group-lines.v1'
 import { registerAction } from '../registry'
+import { actionRequestEvent } from '../request'
 import type { ActionDefinition, Check, ProposalDraft } from '../types'
 
 /**
@@ -46,6 +47,24 @@ export interface GroupLinesOut {
 }
 
 export const MODEL_SHARE = 0.2
+
+/** The request for action #10 after a grouping (or a group edit), sent once the effect commits. */
+export function pickSuppliersRequest(enquiryId: string, cause: string) {
+  const e = actionRequestEvent({
+    actionKey: 'pick_suppliers',
+    subjectType: 'enquiry',
+    subjectId: enquiryId,
+    enquiryId,
+    trigger: 'sourcing.grouped',
+    origin: 'live',
+    sourceVersion: `grouped:${cause}`,
+  })
+  return {
+    name: e.name,
+    ...(e.id ? { id: e.id } : {}),
+    data: JSON.parse(JSON.stringify(e.data)) as Record<string, string | number | boolean | null>,
+  }
+}
 
 const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
   key: 'group_lines',
@@ -226,13 +245,8 @@ const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
     return {
       note: `Grouped into ${out.groups.length} trade groups${refs.length ? `; refs ${refs.map(shortRfqRef).join(', ')}` : ''}`,
       undoable: true,
-      emit: [
-        {
-          name: 'ops/sourcing.grouped',
-          id: `grouped:${enquiryId}:${ctx.actionId}`,
-          data: { enquiryId, actionId: ctx.actionId },
-        },
-      ],
+      // Action #10 shortlists known suppliers for the new groups (its own proposal, at its own level).
+      emit: refs.length ? [pickSuppliersRequest(enquiryId, ctx.actionId)] : [],
     }
   },
 

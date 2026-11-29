@@ -14,6 +14,10 @@ import {
   reserveRefsAction,
   splitGroupAction,
 } from '../../app/(console)/enquiries/[ref]/suppliers/actions/groups'
+import {
+  removeRecipientAction,
+  suggestSuppliersAction,
+} from '../../app/(console)/enquiries/[ref]/suppliers/actions/recipients'
 import type { GroupView, LineChip, RefRow, SuppliersTab } from '../../data/sourcing'
 import DraftRfqsButton from './DraftRfqsButton'
 
@@ -117,6 +121,11 @@ export default function TradeGroupBoard({ tab }: Props) {
                   onToggleLine={(id) => setLines((s) => toggle(s, id))}
                   onToggleGroup={() => setGroups((s) => toggle(s, g.id))}
                   onMove={move}
+                  onRemoveSupplier={(recipientId, name) =>
+                    run(`${name} taken off ${g.name}`, () =>
+                      removeRecipientAction({ enquiryRef: tab.ref, recipientId })
+                    )
+                  }
                   onDragOver={(e) => {
                     if (!editable || g.sent) return
                     e.preventDefault()
@@ -211,6 +220,18 @@ export default function TradeGroupBoard({ tab }: Props) {
                   New group
                 </Button>
               </div>
+              {tab.groups.some((g) => g.ref && !g.sent && !g.suppliers.some((x) => !x.removed)) ? (
+                <div>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    disabled={pending}
+                    onClick={() => run('Supplier suggestions asked for', () => suggestSuppliersAction(base))}
+                  >
+                    Suggest suppliers for groups without any
+                  </Button>
+                </div>
+              ) : null}
               <label className="text-io-ink-3 flex flex-col gap-1 text-[12px]">
                 New group name
                 <input
@@ -295,6 +316,7 @@ function GroupCard({
   onToggleLine,
   onToggleGroup,
   onMove,
+  onRemoveSupplier,
   onDragOver,
   onDragLeave,
   onDrop,
@@ -309,6 +331,7 @@ function GroupCard({
   onToggleLine: (id: string) => void
   onToggleGroup: () => void
   onMove: (lineId: string, fromGroupId: string, toGroupId: string, toName: string) => void
+  onRemoveSupplier: (recipientId: string, name: string) => void
   onDragOver: (e: DragEvent<HTMLElement>) => void
   onDragLeave: () => void
   onDrop: (e: DragEvent<HTMLElement>) => void
@@ -394,9 +417,22 @@ function GroupCard({
       {live.length ? (
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
           {live.map((s) => (
-            <li key={s.recipientId} className="text-io-ink">
-              {s.name}
-              {s.isNew ? <span className="text-io-ink-3"> · new</span> : null}
+            <li key={s.recipientId} className="group/sup text-io-ink flex items-center justify-between gap-2">
+              <span>
+                {s.name}
+                {s.isNew ? <span className="text-io-ink-3"> · new</span> : null}
+              </span>
+              {canEdit ? (
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  aria-label={`Take ${s.name} off ${g.name}`}
+                  className="opacity-0 group-focus-within/sup:opacity-100 group-hover/sup:opacity-100"
+                  onClick={() => onRemoveSupplier(s.recipientId, s.name)}
+                >
+                  ×
+                </Button>
+              ) : null}
             </li>
           ))}
         </ul>

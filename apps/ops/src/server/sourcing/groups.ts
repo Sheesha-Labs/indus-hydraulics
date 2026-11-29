@@ -12,13 +12,7 @@ import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import type { NumberTx } from '../numbering/allocate'
-import {
-  groupRfq,
-  releaseRfqRef,
-  reserveRfqRef,
-  rfqSeriesSeeded,
-  rfqWasSent,
-} from './refs'
+import { groupRfq, releaseRfqRef, reserveRfqRef, rfqSeriesSeeded, rfqWasSent } from './refs'
 
 /**
  * Trade groups on an enquiry (S12-T02, board 134). Every edit is one transaction, re-reads the groups it touches,
@@ -143,7 +137,8 @@ export async function applyGrouping(
   input: { enquiryId: string; groups: ProposedGroup[]; actor: Actor }
 ): Promise<{ groups: Array<{ id: string; name: string; ref: string | null; lines: number }> }> {
   const existing = await tx.tradeGroup.count({ where: { enquiryId: input.enquiryId } })
-  if (existing > 0) throw new SafeError('This enquiry is already grouped; regroup from the Suppliers tab.')
+  if (existing > 0)
+    throw new SafeError('This enquiry is already grouped; regroup from the Suppliers tab.')
   const seeded = await rfqSeriesSeeded(tx)
   const out: Array<{ id: string; name: string; ref: string | null; lines: number }> = []
   let position = 0
@@ -175,16 +170,23 @@ export async function applyGrouping(
     )
     // The Unsorted pile gets no ref until its lines find a trade.
     const ref =
-      g.name === UNSORTED_NAME ? null : await reserveFor(tx, input.enquiryId, row.id, input.actor, seeded)
+      g.name === UNSORTED_NAME
+        ? null
+        : await reserveFor(tx, input.enquiryId, row.id, input.actor, seeded)
     out.push({ id: row.id, name: g.name, ref, lines: g.lineIds.length })
   }
   return { groups: out }
 }
 
 /** Undo of #9 while nothing was sent: release every ref, clear the lines, delete the groups. */
-export async function undoGrouping(tx: Prisma.TransactionClient, enquiryId: string, actionId: string) {
+export async function undoGrouping(
+  tx: Prisma.TransactionClient,
+  enquiryId: string,
+  actionId: string
+) {
   const groups = await loadGroups(tx, enquiryId)
-  if (groups.some((g) => g.sent)) throw new SafeError('An RFQ of this enquiry was sent; undo is not possible.')
+  if (groups.some((g) => g.sent))
+    throw new SafeError('An RFQ of this enquiry was sent; undo is not possible.')
   for (const g of groups) {
     if (g.rfq) await releaseRfqRef(tx as NumberTx, g.rfq.id, 'grouping undone')
     await tx.enquiryLine.updateMany({ where: { tradeGroupId: g.id }, data: { tradeGroupId: null } })
@@ -216,7 +218,12 @@ export async function moveLineToGroup(input: {
     let after
     try {
       after = moveLine(
-        groups.map((g) => ({ id: g.id, lineIds: g.lineIds, ref: g.rfq?.ref ?? null, refReservedAt: null })),
+        groups.map((g) => ({
+          id: g.id,
+          lineIds: g.lineIds,
+          ref: g.rfq?.ref ?? null,
+          refReservedAt: null,
+        })),
         input.lineId,
         to.id
       )
@@ -253,8 +260,10 @@ export async function splitTradeGroup(input: {
     if (g.sent) fixed(g)
     let leave: string[]
     try {
-      leave = splitGroup({ id: g.id, lineIds: g.lineIds, ref: null, refReservedAt: null }, input.lineIds)
-        .leave
+      leave = splitGroup(
+        { id: g.id, lineIds: g.lineIds, ref: null, refReservedAt: null },
+        input.lineIds
+      ).leave
     } catch (e) {
       throw new SafeError(e instanceof GroupingError ? e.message : 'That split is not possible.')
     }
@@ -268,7 +277,10 @@ export async function splitTradeGroup(input: {
       },
       select: { id: true },
     })
-    await tx.enquiryLine.updateMany({ where: { id: { in: leave } }, data: { tradeGroupId: created.id } })
+    await tx.enquiryLine.updateMany({
+      where: { id: { in: leave } },
+      data: { tradeGroupId: created.id },
+    })
     await track(tx, a, input.enquiryId, created.id, 'trade_group.split', g.name, name)
     const ref = await reserveFor(tx, input.enquiryId, created.id, a, await rfqSeriesSeeded(tx))
     return { groupId: created.id, ref }
@@ -285,7 +297,8 @@ export async function mergeTradeGroups(input: {
     await asActor(tx, a)
     const groups = await loadGroups(tx, input.enquiryId)
     const [x, y] = input.groupIds.map((id) => groups.find((g) => g.id === id))
-    if (!x || !y) throw new SafeError('The groups changed since you opened them; refresh and try again.')
+    if (!x || !y)
+      throw new SafeError('The groups changed since you opened them; refresh and try again.')
     if (x.sent) fixed(x)
     if (y.sent) fixed(y)
     let merged
@@ -364,11 +377,15 @@ export async function createTradeGroup(input: {
 }
 
 /** Reserve refs for groups that have none (the series was set up after grouping). */
-export async function reserveMissingRefs(enquiryId: string, user: { id: string }): Promise<string[]> {
+export async function reserveMissingRefs(
+  enquiryId: string,
+  user: { id: string }
+): Promise<string[]> {
   return opsDb.$transaction(async (tx) => {
     const a: Actor = { kind: 'user', id: user.id }
     await asActor(tx, a)
-    if (!(await rfqSeriesSeeded(tx))) throw new SafeError('Set up the IH-RFQ series in Settings › Numbering first.')
+    if (!(await rfqSeriesSeeded(tx)))
+      throw new SafeError('Set up the IH-RFQ series in Settings › Numbering first.')
     const out: string[] = []
     for (const g of await loadGroups(tx, enquiryId)) {
       if (g.rfq || g.name === UNSORTED_NAME || !g.lineIds.length) continue
@@ -380,10 +397,7 @@ export async function reserveMissingRefs(enquiryId: string, user: { id: string }
 }
 
 /** Release every RFQ of the enquiry that has not been sent (enquiry closed, regretted, lost). */
-export async function releaseUnusedRefs(
-  enquiryId: string,
-  reason: string
-): Promise<string[]> {
+export async function releaseUnusedRefs(enquiryId: string, reason: string): Promise<string[]> {
   const rfqs = await opsDb.supplierRfq.findMany({
     where: { enquiryId, status: { in: ['reserved', 'draft', 'awaiting_approval', 'scheduled'] } },
     select: { id: true },
@@ -406,7 +420,10 @@ export async function releaseUnusedRefs(
  * The nightly sweep (ops.rfq.ref.sweep): RFQs reserved more than `days` ago with nothing sent, and every unsent RFQ
  * of an enquiry that has ended (lost, regretted, closed), are released with the reason, in pages of 100.
  */
-export async function sweepUnusedRefs(now = new Date(), days = 30): Promise<{ released: string[] }> {
+export async function sweepUnusedRefs(
+  now = new Date(),
+  days = 30
+): Promise<{ released: string[] }> {
   const cutoff = new Date(now.getTime() - days * 86_400_000)
   const rfqs = await opsDb.supplierRfq.findMany({
     where: {

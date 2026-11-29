@@ -46,7 +46,9 @@ export function rfqScope(now = new Date()): string {
   return currentScope('month', now)
 }
 
-export async function rfqSeriesSeeded(db: Pick<Prisma.TransactionClient, 'numberSequence'> = opsDb) {
+export async function rfqSeriesSeeded(
+  db: Pick<Prisma.TransactionClient, 'numberSequence'> = opsDb
+) {
   const s = await db.numberSequence.findUnique({
     where: { key: RFQ_SEQUENCE },
     select: { seededAt: true },
@@ -78,7 +80,10 @@ export async function precheckSentRefs(
     formatRfqRef(first.yymm, first.n + i)
   )
   const mailboxes = await opsDb.mailbox.findMany({
-    where: { role: { in: ['client', 'supplier'] }, status: { in: ['live', 'behind', 'backfilling'] } },
+    where: {
+      role: { in: ['client', 'supplier'] },
+      status: { in: ['live', 'behind', 'backfilling'] },
+    },
     select: { id: true },
   })
   const seen = new Set<string>()

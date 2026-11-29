@@ -13,7 +13,13 @@ export const S12_TRADES = [
   'Shale-shaker screens',
 ] as const
 
-const LINES: ReadonlyArray<{ no: number; trade: number; part: string; description: string; qty: number }> = [
+const LINES: ReadonlyArray<{
+  no: number
+  trade: number
+  part: string
+  description: string
+  qty: number
+}> = [
   { no: 1, trade: 0, part: '6316-C3', description: '6316-C3 deep groove ball', qty: 40 },
   { no: 2, trade: 0, part: '22220-E1-K', description: '22220-E1-K spherical roller', qty: 12 },
   { no: 3, trade: 0, part: '32222', description: '32222 taper roller', qty: 24 },
@@ -35,12 +41,37 @@ const SUPPLIERS: ReadonlyArray<{
   tier: 'approved' | 'trial' | 'contact_only'
   brand?: string
 }> = [
-  { name: 'Example Bearing Co', trade: 0, country: 'AE', type: 'distributor', tier: 'approved', brand: 'SKF' },
+  {
+    name: 'Example Bearing Co',
+    trade: 0,
+    country: 'AE',
+    type: 'distributor',
+    tier: 'approved',
+    brand: 'SKF',
+  },
   { name: 'Sample Seiki Co.', trade: 0, country: 'JP', type: 'manufacturer', tier: 'approved' },
-  { name: 'Example Hengtai Bearing Co.', trade: 0, country: 'CN', type: 'manufacturer', tier: 'trial' },
+  {
+    name: 'Example Hengtai Bearing Co.',
+    trade: 0,
+    country: 'CN',
+    type: 'manufacturer',
+    tier: 'trial',
+  },
   { name: 'Sample Electricals LLC', trade: 1, country: 'AE', type: 'stockist', tier: 'approved' },
-  { name: 'Example Automation Spares', trade: 1, country: 'AE', type: 'distributor', tier: 'approved' },
-  { name: 'Sample Downhole Supplies FZE', trade: 2, country: 'AE', type: 'distributor', tier: 'approved' },
+  {
+    name: 'Example Automation Spares',
+    trade: 1,
+    country: 'AE',
+    type: 'distributor',
+    tier: 'approved',
+  },
+  {
+    name: 'Sample Downhole Supplies FZE',
+    trade: 2,
+    country: 'AE',
+    type: 'distributor',
+    tier: 'approved',
+  },
   { name: 'Example Rig Supply Co.', trade: 2, country: 'SA', type: 'stockist', tier: 'trial' },
   { name: 'Sample Screen Co.', trade: 4, country: 'CN', type: 'manufacturer', tier: 'approved' },
 ]
@@ -81,7 +112,11 @@ export async function seedSourcing(
       country: 'AE',
       domains: [`client-${opts.tag}.example`],
       contacts: {
-        create: { name: 'Jordan Example', email: `buyer@client-${opts.tag}.example`, sourceKind: 'manual' },
+        create: {
+          name: 'Jordan Example',
+          email: `buyer@client-${opts.tag}.example`,
+          sourceKind: 'manual',
+        },
       },
     },
     select: { id: true },
@@ -141,7 +176,9 @@ export async function seedSourcing(
               verifiedAt: new Date(),
             },
           },
-          lineCards: { create: { tradeId: tradeIds[s.trade]!, brand: s.brand ?? null, verifiedAt: new Date() } },
+          lineCards: {
+            create: { tradeId: tradeIds[s.trade]!, brand: s.brand ?? null, verifiedAt: new Date() },
+          },
         },
         select: { id: true },
       })
@@ -165,7 +202,10 @@ export function rfqScopeNow(now = new Date()): string {
 
 /** Seed the IH-RFQ series locally when it is not set up (tests only; production is the Owner's step). */
 export async function ensureRfqSeries(db: typeof OpsDb): Promise<void> {
-  const seq = await db.numberSequence.findUnique({ where: { key: 'supplier_rfq' }, select: { seededAt: true } })
+  const seq = await db.numberSequence.findUnique({
+    where: { key: 'supplier_rfq' },
+    select: { seededAt: true },
+  })
   if (seq?.seededAt) return
   const owner = await db.user.findFirstOrThrow({
     where: { role: 'owner', status: 'active' },
@@ -200,7 +240,13 @@ export async function seedGroups(
         SELECT formatted FROM ops.allocate_number('supplier_rfq', ${rfqScopeNow()}, 'supplier_rfq'::ops."RecordType", ${rfqId}::uuid)`
       await tx.supplierRfq.deleteMany({ where: { ref: row!.formatted, status: 'released' } })
       await tx.supplierRfq.create({
-        data: { id: rfqId, ref: row!.formatted, enquiryId: seed.enquiryId, tradeGroupId: g.id, status: 'reserved' },
+        data: {
+          id: rfqId,
+          ref: row!.formatted,
+          enquiryId: seed.enquiryId,
+          tradeGroupId: g.id,
+          status: 'reserved',
+        },
       })
       return row!.formatted
     })

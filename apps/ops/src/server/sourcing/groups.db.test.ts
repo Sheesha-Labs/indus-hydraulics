@@ -11,7 +11,10 @@ import { localDatabaseUrl } from '../mail-send/testing/fixture'
  */
 const DB_URL = localDatabaseUrl()
 vi.mock('@sentry/nextjs', () => ({ captureException: () => undefined, withScope: () => undefined }))
-vi.mock('next/cache', () => ({ unstable_cache: (fn: () => unknown) => fn, revalidateTag: () => undefined }))
+vi.mock('next/cache', () => ({
+  unstable_cache: (fn: () => unknown) => fn,
+  revalidateTag: () => undefined,
+}))
 
 const TAG = `s12g${Date.now().toString(36)}`
 
@@ -50,12 +53,19 @@ describe.skipIf(!DB_URL)('trade groups and refs · local database', () => {
     groups = await import('./groups')
     refs = await import('./refs')
     ownerId = (
-      await opsDb.user.findFirstOrThrow({ where: { role: 'owner', status: 'active' }, select: { id: true } })
+      await opsDb.user.findFirstOrThrow({
+        where: { role: 'owner', status: 'active' },
+        select: { id: true },
+      })
     ).id
     const seq = await opsDb.numberSequence.findUniqueOrThrow({ where: { key: 'supplier_rfq' } })
     if (!seq.seededAt)
       await opsDb.$executeRaw`SELECT ops.seed_number_sequence('supplier_rfq', 1::bigint, '{"source":"test"}'::jsonb, ${refs.rfqScope()}, ${ownerId}::uuid)`
-    const t = await opsDb.trade.findMany({ take: 2, orderBy: { position: 'asc' }, select: { id: true } })
+    const t = await opsDb.trade.findMany({
+      take: 2,
+      orderBy: { position: 'asc' },
+      select: { id: true },
+    })
     tradeA = t[0]!.id
     tradeB = t[1]!.id
     supplierId = (
@@ -78,8 +88,20 @@ describe.skipIf(!DB_URL)('trade groups and refs · local database', () => {
         enquiryId,
         actor: { kind: 'user', id: ownerId },
         groups: [
-          { key: 'a', name: 'Bearings', tradeId: tradeA, lineIds: lineIds.slice(0, 3), reasons: [] },
-          { key: 'b', name: 'Limit switches', tradeId: tradeB, lineIds: lineIds.slice(3), reasons: [] },
+          {
+            key: 'a',
+            name: 'Bearings',
+            tradeId: tradeA,
+            lineIds: lineIds.slice(0, 3),
+            reasons: [],
+          },
+          {
+            key: 'b',
+            name: 'Limit switches',
+            tradeId: tradeB,
+            lineIds: lineIds.slice(3),
+            reasons: [],
+          },
         ],
       })
     )
@@ -94,19 +116,28 @@ describe.skipIf(!DB_URL)('trade groups and refs · local database', () => {
     const [a, b] = out.groups.map((g) => g.ref!)
     expect(a).not.toBe(b)
     expect(parseRfqRef(a!)).not.toBeNull()
-    const lines = await opsDb.enquiryLine.findMany({ where: { enquiryId: e.id }, select: { tradeGroupId: true } })
+    const lines = await opsDb.enquiryLine.findMany({
+      where: { enquiryId: e.id },
+      select: { tradeGroupId: true },
+    })
     expect(lines.every((l) => l.tradeGroupId)).toBe(true)
     await expect(apply(e.id, e.lineIds)).rejects.toThrow(/already grouped/)
   })
 
   it('skips a ref already seen in Sent mail and records it void', async () => {
-    const next = (await opsDb.$queryRaw<Array<{ n: string | null }>>`SELECT ops.peek_number('supplier_rfq', ${refs.rfqScope()}) AS n`)[0]!.n!
+    const next = (
+      await opsDb.$queryRaw<
+        Array<{ n: string | null }>
+      >`SELECT ops.peek_number('supplier_rfq', ${refs.rfqScope()}) AS n`
+    )[0]!.n!
     const p = parseRfqRef(next)!
     const pre = await refs.precheckSentRefs(1, {
       gmail: () =>
         ({
           messages: {
-            list: async ({ q }: { q: string }) => ({ messages: q.includes(next) ? [{ id: 'sent-1' }] : [] }),
+            list: async ({ q }: { q: string }) => ({
+              messages: q.includes(next) ? [{ id: 'sent-1' }] : [],
+            }),
           },
         }) as unknown as GmailApi,
     })
@@ -196,7 +227,10 @@ describe.skipIf(!DB_URL)('trade groups and refs · local database', () => {
   it('a sent RFQ is fixed: no release, no edits', async () => {
     const e = await enquiry()
     const out = await apply(e.id, e.lineIds)
-    const rfq = await opsDb.supplierRfq.findFirstOrThrow({ where: { ref: out.groups[0]!.ref! }, select: { id: true } })
+    const rfq = await opsDb.supplierRfq.findFirstOrThrow({
+      where: { ref: out.groups[0]!.ref! },
+      select: { id: true },
+    })
     await opsDb.supplierRfqRecipient.create({
       data: { rfqId: rfq.id, supplierId, status: 'sent', sentAt: new Date() },
     })
