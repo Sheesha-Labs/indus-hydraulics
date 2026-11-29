@@ -146,6 +146,9 @@ const PAST: Record<string, string> = {
   resolve: 'resolved',
   hold: 'held',
   release: 'released',
+  group: 'grouped',
+  pick: 'picked',
+  shortlist: 'shortlisted',
 }
 
 /** "Acknowledge Sample Client LLC: …" → "acknowledged Sample Client LLC: …" (the strip's deterministic voice). */
@@ -169,6 +172,11 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
   let cta = stageCta(i)
   if (i.tab === 'questions' && !['won', 'lost', 'regretted', 'closed'].includes(i.stage))
     cta = { label: 'Add question', href: `${base(i.ref)}/questions?add=1` }
+  // S12 (boards 134, 137): drafting from the Suppliers tab; the tracker leads to Compare.
+  if (i.tab === 'suppliers' && ['new', 'qualifying', 'sourcing'].includes(i.stage))
+    cta = { label: 'Draft RFQs', href: `${base(i.ref)}/suppliers#draft-rfqs` }
+  if (i.tab === 'rfqs' && ['sourcing', 'quotes_in'].includes(i.stage))
+    cta = { label: 'Compare quotes', href: `${base(i.ref)}/compare` }
   const c = chip(i.counts)
   return {
     stageLabel: ENQUIRY_STAGE_WORD[i.stage],

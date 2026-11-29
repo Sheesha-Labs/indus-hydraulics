@@ -11,6 +11,7 @@ import { assistantRun } from './assistant/run'
 import { captureDocument } from './intake/capture-document'
 import { numberingContinuity } from './numbering/continuity'
 import { remindersDocuments } from './directory/reminders-documents'
+import { rfqRefSweep } from './sourcing/rfq-ref-sweep'
 import { supplierStats } from './directory/supplier-stats'
 import { gmailBackfill } from './gmail/backfill'
 import { gmailHealth } from './gmail/health'
@@ -58,4 +59,5 @@ export const opsFunctions = [
   numberingContinuity,
   supplierStats,
   remindersDocuments,
+  rfqRefSweep,
 ]
