@@ -1,5 +1,6 @@
 import ReviewScreen from '../../../components/review/ReviewScreen'
 import { getDoneToday, getWaitingOnOthers, listReviewQueue } from '../../../data/review'
+import { getSendRfqsPanel } from '../../../data/rfq-review-panel'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
 import { requestTime } from '../../../lib/request-time'
@@ -21,6 +22,9 @@ export default async function ReviewPage({
     getWaitingOnOthers(now),
     assistantPauseState(),
   ])
+  // Board 105 (S12-T06): an expanded Send supplier RFQs card gets its per-supplier preview beside it.
+  const expanded = queue.groups.flatMap((g) => g.cards).find((c) => c.ref === queue.expandedRef)
+  const rfqPanel = expanded?.rfqPlan ? await getSendRfqsPanel(expanded.rfqPlan, user) : null
   return (
     <div data-built="review" className="contents">
       <ReviewScreen
@@ -31,6 +35,7 @@ export default async function ReviewPage({
         now={now}
         isOwner={user.role === 'owner'}
         paused={pause ? { at: clockOf(pause.pausedAt), byYou: pause.pausedById === user.id } : null}
+        rfqPanel={rfqPanel}
       />
     </div>
   )

@@ -43,6 +43,7 @@ const SALES = 'e2e-s12p-sales@example.test'
 let seed: SourcingSeed
 let groups: Awaited<ReturnType<typeof seedGroups>> = []
 let drafts: Awaited<ReturnType<typeof seedDrafts>> = []
+let cardRef = ''
 
 export const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 
@@ -68,7 +69,9 @@ test.beforeAll(async () => {
     salesAddress: SALES,
     contentHash: (c) => outboundContentHash(c, sha),
   })
-  await seedSendCard(db, { rfqId: groups.find((g) => g.name === 'Bearings')!.rfqId, tag })
+  cardRef = (
+    await seedSendCard(db, { rfqId: groups.find((g) => g.name === 'Bearings')!.rfqId, tag })
+  ).ref
 })
 
 const FRAMES = [
@@ -93,6 +96,13 @@ const FRAMES = [
       `/enquiries/${seed.ref}/rfqs/${groups.find((g) => g.name === 'Bearings')!.ref}?view=plan`,
     limit: 0.12,
     note: 'The Send card is the one Review ProposalCard (ADR-09): the plan table sits after the checks (the board puts it first) and the card carries its reasons; send times are the seed card’s; the level chip reads the seeded level; no after-approve bar until approved; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '105',
+    path: () => `/review?record=${encodeURIComponent(`enquiry:${seed.enquiryId}`)}&card=${cardRef}`,
+    limit: 0.14,
+    note: 'Review filtered to the seed enquiry (the local queue holds other specs’ cards); the card is the one ProposalCard with the plan table where the board lists suppliers with reasons and ×; take-off and add live in the preview panel; the A4 is the neutral seed’s with an empty company profile; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
   {
