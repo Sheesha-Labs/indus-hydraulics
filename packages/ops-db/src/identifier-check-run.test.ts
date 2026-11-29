@@ -29,6 +29,7 @@ describe.skipIf(!URL_)('identifier_check_run grants · local database as ops_app
   beforeAll(() => {
     db = new PrismaClient({ datasources: { db: { url: URL_! } } })
   })
+
   afterAll(async () => {
     await db?.$disconnect()
   })
