@@ -84,7 +84,10 @@ describe.skipIf(!DB_URL)('shortlists · local database', () => {
     }
     const gathered = (await pick.gather({ request })).input
     // Earlier local runs left suppliers on the same trades: score only this run's.
-    const input = { ...gathered, candidates: gathered.candidates.filter((c) => c.name.endsWith(TAG)) }
+    const input = {
+      ...gathered,
+      candidates: gathered.candidates.filter((c) => c.name.endsWith(TAG)),
+    }
     const out = await pick.propose(input, { call: vi.fn() } as never)
     if (!out.ok) throw new Error('expected ok')
     const bearings = out.out.groups.find((g) => g.name === 'Bearings')!

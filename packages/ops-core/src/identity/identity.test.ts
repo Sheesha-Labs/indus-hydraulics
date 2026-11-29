@@ -517,3 +517,29 @@ describe('property: an inserted deny term is always found', () => {
     )
   })
 })
+
+describe('addresses and other clients', () => {
+  it('To and Cc match only addresses and domains, never a name word', () => {
+    const r = runDeterministicCheck({
+      direction: 'to_supplier',
+      deny: CLIENT,
+      surfaces: { to: ['sales@sample-seiki.example'], cc: ['jordan.reyes@sampleclient.example'] },
+    })
+    expect(r.findings.every((f) => f.where === 'cc')).toBe(true)
+    expect([...new Set(r.findings.map((f) => f.kind))].sort()).toEqual(['domain', 'email'])
+  })
+
+  it("another client's first word is not a term", () => {
+    const other = buildClientDenyList(
+      { companyName: 'Northwind Offshore WLL' },
+      { firstWord: false }
+    )
+    expect(other.map((t) => t.term)).toEqual(['Northwind Offshore WLL'])
+    expect(
+      buildClientDenyList(
+        { companyName: 'Northwind Offshore WLL', aliases: ['NOS Marine'] },
+        { firstWord: false }
+      ).map((t) => t.term)
+    ).toEqual(['Northwind Offshore WLL', 'NOS Marine'])
+  })
+})

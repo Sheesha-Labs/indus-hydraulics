@@ -147,9 +147,10 @@ class Terms {
   }
 
   /** A company name, and its distinctive first word when it has one ("Kestrel" of "Kestrel Valve Co"). */
-  name(raw: string | null | undefined, kind: IdentifierKind): void {
+  name(raw: string | null | undefined, kind: IdentifierKind, firstWord = true): void {
     if (!raw) return
     this.add(raw, kind)
+    if (!firstWord) return
     const toks = matchTokens(normaliseIdentity(raw))
     const first = toks[0]
     if (toks.length > 1 && first && first.length >= 4 && !IDENTITY_STOP_WORDS.has(first))
@@ -183,11 +184,19 @@ class Terms {
   }
 }
 
-export function buildClientDenyList(input: ClientIdentityFacts): IdentityTerm[] {
+/**
+ * `firstWord: false` for the other clients of Indus (not this enquiry's): their full names, aliases and domains
+ * are enough, and a first word alone ("Gulf", "National") would block unrelated mail.
+ */
+export function buildClientDenyList(
+  input: ClientIdentityFacts,
+  opts: { firstWord?: boolean } = {}
+): IdentityTerm[] {
   const f = clientIdentityFactsSchema.parse(input)
   const t = new Terms()
-  t.name(f.companyName, 'company_name')
-  for (const a of f.aliases) t.name(a, 'alias')
+  const first = opts.firstWord ?? true
+  t.name(f.companyName, 'company_name', first)
+  for (const a of f.aliases) t.name(a, 'alias', first)
   for (const d of f.domains) t.domain(d, 'domain')
   for (const e of f.emails) t.email(e, 'email')
   for (const n of f.contactNames) t.add(n, 'contact_name')

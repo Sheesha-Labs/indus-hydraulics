@@ -23,6 +23,43 @@ export { factLines } from './fact-lines'
  */
 type Db = Pick<Prisma.TransactionClient, 'enquiry' | 'company'>
 
+/** Words of a delivery point that is only a UAE place: our own delivery city names no client. */
+const GENERIC_PLACE = new Set([
+  'dubai',
+  'uae',
+  'u',
+  'a',
+  'e',
+  'united',
+  'arab',
+  'emirates',
+  'abu',
+  'dhabi',
+  'sharjah',
+  'jebel',
+  'ali',
+  'ajman',
+  'fujairah',
+  'ras',
+  'al',
+  'khaimah',
+  'umm',
+  'quwain',
+  'jafza',
+  'port',
+  'airport',
+  'warehouse',
+  'our',
+])
+
+/** The client's site, or null when the delivery point is only a generic UAE place ("Dubai, UAE"). */
+export function clientSite(deliveryPoint: string | null): string | null {
+  const p = deliveryPoint?.trim()
+  if (!p) return null
+  const words = p.toLowerCase().split(/[^a-z]+/).filter(Boolean)
+  return words.length && words.every((w) => GENERIC_PLACE.has(w)) ? null : p
+}
+
 export async function loadClientIdentityFacts(
   enquiryId: string | null,
   db: Db = opsDb
@@ -69,7 +106,7 @@ export async function loadClientIdentityFacts(
     clientPartNos: (enquiry?.lines ?? [])
       .flatMap((l) => [l.clientPartNo, l.clientItemCode])
       .filter((p): p is string => !!p),
-    sites: enquiry?.deliveryPoint ? [enquiry.deliveryPoint] : [],
+    sites: clientSite(enquiry?.deliveryPoint ?? null) ? [enquiry!.deliveryPoint!] : [],
     enquiryRef: enquiry?.ref ?? null,
   }
   const others = clients
@@ -96,7 +133,7 @@ export async function clientDenyTerms(
   )
   const terms = [
     ...buildClientDenyList(facts),
-    ...others.flatMap((o) => buildClientDenyList(o)),
+    ...others.flatMap((o) => buildClientDenyList(o, { firstWord: false })),
   ].filter((t) => !exempt.has(t.term.trim().toLowerCase()))
   return { terms, facts }
 }

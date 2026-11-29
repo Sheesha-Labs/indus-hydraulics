@@ -15,8 +15,24 @@ const holidays = [{ country: 'AE', date: '2026-12-02', kind: 'public_holiday' as
 describe('computeReplyBy', () => {
   it.each<[string, string, string | null, string | null, string, boolean, string]>([
     ['Mon, no deadline, UAE', '2026-11-23', null, 'AE', '2026-11-26', false, 'working_days'],
-    ['Thu, no deadline → over the weekend', '2026-11-26', null, 'AE', '2026-12-01', false, 'working_days'],
-    ['Fri → Mon, Tue, then Thu (UAE holiday Wed)', '2026-11-27', null, 'AE', '2026-12-03', false, 'working_days'],
+    [
+      'Thu, no deadline → over the weekend',
+      '2026-11-26',
+      null,
+      'AE',
+      '2026-12-01',
+      false,
+      'working_days',
+    ],
+    [
+      'Fri → Mon, Tue, then Thu (UAE holiday Wed)',
+      '2026-11-27',
+      null,
+      'AE',
+      '2026-12-03',
+      false,
+      'working_days',
+    ],
     ['Sat send: Monday is day 0', '2026-11-28', null, 'AE', '2026-12-04', false, 'working_days'],
     ['deadline earlier', '2026-11-23', '2026-11-27', 'AE', '2026-11-25', false, 'deadline'],
     ['deadline later', '2026-11-23', '2026-12-15', 'AE', '2026-11-26', false, 'working_days'],
@@ -46,6 +62,8 @@ describe('computeReplyBy', () => {
     expect(replyByRuleText({ ...rule, extraDaysCountries: [] }, null)).toBe(
       'Default 3 working days from send, or 2 before the client deadline, whichever is earlier.'
     )
-    expect(replyByRuleText({ ...rule, extraDaysCountries: ['XX'] }, null)).toContain('XX get one more day')
+    expect(replyByRuleText({ ...rule, extraDaysCountries: ['XX'] }, null)).toContain(
+      'XX get one more day'
+    )
   })
 })

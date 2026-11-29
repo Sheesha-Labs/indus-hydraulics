@@ -118,7 +118,13 @@ describe('supplier RFQ status machine: every pair', () => {
   it.each(pairs)('%s → %s', (from: RfqStatusValue, to: RfqStatusValue) => {
     const c = canTransitionRfq(from, to)
     expect(c.ok).toBe(allowed.has(`${from}>${to}`))
-    if (c.ok) expect(transitionRfq(from, to)).toEqual({ kind: 'status', field: 'status', before: from, after: to })
+    if (c.ok)
+      expect(transitionRfq(from, to)).toEqual({
+        kind: 'status',
+        field: 'status',
+        before: from,
+        after: to,
+      })
     else expect(() => transitionRfq(from, to)).toThrow()
   })
 

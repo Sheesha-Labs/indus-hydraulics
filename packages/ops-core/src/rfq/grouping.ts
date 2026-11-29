@@ -84,7 +84,11 @@ export class GroupingError extends Error {
 }
 
 /** Move one line to another group. Returns the groups with the line moved; an emptied group stays (empty). */
-export function moveLine<G extends EditableGroup>(groups: readonly G[], lineId: string, toId: string): G[] {
+export function moveLine<G extends EditableGroup>(
+  groups: readonly G[],
+  lineId: string,
+  toId: string
+): G[] {
   const from = groups.find((g) => g.lineIds.includes(lineId))
   if (!from) throw new GroupingError('That line is not in any group.')
   if (!groups.some((g) => g.id === toId)) throw new GroupingError('That group is no longer here.')
@@ -99,7 +103,10 @@ export function moveLine<G extends EditableGroup>(groups: readonly G[], lineId: 
 }
 
 /** The lines that leave a group to start a new one. At least one line must leave and at least one stay. */
-export function splitGroup(group: EditableGroup, lineIds: readonly string[]): { stay: string[]; leave: string[] } {
+export function splitGroup(
+  group: EditableGroup,
+  lineIds: readonly string[]
+): { stay: string[]; leave: string[] } {
   const leave = group.lineIds.filter((id) => lineIds.includes(id))
   if (leave.length === 0) throw new GroupingError('Choose the lines that go to the new group.')
   const stay = group.lineIds.filter((id) => !lineIds.includes(id))
@@ -108,7 +115,10 @@ export function splitGroup(group: EditableGroup, lineIds: readonly string[]): { 
 }
 
 /** Which group survives a merge (keeps its ref) and which is absorbed. */
-export function mergeGroups<G extends EditableGroup>(a: G, b: G): { keep: G; absorb: G; lineIds: string[] } {
+export function mergeGroups<G extends EditableGroup>(
+  a: G,
+  b: G
+): { keep: G; absorb: G; lineIds: string[] } {
   if (a.id === b.id) throw new GroupingError('Choose two different groups.')
   const aWins =
     a.lineIds.length !== b.lineIds.length

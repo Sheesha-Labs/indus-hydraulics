@@ -44,3 +44,13 @@ describe('attachment extraction for the identifier check', () => {
     expect(Object.values(exifStrings(block))).toEqual(expect.arrayContaining(['Jordan Reyes']))
   })
 })
+
+describe('client site from the delivery point', () => {
+  it('a generic UAE place names no client; a named site does', async () => {
+    const { clientSite } = await import('./facts')
+    expect(clientSite('Dubai, UAE')).toBeNull()
+    expect(clientSite('Jebel Ali, Dubai')).toBeNull()
+    expect(clientSite(null)).toBeNull()
+    expect(clientSite('Example Refinery Site, Ruwais')).toBe('Example Refinery Site, Ruwais')
+  })
+})

@@ -57,7 +57,8 @@ export function computeReplyBy(i: ReplyByInput): ReplyBy {
       basis = 'deadline'
     }
   }
-  const extraDay = !!i.supplierCountry && i.rule.extraDaysCountries.includes(i.supplierCountry.toUpperCase())
+  const extraDay =
+    !!i.supplierCountry && i.rule.extraDaysCountries.includes(i.supplierCountry.toUpperCase())
   if (extraDay) date = addWorkingDays(date, 1, ...cal)
   const floor = addWorkingDays(i.sendDate, 1, ...cal)
   if (cmp(date, floor) < 0) return { date: floor, tooTight: true, basis: 'floor', extraDay }

@@ -1,6 +1,13 @@
 import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
-import { seedGroups, seedSourcing, type SourcingSeed } from '../../src/server/sourcing/testing/sourcing-seed'
+import { createHash } from 'node:crypto'
+import { outboundContentHash } from '@indus/ops-core'
+import {
+  seedDrafts,
+  seedGroups,
+  seedSourcing,
+  type SourcingSeed,
+} from '../../src/server/sourcing/testing/sourcing-seed'
 import { expect, test } from '../signed-in'
 import { prepare, settle } from '../visual/helpers'
 import { compareToBoardPng, recordParity, type Mask } from './compare'
@@ -24,11 +31,30 @@ async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]
 }
 
 const tag = `s12p${Date.now().toString(36)}`
+const PURCHASE = 'e2e-s12p-purchase@example.test'
+const SALES = 'e2e-s12p-sales@example.test'
 let seed: SourcingSeed
+let groups: Awaited<ReturnType<typeof seedGroups>> = []
+let drafts: Awaited<ReturnType<typeof seedDrafts>> = []
+
+export const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 
 test.beforeAll(async () => {
-  seed = await seedSourcing(db, { tag, ref: `ENQ-2093-${String(Date.now()).slice(-6)}`, suppliers: false })
-  await seedGroups(db, seed)
+  seed = await seedSourcing(db, { tag, ref: `ENQ-2093-${String(Date.now()).slice(-6)}` })
+  groups = await seedGroups(db, seed)
+  const purchase =
+    (await db.mailbox.findFirst({ where: { address: PURCHASE }, select: { id: true } })) ??
+    (await db.mailbox.create({
+      data: { address: PURCHASE, displayName: 'Purchase', role: 'supplier', status: 'live', canSend: true },
+      select: { id: true },
+    }))
+  drafts = await seedDrafts(db, {
+    rfqId: groups.find((g) => g.name === 'Bearings')!.rfqId,
+    supplierIds: seed.supplierIds.slice(0, 3),
+    purchaseMailboxId: purchase.id,
+    salesAddress: SALES,
+    contentHash: (c) => outboundContentHash(c, sha),
+  })
 })
 
 const FRAMES = [
@@ -37,6 +63,14 @@ const FRAMES = [
     path: () => `/enquiries/${seed.ref}/suppliers`,
     limit: 0.12,
     note: 'Neutral seed data (client, title, refs, dates and supplier names differ); select checkboxes and the per-line move menu are added for keyboard and split/merge; the rail adds a group-name field; no shortlist yet on the seed, so groups read "None known · Find suppliers"; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '135',
+    path: () =>
+      `/enquiries/${seed.ref}/rfqs/${groups.find((g) => g.name === 'Bearings')!.ref}?supplier=${drafts[2]!.supplierId}`,
+    limit: 0.12,
+    note: 'Neutral seed (supplier, addresses, lines); the opener is the generic one (the seed supplier has no website), so "Why this sentence" says so; no attachments on the seed draft; the switches are Toggle rows where the board draws radio cards, plus target price and alternative make; Edit this email / Redraft under the email; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

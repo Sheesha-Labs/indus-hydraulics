@@ -16,6 +16,13 @@ import {
  */
 export const DETERMINISTIC_CHECK_VERSION = 'identity-det@1'
 
+const ADDRESS_KINDS: ReadonlySet<string> = new Set([
+  'email',
+  'domain',
+  'supplier_email',
+  'supplier_domain',
+])
+
 export interface DeterministicResult {
   direction: CheckDirection
   findings: Finding[]
@@ -48,13 +55,16 @@ export function runDeterministicCheck(input: {
     seen('body_html')
     findings.push(...scanSurface(htmlToScannable(s.bodyHtml), deny, 'body_html'))
   }
+  // Recipients are addresses: only an address or a domain can match there (a name's first word in a supplier's
+  // own domain is not a leak).
+  const addressTerms = deny.filter((t) => ADDRESS_KINDS.has(t.kind))
   if (s.to?.length) {
     seen('to', s.to.length)
-    findings.push(...scanSurface(s.to.join('\n'), deny, 'to'))
+    findings.push(...scanSurface(s.to.join('\n'), addressTerms, 'to'))
   }
   if (s.cc?.length) {
     seen('cc', s.cc.length)
-    findings.push(...scanSurface(s.cc.join('\n'), deny, 'cc'))
+    findings.push(...scanSurface(s.cc.join('\n'), addressTerms, 'cc'))
   }
   if (s.query !== undefined) {
     seen('query')

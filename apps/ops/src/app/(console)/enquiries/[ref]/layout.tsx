@@ -70,6 +70,7 @@ export default async function EnquiryLayout({
       bleed={['quotation']}
       // Overview (board 05/167), Questions (171), Suppliers (134) and RFQs (137) draw their own columns.
       wide={['activity', '', 'questions', 'suppliers', 'rfqs']}
+      bareNested={['rfqs']}
     >
       {children}
     </RecordCockpit>

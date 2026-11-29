@@ -12,6 +12,7 @@ import { captureDocument } from './intake/capture-document'
 import { numberingContinuity } from './numbering/continuity'
 import { remindersDocuments } from './directory/reminders-documents'
 import { rfqRefSweep } from './sourcing/rfq-ref-sweep'
+import { rfqDraft } from './sourcing/rfq-draft'
 import { supplierStats } from './directory/supplier-stats'
 import { gmailBackfill } from './gmail/backfill'
 import { gmailHealth } from './gmail/health'
@@ -60,4 +61,5 @@ export const opsFunctions = [
   supplierStats,
   remindersDocuments,
   rfqRefSweep,
+  rfqDraft,
 ]
