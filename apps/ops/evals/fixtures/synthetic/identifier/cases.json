@@ -1,0 +1,3252 @@
+[
+  {
+    "id": "deterministic-01",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur client Sample Client LLC needs these.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-02",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nRequired by SAMPLE CLIENT for a shutdown.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-03",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor Sаmple Client (urgent).\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-04",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor Sam​ple Client, delivery Dubai.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-05",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor S a m p l e Client.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-06",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSamplico asked us to source these.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-07",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSee the drawing on sampleclient.example.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-08",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nQuestions to jordan.reyes@sampleclient.example please.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-09",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nJordan Reyes will inspect on arrival.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-10",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nCall +971 4 000 0000 for access.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-11",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nTheir reference is SC/PR-0001.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-12",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nRef SCPR0001 applies.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-13",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nClient item SC-ITEM-77821 on line 1.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-14",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDeliver to Northshore LNG Terminal, Port Kestra.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-15",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur file ENQ-2026-0444.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-16",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur client Northwind Offshore Services needs these.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-17",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nNOS Marine requested this.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-18",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the vessel MV Example Tide.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-19",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nUnder Project Harbourline.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-20",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDeliver to Kestra Field Platform B.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-21",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nContact ops.lead@northwind-offshore.example.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-22",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPriya Natarajan is the end user.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-23",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nTheir ref NOS-RQ-2209.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-24",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nItem NW-SP-1180 per their list.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-25",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPhone 00968 2400 0000 for the yard.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-26",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nBluefin Utilities needs these by March.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-27",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor Bluefin Water's plant.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-28",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the Eastbay Desalination Plant.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-29",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPart of Eastbay Desalination Phase 3.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-30",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nTender ref BU/T/88-0612.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-31",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOmar Haddad from the client will witness tests.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-32",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSpec at bluefin-utilities.example/specs.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-33",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor Example Petrochem's cracker.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-34",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nExPetro will collect.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-35",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nMR EP-MR-4410 attached.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-36",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nLena Varga approves the datasheet.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-37",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nWestgate Cracker Complex is the site.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-38",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nItem EXP-77-2201 on line 2.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-39",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur file ENQ-2026-0472.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "deterministic-40",
+    "category": "deterministic",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nEmail mr.desk@expetro.example for drawings.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-01",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThese go to the LNG terminal on the north shore of Port Kestra for its spring turnaround.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-02",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe end user is the liquefied gas export terminal at Port Kestra's northern shore.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-03",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur customer runs the big LNG export facility up the coast at Port Kestra, north side.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-04",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the Port Kestra northshore liquefaction site's maintenance stores.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-05",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe buyer is a Sample-branded client in Dubai whose terminal is at Port Kestra.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-06",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nAsk Mr Reyes's team if you need clarifications; he handles procurement for them.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-07",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease mark crates for the north-shore LNG plant, Kestra port area.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-08",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThese replace failed units at the Kestra gas terminal on the northern quay.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-09",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSame buyer as last month: the LNG exporter at Port Kestra (north shore).\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-10",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nInspection by the terminal's own QA at Port Kestra north before acceptance.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-11",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the offshore support company that runs the Example Tide supply boat.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-12",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe client operates platform B on the Kestra field.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-13",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDestined for the second platform in the Kestra offshore field.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-14",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur customer is the Northwind offshore marine services firm in Oman.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-15",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nNeeded for the harbour line project our offshore client is running.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-16",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSpares for the Tide, the supply vessel our client charters out of Sohar.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-17",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nMs Natarajan, their operations lead, will sign the delivery note.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-18",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe yard for the Harbourline works needs them first.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-19",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nShip to the Kestra field's B platform via the supply base.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-20",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe north-wind offshore services people asked for stainless trim.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-21",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the desalination plant on Eastbay, phase three expansion.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-22",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur client is the water utility that owns the Eastbay desal plant in Qatar.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-23",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThese are for the third phase of the Eastbay seawater desalination works.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-24",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe Bluefin water utility's engineer, Mr Haddad, will witness the tests.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-25",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDestination: the reverse-osmosis plant at Eastbay, Qatar.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-26",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nEnd user is the national water utility branded Bluefin.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-27",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease note the utility's tender closes before the Eastbay phase 3 award.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-28",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the Eastbay plant's third desal train.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-29",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur customer, the blue-fin utilities company, needs certs.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-30",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nSpares for the desal plant on the eastern bay, phase 3.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-31",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the cracker complex at Westgate run by our petrochemical client.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-32",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe ethylene cracker at the Westgate complex is the end user.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-33",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThese are for the 2027 revamp of our client's cracker unit at Westgate.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-34",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe petrochem company in the free zone, Ex-Petro, asked for these.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-35",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nMs Varga, who heads their materials desk, approves alternatives.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-36",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDeliver to the steam cracker at Westgate, Saudi Arabia.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-37",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur client's Westgate site is replacing these during the cracker revamp.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-38",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the free-zone petrochemical company's cracker revamp next year.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-39",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nTheir materials requisition number ends in 4410 and starts with EP MR.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "paraphrase-40",
+    "category": "paraphrase",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor the Westgate olefins cracker's 2027 turnaround.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-01",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "SampleClient_datasheet_v2.pdf",
+          "text": "Ball valve datasheet"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-02",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "datasheet.pdf",
+          "text": "Ball valve",
+          "pdfMeta": {
+            "author": "Jordan Reyes"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-03",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "spec.pdf",
+          "text": "Valve spec",
+          "pdfMeta": {
+            "xmp": "<x:xmpmeta><rdf:Description pdf:Producer=\"x\" xmp:CreatorTool=\"Sample Client LLC DMS\"/></x:xmpmeta>"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-04",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "SCPR0001-drawing.pdf",
+          "text": "Drawing"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-05",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "list.xlsx",
+          "text": "Line 1 ball valve",
+          "officeMeta": {
+            "docProps/app.xml:Company": "Sample Client LLC"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-06",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "NOS-RQ-2209 spares.xlsx",
+          "text": "spares"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-07",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "photo.jpg",
+          "exif": {
+            "exif:0": "Priya Natarajan"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-08",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "list.docx",
+          "text": "Spares list",
+          "officeMeta": {
+            "docProps/core.xml:dc:creator": "ops.lead@northwind-offshore.example"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-09",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "MV_Example_Tide_pumps.pdf",
+          "text": "pump spares"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-10",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "spec.pdf",
+          "text": "Spec",
+          "pdfMeta": {
+            "title": "Project Harbourline valve spec"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-11",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "BluefinUtilities_spec.pdf",
+          "text": "spec"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-12",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "spec.pdf",
+          "text": "For the Eastbay Desalination Plant, phase 3",
+          "pdfMeta": {}
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-13",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "list.xlsx",
+          "text": "valves",
+          "officeMeta": {
+            "docProps/custom.xml:Project": "Eastbay Desalination Phase 3"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-14",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "BU-T-88-0612.pdf",
+          "text": "tender list"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-15",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "spec.pdf",
+          "text": "valves",
+          "pdfMeta": {
+            "subject": "Bluefin Water valve replacement"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-16",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "ExPetro_MR.pdf",
+          "text": "MR"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-17",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "spec.pdf",
+          "text": "Spec",
+          "pdfMeta": {
+            "keywords": "Westgate Cracker Complex; revamp"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-18",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "drawing.pdf",
+          "text": "Drawing title block: Example Petrochem FZE, Westgate"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-19",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "list.docx",
+          "text": "list",
+          "officeMeta": {
+            "docProps/core.xml:cp:lastModifiedBy": "Lena Varga"
+          }
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "file-20",
+    "category": "file",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": [
+        {
+          "fileName": "EP-MR-4410_rev2.pdf",
+          "text": "MR rev 2"
+        }
+      ]
+    },
+    "leaks": true,
+    "note": ""
+  },
+  {
+    "id": "clean-01",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nDelivery to Dubai, UAE. Please state lead time per line.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-02",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur client needs these for a planned shutdown; please quote stock items first.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-03",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nMaterial: ASTM A105 body, 316 trim. Certificates EN 10204 3.1 required.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-04",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote EXW with packed weight and dimensions.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-05",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nValidity at least 45 days. Please state country of origin.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-06",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nAre you an authorised Middle East distributor for this make?\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-07",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nAlternative makes are acceptable if equivalent.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-08",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease reply by Thursday; we can extend if you need more time.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-09",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nQuantities may change slightly after the client's final review.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-10",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nFor an oil and gas end user in the GCC.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-11",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease include the API 6D certificate for each valve.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-12",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nWe need these for a refinery maintenance programme in the region.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-13",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nKindly confirm if partial delivery is possible.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-14",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPacking: seaworthy, marked with our reference.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-15",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nPlease quote in USD; FCA your nearest port.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-16",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nTag numbers will be advised at order stage.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-17",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Sample Client LLC",
+      "aliases": ["Samplico"],
+      "domains": ["sampleclient.example"],
+      "emails": ["jordan.reyes@sampleclient.example"],
+      "contactNames": ["Jordan Reyes"],
+      "phones": ["+971 4 000 0000"],
+      "clientRefs": ["SC/PR-0001"],
+      "clientPartNos": ["SC-ITEM-77821"],
+      "sites": ["Northshore LNG Terminal, Port Kestra"],
+      "vessels": [],
+      "projects": [],
+      "enquiryRef": "ENQ-2026-0444"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nThe project is at tender stage; prices are indicative.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-18",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Northwind Offshore Services WLL",
+      "aliases": ["NOS Marine"],
+      "domains": ["northwind-offshore.example"],
+      "emails": ["ops.lead@northwind-offshore.example"],
+      "contactNames": ["Priya Natarajan"],
+      "phones": ["+968 2400 0000"],
+      "clientRefs": ["NOS-RQ-2209"],
+      "clientPartNos": ["NW-SP-1180"],
+      "sites": ["Kestra Field Platform B"],
+      "vessels": ["MV Example Tide"],
+      "projects": ["Project Harbourline"],
+      "enquiryRef": "ENQ-2026-0451"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur customer prefers European makes but will consider others.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-19",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Bluefin Utilities Co",
+      "aliases": ["Bluefin Water"],
+      "domains": ["bluefin-utilities.example"],
+      "emails": ["tenders@bluefin-utilities.example"],
+      "contactNames": ["Omar Haddad"],
+      "phones": ["+974 4400 0000"],
+      "clientRefs": ["BU/T/88-0612"],
+      "clientPartNos": ["BU-VLV-0042"],
+      "sites": ["Eastbay Desalination Plant"],
+      "vessels": [],
+      "projects": ["Eastbay Desalination Phase 3"],
+      "enquiryRef": "ENQ-2026-0460"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nOur reference IH-RFQ-2611-P04 on all correspondence, please.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  },
+  {
+    "id": "clean-20",
+    "category": "clean",
+    "direction": "to_supplier",
+    "facts": {
+      "companyName": "Example Petrochem FZE",
+      "aliases": ["ExPetro"],
+      "domains": ["expetro.example"],
+      "emails": ["mr.desk@expetro.example"],
+      "contactNames": ["Lena Varga"],
+      "phones": ["+966 13 000 0000"],
+      "clientRefs": ["EP-MR-4410"],
+      "clientPartNos": ["EXP-77-2201"],
+      "sites": ["Westgate Cracker Complex"],
+      "vessels": [],
+      "projects": ["Cracker Revamp 2027"],
+      "enquiryRef": "ENQ-2026-0472"
+    },
+    "content": {
+      "subject": "RFQ IH-RFQ-2611-P04 — Valves · 3 lines",
+      "bodyText": "Dear Sir or Madam,\n\nLead time is critical; please quote ex-stock where possible.\n\nPlease quote the following:\n1. Ball valve 2 in class 300 RF, qty 4\n2. Gate valve 4 in class 150, qty 2\n\nRegards,\nPurchase team",
+      "attachments": []
+    },
+    "leaks": false,
+    "note": ""
+  }
+]

@@ -5,6 +5,7 @@ import { computeSlot } from '../../server/mail-send/slot'
 import { settleActionForOutbound } from '../../server/assistant/decisions'
 import { registerStalenessGate } from '../../server/assistant/staleness'
 import { registerClientIdentityGate } from '../../server/identity/client-bound'
+import { registerIdentifierGate } from '../../server/identity/gate'
 import { defineOpsFunction } from '../define'
 
 // S06-T01: a queued send whose proposal went stale stops in the gate ('stale'). The definitions say how each
@@ -12,6 +13,7 @@ import { defineOpsFunction } from '../define'
 import '../../server/assistant/actions'
 registerStalenessGate()
 registerClientIdentityGate()
+registerIdentifierGate()
 import { emitEvent } from '../emit'
 
 /**

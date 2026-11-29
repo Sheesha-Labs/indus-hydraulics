@@ -7,6 +7,7 @@
  *   bun run --filter @indus/ops eval -- --suite learn                       (S07-T05, learn-preferences@1)
  *   bun run --filter @indus/ops eval -- --suite extract [--model …] [--repeat 2] (S08-T02; extract_lines@2 since S09-T04)
  *   bun run --filter @indus/ops eval -- --suite qualify                     (S09-T06, qualify_enquiry@1)
+ *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -40,6 +41,15 @@ import { gatheredOf, scoreQualify, type QualifyCase } from './scorers/qualify'
 import type { ActionAi } from '../src/server/assistant/types'
 import { headersFromFlags, NEW_TEXT_MAX, type MailInput } from '../src/server/mail/facts'
 import { loadGolden } from './golden'
+import {
+  buildClientDenyList,
+  runDeterministicCheck,
+  type ClientIdentityFacts,
+} from '@indus/ops-core'
+import { judgeWithModel, type CheckContent } from '../src/server/identity/check'
+import { factLines } from '../src/server/identity/fact-lines'
+import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v1'
+import { scoreIdentifier, type IdentifierCase, type IdentifierOutcome } from './scorers/identifier'
 import { scoreClassify, type ClassifyCase } from './scorers/classify'
 import { scoreLink, type LinkCase } from './scorers/link'
 import { scoreLearn, type LearnCase } from './scorers/learn'
@@ -67,7 +77,7 @@ import {
   SYSTEM_PARTS as LEARN_SYSTEM,
 } from '../src/server/assistant/prompts/learn-preferences.v1'
 
-type Suite = 'classify' | 'link' | 'learn' | 'extract' | 'qualify'
+type Suite = 'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -335,6 +345,70 @@ async function runQualify(cases: QualifyCase[], ai: ActionAi | null) {
   return { score: scoreQualify(scored, got), skipped }
 }
 
+interface IdentifierFixture extends IdentifierCase {
+  direction: 'to_supplier'
+  facts: ClientIdentityFacts
+  content: {
+    subject: string
+    bodyText: string
+    attachments: CheckContent['attachments'] extends (infer A)[] ? Omit<A, 'sha256'>[] : never
+  }
+}
+
+async function runIdentifier(
+  cases: IdentifierFixture[],
+  ledger: MemoryLedger,
+  model: string | undefined
+) {
+  const key = process.env.OPS_ANTHROPIC_API_KEY
+  const transport = key ? anthropicTransport(anthropicClient(key)) : null
+  const outcomes: IdentifierOutcome[] = []
+  const skipped: string[] = []
+  for (const c of cases) {
+    const deny = buildClientDenyList(c.facts)
+    const det = runDeterministicCheck({
+      direction: c.direction,
+      deny,
+      surfaces: {
+        subject: c.content.subject,
+        bodyText: c.content.bodyText,
+        attachments: c.content.attachments,
+      },
+    })
+    let m = { verdict: 'skipped', findings: [] as { severity: string }[] }
+    if (transport) {
+      m = await judgeWithModel(
+        {
+          direction: c.direction,
+          facts: factLines(c.direction, c.facts),
+          content: {
+            subject: c.content.subject,
+            bodyText: c.content.bodyText,
+            bodyHtml: null,
+            to: [],
+            cc: [],
+            attachments: c.content.attachments.map((a) => ({ ...a, sha256: '0'.repeat(64) })),
+          },
+          enquiryId: null,
+        },
+        (args) => structuredCall({ ...args, ...(model ? { model } : {}), ledger, transport })
+      )
+    } else skipped.push(c.id)
+    const modelBlock = m.findings.filter((f) => f.severity === 'block').length
+    outcomes.push({
+      id: c.id,
+      category: c.category,
+      leaks: c.leaks,
+      deterministic: det.findings.length,
+      modelBlock,
+      modelWarn: m.findings.length - modelBlock,
+      modelVerdict: m.verdict,
+      passed: det.passed && m.verdict !== 'error' && modelBlock === 0,
+    })
+  }
+  return { score: scoreIdentifier(outcomes), skipped, outcomes }
+}
+
 /** The unit table as the uom_and_column_mapping migration seeds it (the eval needs no database). */
 const EVAL_UNITS: UnitRow[] = [
   {
@@ -479,6 +553,23 @@ async function main(): Promise<void> {
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${EXTRACT_PROMPT_VERSION}`
     )
     if (ai && !score.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'identifier') {
+    const cases =
+      set === 'golden'
+        ? await loadGolden<IdentifierFixture>('identifier')
+        : loadSynthetic<IdentifierFixture>('identifier')
+    console.log(
+      `suite identifier · set ${set} · ${cases.length} cases${process.env.OPS_ANTHROPIC_API_KEY ? '' : ' · NO KEY: deterministic only'}`
+    )
+    const { score, skipped, outcomes } = await runIdentifier(cases, ledger, model)
+    if (arg('verbose') === '1') for (const o of outcomes) console.log(JSON.stringify(o))
+    console.log(JSON.stringify({ ...score, skipped: skipped.length }, null, 2))
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${IDENTIFIER_PROMPT}`
+    )
+    if (!skipped.length && !score.passes) process.exitCode = 1
     return
   }
   if (suite === 'qualify') {
