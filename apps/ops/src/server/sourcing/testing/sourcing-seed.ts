@@ -288,7 +288,17 @@ export async function seedDrafts(
       tradeGroup: {
         select: {
           name: true,
-          lines: { orderBy: { no: 'asc' }, select: { id: true, no: true, description: true, qty: true, uom: true, part: { select: { partNo: true } } } },
+          lines: {
+            orderBy: { no: 'asc' },
+            select: {
+              id: true,
+              no: true,
+              description: true,
+              qty: true,
+              uom: true,
+              part: { select: { partNo: true } },
+            },
+          },
         },
       },
     },
@@ -306,10 +316,25 @@ export async function seedDrafts(
     await db.supplierRfqLine.upsert({
       where: { rfqId_lineId: { rfqId: rfq.id, lineId: l.id } },
       update: {},
-      create: { rfqId: rfq.id, lineId: l.id, position: i + 1, qtyAsked: l.qty, sentDescription: l.description },
+      create: {
+        rfqId: rfq.id,
+        lineId: l.id,
+        position: i + 1,
+        qtyAsked: l.qty,
+        sentDescription: l.description,
+      },
     })
   const templates = await db.emailTemplate.findMany({
-    where: { key: { in: ['supplier_rfq', 'supplier_rfq_single_line', 'supplier_rfq_zh_line', 'supplier_rfq_generic_opener'] } },
+    where: {
+      key: {
+        in: [
+          'supplier_rfq',
+          'supplier_rfq_single_line',
+          'supplier_rfq_zh_line',
+          'supplier_rfq_generic_opener',
+        ],
+      },
+    },
     select: { key: true, subjectTemplate: true, bodyTemplate: true },
   })
   const t = (k: string) => templates.find((x) => x.key === k)!
@@ -330,7 +355,8 @@ export async function seedDrafts(
         status: 'draft',
         askCurrency: currency,
         askPort: s.country !== 'AE',
-        currencyAskedReason: s.country === 'AE' ? 'UAE supplier: AED, no port' : 'USD with the port of loading',
+        currencyAskedReason:
+          s.country === 'AE' ? 'UAE supplier: AED, no port' : 'USD with the port of loading',
         firstContact: true,
         openerGeneric: true,
         openerSentence: t('supplier_rfq_generic_opener').bodyTemplate,
@@ -361,9 +387,22 @@ export async function seedDrafts(
     })
     const to = [s.contacts[0]!.email!]
     const cc = [opts.salesAddress]
-    const hash = opts.contentHash({ subject: email.subject, bodyText: email.bodyText, bodyHtml: email.bodyHtml, to, cc, attachments: [] })
+    const hash = opts.contentHash({
+      subject: email.subject,
+      bodyText: email.bodyText,
+      bodyHtml: email.bodyHtml,
+      to,
+      cc,
+      attachments: [],
+    })
     const run = await db.identifierCheckRun.upsert({
-      where: { inputSha256_checkVersion_direction: { inputSha256: hash, checkVersion: 'identity-det@1+identifier_check@1', direction: 'to_supplier' } },
+      where: {
+        inputSha256_checkVersion_direction: {
+          inputSha256: hash,
+          checkVersion: 'identity-det@1+identifier_check@1',
+          direction: 'to_supplier',
+        },
+      },
       update: {},
       create: {
         direction: 'to_supplier',
@@ -393,7 +432,12 @@ export async function seedDrafts(
         companyId: supplierId,
         subjectType: 'supplier_rfq_recipient',
         subjectId: r.id,
-        identifierCheck: { runId: run.id, inputSha256: hash, passed: true, at: new Date().toISOString() },
+        identifierCheck: {
+          runId: run.id,
+          inputSha256: hash,
+          passed: true,
+          at: new Date().toISOString(),
+        },
       },
       select: { id: true },
     })
@@ -402,4 +446,119 @@ export async function seedDrafts(
   }
   await db.supplierRfq.update({ where: { id: rfq.id }, data: { status: 'draft' } })
   return out
+}
+
+/** The Send supplier RFQs card for one RFQ, as the action would propose it (boards 136, 105 e2e and parity). */
+export async function seedSendCard(
+  db: typeof OpsDb,
+  opts: { rfqId: string; tag: string }
+): Promise<{ actionId: string; ref: string }> {
+  const rfq = await db.supplierRfq.findUniqueOrThrow({
+    where: { id: opts.rfqId },
+    select: {
+      id: true,
+      ref: true,
+      replyBy: true,
+      enquiry: { select: { id: true, ref: true } },
+      tradeGroup: { select: { name: true } },
+      _count: { select: { lines: true } },
+      recipients: {
+        where: { removedAt: null },
+        orderBy: { createdAt: 'asc' },
+        select: {
+          id: true,
+          outboundId: true,
+          askCurrency: true,
+          firstContact: true,
+          supplier: { select: { id: true, name: true, country: true } },
+        },
+      },
+    },
+  })
+  const LABEL: Record<string, { place: string; label: string }> = {
+    AE: { place: 'Dubai', label: 'Now · 10:05 Dubai' },
+    JP: { place: 'Tokyo', label: 'Mon 09:00 Tokyo = 04:00 Dubai' },
+    CN: { place: 'Shanghai', label: 'Mon 09:00 Shanghai = 05:00 Dubai' },
+    SA: { place: 'Riyadh', label: 'Sun 09:00 Riyadh = 10:00 Dubai' },
+  }
+  const rows = rfq.recipients.map((r) => {
+    const l = LABEL[r.supplier.country ?? 'AE'] ?? LABEL.AE!
+    return {
+      recipientId: r.id,
+      outboundId: r.outboundId,
+      supplierId: r.supplier.id,
+      supplier: r.supplier.name,
+      place: l.place,
+      from: 'purchase@',
+      cc: 'sales@',
+      currency: r.askCurrency,
+      sendAt: new Date().toISOString(),
+      sendLabel: l.label,
+      firstContact: r.firstContact,
+      passed: true,
+      reason: null,
+    }
+  })
+  const plan = {
+    rfqId: rfq.id,
+    rfqRef: rfq.ref,
+    enquiryId: rfq.enquiry.id,
+    enquiryRef: rfq.enquiry.ref,
+    groupName: rfq.tradeGroup?.name ?? 'RFQ',
+    lineCount: rfq._count.lines,
+    rows,
+    replyBy: rfq.replyBy?.toISOString().slice(0, 10) ?? null,
+    cap: 80,
+    capLeft: 74,
+    mailbox: 'purchase@',
+    undoMinutes: 5,
+    allPassed: true,
+    firstContacts: rows.filter((r) => r.firstContact).map((r) => r.supplier),
+  }
+  const k = rows.length
+  const a = await db.assistantAction.create({
+    data: {
+      ref: `A-S12C-${opts.tag}-${Date.now()}`,
+      actionKey: 'send_supplier_rfqs',
+      levelAtTime: 'draft_and_ask',
+      guardrails: [],
+      subjectType: 'supplier_rfq',
+      subjectId: rfq.id,
+      enquiryId: rfq.enquiry.id,
+      headline: `Send ${rfq.ref} (${plan.groupName.toLowerCase()}, ${plan.lineCount} lines) to ${k} suppliers.`,
+      reasons: [
+        { text: `${plan.groupName}: ${plan.lineCount} lines under one ref for every supplier` },
+      ],
+      preview: { type: 'send_supplier_rfqs', plan },
+      checks: [
+        { label: `Identifier check clear on all ${k}`, status: 'pass' },
+        { label: `Reply-by set on all ${k}`, status: 'pass' },
+        { label: 'purchase@ has 74 of 80 sends left today', status: 'pass' },
+      ],
+      confidence: 'sure',
+      onApproveText:
+        'undo bar for 5 minutes, then the UAE supplier sends; the others are Scheduled and appear in the tracker. Each message is filed under Indus/RFQ in Gmail.',
+      state: 'proposed',
+      surface: 'review',
+      output: plan,
+      inputs: {
+        request: {
+          actionKey: 'send_supplier_rfqs',
+          subjectType: 'supplier_rfq',
+          subjectId: rfq.id,
+          enquiryId: rfq.enquiry.id,
+          trigger: 'test',
+          origin: 'live',
+          sourceVersion: opts.tag,
+        },
+      },
+    },
+    select: { id: true, ref: true },
+  })
+  await db.supplierRfq.update({ where: { id: rfq.id }, data: { status: 'awaiting_approval' } })
+  await db.supplierRfqRecipient.updateMany({
+    where: { rfqId: rfq.id, status: 'draft' },
+    data: { status: 'awaiting_approval' },
+  })
+  return { actionId: a.id, ref: a.ref }
 }

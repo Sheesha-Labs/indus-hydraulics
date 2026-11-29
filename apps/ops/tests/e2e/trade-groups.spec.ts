@@ -16,7 +16,11 @@ let enquiryRef = ''
 let groups: Awaited<ReturnType<typeof seedGroups>> = []
 
 test.beforeAll(async () => {
-  const seed = await seedSourcing(db, { tag, ref: `ENQ-2094-${String(Date.now()).slice(-6)}`, suppliers: false })
+  const seed = await seedSourcing(db, {
+    tag,
+    ref: `ENQ-2094-${String(Date.now()).slice(-6)}`,
+    suppliers: false,
+  })
   enquiryRef = seed.ref
   groups = await seedGroups(db, seed)
 })
@@ -37,7 +41,9 @@ test('board-134 · groups with refs; move by keyboard; split; merge keeps the la
   await page.getByRole('button', { name: 'Move line 11 to another group' }).click()
   await page.getByRole('menuitem', { name: 'Limit switches' }).click()
   await expect(card(page, 'Limit switches').getByText('SNL 520 housing')).toBeVisible()
-  await card(page, 'Limit switches').getByRole('button', { name: 'Move line 11 to another group' }).click()
+  await card(page, 'Limit switches')
+    .getByRole('button', { name: 'Move line 11 to another group' })
+    .click()
   await page.getByRole('menuitem', { name: 'Bearings', exact: true }).click()
   await expect(card(page, 'Bearings').getByText('SNL 520 housing')).toBeVisible()
 
@@ -65,5 +71,7 @@ test('board-134 · groups with refs; move by keyboard; split; merge keeps the la
   expect(released.status).toBe('released')
 
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
-  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([])
+  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
+    []
+  )
 })

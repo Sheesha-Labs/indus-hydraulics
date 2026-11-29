@@ -56,7 +56,10 @@ const GENERIC_PLACE = new Set([
 export function clientSite(deliveryPoint: string | null): string | null {
   const p = deliveryPoint?.trim()
   if (!p) return null
-  const words = p.toLowerCase().split(/[^a-z]+/).filter(Boolean)
+  const words = p
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean)
   return words.length && words.every((w) => GENERIC_PLACE.has(w)) ? null : p
 }
 

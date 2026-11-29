@@ -55,9 +55,7 @@ export default function TradeGroupBoard({ tab }: Props) {
     })
 
   const move = (lineId: string, fromGroupId: string, toGroupId: string, toName: string) =>
-    run(`Moved to ${toName}`, () =>
-      moveLineAction({ ...base, lineId, fromGroupId, toGroupId })
-    )
+    run(`Moved to ${toName}`, () => moveLineAction({ ...base, lineId, fromGroupId, toGroupId }))
 
   const toggle = (set: ReadonlySet<string>, id: string) => {
     const next = new Set(set)
@@ -73,24 +71,32 @@ export default function TradeGroupBoard({ tab }: Props) {
     !selectedLineGroups[0]!.sent &&
     selectedLineGroups[0]!.lines.length > [...lines].length
   const canMerge =
-    editable && groups.size === 2 && tab.groups.filter((g) => groups.has(g.id)).every((g) => !g.sent)
+    editable &&
+    groups.size === 2 &&
+    tab.groups.filter((g) => groups.has(g.id)).every((g) => !g.sent)
   const canCreate = editable && lines.size > 0 && newName.trim().length > 0
 
   const columns: GroupView[][] = [[], [], []]
   tab.groups.forEach((g, i) => columns[i % 3]!.push(g))
 
   return (
-    <div data-built="enquiry-suppliers" className="grid grid-cols-[minmax(0,1fr)_300px] items-start gap-4">
+    <div
+      data-built="enquiry-suppliers"
+      className="grid grid-cols-[minmax(0,1fr)_300px] items-start gap-4"
+    >
       <div className="flex min-w-0 flex-col gap-4">
         {!tab.grouped ? (
           <section
             aria-label="Not grouped yet"
             className="rounded-io-card border-io-line bg-io-card flex flex-col gap-3 border px-5 py-4"
           >
-            <h2 className="text-io-ink m-0 text-[14.5px] font-semibold">Lines are not grouped yet</h2>
+            <h2 className="text-io-ink m-0 text-[14.5px] font-semibold">
+              Lines are not grouped yet
+            </h2>
             <p className="text-io-ink-3 m-0 text-[13px]">
-              The Assistant groups the lines by trade, so each group goes to the suppliers of that trade under one
-              IH-RFQ ref. {tab.ungrouped.length} line{tab.ungrouped.length === 1 ? '' : 's'} to group.
+              The Assistant groups the lines by trade, so each group goes to the suppliers of that
+              trade under one IH-RFQ ref. {tab.ungrouped.length} line
+              {tab.ungrouped.length === 1 ? '' : 's'} to group.
             </p>
             {editable ? (
               <div>
@@ -136,7 +142,10 @@ export default function TradeGroupBoard({ tab }: Props) {
                     setDragOver(null)
                     const raw = e.dataTransfer.getData('application/x-ops-line')
                     if (!raw || g.sent) return
-                    const { lineId, fromGroupId } = JSON.parse(raw) as { lineId: string; fromGroupId: string }
+                    const { lineId, fromGroupId } = JSON.parse(raw) as {
+                      lineId: string
+                      fromGroupId: string
+                    }
                     if (fromGroupId !== g.id) move(lineId, fromGroupId, g.id, g.name)
                   }}
                 />
@@ -167,7 +176,12 @@ export default function TradeGroupBoard({ tab }: Props) {
       </div>
 
       <aside aria-label="Refs and group tools" className="flex flex-col gap-4">
-        <RefsCard tab={tab} editable={editable} pending={pending} onReserve={() => run('Refs reserved', () => reserveRefsAction(base))} />
+        <RefsCard
+          tab={tab}
+          editable={editable}
+          pending={pending}
+          onReserve={() => run('Refs reserved', () => reserveRefsAction(base))}
+        />
         <section
           aria-labelledby="edit-groups-title"
           className="rounded-io-card border-io-line bg-io-card flex flex-col gap-3 border px-5 py-4"
@@ -176,8 +190,9 @@ export default function TradeGroupBoard({ tab }: Props) {
             Edit groups
           </h2>
           <p className="text-io-ink-2 m-0 text-[13px] leading-[1.5]">
-            Drag a line between groups. Select lines to split them into a new group; select two groups to merge.
-            The ref follows the larger group; a freed ref is released if nothing was sent.
+            Drag a line between groups. Select lines to split them into a new group; select two
+            groups to merge. The ref follows the larger group; a freed ref is released if nothing
+            was sent.
           </p>
           {editable ? (
             <>
@@ -226,7 +241,9 @@ export default function TradeGroupBoard({ tab }: Props) {
                     size="sm"
                     variant="ghost"
                     disabled={pending}
-                    onClick={() => run('Supplier suggestions asked for', () => suggestSuppliersAction(base))}
+                    onClick={() =>
+                      run('Supplier suggestions asked for', () => suggestSuppliersAction(base))
+                    }
                   >
                     Suggest suppliers for groups without any
                   </Button>
@@ -259,7 +276,9 @@ export default function TradeGroupBoard({ tab }: Props) {
           </h2>
           <p className="text-io-ink-2 m-0 text-[13px] leading-[1.5]">{tab.replyByText}</p>
         </section>
-        {editable ? <DraftRfqsButton enquiryId={tab.id} enquiryRef={tab.ref} count={tab.draftable} /> : null}
+        {editable ? (
+          <DraftRfqsButton enquiryId={tab.id} enquiryRef={tab.ref} count={tab.draftable} />
+        ) : null}
       </aside>
     </div>
   )
@@ -355,7 +374,11 @@ function GroupCard({
             <span
               className={`mt-0.5 ${groupSelected ? '' : 'opacity-0 group-focus-within/head:opacity-100 group-hover/head:opacity-100'}`}
             >
-              <Checkbox checked={groupSelected} onChange={onToggleGroup} aria-label={`Select group ${g.name}`} />
+              <Checkbox
+                checked={groupSelected}
+                onChange={onToggleGroup}
+                aria-label={`Select group ${g.name}`}
+              />
             </span>
           ) : null}
           <h2 className="text-io-ink m-0 text-[14.5px] font-semibold">{g.name}</h2>
@@ -368,7 +391,9 @@ function GroupCard({
             {g.ref}
           </Link>
         ) : (
-          <span className="text-io-ink-3 flex-none text-[12px]">{g.unsorted ? 'No ref until sorted' : 'No ref yet'}</span>
+          <span className="text-io-ink-3 flex-none text-[12px]">
+            {g.unsorted ? 'No ref until sorted' : 'No ref yet'}
+          </span>
         )}
       </header>
       <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={`Lines in ${g.name}`}>
@@ -377,7 +402,10 @@ function GroupCard({
             key={l.id}
             draggable={canEdit}
             onDragStart={(e) => {
-              e.dataTransfer.setData('application/x-ops-line', JSON.stringify({ lineId: l.id, fromGroupId: g.id }))
+              e.dataTransfer.setData(
+                'application/x-ops-line',
+                JSON.stringify({ lineId: l.id, fromGroupId: g.id })
+              )
               e.dataTransfer.effectAllowed = 'move'
             }}
           >
@@ -393,7 +421,11 @@ function GroupCard({
                       width={200}
                       align="end"
                       trigger={
-                        <Button variant="ghost" size="xs" aria-label={`Move line ${l.no} to another group`}>
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          aria-label={`Move line ${l.no} to another group`}
+                        >
                           ⋯
                         </Button>
                       }
@@ -417,7 +449,10 @@ function GroupCard({
       {live.length ? (
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
           {live.map((s) => (
-            <li key={s.recipientId} className="group/sup text-io-ink flex items-center justify-between gap-2">
+            <li
+              key={s.recipientId}
+              className="group/sup text-io-ink flex items-center justify-between gap-2"
+            >
               <span>
                 {s.name}
                 {s.isNew ? <span className="text-io-ink-3"> · new</span> : null}
@@ -455,7 +490,9 @@ function GroupCard({
           Find more ↗
         </Link>
         {g.replyBy ? (
-          <span className={g.replyByTight ? 'text-io-warn' : 'text-io-ink-3'}>Reply by {g.replyBy}</span>
+          <span className={g.replyByTight ? 'text-io-warn' : 'text-io-ink-3'}>
+            Reply by {g.replyBy}
+          </span>
         ) : null}
       </footer>
     </section>
@@ -502,13 +539,16 @@ function RefsCard({
         Refs · next free{tab.nextFree ? ` ${tab.nextFree}` : ''}
       </h2>
       <p className="text-io-ink-2 m-0 text-[13px] leading-[1.5]">
-        IH-RFQ-YYMM-Pnn, running per month. The Assistant checks reserved refs, drafts and both mailboxes’ sent
-        mail before taking one.
+        IH-RFQ-YYMM-Pnn, running per month. The Assistant checks reserved refs, drafts and both
+        mailboxes’ sent mail before taking one.
       </p>
       {!tab.seriesSeeded ? (
         <p className="text-io-warn m-0 text-[13px]">
           The IH-RFQ series is not set up yet.{' '}
-          <Link href={'/settings/numbering' as Route} className="text-io-accent hover:text-io-accent-hover io-focus">
+          <Link
+            href={'/settings/numbering' as Route}
+            className="text-io-accent hover:text-io-accent-hover io-focus"
+          >
             Settings › Numbering
           </Link>
         </p>
@@ -516,7 +556,10 @@ function RefsCard({
       {tab.refs.length ? (
         <ul className="m-0 flex list-none flex-col p-0">
           {tab.refs.map((r) => (
-            <li key={`${r.state}:${r.ref}`} className="border-io-line flex items-start gap-3 border-t py-3 first:border-t-0">
+            <li
+              key={`${r.state}:${r.ref}`}
+              className="border-io-line flex items-start gap-3 border-t py-3 first:border-t-0"
+            >
               <RefIcon state={r.state} />
               <div className="min-w-0 flex-1">
                 <p className="text-io-ink m-0 text-[13px] font-medium tabular-nums">
@@ -526,7 +569,10 @@ function RefsCard({
                 <p className="text-io-ink-3 m-0 text-[12.5px]">{r.detail}</p>
               </div>
               {r.mailHref ? (
-                <Link href={r.mailHref as Route} className="text-io-accent hover:text-io-accent-hover io-focus flex-none text-[12.5px]">
+                <Link
+                  href={r.mailHref as Route}
+                  className="text-io-accent hover:text-io-accent-hover io-focus flex-none text-[12.5px]"
+                >
                   Sent mail
                 </Link>
               ) : null}
@@ -544,4 +590,3 @@ function RefsCard({
     </section>
   )
 }
-

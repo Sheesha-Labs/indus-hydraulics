@@ -19,7 +19,11 @@ const refresh = (ref: string) => {
 
 export const addRecipientAction = defineAction({
   name: 'sourcing.recipient.add',
-  schema: z.object({ enquiryRef: z.string().min(1).max(40), rfqId: z.uuid(), supplierId: z.uuid() }),
+  schema: z.object({
+    enquiryRef: z.string().min(1).max(40),
+    rfqId: z.uuid(),
+    supplierId: z.uuid(),
+  }),
   roles: ['owner', 'helper'],
   handler: async (input, ctx) => {
     const out = await addRecipient({ ...input, user: ctx.user })

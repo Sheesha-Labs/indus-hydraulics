@@ -25,7 +25,12 @@ const paths = (enquiryRef: string, rfqRef: string) => {
   revalidatePath(`/enquiries/${enquiryRef}/rfqs`)
   revalidatePath('/review')
 }
-const ids = { enquiryId: z.uuid(), enquiryRef: z.string().min(1).max(40), rfqId: z.uuid(), rfqRef: z.string().min(1).max(40) }
+const ids = {
+  enquiryId: z.uuid(),
+  enquiryRef: z.string().min(1).max(40),
+  rfqId: z.uuid(),
+  rfqRef: z.string().min(1).max(40),
+}
 
 async function redraft(i: { enquiryId: string; rfqId: string }, userId: string) {
   const version = `edit:${Date.now()}`

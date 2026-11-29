@@ -21,11 +21,18 @@ export default function RfqEmailBody({
       {parts.map((p, i) => {
         if (p.trim() === linesBlock.trim())
           return (
-            <table key={i} className="border-io-mail-rule w-full border-collapse border text-[12.5px]">
+            <table
+              key={i}
+              className="border-io-mail-rule w-full border-collapse border text-[12.5px]"
+            >
               <thead className="bg-io-accent-tint">
                 <tr>
                   {['#', 'Our ref', 'Part number', 'Description', 'Qty', 'Make'].map((h) => (
-                    <th key={h} scope="col" className="border-io-mail-rule border px-2.5 py-1.5 text-left font-normal">
+                    <th
+                      key={h}
+                      scope="col"
+                      className="border-io-mail-rule border px-2.5 py-1.5 text-left font-normal"
+                    >
                       {h}
                     </th>
                   ))}
@@ -34,11 +41,17 @@ export default function RfqEmailBody({
               <tbody>
                 {lines.map((l) => (
                   <tr key={l.position}>
-                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">{l.position}</td>
-                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">{l.internalRef}</td>
+                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">
+                      {l.position}
+                    </td>
+                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">
+                      {l.internalRef}
+                    </td>
                     <td className="border-io-mail-rule border px-2.5 py-1.5">{l.partNo ?? '—'}</td>
                     <td className="border-io-mail-rule border px-2.5 py-1.5">{l.description}</td>
-                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">{l.qty}</td>
+                    <td className="border-io-mail-rule border px-2.5 py-1.5 tabular-nums">
+                      {l.qty}
+                    </td>
                     <td className="border-io-mail-rule border px-2.5 py-1.5">{l.make}</td>
                   </tr>
                 ))}
@@ -50,7 +63,9 @@ export default function RfqEmailBody({
           at >= 0 && opener ? (
             <>
               {p.slice(0, at)}
-              <mark className="bg-io-accent-tint text-io-mail-ink rounded-io-tag px-0.5">{opener}</mark>
+              <mark className="bg-io-accent-tint text-io-mail-ink rounded-io-tag px-0.5">
+                {opener}
+              </mark>
               {p.slice(at + opener.length)}
             </>
           ) : (

@@ -41,14 +41,24 @@ export function DraftEditor({ view }: { view: RfqDraftView }) {
   const { pending, run } = useRun()
   if (!d || !view.current) return null
   if (!d.editable) return null
-  const base = { enquiryId: view.enquiryId, enquiryRef: view.enquiryRef, rfqId: view.rfqId, rfqRef: view.rfqRef }
+  const base = {
+    enquiryId: view.enquiryId,
+    enquiryRef: view.enquiryRef,
+    rfqId: view.rfqId,
+    rfqRef: view.rfqRef,
+  }
   if (!editing)
     return (
       <div className="flex gap-2">
         <Button size="sm" onClick={() => setEditing(true)}>
           Edit this email
         </Button>
-        <Button size="sm" variant="ghost" disabled={pending} onClick={() => run('Redrafting the RFQ', () => redraftAction(base))}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={pending}
+          onClick={() => run('Redrafting the RFQ', () => redraftAction(base))}
+        >
           Redraft
         </Button>
       </div>
@@ -60,7 +70,12 @@ export function DraftEditor({ view }: { view: RfqDraftView }) {
       onSubmit={(e) => {
         e.preventDefault()
         run('Saved; the identifier check ran again', async () => {
-          const r = await updateDraftAction({ ...base, recipientId: view.current!.recipientId, subject, bodyText: body })
+          const r = await updateDraftAction({
+            ...base,
+            recipientId: view.current!.recipientId,
+            subject,
+            bodyText: body,
+          })
           if (r.success) setEditing(false)
           return r
         })
@@ -97,7 +112,12 @@ export function DraftEditor({ view }: { view: RfqDraftView }) {
 
 export function RfqSwitches({ view }: { view: RfqDraftView }) {
   const { pending, run } = useRun()
-  const base = { enquiryId: view.enquiryId, enquiryRef: view.enquiryRef, rfqId: view.rfqId, rfqRef: view.rfqRef }
+  const base = {
+    enquiryId: view.enquiryId,
+    enquiryRef: view.enquiryRef,
+    rfqId: view.rfqId,
+    rfqRef: view.rfqRef,
+  }
   const set = (label: string, options: Parameters<typeof setOptionsAction>[0]['options']) =>
     run(`${label}: redrafting`, () => setOptionsAction({ ...base, options }))
   const o = view.options
@@ -113,7 +133,10 @@ export function RfqSwitches({ view }: { view: RfqDraftView }) {
       />
       <Toggle
         label="Cleaned client datasheet"
-        sub={o.cleanedDatasheet ?? 'None cleaned yet: a datasheet is attached only when nothing in it names the client'}
+        sub={
+          o.cleanedDatasheet ??
+          'None cleaned yet: a datasheet is attached only when nothing in it names the client'
+        }
         checked={o.attachCleanedDatasheet && !!o.cleanedDatasheet}
         disabled={disabled || !o.cleanedDatasheet}
         onCheckedChange={(v) => set('Datasheet', { attachCleanedDatasheet: v })}
@@ -151,15 +174,15 @@ export function LanguageSwitch({ view }: { view: RfqDraftView }) {
         !view.canEdit || pending
           ? undefined
           : run('Language changed: redrafting', () =>
-          setLanguageAction({
-            enquiryId: view.enquiryId,
-            enquiryRef: view.enquiryRef,
-            rfqId: view.rfqId,
-            rfqRef: view.rfqRef,
-            recipientId: c.recipientId,
-            language: v as 'en' | 'en_zh',
-          })
-        )
+              setLanguageAction({
+                enquiryId: view.enquiryId,
+                enquiryRef: view.enquiryRef,
+                rfqId: view.rfqId,
+                rfqRef: view.rfqRef,
+                recipientId: c.recipientId,
+                language: v as 'en' | 'en_zh',
+              })
+            )
       }
     />
   )

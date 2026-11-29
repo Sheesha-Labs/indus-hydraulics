@@ -1,5 +1,9 @@
 import { notFound } from 'next/navigation'
 import RfqDraftPage from '../../../../../../components/sourcing/RfqDraftPage'
+import RfqPreviewPage from '../../../../../../components/sourcing/RfqPreviewPage'
+import SendPlanPage from '../../../../../../components/sourcing/SendPlanPage'
+import { getRfqPreview } from '../../../../../../data/rfq-preview'
+import { getRfqPlanView } from '../../../../../../data/rfq-plan'
 import { getRfqDraftView } from '../../../../../../data/rfq-draft'
 import { requireOpsUser } from '../../../../../../lib/access'
 import { signInFor } from '../../../../../../lib/page-access'
@@ -15,15 +19,26 @@ export default async function EnquiriesRefRfqsRfqRefPage({
   searchParams,
 }: {
   params: Promise<{ ref: string; rfqRef: string }>
-  searchParams: Promise<{ supplier?: string; view?: string }>
+  searchParams: Promise<{ supplier?: string; view?: string; preview?: string }>
 }) {
   const { ref, rfqRef } = await params
   const sp = await searchParams
   const user = await requireOpsUser().catch(signInFor(`/enquiries/${ref}/rfqs/${rfqRef}`))
   routeParam(enquiryRef, ref)
   routeParam(rfqRefParam, rfqRef)
-  const supplier = typeof sp.supplier === 'string' && /^[0-9a-f-]{36}$/i.test(sp.supplier) ? sp.supplier : null
-  const view = await getRfqDraftView(ref, rfqRef, supplier, user)
-  if (!view) notFound()
-  return <RfqDraftPage view={view} />
+  if (sp.view === 'plan') {
+    const plan = await getRfqPlanView(ref, rfqRef, user)
+    if (!plan) notFound()
+    return <SendPlanPage view={plan} />
+  }
+  const uuid = (v: unknown) => (typeof v === 'string' && /^[0-9a-f-]{36}$/i.test(v) ? v : null)
+  const supplier = uuid(sp.supplier)
+  if (supplier) {
+    const view = await getRfqDraftView(ref, rfqRef, supplier, user)
+    if (!view) notFound()
+    return <RfqDraftPage view={view} />
+  }
+  const preview = await getRfqPreview(ref, rfqRef, uuid(sp.preview), user)
+  if (!preview) notFound()
+  return <RfqPreviewPage p={preview} />
 }

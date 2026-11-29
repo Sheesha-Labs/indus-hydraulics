@@ -336,6 +336,49 @@ export async function approve(
     }
   })
 
+  // S12-T05: one approval, many emails (send_supplier_rfqs). The drafts already exist; they are scheduled together.
+  if (def?.scheduleMany && !(option && NO_SEND_OPTIONS.has(option))) {
+    try {
+      const scheduled = await def.scheduleMany(verifiedOf(a), {
+        actionId: a.id,
+        version: a.version,
+        basisHash: a.basisHash,
+        decidedById: user.id,
+        now,
+      })
+      await opsDb.$transaction(async (tx) => {
+        await setActor(tx, { kind: 'user', id: user.id })
+        await tx.assistantAction.updateMany({
+          where: { id: a.id, state: decided },
+          data: { state: 'queued', undoUntil: new Date(scheduled.undoUntil) },
+        })
+      })
+      await afterDecision(a)
+      return {
+        state: 'queued',
+        undoRemainingMs: Math.max(0, new Date(scheduled.undoUntil).getTime() - now.getTime()),
+        ...(scheduled.outboundIds[0] ? { outboundId: scheduled.outboundIds[0] } : {}),
+      }
+    } catch (e) {
+      const reason = e instanceof Error ? e.message.slice(0, 300) : 'The emails could not be queued'
+      // Nothing was queued (scheduleMany checks before it writes): the card fails with the reason, as a single
+      // send does, and Redraft brings it back.
+      await opsDb.$transaction(async (tx) => {
+        await setActor(tx, { kind: 'user', id: user.id })
+        await tx.assistantAction.updateMany({
+          where: { id: a.id, state: decided },
+          data: { state: 'running' },
+        })
+        await tx.assistantAction.updateMany({
+          where: { id: a.id, state: 'running' },
+          data: { state: 'failed', failureReason: reason },
+        })
+      })
+      await afterDecision(a)
+      throw new DecisionError('send_failed', `The RFQs were not queued: ${reason}`)
+    }
+  }
+
   if (sends && def?.outbound && card.email) {
     const email = effective
       ? {
@@ -663,6 +706,21 @@ export async function undoApproval(
 ): Promise<{ ref: string }> {
   const a = await load(input.actionId)
   if (a.state !== 'queued') throw new DecisionError('too_late', 'Too late to undo this here.')
+  const multi = actionDefinition(a.actionKey)
+  if (multi?.unscheduleMany) {
+    if (user.role !== 'owner' && a.decidedById !== user.id)
+      throw new DecisionError('forbidden', 'You cannot undo this send.')
+    if (!a.undoUntil || a.undoUntil.getTime() <= now.getTime())
+      throw new DecisionError('too_late', 'Too late: the undo window has closed.')
+    await multi.unscheduleMany({ id: a.id, output: a.output as never }, now)
+    const ref = await opsDb.$transaction(async (tx) => {
+      await setActor(tx, { kind: 'user', id: user.id })
+      await tx.assistantAction.update({ where: { id: a.id }, data: { state: 'undone' } })
+      return cloneAsProposed(tx, a, { retryOfId: a.id }, now)
+    })
+    await bumpReview()
+    return { ref }
+  }
   const outbound = await opsDb.outboundEmail.findFirst({
     where: { actionId: a.id },
     orderBy: { createdAt: 'desc' },
@@ -784,6 +842,40 @@ export async function settleActionForOutbound(
       },
     })
     if (!a || a.state !== 'queued') return a?.state ?? null
+    // S12-T05: an action that queued several emails follows each row, and settles when none is pending.
+    const multi = actionDefinition(a.actionKey)
+    if (multi?.onOutboundSettled) {
+      const row = await tx.outboundEmail.findUniqueOrThrow({
+        where: { id: outboundId },
+        select: { status: true, subjectId: true, sentAt: true },
+      })
+      const ev = await multi.onOutboundSettled(
+        tx,
+        { outboundId, status: row.status, subjectId: row.subjectId, sentAt: row.sentAt },
+        { id: o.actionId!, output: a.output as never }
+      )
+      if (ev) after.push(...ev)
+      const rows = await tx.outboundEmail.groupBy({
+        by: ['status'],
+        where: { actionId: o.actionId! },
+        _count: { _all: true },
+      })
+      const pending = rows
+        .filter((r) =>
+          ['scheduled', 'held', 'waiting_for_mailbox', 'sending', 'queued'].includes(r.status)
+        )
+        .reduce((n, r) => n + r._count._all, 0)
+      if (pending > 0) return a.state
+      const anySent = rows.some((r) => r.status === 'sent' && r._count._all > 0)
+      await tx.assistantAction.update({ where: { id: o.actionId! }, data: { state: 'running' } })
+      await tx.assistantAction.update({
+        where: { id: o.actionId! },
+        data: anySent
+          ? { state: 'done', doneAt: now }
+          : { state: 'failed', failureReason: o.failureReason ?? 'None of the emails was sent' },
+      })
+      return anySent ? 'done' : 'failed'
+    }
     if (o.status === 'sent') {
       await tx.assistantAction.update({ where: { id: o.actionId! }, data: { state: 'running' } })
       // S09-T06: what the action records once its email has left (the regret's Regretted).

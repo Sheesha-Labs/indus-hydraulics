@@ -39,27 +39,43 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
               Review
             </Link>{' '}
             /{' '}
-            <Link href={`/enquiries/${view.enquiryRef}/suppliers` as Route} className="hover:text-io-ink io-focus">
+            <Link
+              href={`/enquiries/${view.enquiryRef}/suppliers` as Route}
+              className="hover:text-io-ink io-focus"
+            >
               {view.enquiryRef}
             </Link>{' '}
             /{' '}
-            <Link href={`/enquiries/${view.enquiryRef}/rfqs/${view.rfqRef}` as Route} className="hover:text-io-ink io-focus">
+            <Link
+              href={`/enquiries/${view.enquiryRef}/rfqs/${view.rfqRef}` as Route}
+              className="hover:text-io-ink io-focus"
+            >
               {view.rfqRef}
             </Link>
           </nav>
-          <h1 className="text-io-ink m-0 text-[18px] font-medium">{c ? `RFQ to ${c.supplier}` : view.rfqRef}</h1>
+          <h1 className="text-io-ink m-0 text-[18px] font-medium">
+            {c ? `RFQ to ${c.supplier}` : view.rfqRef}
+          </h1>
         </div>
         <div className="flex items-center gap-5 text-[13px]">
           {c?.firstContact ? (
-            <span className="bg-io-accent-tint text-io-accent rounded-io-pill px-2.5 py-0.5 text-[12px]">First contact</span>
+            <span className="bg-io-accent-tint text-io-accent rounded-io-pill px-2.5 py-0.5 text-[12px]">
+              First contact
+            </span>
           ) : null}
           {view.prev ? (
-            <Link href={hrefFor(view.prev.supplierId)} className="text-io-ink-2 hover:text-io-ink io-focus">
+            <Link
+              href={hrefFor(view.prev.supplierId)}
+              className="text-io-ink-2 hover:text-io-ink io-focus"
+            >
               ← {view.prev.short}
             </Link>
           ) : null}
           {view.next ? (
-            <Link href={hrefFor(view.next.supplierId)} className="text-io-ink-2 hover:text-io-ink io-focus">
+            <Link
+              href={hrefFor(view.next.supplierId)}
+              className="text-io-ink-2 hover:text-io-ink io-focus"
+            >
               {view.next.short} →
             </Link>
           ) : null}
@@ -88,7 +104,8 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
           ) : (
             <section className={card} aria-label="No draft yet">
               <p className="text-io-ink-2 m-0 text-[13px]">
-                No draft yet for this supplier. Draft the RFQs from the Suppliers tab; they arrive here and in Review.
+                No draft yet for this supplier. Draft the RFQs from the Suppliers tab; they arrive
+                here and in Review.
               </p>
             </section>
           )}
@@ -122,10 +139,13 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
                 </a>
               </div>
             ) : (
-              <p className="text-io-ink-2 m-0 text-[13px]">Generic opener: no page on the supplier’s own site could be cited.</p>
+              <p className="text-io-ink-2 m-0 text-[13px]">
+                Generic opener: no page on the supplier’s own site could be cited.
+              </p>
             )}
             <p className="text-io-ink-3 m-0 text-[12.5px]">
-              Each supplier gets its own sentence. Without a page to cite, the opener stays generic and is marked so.
+              Each supplier gets its own sentence. Without a page to cite, the opener stays generic
+              and is marked so.
             </p>
           </section>
 
@@ -136,7 +156,10 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
             {c?.check.ran ? (
               <ul className="m-0 flex list-none flex-col p-0">
                 {c.check.rows.map((r) => (
-                  <li key={r.key} className="border-io-line flex items-start gap-3 border-t py-3 first:border-t-0">
+                  <li
+                    key={r.key}
+                    className="border-io-line flex items-start gap-3 border-t py-3 first:border-t-0"
+                  >
                     <Mark ok={r.ok} />
                     <div className="min-w-0 flex-1">
                       <p className="text-io-ink m-0 text-[13px]">{r.label}</p>
@@ -146,9 +169,13 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
                 ))}
               </ul>
             ) : (
-              <p className="text-io-warn m-0 text-[13px]">Not checked yet: this draft cannot be approved until it is.</p>
+              <p className="text-io-warn m-0 text-[13px]">
+                Not checked yet: this draft cannot be approved until it is.
+              </p>
             )}
-            {c?.check.model ? <p className="text-io-ink-3 m-0 text-[12px]">{c.check.model}</p> : null}
+            {c?.check.model ? (
+              <p className="text-io-ink-3 m-0 text-[12px]">{c.check.model}</p>
+            ) : null}
           </section>
 
           <section aria-labelledby="format-title" className={card}>
@@ -158,7 +185,9 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
             <RfqSwitches view={view} />
             <h3 className="io-eyebrow m-0 mt-1">Language</h3>
             <LanguageSwitch view={view} />
-            <p className="text-io-ink-3 m-0 text-[12.5px]">Bilingual adds one Chinese line under the opener for China makers.</p>
+            <p className="text-io-ink-3 m-0 text-[12.5px]">
+              Bilingual adds one Chinese line under the opener for China makers.
+            </p>
           </section>
 
           {c ? (
@@ -170,7 +199,9 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
                 <dt className="text-io-ink-3">Currency</dt>
                 <dd className="text-io-ink m-0">
                   {c.currency ?? '—'}
-                  {c.currencyReason ? <span className="text-io-ink-3"> · {c.currencyReason}</span> : null}
+                  {c.currencyReason ? (
+                    <span className="text-io-ink-3"> · {c.currencyReason}</span>
+                  ) : null}
                 </dd>
                 <dt className="text-io-ink-3">Reply by</dt>
                 <dd className="text-io-ink m-0">{c.replyBy ?? '—'}</dd>

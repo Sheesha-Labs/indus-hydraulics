@@ -67,7 +67,10 @@ const definition: ActionDefinition<PickInput, PickOut> = {
       versions: {
         enquiry: e.version,
         groups: inputs.groups.map((g) => `${g.groupId}:${g.rfqId ?? '-'}`).join(','),
-        recipients: recipients.map((r) => `${r.rfqId}:${r.supplierId}`).sort().join(','),
+        recipients: recipients
+          .map((r) => `${r.rfqId}:${r.supplierId}`)
+          .sort()
+          .join(','),
       },
     }
   },
@@ -119,15 +122,26 @@ const definition: ActionDefinition<PickInput, PickOut> = {
       { label: 'Blocked suppliers left out', status: 'pass' },
       { label: 'Every supplier has a verified contact', status: 'pass' },
       uncovered.length
-        ? { label: 'Every group has a known supplier', status: 'warn', detail: `None known for ${uncovered.join(', ')}` }
+        ? {
+            label: 'Every group has a known supplier',
+            status: 'warn',
+            detail: `None known for ${uncovered.join(', ')}`,
+          }
         : { label: 'Every group has a known supplier', status: 'pass' },
     ]
-    if (thin.length) checks.push({ label: 'Two or more per group', status: 'warn', detail: `Only one for ${thin.join(', ')}` })
+    if (thin.length)
+      checks.push({
+        label: 'Two or more per group',
+        status: 'warn',
+        detail: `Only one for ${thin.join(', ')}`,
+      })
     return {
       out,
       checks,
       confidence: picked === 0 ? 'unsure' : uncovered.length || thin.length ? 'likely' : 'sure',
-      ...(picked === 0 ? { unsure: [{ field: 'suppliers', why: 'No known supplier fits these groups' }] } : {}),
+      ...(picked === 0
+        ? { unsure: [{ field: 'suppliers', why: 'No known supplier fits these groups' }] }
+        : {}),
     }
   },
 
@@ -143,14 +157,19 @@ const definition: ActionDefinition<PickInput, PickOut> = {
         groups: v.out.groups.map((g) => ({
           name: g.name,
           coverage: g.coverage,
-          picked: g.shortlist.picked.map((p) => ({ name: p.name, reasons: p.reasons, currency: p.currency.code })),
+          picked: g.shortlist.picked.map((p) => ({
+            name: p.name,
+            reasons: p.reasons,
+            currency: p.currency.code,
+          })),
           excluded: g.shortlist.excluded.map((x) => ({ name: x.name, reason: x.reason })),
         })),
       },
       checks: v.checks,
       confidence: v.confidence,
       unsureAbout: v.unsure?.[0]?.why ?? null,
-      onApproveText: 'Adds them to each group’s RFQ as drafts; nothing is sent until the RFQs are approved.',
+      onApproveText:
+        'Adds them to each group’s RFQ as drafts; nothing is sent until the RFQs are approved.',
     }
   },
 
@@ -165,7 +184,10 @@ const definition: ActionDefinition<PickInput, PickOut> = {
         actionId: ctx.actionId,
         picks: g.writes,
       })
-    return { note: `${added} supplier${added === 1 ? '' : 's'} added to the RFQs as drafts`, undoable: true }
+    return {
+      note: `${added} supplier${added === 1 ? '' : 's'} added to the RFQs as drafts`,
+      undoable: true,
+    }
   },
 
   async undo(tx, action) {

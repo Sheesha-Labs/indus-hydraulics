@@ -135,8 +135,16 @@ const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
   async propose(input, ai) {
     const unknown = input.lines.filter((l) => !l.tradeId)
     const free = { costUsd: '0.000000', model: null, promptVersion: null, callIds: [] as string[] }
-    if (!input.lines.length || unknown.length <= input.lines.length * MODEL_SHARE || !input.trades.length)
-      return { ok: true, out: { groups: proposeGroups(input.lines, input.trades), suggested: [] }, ...free }
+    if (
+      !input.lines.length ||
+      unknown.length <= input.lines.length * MODEL_SHARE ||
+      !input.trades.length
+    )
+      return {
+        ok: true,
+        out: { groups: proposeGroups(input.lines, input.trades), suggested: [] },
+        ...free,
+      }
     const res = await ai.call({
       route: 'extract',
       purpose: 'classify',
@@ -148,7 +156,13 @@ const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
       promptVersion: PROMPT_VERSION,
     })
     if (!res.ok)
-      return { ok: false, reason: res.reason, detail: res.detail, costUsd: res.costUsd, callIds: res.callIds }
+      return {
+        ok: false,
+        reason: res.reason,
+        detail: res.detail,
+        costUsd: res.costUsd,
+        callIds: res.callIds,
+      }
     const byName = new Map(input.trades.map((t) => [t.name.toLowerCase(), t]))
     const byNo = new Map(unknown.map((l) => [l.no, l]))
     const suggested: GroupLinesOut['suggested'] = []
@@ -157,7 +171,8 @@ const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
       const line = byNo.get(s.lineNo)
       const trade = s.trade ? byName.get(s.trade.trim().toLowerCase()) : undefined
       const where = `${line?.description ?? ''} ${line?.partNo ?? ''}`.toLowerCase()
-      if (!line || !trade || !s.quote.trim() || !where.includes(s.quote.trim().toLowerCase())) continue
+      if (!line || !trade || !s.quote.trim() || !where.includes(s.quote.trim().toLowerCase()))
+        continue
       lines.find((x) => x.id === line.id)!.tradeId = trade.id
       suggested.push({ lineNo: line.no, trade: trade.name, quote: s.quote.trim() })
     }
@@ -175,7 +190,11 @@ const definition: ActionDefinition<GroupLinesInput, GroupLinesOut> = {
     const unsorted = out.groups.find((g) => g.key === UNSORTED_KEY)?.lineIds.length ?? 0
     const checks: Check[] = [
       input.alreadyGrouped
-        ? { label: 'Not grouped yet', status: 'fail', detail: 'The enquiry already has trade groups' }
+        ? {
+            label: 'Not grouped yet',
+            status: 'fail',
+            detail: 'The enquiry already has trade groups',
+          }
         : { label: 'Not grouped yet', status: 'pass' },
       unsorted
         ? {

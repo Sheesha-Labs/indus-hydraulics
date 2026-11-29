@@ -20,7 +20,8 @@ export const draftRfqsAction = defineAction({
   roles: ['owner', 'helper'],
   handler: async (input, ctx) => {
     const rfqs = await draftableRfqs(input.enquiryId)
-    if (!rfqs.length) throw new SafeError('No group is ready: each needs lines, a ref and at least one supplier.')
+    if (!rfqs.length)
+      throw new SafeError('No group is ready: each needs lines, a ref and at least one supplier.')
     for (const r of rfqs)
       await emitEvent({
         name: RFQ_DRAFT_REQUESTED,

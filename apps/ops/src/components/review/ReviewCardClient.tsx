@@ -12,6 +12,7 @@ import {
 import { useServerUndo } from '../undo/UndoToast'
 import type { ReviewCard } from '../../data/review'
 import EmailEditor from './EmailEditor'
+import SendPlan from '../sourcing/SendPlan'
 import StaleBanner from './StaleBanner'
 
 /**
@@ -123,9 +124,15 @@ export default function ReviewCardClient({
         : {})}
       {...(aside
         ? { aside }
-        : card.email?.whyDate
-          ? { aside: <WhyDate title={card.email.whyDate.title} steps={card.email.whyDate.steps} /> }
-          : {})}
+        : card.rfqPlan
+          ? { aside: <SendPlan plan={card.rfqPlan} /> }
+          : card.email?.whyDate
+            ? {
+                aside: (
+                  <WhyDate title={card.email.whyDate.title} steps={card.email.whyDate.steps} />
+                ),
+              }
+            : {})}
       {...(card.edited
         ? { note: `Edited by ${card.edited.by ?? 'you'} · ${card.edited.fields.join(', ')}` }
         : {})}

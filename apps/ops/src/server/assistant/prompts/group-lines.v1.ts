@@ -32,7 +32,12 @@ export type GroupLinesOut = z.infer<typeof groupLinesSchema>
 
 export function groupLinesUser(i: {
   trades: readonly string[]
-  lines: ReadonlyArray<{ no: number; partNo: string | null; description: string; make: string | null }>
+  lines: ReadonlyArray<{
+    no: number
+    partNo: string | null
+    description: string
+    make: string | null
+  }>
 }): string {
   return [
     '<trades>',

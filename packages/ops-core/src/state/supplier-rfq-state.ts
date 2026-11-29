@@ -35,7 +35,11 @@ export const RFQ_STATUS_WORD = {
   released: 'Released',
 } as const satisfies Record<RfqStatusValue, string>
 
-export const RFQ_TERMINAL: ReadonlySet<RfqStatusValue> = new Set(['closed', 'withdrawn', 'released'])
+export const RFQ_TERMINAL: ReadonlySet<RfqStatusValue> = new Set([
+  'closed',
+  'withdrawn',
+  'released',
+])
 /** Before anything left: the ref may still be released. */
 export const RFQ_UNSENT: ReadonlySet<RfqStatusValue> = new Set([
   'reserved',
@@ -69,7 +73,8 @@ export function canTransitionRfq(from: RfqStatusValue, to: RfqStatusValue): Tran
     return { ok: false, reason: `This RFQ is ${RFQ_STATUS_WORD[from].toLowerCase()}` }
   if (from === to) return { ok: false, reason: `It is already ${RFQ_STATUS_WORD[to]}` }
   if (!EDGE_SET.has(`${from}>${to}`)) {
-    if (to === 'released') return { ok: false, reason: 'It has been sent; its ref cannot be given back' }
+    if (to === 'released')
+      return { ok: false, reason: 'It has been sent; its ref cannot be given back' }
     return { ok: false, reason: `${RFQ_STATUS_WORD[from]} cannot move to ${RFQ_STATUS_WORD[to]}` }
   }
   return { ok: true }

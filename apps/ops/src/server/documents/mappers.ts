@@ -54,7 +54,9 @@ export async function toSupplierSafeRfq(
           position: true,
           qtyAsked: true,
           sentDescription: true,
-          line: { select: { no: true, uom: true, description: true, part: { select: { partNo: true } } } },
+          line: {
+            select: { no: true, uom: true, description: true, part: { select: { partNo: true } } },
+          },
         },
       },
     },

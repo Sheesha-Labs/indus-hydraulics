@@ -5,6 +5,7 @@ import { outboundContentHash } from '@indus/ops-core'
 import {
   seedDrafts,
   seedGroups,
+  seedSendCard,
   seedSourcing,
   type SourcingSeed,
 } from '../../src/server/sourcing/testing/sourcing-seed'
@@ -25,7 +26,13 @@ async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]
   for (const s of selectors)
     for (const el of await page.locator(s).all()) {
       const b = await el.boundingBox()
-      if (b) out.push({ x: Math.floor(b.x), y: Math.floor(b.y), w: Math.ceil(b.width), h: Math.ceil(b.height) })
+      if (b)
+        out.push({
+          x: Math.floor(b.x),
+          y: Math.floor(b.y),
+          w: Math.ceil(b.width),
+          h: Math.ceil(b.height),
+        })
     }
   return out
 }
@@ -45,7 +52,13 @@ test.beforeAll(async () => {
   const purchase =
     (await db.mailbox.findFirst({ where: { address: PURCHASE }, select: { id: true } })) ??
     (await db.mailbox.create({
-      data: { address: PURCHASE, displayName: 'Purchase', role: 'supplier', status: 'live', canSend: true },
+      data: {
+        address: PURCHASE,
+        displayName: 'Purchase',
+        role: 'supplier',
+        status: 'live',
+        canSend: true,
+      },
       select: { id: true },
     }))
   drafts = await seedDrafts(db, {
@@ -55,6 +68,7 @@ test.beforeAll(async () => {
     salesAddress: SALES,
     contentHash: (c) => outboundContentHash(c, sha),
   })
+  await seedSendCard(db, { rfqId: groups.find((g) => g.name === 'Bearings')!.rfqId, tag })
 })
 
 const FRAMES = [
@@ -73,6 +87,21 @@ const FRAMES = [
     note: 'Neutral seed (supplier, addresses, lines); the opener is the generic one (the seed supplier has no website), so "Why this sentence" says so; no attachments on the seed draft; the switches are Toggle rows where the board draws radio cards, plus target price and alternative make; Edit this email / Redraft under the email; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '136',
+    path: () =>
+      `/enquiries/${seed.ref}/rfqs/${groups.find((g) => g.name === 'Bearings')!.ref}?view=plan`,
+    limit: 0.12,
+    note: 'The Send card is the one Review ProposalCard (ADR-09): the plan table sits after the checks (the board puts it first) and the card carries its reasons; send times are the seed card’s; the level chip reads the seeded level; no after-approve bar until approved; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '63',
+    path: () => `/enquiries/${seed.ref}/rfqs/${groups.find((g) => g.name === 'Bearings')!.ref}`,
+    limit: 0.14,
+    note: 'Neutral seed and letterhead (the local company profile is empty, so the A4 header is plain); one segment per supplier; the switches are Toggle rows (A4 PDF, cleaned datasheet, alternative make, target price) where the board lists validity first; validity is always asked; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {
@@ -85,7 +114,10 @@ for (const f of FRAMES) {
     await settle(page)
     await page.waitForLoadState('networkidle')
     const masks = await boxesOf(page, f.masks)
-    const { ratio, size } = await compareToBoardPng(page, `${f.board}.png`, { name: `p12-${f.board}`, masks })
+    const { ratio, size } = await compareToBoardPng(page, `${f.board}.png`, {
+      name: `p12-${f.board}`,
+      masks,
+    })
     recordParity({
       board: f.board,
       group: 'P12 supplier RFQs',

@@ -25,7 +25,12 @@ export const rfqOpenerSchema = z.object({
 })
 export type RfqOpenerOut = z.infer<typeof rfqOpenerSchema>
 
-export function rfqOpenerUser(i: { trade: string; parts: readonly string[]; url: string; page: string }): string {
+export function rfqOpenerUser(i: {
+  trade: string
+  parts: readonly string[]
+  url: string
+  page: string
+}): string {
   return [
     `<need>Trade: ${i.trade}\nParts: ${i.parts.slice(0, 12).join('; ')}</need>`,
     `<page url="${i.url}">`,

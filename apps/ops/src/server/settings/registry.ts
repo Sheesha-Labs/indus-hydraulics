@@ -313,12 +313,15 @@ const indusLabel = z
   .trim()
   .regex(/^Indus\/[^/\s][^/]{0,39}$/, 'Labels start with "Indus/" and are at most 40 characters.')
 const mailLabelNames = z
-  .strictObject(
-    Object.fromEntries(LABEL_KEYS.map((k) => [k, indusLabel])) as Record<
+  .strictObject({
+    ...(Object.fromEntries(LABEL_KEYS.map((k) => [k, indusLabel])) as Record<
       (typeof LABEL_KEYS)[number],
       typeof indusLabel
-    >
-  )
+    >),
+    // S12-T05: sent supplier RFQs. Defaulted, so the seeded value (which predates it) still parses; created in
+    // the mailbox on first use. Applied by ops.rfq.sent only: the S05 labeler does not manage it.
+    rfq: indusLabel.default('Indus/RFQ'),
+  })
   .refine((v) => unique(Object.values(v)), 'Each label name once.')
 
 /** S04-T02: the consent explainer's data-location line (ADR-32; board 86 said "EU region"). */
