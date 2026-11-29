@@ -9,6 +9,7 @@ export * from './resolve'
 export * from './tokens'
 export * from './subpages'
 export { MASTER_PAGES, HELP_TILE_ICONS } from './pages'
+export { INTERCHANGEABLE_BLOG_CATEGORY, INTERCHANGEABLE_BRANDS } from './pages/interchangeable'
 import { MASTER_PAGES } from './pages'
 import type { MasterPageDef } from './types'
 
