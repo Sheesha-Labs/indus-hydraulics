@@ -8,7 +8,33 @@ import {
 } from '../../sourcing/schedule-rfq-sends'
 import { transitionRecipient } from '../../sourcing/recipient-transition'
 import { registerAction } from '../registry'
+import { writeTracked } from '../write-tracked'
 import type { ActionDefinition, Check, EffectEvent, ProposalDraft } from '../types'
+import type { $Enums, Prisma } from '@indus/ops-db'
+
+/** Moves the RFQ's own status (draft → awaiting_approval at the card, scheduled → sent at the first send), tracked. */
+async function moveRfq(
+  tx: Prisma.TransactionClient,
+  rfqId: string,
+  from: $Enums.RfqStatus,
+  to: $Enums.RfqStatus,
+  at: { actionId: string; enquiryId: string; actor: { kind: $Enums.ActorKind } }
+): Promise<void> {
+  const cur = await tx.supplierRfq.findUnique({ where: { id: rfqId }, select: { status: true } })
+  if (cur?.status !== from) return
+  await writeTracked(
+    tx,
+    {
+      actor: at.actor,
+      actionId: at.actionId,
+      enquiryId: at.enquiryId,
+      subjectType: 'supplier_rfq',
+      subjectId: rfqId,
+      changes: [{ field: 'status', before: from, after: to, kind: 'status' }],
+    },
+    (t) => t.supplierRfq.updateMany({ where: { id: rfqId, status: from }, data: { status: to } })
+  )
+}
 
 /**
  * Action #12 `send_supplier_rfqs` (S12-T05, boards 136 and 105; seeded Draft and ask). One card per IH-RFQ ref —
@@ -127,9 +153,10 @@ const definition: ActionDefinition<SendRfqsInput, SendRfqsOut> = {
   },
 
   async onProposed(tx, v, ctx) {
-    await tx.supplierRfq.updateMany({
-      where: { id: v.out.rfqId, status: 'draft' },
-      data: { status: 'awaiting_approval' },
+    await moveRfq(tx, v.out.rfqId, 'draft', 'awaiting_approval', {
+      actionId: ctx.actionId,
+      enquiryId: v.out.enquiryId,
+      actor: { kind: 'assistant' },
     })
     const drafts = await tx.supplierRfqRecipient.findMany({
       where: { id: { in: v.out.rows.map((r) => r.recipientId) }, status: 'draft' },
@@ -182,14 +209,41 @@ const definition: ActionDefinition<SendRfqsInput, SendRfqsOut> = {
         where: { id: row.subjectId },
         select: { supplierId: true },
       })
-      await tx.supplierRfq.updateMany({
-        where: { id: action.output.rfqId, status: 'scheduled' },
-        data: { status: 'sent' },
+      await moveRfq(tx, action.output.rfqId, 'scheduled', 'sent', {
+        actionId: action.id,
+        enquiryId: action.output.enquiryId,
+        actor: { kind: 'system' },
       })
-      await tx.supplierProfile.updateMany({
-        where: { companyId: r.supplierId, firstContactAt: null },
-        data: { firstContactAt: row.sentAt ?? new Date() },
+      const profile = await tx.supplierProfile.findUnique({
+        where: { companyId: r.supplierId },
+        select: { firstContactAt: true },
       })
+      if (profile && !profile.firstContactAt) {
+        const first = row.sentAt ?? new Date()
+        await writeTracked(
+          tx,
+          {
+            actor: { kind: 'system' },
+            actionId: action.id,
+            enquiryId: action.output.enquiryId,
+            subjectType: 'company',
+            subjectId: r.supplierId,
+            changes: [
+              {
+                field: 'firstContactAt',
+                before: null,
+                after: first.toISOString(),
+                kind: 'supplier',
+              },
+            ],
+          },
+          (t) =>
+            t.supplierProfile.updateMany({
+              where: { companyId: r.supplierId, firstContactAt: null },
+              data: { firstContactAt: first },
+            })
+        )
+      }
       return [
         {
           name: 'ops/rfq.sent',
