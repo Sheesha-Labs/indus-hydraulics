@@ -3990,6 +3990,9 @@ model TradeGroup {
   tradeId   String?  @db.Uuid
   trade     Trade?   @relation(fields: [tradeId], references: [id])
   position  Int      @default(0)
+  /// S12-T00: the group's reply-by and the pick_suppliers proposal that filled its shortlist.
+  replyBy           DateTime? @db.Date
+  shortlistActionId String?   @db.Uuid
   createdAt DateTime @default(now()) @db.Timestamptz(3)
 
   lines              EnquiryLine[]
@@ -4020,6 +4023,17 @@ model SupplierRfq {
   identifierCheck        Json?
   withdrawnReason        String?
   withdrawnAt            DateTime?   @db.Timestamptz(3)
+  /// S12-T00: 1 = the first ask. A target price is never shown on round 1 (CHECK).
+  round                  Int         @default(1)
+  askValidityDays        Int         @default(45)
+  showTargetPrice        Boolean     @default(false)
+  askAlternativeMake     Boolean     @default(false)
+  attachCleanedDatasheet Boolean     @default(false)
+  /// ops.document(id) of the issued A4 RFQ (SQL foreign key).
+  rfqDocumentId          String?     @db.Uuid
+  /// A ref given back with nothing sent (merge, empty group, closed enquiry, 30-day sweep); both or neither.
+  releasedAt             DateTime?   @db.Timestamptz(3)
+  releasedReason         String?
   createdById            String?     @db.Uuid
   createdAt              DateTime    @default(now()) @db.Timestamptz(3)
   updatedAt              DateTime    @updatedAt @db.Timestamptz(3)
@@ -4084,6 +4098,16 @@ model SupplierRfqRecipient {
   bounceReason      String?
   withdrawnAt       DateTime?       @db.Timestamptz(3)
   excludedFromStats Boolean         @default(false)
+  /// S12-T00: the reply-by asked of this supplier (CN/JP get a working day more).
+  replyBy             DateTime?   @db.Date
+  currencyAskedReason String?
+  language            RfqLanguage @default(en)
+  /// True when no page on the supplier's own site could be cited for the opener sentence.
+  openerGeneric       Boolean     @default(false)
+  openerFetchedAt     DateTime?   @db.Timestamptz(3)
+  /// "Mon 09:00 Osaka = 04:00 Dubai", fixed when the send is scheduled.
+  localSendLabel      String?
+  removedAt           DateTime?   @db.Timestamptz(3)
   createdAt         DateTime        @default(now()) @db.Timestamptz(3)
   updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
 
@@ -4091,6 +4115,7 @@ model SupplierRfqRecipient {
   questions SupplierQuestion[]
 
   @@unique([rfqId, supplierId])
+  @@index([rfqId, status], map: "supplier_rfq_recipient_rfq_status_idx")
   @@index([status, nextChaseAt])
   @@index([supplierId])
   @@map("supplier_rfq_recipient")
@@ -6856,5 +6881,35 @@ view EnquiryFilterCount {
 
   @@unique([stageGroup, ownerId])
   @@map("enquiry_filter_counts_v")
+  @@schema("ops")
+}
+
+/// S12-T00 (ADR-13): one identifier check of one exact outgoing content. The cache key is (inputSha256,
+/// checkVersion, direction); the send gate requires a passing (or overridden) run for the row's exact hash.
+/// Append-only for ops_app except the three override columns.
+model IdentifierCheckRun {
+  id                    String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// to_supplier · to_client · query
+  direction             String
+  subjectType           RecordType?
+  subjectId             String?     @db.Uuid
+  enquiryId             String?     @db.Uuid
+  inputSha256           String      @db.Char(64)
+  checkVersion          String
+  deterministicFindings Json        @default("[]")
+  /// clear · finding · skipped · error
+  modelVerdict          String
+  modelFindings         Json        @default("[]")
+  aiCallId              String?     @db.Uuid
+  passed                Boolean
+  overrideReason        String?
+  overriddenById        String?     @db.Uuid
+  overriddenAt          DateTime?   @db.Timestamptz(3)
+  createdAt             DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@unique([inputSha256, checkVersion, direction], map: "identifier_check_run_input_key")
+  @@index([subjectType, subjectId, createdAt], map: "identifier_check_run_subject_idx")
+  @@index([enquiryId, createdAt], map: "identifier_check_run_enquiry_idx")
+  @@map("identifier_check_run")
   @@schema("ops")
 }
