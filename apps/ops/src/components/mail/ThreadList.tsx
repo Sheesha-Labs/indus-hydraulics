@@ -73,26 +73,29 @@ export default function ThreadList({
           />
         </div>
       ) : (
-        <div role="list" aria-label="Threads" aria-describedby="mail-keys">
+        <div>
           <p id="mail-keys" className="sr-only">
             J and K move to the next and previous thread.
           </p>
-          {page.rows.map((r) => (
-            <div role="listitem" key={r.id} id={`thread-${r.id}`}>
-              <ThreadRow
-                href={hrefOf(r.id)}
-                from={r.from}
-                senderRole={r.senderRole}
-                {...(r.company ? { company: r.company } : {})}
-                time={r.time}
-                subject={r.subject}
-                {...(r.type ? { type: r.type } : {})}
-                {...(r.recordRef ? { recordRef: r.recordRef } : {})}
-                {...(r.assistantNote ? { assistantNote: r.assistantNote } : {})}
-                selected={r.id === selectedId}
-              />
-            </div>
-          ))}
+          {/* Only listitems inside the list (axe aria-required-children); the hint and "Older threads" sit beside it. */}
+          <div role="list" aria-label="Threads" aria-describedby="mail-keys">
+            {page.rows.map((r) => (
+              <div role="listitem" key={r.id} id={`thread-${r.id}`}>
+                <ThreadRow
+                  href={hrefOf(r.id)}
+                  from={r.from}
+                  senderRole={r.senderRole}
+                  {...(r.company ? { company: r.company } : {})}
+                  time={r.time}
+                  subject={r.subject}
+                  {...(r.type ? { type: r.type } : {})}
+                  {...(r.recordRef ? { recordRef: r.recordRef } : {})}
+                  {...(r.assistantNote ? { assistantNote: r.assistantNote } : {})}
+                  selected={r.id === selectedId}
+                />
+              </div>
+            ))}
+          </div>
           {page.nextCursor ? (
             <div className="px-3.5 py-3">
               <Link
