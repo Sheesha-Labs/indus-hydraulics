@@ -6,6 +6,7 @@ import {
   unscheduleRfqSends,
   type SendPlan,
 } from '../../sourcing/schedule-rfq-sends'
+import { transitionRecipient } from '../../sourcing/recipient-transition'
 import { registerAction } from '../registry'
 import type { ActionDefinition, Check, EffectEvent, ProposalDraft } from '../types'
 
@@ -125,15 +126,20 @@ const definition: ActionDefinition<SendRfqsInput, SendRfqsOut> = {
     }
   },
 
-  async onProposed(tx, v) {
+  async onProposed(tx, v, ctx) {
     await tx.supplierRfq.updateMany({
       where: { id: v.out.rfqId, status: 'draft' },
       data: { status: 'awaiting_approval' },
     })
-    await tx.supplierRfqRecipient.updateMany({
+    const drafts = await tx.supplierRfqRecipient.findMany({
       where: { id: { in: v.out.rows.map((r) => r.recipientId) }, status: 'draft' },
-      data: { status: 'awaiting_approval' },
+      select: { id: true },
     })
+    for (const r of drafts)
+      await transitionRecipient(tx, r.id, 'awaiting_approval', {
+        actor: { kind: 'assistant' },
+        actionId: ctx.actionId,
+      })
     return { note: `${v.out.rfqRef} waiting for approval` }
   },
 
@@ -159,9 +165,21 @@ const definition: ActionDefinition<SendRfqsInput, SendRfqsOut> = {
   async onOutboundSettled(tx, row, action): Promise<EffectEvent[] | undefined> {
     if (!row.subjectId) return undefined
     if (row.status === 'sent') {
-      const r = await tx.supplierRfqRecipient.update({
+      const sentRow = await tx.outboundEmail.findUnique({
+        where: { id: row.outboundId },
+        select: { threadId: true },
+      })
+      await transitionRecipient(tx, row.subjectId, 'sent', {
+        ctx: { mailboxLive: true },
+        actor: { kind: 'system' },
+        actionId: action.id,
+        data: {
+          sentAt: row.sentAt ?? new Date(),
+          ...(sentRow?.threadId ? { threadId: sentRow.threadId } : {}),
+        },
+      })
+      const r = await tx.supplierRfqRecipient.findUniqueOrThrow({
         where: { id: row.subjectId },
-        data: { status: 'sent', sentAt: row.sentAt ?? new Date() },
         select: { supplierId: true },
       })
       await tx.supplierRfq.updateMany({
@@ -180,11 +198,18 @@ const definition: ActionDefinition<SendRfqsInput, SendRfqsOut> = {
         },
       ]
     }
-    if (row.status === 'failed' || row.status === 'superseded' || row.status === 'cancelled')
-      await tx.supplierRfqRecipient.updateMany({
-        where: { id: row.subjectId, status: 'scheduled' },
-        data: { status: 'draft', localSendLabel: null },
+    if (row.status === 'failed' || row.status === 'superseded' || row.status === 'cancelled') {
+      const cur = await tx.supplierRfqRecipient.findUnique({
+        where: { id: row.subjectId },
+        select: { status: true },
       })
+      if (cur?.status === 'scheduled')
+        await transitionRecipient(tx, row.subjectId, 'draft', {
+          actor: { kind: 'system' },
+          actionId: action.id,
+          data: { localSendLabel: null, sendAt: null },
+        })
+    }
     return undefined
   },
 

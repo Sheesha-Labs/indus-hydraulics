@@ -7,6 +7,7 @@ import {
   seedGroups,
   seedSendCard,
   seedSourcing,
+  seedTracker,
   type SourcingSeed,
 } from '../../src/server/sourcing/testing/sourcing-seed'
 import { expect, test } from '../signed-in'
@@ -44,6 +45,7 @@ let seed: SourcingSeed
 let groups: Awaited<ReturnType<typeof seedGroups>> = []
 let drafts: Awaited<ReturnType<typeof seedDrafts>> = []
 let cardRef = ''
+let trackerRef = ''
 
 export const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 
@@ -72,6 +74,16 @@ test.beforeAll(async () => {
   cardRef = (
     await seedSendCard(db, { rfqId: groups.find((g) => g.name === 'Bearings')!.rfqId, tag })
   ).ref
+  // Board 137 reads its own enquiry: every recipient status after a week of sending.
+  const t = await seedSourcing(db, {
+    tag: `${tag}t`,
+    ref: `ENQ-2093-${String(Date.now() + 7).slice(-6)}`,
+  })
+  await seedTracker(db, t, await seedGroups(db, t), {
+    tag: `${tag}t`,
+    purchaseMailboxId: purchase.id,
+  })
+  trackerRef = t.ref
 })
 
 const FRAMES = [
@@ -110,6 +122,13 @@ const FRAMES = [
     path: () => `/enquiries/${seed.ref}/rfqs/${groups.find((g) => g.name === 'Bearings')!.ref}`,
     limit: 0.14,
     note: 'Neutral seed and letterhead (the local company profile is empty, so the A4 header is plain); one segment per supplier; the switches are Toggle rows (A4 PDF, cleaned datasheet, alternative make, target price) where the board lists validity first; validity is always asked; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '137',
+    path: () => `/enquiries/${trackerRef}/rfqs`,
+    limit: 0.12,
+    note: 'Neutral tracker seed (ten recipients on four refs and one group waiting for research; the withdrawn supplier sits on the screens ref where the board shows it on its own ref); dates relative to today; the header comes from the cockpit; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

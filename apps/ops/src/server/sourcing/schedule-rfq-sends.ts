@@ -13,6 +13,7 @@ import { TX_OPTIONS } from '../../lib/tx-options'
 import { emitEventOrThrow } from '../../inngest/emit'
 import { setActor } from '../assistant/write-tracked'
 import { contentHash, runFor } from '../identity/check'
+import { transitionRecipient } from './recipient-transition'
 import { holidaysFor, sentInCapDay } from '../mail-send/slot'
 import { undoSend } from '../mail-send/undo'
 import { getSettings } from '../settings/get'
@@ -269,9 +270,11 @@ export async function scheduleRfqSends(input: {
     if (moved.count !== ids.length)
       throw new SafeError('A draft changed while you approved; open the card again.')
     for (const r of rows)
-      await tx.supplierRfqRecipient.update({
-        where: { id: r.recipientId },
-        data: { status: 'scheduled', sendAt: new Date(r.sendAt), localSendLabel: r.sendLabel },
+      await transitionRecipient(tx, r.recipientId, 'scheduled', {
+        ctx: { identifierPassed: true },
+        actor: { kind: 'user', id: input.decidedById },
+        actionId: input.actionId,
+        data: { sendAt: new Date(r.sendAt), localSendLabel: r.sendLabel },
       })
     await tx.supplierRfq.updateMany({
       where: { id: input.rfqId, status: { in: ['draft', 'awaiting_approval'] } },
@@ -356,14 +359,18 @@ export async function unscheduleRfqSends(actionId: string, now = new Date()): Pr
         data: { proposedRfcMessageId: proposedMessageId(copy.id) },
       })
       if (r.subjectId) {
-        const rec = await tx.supplierRfqRecipient.update({
+        // Undo: scheduled → draft, then waiting for approval again (the card comes back).
+        await transitionRecipient(tx, r.subjectId, 'draft', {
+          actor: { kind: 'system' },
+          actionId,
+          data: { sendAt: null, localSendLabel: null, outboundId: copy.id },
+        })
+        await transitionRecipient(tx, r.subjectId, 'awaiting_approval', {
+          actor: { kind: 'system' },
+          actionId,
+        })
+        const rec = await tx.supplierRfqRecipient.findUniqueOrThrow({
           where: { id: r.subjectId },
-          data: {
-            status: 'awaiting_approval',
-            sendAt: null,
-            localSendLabel: null,
-            outboundId: copy.id,
-          },
           select: { rfqId: true },
         })
         rfqId = rec.rfqId

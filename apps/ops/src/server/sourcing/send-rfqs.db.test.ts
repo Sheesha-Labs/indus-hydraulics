@@ -229,9 +229,10 @@ describe.skipIf(!DB_URL)('sending supplier RFQs · local database', () => {
       model: clearModel,
     })
     const fresh = await sched.sendPlan(rfqId)
+    const settledActionId = await action()
     const out = await sched.scheduleRfqSends({
       rfqId,
-      actionId: await action(),
+      actionId: settledActionId,
       basisHash: null,
       decidedById: ownerId,
       now: new Date(),
@@ -251,7 +252,7 @@ describe.skipIf(!DB_URL)('sending supplier RFQs · local database', () => {
           subjectId: a!.recipientId,
           sentAt: new Date(),
         },
-        { id: 'x', output: plan }
+        { id: settledActionId, output: plan }
       )
       expect(ev).toEqual([
         {
@@ -263,7 +264,7 @@ describe.skipIf(!DB_URL)('sending supplier RFQs · local database', () => {
       await def.onOutboundSettled!(
         tx,
         { outboundId: b!.outboundId!, status: 'failed', subjectId: b!.recipientId, sentAt: null },
-        { id: 'x', output: plan }
+        { id: settledActionId, output: plan }
       )
     })
     const r = await opsDb.supplierRfqRecipient.findMany({

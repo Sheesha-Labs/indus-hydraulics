@@ -1,5 +1,5 @@
 import { buildRfqEmail, internalLineRef } from '@indus/ops-core'
-import type { opsDb as OpsDb } from '@indus/ops-db'
+import type { $Enums, opsDb as OpsDb, Prisma } from '@indus/ops-db'
 
 /**
  * S12 e2e and parity data (boards 134–137, 63, 105): an enquiry in sourcing with eleven lines across five trades,
@@ -561,4 +561,225 @@ export async function seedSendCard(
     data: { status: 'awaiting_approval' },
   })
   return { actionId: a.id, ref: a.ref }
+}
+
+/**
+ * Board 137 (S12-T07): every recipient status on the seed's RFQs, as the tracker shows them after a week of
+ * sending: quoted, auto-reply with its date, a question, a partial quote, no reply after two chasers, sent,
+ * bounced, scheduled, regretted, a group still waiting for research (Tong spares) and a withdrawn, blocked
+ * supplier. Statuses are written straight (a fixture); the machine is tested in ops-core.
+ */
+export async function seedTracker(
+  db: typeof OpsDb,
+  seed: SourcingSeed,
+  groups: Array<{ name: string; rfqId: string }>,
+  opts: { tag: string; purchaseMailboxId: string }
+): Promise<{ threadIds: Record<string, string>; recipientIds: Record<string, string> }> {
+  const day = 86_400_000
+  const now = Date.now()
+  const at = (d: number) => new Date(now + d * day)
+  const date = (d: number) => new Date(new Date(now + d * day).toISOString().slice(0, 10))
+  const rfqOf = (name: string) => groups.find((g) => g.name === name)!.rfqId
+  const extra = async (name: string, tier: 'approved' | 'blocked', trade: number) =>
+    (
+      await db.company.create({
+        data: {
+          name: `${name} ${opts.tag}`,
+          isSupplier: true,
+          country: 'AE',
+          domains: [`${slug(name)}-${opts.tag}.example`],
+          supplierProfile: { create: { type: 'distributor', tier } },
+          lineCards: { create: { tradeId: seed.tradeIds[trade]!, verifiedAt: new Date() } },
+        },
+        select: { id: true },
+      })
+    ).id
+  const penetrators = await extra('Example Penetrator Systems', 'approved', 2)
+  const valves = await extra('Example Valve Supply Ltd', 'blocked', 4)
+  const threadIds: Record<string, string> = {}
+  const recipientIds: Record<string, string> = {}
+  const thread = async (
+    key: string,
+    inbound?: { fromName?: string; summary?: string; ooo?: Date }
+  ) => {
+    const t = await db.mailThread.create({
+      data: {
+        mailboxId: opts.purchaseMailboxId,
+        gmailThreadId: `s12-${opts.tag}-${key}`,
+        subject: `RFQ ${key}`,
+        lastMessageAt: at(-1),
+        enquiryId: seed.enquiryId,
+      },
+      select: { id: true },
+    })
+    threadIds[key] = t.id
+    let messageId: string | null = null
+    if (inbound)
+      messageId = (
+        await db.mailMessage.create({
+          data: {
+            mailboxId: opts.purchaseMailboxId,
+            threadId: t.id,
+            gmailMessageId: `s12-${opts.tag}-${key}-in`,
+            direction: 'inbound',
+            origin: 'live',
+            fromAddress: `sales@${key}-${opts.tag}.example`,
+            fromName: inbound.fromName ?? null,
+            toAddresses: ['purchase@example.test'],
+            subject: `Re: RFQ ${key}`,
+            summaryEn: inbound.summary ?? null,
+            outOfOfficeUntil: inbound.ooo ?? null,
+            sentAt: at(-1),
+            receivedAt: at(-1),
+          },
+          select: { id: true },
+        })
+      ).id
+    return { threadId: t.id, messageId }
+  }
+  type Row = {
+    key: string
+    rfq: string
+    supplierId: string
+    status: $Enums.RecipientStatus
+    linesQuoted?: number
+    replyBy?: number
+    extra?: Partial<Prisma.SupplierRfqRecipientUncheckedCreateInput>
+    inbound?: { fromName?: string; summary?: string; ooo?: Date }
+  }
+  const [bearing, seiki, hengtai, electricals, automation, downhole, rig, screen] = seed.supplierIds
+  const rows: Row[] = [
+    {
+      key: 'quoted',
+      rfq: 'Bearings',
+      supplierId: bearing!,
+      status: 'quoted',
+      linesQuoted: 4,
+      replyBy: 2,
+      inbound: { summary: 'Quotation attached' },
+    },
+    {
+      key: 'ooo',
+      rfq: 'Bearings',
+      supplierId: seiki!,
+      status: 'auto_reply',
+      replyBy: 3,
+      extra: { outOfOfficeUntil: date(-7) },
+      inbound: { fromName: 'Sales Desk' },
+    },
+    {
+      key: 'question',
+      rfq: 'Bearings',
+      supplierId: hengtai!,
+      status: 'replied_question',
+      replyBy: 2,
+      inbound: { summary: 'Asks for a brand preference' },
+    },
+    {
+      key: 'partial',
+      rfq: 'Limit switches',
+      supplierId: electricals!,
+      status: 'partial_quote',
+      linesQuoted: 1,
+      replyBy: 1,
+    },
+    {
+      key: 'noreply',
+      rfq: 'Limit switches',
+      supplierId: automation!,
+      status: 'no_reply',
+      replyBy: 1,
+      extra: { chasersSent: 2, lastChasedAt: at(-1) },
+    },
+    {
+      key: 'sent',
+      rfq: 'ESP penetrators',
+      supplierId: downhole!,
+      status: 'sent',
+      replyBy: 3,
+      extra: { sentAt: at(-2) },
+    },
+    {
+      key: 'bounced',
+      rfq: 'ESP penetrators',
+      supplierId: rig!,
+      status: 'bounced',
+      extra: { bounceReason: 'rfq@ mailbox full' },
+    },
+    {
+      key: 'scheduled',
+      rfq: 'ESP penetrators',
+      supplierId: penetrators,
+      status: 'scheduled',
+      replyBy: 3,
+      extra: { localSendLabel: 'Mon 09:00 IST = 07:30 Dubai', sendAt: at(1) },
+    },
+    {
+      key: 'regretted',
+      rfq: 'Shale-shaker screens',
+      supplierId: screen!,
+      status: 'regretted',
+      replyBy: 3,
+      inbound: { summary: 'API 140 discontinued' },
+    },
+    {
+      key: 'withdrawn',
+      rfq: 'Shale-shaker screens',
+      supplierId: valves,
+      status: 'withdrawn',
+      extra: { withdrawnAt: at(-1), excludedFromStats: true },
+    },
+  ]
+  for (const r of rows) {
+    const sentish = !['scheduled', 'withdrawn'].includes(r.status)
+    const t = sentish ? await thread(r.key, r.inbound) : null
+    const rec = await db.supplierRfqRecipient.create({
+      data: {
+        rfqId: rfqOf(r.rfq),
+        supplierId: r.supplierId,
+        status: r.status,
+        linesQuoted: r.linesQuoted ?? 0,
+        replyBy: r.replyBy === undefined ? null : date(r.replyBy),
+        threadId: t?.threadId ?? null,
+        sentAt: sentish ? at(-3) : null,
+        ...r.extra,
+      },
+      select: { id: true },
+    })
+    recipientIds[r.key] = rec.id
+    if (r.status === 'quoted' || r.status === 'partial_quote')
+      await db.supplierQuote.create({
+        data: {
+          enquiryId: seed.enquiryId,
+          rfqId: rfqOf(r.rfq),
+          recipientId: rec.id,
+          supplierId: r.supplierId,
+          supplierRef: r.status === 'quoted' ? `Q-${opts.tag}` : null,
+          quoteDate: at(-1),
+          receivedAt: at(-1),
+          summaryEn: r.status === 'partial_quote' ? 'ZCKD21 not in stock' : null,
+          status: 'confirmed',
+        },
+      })
+    if (r.status === 'replied_question' && t?.messageId)
+      await db.supplierQuestion.create({
+        data: {
+          recipientId: rec.id,
+          sourceMessageId: t.messageId,
+          question: 'Need brand preference?',
+          status: 'received',
+        },
+      })
+  }
+  await db.supplierRfq.updateMany({
+    where: {
+      id: { in: groups.filter((g) => g.name !== 'Tong spares · proprietary').map((g) => g.rfqId) },
+    },
+    data: { status: 'sent' },
+  })
+  await db.supplierRfq.update({
+    where: { id: rfqOf('Tong spares · proprietary') },
+    data: { replyBy: date(4) },
+  })
+  return { threadIds, recipientIds }
 }
