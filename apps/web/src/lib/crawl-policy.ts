@@ -197,6 +197,9 @@ export const STATIC_SITEMAP_PATHS: StaticSitemapPath[] = [
   // Programmatic replacement landing pages — high-intent search
   // surface ("parker pv16 replacement") that AI agents cite well.
   { path: '/replacement', priority: 0.7, changeFrequency: 'weekly' },
+  // DEMCO / OTECO-type interchangeable valves beside the genuine ranges, with the OEM part-number
+  // chart. Same high-intent replacement surface as /replacement.
+  { path: '/interchangeable-valves', priority: 0.7, changeFrequency: 'weekly' },
   // Company pages. Both were missing entirely: neither is in
   // STATIC_SITEMAP_PATHS and neither has a CmsPage row to generate an
   // entry, so the two pages carrying our credibility signals — founding

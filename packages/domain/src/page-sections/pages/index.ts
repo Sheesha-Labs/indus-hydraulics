@@ -9,6 +9,7 @@ import { INDUSTRIES_PAGE } from './industries'
 import { MARKETS_PAGE } from './markets'
 import { LOCATIONS_PAGE } from './locations'
 import { RESOURCES_PAGE } from './resources'
+import { INTERCHANGEABLE_PAGE } from './interchangeable'
 import { PRIVACY_PAGE } from './privacy'
 import { TERMS_PAGE } from './terms'
 
@@ -30,6 +31,7 @@ export const MASTER_PAGES: readonly MasterPageDef[] = [
   MARKETS_PAGE,
   LOCATIONS_PAGE,
   RESOURCES_PAGE,
+  INTERCHANGEABLE_PAGE,
   PRIVACY_PAGE,
   TERMS_PAGE,
 ]
@@ -45,6 +47,7 @@ export {
   MARKETS_PAGE,
   LOCATIONS_PAGE,
   RESOURCES_PAGE,
+  INTERCHANGEABLE_PAGE,
   PRIVACY_PAGE,
   TERMS_PAGE,
 }
