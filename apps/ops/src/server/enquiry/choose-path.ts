@@ -199,6 +199,14 @@ export async function choosePath(tx: Tx, i: ChoosePathInput): Promise<ChoosePath
         id: `enquiry-path:${e.id}`,
         data: { enquiryId: e.id, ref: e.ref, path: i.path, regretLines: lineNos.join(',') },
       })
+      // S12-T02: action #9 puts the lines to source into trade groups (board 134).
+      emit.push(
+        ...request({
+          ...base,
+          actionKey: 'group_lines',
+          sourceVersion: `path:${i.path}:${now.toISOString()}`,
+        })
+      )
       if (i.path === 'quote_partial')
         emit.push(
           ...request({

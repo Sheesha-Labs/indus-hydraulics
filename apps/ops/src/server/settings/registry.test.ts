@@ -58,6 +58,10 @@ const AWAITING: readonly SettingKey[] = [
   'supplier_docs.request', // S10-T04
   'suppliers.trust', // S10-T05
   'documents.reminders', // S10-T08
+  'rfq.reply_by', // S12
+  'rfq.validity', // S12
+  'rfq.shortlist', // S12
+  'rfq.opened_tracking', // S12
 ]
 
 function seeded(key: SettingKey): unknown {
@@ -76,7 +80,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(34)
+    expect(SETTING_KEYS).toHaveLength(38)
   })
 
   it('every seeded value parses with its schema', () => {

@@ -13,7 +13,7 @@ import { getStorage } from '../src/server/storage/storage'
 
 export const GOLDEN_DIR = join(tmpdir(), 'ops-evals')
 
-export async function loadGolden<T>(suite: 'classify' | 'link'): Promise<T[]> {
+export async function loadGolden<T>(suite: 'classify' | 'link' | 'identifier'): Promise<T[]> {
   if (process.env.OPS_EVALS_BUCKET_READ !== '1') {
     throw new Error('Set OPS_EVALS_BUCKET_READ=1 to read the private golden set (local runs only)')
   }

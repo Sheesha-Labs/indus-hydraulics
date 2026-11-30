@@ -303,8 +303,21 @@ describe.skipIf(!DB_URL)('quick read and path · local database', () => {
         actor: users[0]!,
       })
     )
-    expect(out.emit.map((x) => x.name)).toEqual(['ops/enquiry.path.chosen', 'ops/action.requested'])
-    expect(out.emit[1]!.data).toMatchObject({
+    // S12-T02: a quote path also asks action #9 to group the lines for supplier RFQs.
+    expect(out.emit.map((x) => x.name)).toEqual([
+      'ops/enquiry.path.chosen',
+      'ops/action.requested',
+      'ops/action.requested',
+    ])
+    expect(
+      out.emit
+        .map((x) => (x.data as { actionKey?: string }).actionKey)
+        .filter(Boolean)
+        .sort()
+    ).toEqual(['group_lines', 'regret_client'])
+    expect(
+      out.emit.find((x) => (x.data as { actionKey?: string }).actionKey === 'regret_client')!.data
+    ).toMatchObject({
       actionKey: 'regret_client',
       sourceVersion: expect.stringMatching(/^lines:5@/),
     })
@@ -451,7 +464,11 @@ describe.skipIf(!DB_URL)('quick read and path · local database', () => {
     const full = await opsDb.$transaction((tx) =>
       choosePath(tx, { enquiryId: e.id, path: 'quote_fully', version: e.version, actor: users[0]! })
     )
-    expect(full.emit.map((x) => x.name)).toEqual(['ops/enquiry.path.chosen'])
+    expect(full.emit.map((x) => x.name)).toEqual([
+      'ops/enquiry.path.chosen',
+      'ops/action.requested',
+    ])
+    expect(full.emit[1]!.data).toMatchObject({ actionKey: 'group_lines' })
     expect((await opsDb.enquiry.findUniqueOrThrow({ where: { id: e.id } })).stage).toBe('sourcing')
 
     const r = await enquiry('regret', 'Please quote.')

@@ -27,11 +27,27 @@ test.afterAll(async () => {
 })
 
 test('board-93: approve, undo, approve again', async ({ page, signedInAs }) => {
-  const sales = await db.mailbox.findFirstOrThrow({
-    where: { role: 'client', status: 'live' },
-    orderBy: { createdAt: 'asc' },
-    select: { id: true, address: true },
-  })
+  // The oldest live sales@ mailbox; a local database other suites have cleared may have none, so make one
+  // (the action drafts from the thread's own mailbox, so this is the one it uses).
+  const sales =
+    (await db.mailbox.findFirst({
+      where: { role: 'client', status: 'live' },
+      orderBy: { createdAt: 'asc' },
+      select: { id: true, address: true },
+    })) ??
+    (await db.mailbox.create({
+      data: {
+        address: `${tag}-sales@example.test`,
+        displayName: 'Sales Example',
+        role: 'client',
+        status: 'live',
+        canSend: true,
+        sendAsAliases: [`${tag}-sales@example.test`],
+        signatureHtml: '<div>Owner Example<br>Example Trading LLC</div>',
+        syncState: { create: {} },
+      },
+      select: { id: true, address: true },
+    }))
   const company = await db.company.create({
     data: { name: `Sample Client LLC ${tag}` },
     select: { id: true },

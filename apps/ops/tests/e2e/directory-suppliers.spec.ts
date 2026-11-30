@@ -35,8 +35,16 @@ test('board-128: filter, search, preview and a saved view', async ({ page, signe
   await signedInAs('owner')
   await page.goto(`/suppliers?trade=${seed.parityTradeId}`)
   await expect(page.locator('[data-built="suppliers"]')).toBeVisible({ timeout: 90_000 })
-  await expect(page.getByRole('heading', { level: 1, name: 'Suppliers · 14' })).toBeVisible()
-  await expect(page.getByText('Blocked 1')).toBeVisible()
+  // Other specs' seeds (S12 sourcing) share sub-trade names; count this seed's 14 plus what they add.
+  const others = await db.supplierListRow.findMany({
+    where: { tradeIds: { has: seed.parityTradeId }, companyId: { notIn: seed.supplierIds } },
+    select: { tier: true },
+  })
+  const blocked = 1 + others.filter((o) => o.tier === 'blocked').length
+  await expect(
+    page.getByRole('heading', { level: 1, name: `Suppliers · ${14 + others.length}` })
+  ).toBeVisible()
+  await expect(page.getByText(`Blocked ${blocked}`)).toBeVisible()
   await axeClean(page, '[data-built="suppliers"]')
 
   await page.getByRole('searchbox', { name: /Search suppliers/ }).fill('Sample Bearings')

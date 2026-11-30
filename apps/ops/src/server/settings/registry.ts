@@ -313,12 +313,15 @@ const indusLabel = z
   .trim()
   .regex(/^Indus\/[^/\s][^/]{0,39}$/, 'Labels start with "Indus/" and are at most 40 characters.')
 const mailLabelNames = z
-  .strictObject(
-    Object.fromEntries(LABEL_KEYS.map((k) => [k, indusLabel])) as Record<
+  .strictObject({
+    ...(Object.fromEntries(LABEL_KEYS.map((k) => [k, indusLabel])) as Record<
       (typeof LABEL_KEYS)[number],
       typeof indusLabel
-    >
-  )
+    >),
+    // S12-T05: sent supplier RFQs. Defaulted, so the seeded value (which predates it) still parses; created in
+    // the mailbox on first use. Applied by ops.rfq.sent only: the S05 labeler does not manage it.
+    rfq: indusLabel.default('Indus/RFQ'),
+  })
   .refine((v) => unique(Object.values(v)), 'Each label name once.')
 
 /** S04-T02: the consent explainer's data-location line (ADR-32; board 86 said "EU region"). */
@@ -384,6 +387,19 @@ const countryWeekends = z.strictObject({
   default: z.array(weekday).min(1).max(3),
   byCountry: z.record(z.string().regex(/^[A-Z]{2}$/), z.array(weekday).min(1).max(3)),
 })
+
+/** S12 (P10): when suppliers are asked to reply, and the extra day for far-zone countries. */
+const rfqReplyBy = z.strictObject({
+  workingDays: wholeNumber(1, 30, 'working days'),
+  beforeClientDeadline: wholeNumber(0, 30, 'working days'),
+  extraDaysCountries: z
+    .array(z.string().regex(/^[A-Z]{2}$/, 'Use two-letter country codes.'))
+    .max(50)
+    .refine(unique, 'List each country once.'),
+})
+const rfqValidity = z.strictObject({ minDays: wholeNumber(1, 365, 'days') })
+const rfqShortlist = z.strictObject({ maxPerGroup: wholeNumber(1, 20, 'suppliers') })
+const rfqOpenedTracking = z.strictObject({ enabled: z.boolean() })
 
 // ── The registry ───────────────────────────────────────────────────────────────────────────
 
@@ -514,6 +530,34 @@ export const SETTINGS = {
     signoff: true,
     label: 'Document expiry reminders',
     section: 'documents',
+  }),
+  'rfq.reply_by': def({
+    schema: rfqReplyBy,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier reply-by rule',
+    section: 'sending',
+  }),
+  'rfq.validity': def({
+    schema: rfqValidity,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Price validity asked of suppliers',
+    section: 'sending',
+  }),
+  'rfq.shortlist': def({
+    schema: rfqShortlist,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Known suppliers proposed per trade group',
+    section: 'enquiries',
+  }),
+  'rfq.opened_tracking': def({
+    schema: rfqOpenedTracking,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Opened tracking on supplier RFQs',
+    section: 'sending',
   }),
   'research.cap': def({
     schema: researchCap,

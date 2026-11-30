@@ -1,6 +1,8 @@
 import { NeedsRow } from '@indus/ops-ui/card'
 import { ButtonLink, Choices, Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
+import type { SendRfqsPanel } from '../../data/rfq-review-panel'
+import SendSupplierRfqsPanel from './variants/SendSupplierRfqsPanel'
 import { T4Review } from '@indus/ops-ui/templates'
 import { FAMILY_LABEL, REVIEW_FAMILIES, type ReviewFamily } from '@indus/ops-core'
 import type { Route } from 'next'
@@ -42,6 +44,7 @@ export default function ReviewScreen({
   now,
   isOwner,
   paused,
+  rfqPanel = null,
 }: {
   queue: ReviewQueue
   search: ReviewSearch
@@ -52,6 +55,8 @@ export default function ReviewScreen({
   isOwner: boolean
   /** Board 110: the Assistant is paused (cards can still be approved; sends queue). */
   paused: { at: string; byYou: boolean } | null
+  /** Board 105 (S12-T06): the per-supplier preview of an expanded Send supplier RFQs card, in place of the rail. */
+  rfqPanel?: SendRfqsPanel | null
 }) {
   const keep = { type: search.type, record: search.record, group: search.group, sort: search.sort }
   const href = (over: Partial<ReviewSearch>) => `/review${reviewQuery(keep, over)}`
@@ -271,7 +276,14 @@ export default function ReviewScreen({
         }
         detailLabel="Proposals"
         batchBar={<BatchBar />}
-        rail={<ReviewRail done={done} waiting={waiting} />}
+        rail={
+          rfqPanel ? (
+            <SendSupplierRfqsPanel panel={rfqPanel} />
+          ) : (
+            <ReviewRail done={done} waiting={waiting} />
+          )
+        }
+        {...(rfqPanel ? { railSize: 'wide' as const, railLabel: 'Preview per supplier' } : {})}
       />
     </ReviewSelectionProvider>
   )

@@ -109,16 +109,17 @@ export const STATUS_VOCABULARY = {
   tender: { Reading: 'acc', Clarifying: 'warn', 'Bid pack': 'acc', Submitted: 'ok', Missed: 'bad' },
 
   // ---- Product families (tones awaiting sign-off) ----
+  // S12-T07: the board 137 words ("Every status"), one per RecipientStatus.
   recipient: {
-    Drafted: 'n',
-    'Awaiting approval': 'warn',
-    Scheduled: 'acc',
-    Sent: 'acc',
-    Opened: 'acc',
-    'Auto-reply': 'n',
+    Draft: 'n',
+    'Waiting approval': 'warn',
+    Scheduled: 'n',
+    Sent: 'n',
+    'Opened?': 'n',
+    'Auto-reply': 'warn',
     Bounced: 'bad',
-    Question: 'warn',
-    Partial: 'warn',
+    'Replied: question': 'acc',
+    'Partial quote': 'acc',
     Quoted: 'ok',
     Regretted: 'n',
     'No reply': 'bad',

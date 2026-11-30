@@ -72,15 +72,15 @@ export const VOCABULARY_WORDS = {
 
   // ---- Product families the kit does not name: one per stored lifecycle the kit words cannot express. ----
   recipient: [
-    'Drafted',
-    'Awaiting approval',
+    'Draft',
+    'Waiting approval',
     'Scheduled',
     'Sent',
-    'Opened',
+    'Opened?',
     'Auto-reply',
     'Bounced',
-    'Question',
-    'Partial',
+    'Replied: question',
+    'Partial quote',
     'Quoted',
     'Regretted',
     'No reply',

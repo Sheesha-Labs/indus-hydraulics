@@ -246,6 +246,37 @@ export interface ActionDefinition<In = Json, Out = Json> {
     }
   ): Promise<EffectEvent[] | undefined>
   /**
+   * S12-T05: one approval, many emails (send_supplier_rfqs: one email per supplier of one IH-RFQ ref). Instead of
+   * `outbound`, approve() calls this after the decision to move the action's DRAFT outbound rows to scheduled with
+   * one undo window, and the action waits in `queued` until every row has settled. Undo cancels them all.
+   */
+  scheduleMany?(
+    verified: Verified<Out>,
+    ctx: {
+      actionId: string
+      version: number
+      basisHash: string | null
+      decidedById: string
+      now: Date
+    }
+  ): Promise<{ outboundIds: string[]; undoUntil: string }>
+  /** S12-T05: undo of a scheduleMany approval inside its window: cancel the rows and put the drafts back. */
+  unscheduleMany?(action: { id: string; output: Out }, now: Date): Promise<void>
+  /**
+   * S12-T05: called once per outbound row of the action when it settles (sent, failed, superseded), inside the
+   * settling transaction: the recipient → sent, the RFQ → sent. Events it returns go out after the commit.
+   */
+  onOutboundSettled?(
+    tx: Prisma.TransactionClient,
+    row: {
+      outboundId: string
+      status: $Enums.OutboundStatus
+      subjectId: string | null
+      sentAt: Date | null
+    },
+    action: { id: string; output: Out }
+  ): Promise<EffectEvent[] | undefined>
+  /**
    * S07-T01: the facts guardrails look at for this run (value, someone new, credit hold, chaser counts …),
    * cheap reads only. The clock (working hours, holidays) and the daily cap are added by the runner for
    * external actions. Absent: no action-specific facts.
