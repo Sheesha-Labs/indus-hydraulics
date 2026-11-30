@@ -37,6 +37,11 @@ export default async function ReviewPage({
         paused={pause ? { at: clockOf(pause.pausedAt), byYou: pause.pausedById === user.id } : null}
         rfqPanel={rfqPanel}
         equivalence={expanded?.equivalence ?? null}
+        followUp={
+          expanded?.messages && ['change', 'withdraw'].includes(expanded.messages.variant)
+            ? expanded.messages
+            : null
+        }
       />
     </div>
   )

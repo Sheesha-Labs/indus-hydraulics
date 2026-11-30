@@ -316,9 +316,11 @@ const definition: ActionDefinition<ChaseInput, ChaseOut> = {
     const away = p.rows.filter((r) => r.deferredUntil)
     if (away.length)
       checks.push({
-        label: `${away.length} out of office`,
+        label: `${away.length} out of office: waits for the return`,
         status: 'warn',
-        detail: `Waits for ${away.map((r) => `${r.supplier} (back after ${longDate(r.deferredUntil!)})`).join(', ')}`,
+        detail: away
+          .map((r) => longDate(r.deferredUntil!).replace(/ (\w{3})\w*$/, ' $1'))
+          .join(', '),
       })
     return {
       out,

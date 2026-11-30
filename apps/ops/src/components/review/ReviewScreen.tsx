@@ -5,6 +5,8 @@ import type { SendRfqsPanel } from '../../data/rfq-review-panel'
 import type { EquivalencePreview } from '@indus/ops-core'
 import DecideEquivalentPanel from './variants/DecideEquivalentPanel'
 import SendSupplierRfqsPanel from './variants/SendSupplierRfqsPanel'
+import RfqFollowUpPanel from './variants/RfqFollowUpPanel'
+import type { RfqMessagesPreview } from '@indus/ops-core'
 import { T4Review } from '@indus/ops-ui/templates'
 import { FAMILY_LABEL, REVIEW_FAMILIES, type ReviewFamily } from '@indus/ops-core'
 import type { Route } from 'next'
@@ -48,6 +50,7 @@ export default function ReviewScreen({
   paused,
   rfqPanel = null,
   equivalence = null,
+  followUp = null,
 }: {
   queue: ReviewQueue
   search: ReviewSearch
@@ -62,6 +65,8 @@ export default function ReviewScreen({
   rfqPanel?: SendRfqsPanel | null
   /** S13-T06 (board 125): the expanded equivalents card's line and findings. */
   equivalence?: EquivalencePreview | null
+  /** S14 (boards 139, 140): an RFQ update or withdrawal card's cause, recipients and effect. */
+  followUp?: RfqMessagesPreview | null
 }) {
   const keep = { type: search.type, record: search.record, group: search.group, sort: search.sort }
   const href = (over: Partial<ReviewSearch>) => `/review${reviewQuery(keep, over)}`
@@ -286,6 +291,8 @@ export default function ReviewScreen({
             <SendSupplierRfqsPanel panel={rfqPanel} />
           ) : equivalence ? (
             <DecideEquivalentPanel e={equivalence} />
+          ) : followUp ? (
+            <RfqFollowUpPanel m={followUp} />
           ) : (
             <ReviewRail done={done} waiting={waiting} />
           )
@@ -297,7 +304,13 @@ export default function ReviewScreen({
                 railSize: 'wide' as const,
                 railLabel: `Line ${equivalence.lineNo} · what research found`,
               }
-            : {})}
+            : followUp
+              ? {
+                  railSize: 'wide' as const,
+                  railLabel:
+                    followUp.variant === 'withdraw' ? 'Withdraw · who and how' : 'Who gets it',
+                }
+              : {})}
       />
     </ReviewSelectionProvider>
   )

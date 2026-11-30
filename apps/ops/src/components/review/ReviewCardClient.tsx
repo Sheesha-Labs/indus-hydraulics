@@ -145,7 +145,9 @@ export default function ReviewCardClient({
         ? { aside }
         : card.rfqPlan
           ? { aside: <SendPlan plan={card.rfqPlan} /> }
-          : card.messages && card.messages.rows.length
+          : card.messages &&
+              card.messages.rows.length &&
+              ['chase', 'share'].includes(card.messages.variant)
             ? { aside: <FollowUpRecipients messages={card.messages} /> }
             : card.email?.whyDate
               ? {

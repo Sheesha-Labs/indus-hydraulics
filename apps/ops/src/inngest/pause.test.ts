@@ -35,6 +35,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.rfq.draft': 'wait',
   'ops.research.run': 'wait',
   'ops.chase.schedule': 'skip',
+  'ops.rfq.change': 'wait',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

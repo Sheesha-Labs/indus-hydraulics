@@ -6,7 +6,8 @@ import { spawnSync } from 'node:child_process'
  * server code. `answerPath` is the model's answer for an action, from a fixture file.
  */
 export function runStep(
-  step: 'map-sheet' | 'same-as-before' | 'route-classified' | 'action' | 'chase-plan',
+  step:
+    'map-sheet' | 'same-as-before' | 'route-classified' | 'action' | 'chase-plan' | 'lines-change',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {
