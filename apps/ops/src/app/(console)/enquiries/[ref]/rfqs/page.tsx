@@ -2,6 +2,8 @@ import { EmptyState } from '@indus/ops-ui/states'
 import ChasingTable from '../../../../../components/sourcing/ChasingTable'
 import RfqTracker from '../../../../../components/sourcing/RfqTracker'
 import { getChasing } from '../../../../../data/chasing'
+import { getRfqStates } from '../../../../../data/rfq-states'
+import RfqStateBanners from '../../../../../components/sourcing/RfqStateBanners'
 import { getRfqTracker, trackerFilterSchema } from '../../../../../data/rfq-tracker'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -39,8 +41,13 @@ export default async function EnquiriesRefRfqsPage({
         />
       </div>
     )
+  const states = await getRfqStates(tracker.enquiryId)
   return (
-    <RfqTracker tracker={tracker} view={sp.view === 'chasing' ? 'chasing' : 'tracker'}>
+    <RfqTracker
+      tracker={tracker}
+      view={sp.view === 'chasing' ? 'chasing' : 'tracker'}
+      banners={<RfqStateBanners s={states} enquiryRef={tracker.enquiryRef} />}
+    >
       {chasing ? <ChasingTable view={chasing} /> : null}
     </RfqTracker>
   )

@@ -215,7 +215,14 @@ if (step === 'map-sheet') {
       })
     )
   }
-  for (const rfqId of rec.withdraw)
+  const { prepareWithdrawal } = await import('../../src/server/sourcing/withdraw')
+  for (const rfqId of rec.withdraw) {
+    await prepareWithdrawal({
+      scope: { rfqId },
+      version: out.version,
+      reasonSentence: 'Our client no longer needs these items.',
+      deps: { model: clear },
+    })
     cards.push(
       await runActionForTest({
         actionKey: 'withdraw_rfq',
@@ -228,6 +235,7 @@ if (step === 'map-sheet') {
         mailboxId: input.mailboxId,
       })
     )
+  }
   console.log(JSON.stringify({ cards, untouched: rec.untouched }))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

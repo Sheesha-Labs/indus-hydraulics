@@ -43,6 +43,39 @@ let rfqRef = ''
 let escalatedSupplier = ''
 let c: SentRfqSeed
 let changeCard = ''
+let w: SentRfqSeed
+let withdrawCard = ''
+
+/** Board 140: every line of a sent RFQ dropped; the withdrawal card. */
+async function seedWithdraw(): Promise<void> {
+  w = await seedSentRfq(db, {
+    tag: `${tag}w`,
+    ref: `ENQ-2091-${String(Date.now() + 11).slice(-6)}`,
+    recipients: [{ supplier: 7, replyByDays: 3 }],
+    group: 'Shale-shaker screens',
+  })
+  const rl = await db.supplierRfqLine.findMany({
+    where: { rfqId: w.rfqId },
+    select: { lineId: true },
+  })
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const dir = join(process.cwd(), 'test-results', 'p14')
+  mkdirSync(dir, { recursive: true })
+  const file = join(dir, `${tag}-withdraw.json`)
+  writeFileSync(
+    file,
+    JSON.stringify({
+      enquiryId: w.enquiryId,
+      userId: owner.id,
+      mailboxId: w.purchaseMailboxId,
+      edits: rl.map((l) => ({ kind: 'drop_lines', lineId: l.lineId })),
+    })
+  )
+  withdrawCard = (runStep('lines-change', file) as { cards: Array<{ ref: string }> }).cards[0]!.ref
+}
 
 /** Board 139: a quantity change and an added line on a sent RFQ, through the person's change and ops.rfq.change. */
 async function seedChange(): Promise<void> {
@@ -123,6 +156,7 @@ test.beforeAll(async () => {
     .supplierId
   runStep('chase-plan', s.rfqId)
   await seedChange()
+  await seedWithdraw()
 })
 
 const FRAMES = [
@@ -139,6 +173,21 @@ const FRAMES = [
     limit: 0.16,
     note: 'Review keeps the one ProposalCard (with the update email) in the stream and puts the client change, who gets it and the effect in the wide rail (as boards 105 and 125); neutral seed names; the change came from a person, so the cause quotes the change, not a client email; sidebar masked',
     masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '140',
+    path: () =>
+      `/review?record=${encodeURIComponent(`enquiry:${w.enquiryId}`)}&card=${withdrawCard}`,
+    limit: 0.16,
+    note: 'Review keeps the one ProposalCard (polite note preview and the How options) in the stream and puts Why, who and the effect in the wide rail (as boards 105, 125, 139); neutral seed names; the drop came from a person, so Why has no client quote; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '141',
+    path: () => '/_kit/rfq-states',
+    limit: 0.08,
+    note: 'The states sheet with neutral names; each state also renders live in its owner screen (tracker, RFQs tab banners, Mail, Today)',
+    masks: [],
   },
 ] as const
 

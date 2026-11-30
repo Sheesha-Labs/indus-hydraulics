@@ -321,6 +321,8 @@ const mailLabelNames = z
     // S12-T05: sent supplier RFQs. Defaulted, so the seeded value (which predates it) still parses; created in
     // the mailbox on first use. Applied by ops.rfq.sent only: the S05 labeler does not manage it.
     rfq: indusLabel.default('Indus/RFQ'),
+    // S14-T04: an RFQ closed quietly (board 140). Defaulted like rfq; applied by ops.rfq.sent only.
+    withdrawn: indusLabel.default('Indus/Withdrawn'),
   })
   .refine((v) => unique(Object.values(v)), 'Each label name once.')
 

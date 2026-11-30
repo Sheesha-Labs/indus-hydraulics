@@ -17,6 +17,8 @@ interface RfqTrackerProps {
   /** S14-T02: the Chasing view replaces the table (board 138). */
   view?: 'tracker' | 'chasing'
   children?: React.ReactNode
+  /** S14-T04: board 141 states (limit, mailbox down, a failed send, all regretted). */
+  banners?: React.ReactNode
 }
 
 const FILTER_LABEL: Record<TrackerFilter, string> = {
@@ -60,7 +62,12 @@ const columns: Column<TrackerRow>[] = [
   { key: 'last', label: 'Last message', type: 'muted', value: (r) => r.lastMessage },
 ]
 
-export default function RfqTracker({ tracker, view = 'tracker', children }: RfqTrackerProps) {
+export default function RfqTracker({
+  tracker,
+  view = 'tracker',
+  children,
+  banners = null,
+}: RfqTrackerProps) {
   const base = `/enquiries/${tracker.enquiryRef}/rfqs`
   const hrefFor = (f: TrackerFilter) => (f === 'all' ? base : `${base}?filter=${f}`)
   const views = (
@@ -79,6 +86,7 @@ export default function RfqTracker({ tracker, view = 'tracker', children }: RfqT
     return (
       <div data-built="enquiry-rfqs" className="flex flex-col gap-4">
         <RfqsLive enquiryRef={tracker.enquiryRef} />
+        {banners}
         <div className="flex items-center justify-between gap-4">{views}</div>
         {children}
       </div>
@@ -86,6 +94,7 @@ export default function RfqTracker({ tracker, view = 'tracker', children }: RfqT
   return (
     <div data-built="enquiry-rfqs" className="flex flex-col gap-4">
       <RfqsLive enquiryRef={tracker.enquiryRef} />
+      {banners}
       <div className="flex items-center justify-between gap-4">
         {views}
         <Choices

@@ -134,7 +134,6 @@ const definition: ActionDefinition<ChangeInput, ChangeInput> = {
               },
             ]
           : []),
-        ...p.effect.map((text) => ({ text })),
       ],
       preview: { messages: p } as never,
       checks: v.checks,

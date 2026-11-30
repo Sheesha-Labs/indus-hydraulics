@@ -67,6 +67,10 @@ describe.skipIf(!DB_URL)('chasing data · local database', () => {
   })
 
   afterAll(async () => {
+    await db.assistantAction.updateMany({
+      where: { enquiryId: s.enquiryId, state: { in: ['proposed', 'later'] } },
+      data: { state: 'cancelled' },
+    })
     await db.$disconnect()
   })
 

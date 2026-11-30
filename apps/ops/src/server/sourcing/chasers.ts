@@ -29,6 +29,7 @@ import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import type { ModelCall } from '../identity/check'
+import { registerGateCheck } from '../mail-send/hooks'
 import { holidaysFor } from '../mail-send/slot'
 import { getSettings } from '../settings/get'
 import { followUpRows, writeFollowUpDrafts } from './followups'
@@ -691,4 +692,35 @@ export async function assertChaserCards(actionIds: readonly string[]): Promise<v
     throw new SafeError(
       `Only waiting chasers can be approved together; ${bad.length === 1 ? 'one card is' : `${bad.length} cards are`} not.`
     )
+}
+
+/**
+ * The send gate's last word on a follow-up to a supplier (S14): a chaser, an RFQ update or a shared answer to a
+ * recipient who was withdrawn, regretted or taken off the RFQ after it was queued stops (nothing is sent). The
+ * polite withdrawal note itself is exempt: it goes to a supplier who is, by then, withdrawn.
+ */
+const FOLLOW_UP_KINDS = new Set(['supplier_chaser', 'supplier_rfq_change', 'client_answer_share'])
+
+export async function recipientOpenCheck(input: {
+  outboundId: string
+  kind: string
+}): Promise<string | null> {
+  if (!FOLLOW_UP_KINDS.has(input.kind)) return null
+  const row = await opsDb.outboundEmail.findUnique({
+    where: { id: input.outboundId },
+    select: { subjectType: true, subjectId: true },
+  })
+  if (row?.subjectType !== 'supplier_rfq_recipient' || !row.subjectId) return null
+  const r = await opsDb.supplierRfqRecipient.findUnique({
+    where: { id: row.subjectId },
+    select: { status: true, removedAt: true },
+  })
+  if (!r || r.removedAt || r.status === 'withdrawn' || r.status === 'regretted')
+    return 'recipient_closed'
+  return null
+}
+
+/** Called once where the send function loads (inngest/mail/send.ts). */
+export function registerRecipientOpenGate(): void {
+  registerGateCheck('rfq_recipient_open', (i) => recipientOpenCheck(i))
 }

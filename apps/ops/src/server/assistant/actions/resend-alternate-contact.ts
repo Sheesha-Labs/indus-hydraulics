@@ -35,6 +35,8 @@ export interface ResendInput {
   mailboxAddress: string | null
   original: { name: string | null; email: string }
   target: { name: string | null; email: string } | null
+  /** S14: the bounced email was an RFQ follow-up: the target is an address verified on their own contact page. */
+  rfq?: boolean
   outbound: {
     id: string
     subject: string
@@ -60,7 +62,9 @@ function escapeHtml(s: string): string {
 /** Another live address at the same company (preferred first), never the bounced one. */
 async function otherAddress(
   companyId: string | null,
-  bounced: string
+  bounced: string,
+  /** S14-T04: an RFQ is resent only to an address verified on the supplier's own contact page (board 141). */
+  verifiedOnly = false
 ): Promise<{ name: string | null; email: string } | null> {
   const domain = domainOf(bounced)
   const c = await opsDb.contact.findFirst({
@@ -68,6 +72,7 @@ async function otherAddress(
       status: 'active',
       archivedAt: null,
       email: { not: null },
+      ...(verifiedOnly ? { sourceKind: 'verified_on_page' as const } : {}),
       NOT: { email: { equals: bounced, mode: 'insensitive' } },
       OR: [
         ...(companyId ? [{ companyId }] : []),
@@ -124,7 +129,11 @@ export async function loadResendInput(messageId: string): Promise<ResendInput> {
   const target =
     source === 'out_of_office'
       ? (flags.ooo?.alternate ?? null)
-      : await otherAddress(out?.companyId ?? null, originalEmail)
+      : await otherAddress(
+          out?.companyId ?? null,
+          originalEmail,
+          out?.subjectType === 'supplier_rfq_recipient'
+        )
   return {
     messageId: m.id,
     threadId: m.threadId,
@@ -133,6 +142,7 @@ export async function loadResendInput(messageId: string): Promise<ResendInput> {
     mailboxAddress: mailbox?.address ?? null,
     original: { name: originalName, email: originalEmail },
     target,
+    rfq: out?.subjectType === 'supplier_rfq_recipient',
     outbound: out
       ? {
           id: out.id,
@@ -304,7 +314,13 @@ const definition: ActionDefinition<ResendInput, ResendOut> = {
       reasons: [
         { text: `Our email to ${orig.email} could not be delivered` },
         ...(target
-          ? [{ text: `${target.email} is another address we hold for that company` }]
+          ? [
+              {
+                text: input.rfq
+                  ? `${target.email} · found on their contact page, verified`
+                  : `${target.email} is another address we hold for that company`,
+              },
+            ]
           : []),
       ],
       preview,

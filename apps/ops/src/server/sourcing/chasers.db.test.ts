@@ -77,6 +77,15 @@ describe.skipIf(!DB_URL)('chasers · local database', () => {
   })
 
   afterAll(async () => {
+    // Nothing this file queued stays queued for other suites' sweeps.
+    await opsDb.outboundEmail.updateMany({
+      where: { enquiryId: s.enquiryId, status: { in: ['scheduled', 'held'] } },
+      data: { status: 'cancelled' },
+    })
+    await opsDb.assistantAction.updateMany({
+      where: { enquiryId: s.enquiryId, state: { in: ['proposed', 'later'] } },
+      data: { state: 'cancelled' },
+    })
     await opsDb.$disconnect()
   })
 

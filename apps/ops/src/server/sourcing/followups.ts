@@ -378,10 +378,16 @@ export async function scheduleFollowUpsTx(
     basisHash: string | null
     now: Date
     undoMinutes: number
+    /** A person who chose on the card (a withdrawal's option); null when the Assistant acted alone. */
+    decidedById?: string | null
   }
 ): Promise<EffectEvent[]> {
   const undoUntil = new Date(input.now.getTime() + input.undoMinutes * 60_000)
-  return moveToScheduled(tx, input.outboundIds, { ...input, decidedById: null, undoUntil })
+  return moveToScheduled(tx, input.outboundIds, {
+    ...input,
+    decidedById: input.decidedById ?? null,
+    undoUntil,
+  })
 }
 
 /** Undo inside the window: every queued row is cancelled and copied back as a draft (same key prefix + "undo"). */

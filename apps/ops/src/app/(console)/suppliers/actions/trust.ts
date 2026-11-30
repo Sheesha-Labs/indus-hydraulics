@@ -1,5 +1,7 @@
 'use server'
 
+import { emitEvent } from '../../../../inngest/emit'
+
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { defineAction } from '../../../../lib/define-action'
@@ -42,6 +44,8 @@ export const blockSupplierAction = defineAction({
   handler: async (input, ctx) => {
     const { supplierId, ...b } = input
     const out = await ctx.withTx((tx) => blockSupplier(tx, supplierId, b, ctx.user))
+    // S14-T04: each quietly closed RFQ message is filed under Indus/Withdrawn (after the commit).
+    for (const e of out.labelEvents) await emitEvent(e)
     refresh(supplierId)
     return { withdrawn: out.draftRecipients.length, flaggedPos: out.pos.length }
   },

@@ -57,8 +57,10 @@ export async function transitionRecipient(
       const moved = await t.supplierRfqRecipient.updateMany({
         where: { id: recipientId, status: from },
         data: {
-          ...opts.data,
+          // Withdrawn leaves the supplier's statistics unless the caller says otherwise (S14: a supplier dropped
+          // after three chasers with no reply still counts as a no-reply).
           ...(to === 'withdrawn' ? { withdrawnAt: new Date(), excludedFromStats: true } : {}),
+          ...opts.data,
           status: to,
         },
       })

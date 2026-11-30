@@ -2,6 +2,12 @@ import { opsDb } from '@indus/ops-db'
 import { dateKey, wallTime } from '@indus/ops-core'
 import { requestAction } from '../../server/assistant/request'
 import { applyOutOfOffice, draftChasers, planChasers } from '../../server/sourcing/chasers'
+import { rfqsAllRegretted } from '../../server/sourcing/rfq-states'
+import {
+  CLOSED_REASON,
+  closedEnquiriesToWithdraw,
+  prepareWithdrawal,
+} from '../../server/sourcing/withdraw'
 import { holidaysFor } from '../../server/mail-send/slot'
 import { defineOpsFunction } from '../define'
 
@@ -106,7 +112,53 @@ export const chaseSchedule = defineOpsFunction(
           mailboxId,
         })
       })
+    // S14-T04: enquiries that closed with RFQs still open get one withdrawal card each (drafts first, then the card);
+    // an RFQ every supplier regretted asks supplier research (#11) once. The cron run only.
+    let closed = 0
+    let regretted = 0
+    if (isCron) {
+      const toWithdraw = await step.run('closed-enquiries', () => closedEnquiriesToWithdraw())
+      for (const e of toWithdraw) {
+        await step.run(`withdraw-draft-${e.enquiryId}`, () =>
+          prepareWithdrawal({
+            scope: { enquiryId: e.enquiryId },
+            version: e.version,
+            reasonSentence: CLOSED_REASON[e.stage] ?? CLOSED_REASON.closed!,
+          })
+        )
+        await step.run(`withdraw-${e.enquiryId}`, () =>
+          requestAction({
+            actionKey: 'withdraw_rfq',
+            subjectType: 'enquiry',
+            subjectId: e.enquiryId,
+            enquiryId: e.enquiryId,
+            trigger: 'enquiry.closed',
+            origin: 'live',
+            sourceVersion: `closed:${e.version}`,
+            mailboxId,
+          })
+        )
+        closed += 1
+      }
+      const empty = await step.run('all-regretted', () => rfqsAllRegretted())
+      for (const r of empty)
+        await step
+          .run(`research-${r.rfqId}`, () =>
+            requestAction({
+              actionKey: 'research_suppliers',
+              subjectType: 'enquiry',
+              subjectId: r.enquiryId,
+              enquiryId: r.enquiryId,
+              trigger: 'rfq.all_regretted',
+              origin: 'live',
+              sourceVersion: `regretted:${r.rfqId}`,
+            })
+          )
+          .then(() => (regretted += 1))
+    }
     return {
+      closed,
+      regretted,
       groups: plan.groups.length,
       escalations: plan.escalations.length,
       noReply: plan.movedToNoReply,

@@ -3,6 +3,7 @@ import type { LineChange } from '@indus/ops-core'
 import { requestAction } from '../../server/assistant/request'
 import { LINES_CHANGED } from '../../server/enquiry/lines'
 import { draftRfqChange, recordRfqChanges } from '../../server/sourcing/rfq-change'
+import { prepareWithdrawal } from '../../server/sourcing/withdraw'
 import { defineOpsFunction } from '../define'
 
 /**
@@ -53,7 +54,14 @@ export const rfqChange = defineOpsFunction(
         })
       )
     }
-    for (const rfqId of recorded.withdraw)
+    for (const rfqId of recorded.withdraw) {
+      await step.run(`withdraw-draft-${rfqId}`, () =>
+        prepareWithdrawal({
+          scope: { rfqId },
+          version: d.version ?? 'x',
+          reasonSentence: 'Our client no longer needs these items.',
+        })
+      )
       await step.run(`withdraw-${rfqId}`, () =>
         requestAction({
           actionKey: 'withdraw_rfq',
@@ -66,6 +74,7 @@ export const rfqChange = defineOpsFunction(
           mailboxId,
         })
       )
+    }
     return {
       changes: recorded.changes.length,
       withdraw: recorded.withdraw.length,

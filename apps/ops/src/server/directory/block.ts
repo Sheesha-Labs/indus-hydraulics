@@ -1,4 +1,6 @@
 import 'server-only'
+import type { EffectEvent } from '../assistant/types'
+import { quietWithdrawBlocked } from '../sourcing/withdraw'
 import { opsDb, type $Enums, type Prisma } from '@indus/ops-db'
 import { z } from 'zod'
 import { AccessError, type OpsUser } from '../../lib/access-core'
@@ -95,7 +97,7 @@ export async function blockSupplier(
   supplierId: string,
   i: BlockInput,
   user: Pick<OpsUser, 'id'>
-): Promise<BlockEffects> {
+): Promise<BlockEffects & { labelEvents: EffectEvent[] }> {
   const p = await tx.supplierProfile.findUnique({
     where: { companyId: supplierId },
     select: { tier: true },
@@ -154,7 +156,10 @@ export async function blockSupplier(
       })
     }
   )
-  return effects
+  // S14-T04: sent RFQs close quietly for this supplier only ("Supplier blocked · not counted"); their RFQ messages
+  // are labelled Indus/Withdrawn once this transaction commits (the caller sends labelEvents).
+  const labelEvents = await quietWithdrawBlocked(tx, supplierId, { kind: 'user', id: user.id })
+  return { ...effects, labelEvents }
 }
 
 /** Owner only. The tier goes back to what it was before the block; the block stays on record. */
