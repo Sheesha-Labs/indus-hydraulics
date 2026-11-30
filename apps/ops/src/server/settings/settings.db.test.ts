@@ -87,6 +87,11 @@ const AWAITING = [
   'rfq.validity', // S12
   'rfq.shortlist', // S12
   'rfq.opened_tracking', // S12
+  'research.regions', // S13
+  'research.limits', // S13
+  'research.priority_rules', // S13
+  'research.risk_wording', // S13
+  'research.grey_market', // S13
 ]
 
 const USER_SELECT = {
