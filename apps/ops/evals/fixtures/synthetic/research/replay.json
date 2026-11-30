@@ -1,519 +1,489 @@
 [
- {
-  "id": "penetrators-uae",
-  "region": "uae",
-  "deny": [
-   {
-    "term": "Sample Client Oilfield",
-    "kind": "company_name"
-   },
-   {
-    "term": "SC/RIG7/118",
-    "kind": "client_ref"
-   }
-  ],
-  "knownGood": [
-   "downhole-good.example"
-  ],
-  "brief": "Trade group: ESP penetrators\nParts:\n- WHP-5K-4AWG · Wellhead penetrator 5 kV #4 AWG · 4 sets\nEquivalents: not decided. Look for the exact part first; note close equivalents separately.\nDeliver to: Dubai, UAE",
-  "turns": [
-   {
-    "stop_reason": "tool_use",
-    "content": [
-     {
-      "type": "server_tool_use",
-      "id": "s1",
-      "name": "web_search",
-      "input": {
-       "query": "WHP-5K-4AWG wellhead penetrator stockist UAE"
+  {
+    "id": "penetrators-uae",
+    "region": "uae",
+    "deny": [
+      {
+        "term": "Sample Client Oilfield",
+        "kind": "company_name"
+      },
+      {
+        "term": "SC/RIG7/118",
+        "kind": "client_ref"
       }
-     },
-     {
-      "type": "web_search_tool_result",
-      "tool_use_id": "s1",
-      "content": [
-       {
-        "type": "web_search_result",
-        "url": "https://downhole-good.example/p/whp",
-        "title": "WHP-5K-4AWG in stock",
-        "encrypted_content": "x",
-        "page_age": null
-       },
-       {
-        "type": "web_search_result",
-        "url": "https://oilfield-trader.example/",
-        "title": "ESP penetrators all sizes",
-        "encrypted_content": "x",
-        "page_age": null
-       }
+    ],
+    "knownGood": ["downhole-good.example"],
+    "brief": "Trade group: ESP penetrators\nParts:\n- WHP-5K-4AWG · Wellhead penetrator 5 kV #4 AWG · 4 sets\nEquivalents: not decided. Look for the exact part first; note close equivalents separately.\nDeliver to: Dubai, UAE",
+    "turns": [
+      {
+        "stop_reason": "tool_use",
+        "content": [
+          {
+            "type": "server_tool_use",
+            "id": "s1",
+            "name": "web_search",
+            "input": {
+              "query": "WHP-5K-4AWG wellhead penetrator stockist UAE"
+            }
+          },
+          {
+            "type": "web_search_tool_result",
+            "tool_use_id": "s1",
+            "content": [
+              {
+                "type": "web_search_result",
+                "url": "https://downhole-good.example/p/whp",
+                "title": "WHP-5K-4AWG in stock",
+                "encrypted_content": "x",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "url": "https://oilfield-trader.example/",
+                "title": "ESP penetrators all sizes",
+                "encrypted_content": "x",
+                "page_age": null
+              }
+            ]
+          },
+          {
+            "type": "tool_use",
+            "id": "n1",
+            "name": "note_candidate",
+            "input": {
+              "name": "Example Downhole Good FZE",
+              "website": "https://downhole-good.example",
+              "country": "AE",
+              "city": null,
+              "typeGuess": "stockist",
+              "listsText": "WHP-5K-4AWG in stock",
+              "evidence": [
+                {
+                  "url": "https://downhole-good.example/p/whp",
+                  "quote": "WHP-5K-4AWG in stock"
+                }
+              ],
+              "possibleContactPages": ["https://downhole-good.example/contact"],
+              "regionFound": "uae"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "n2",
+            "name": "note_candidate",
+            "input": {
+              "name": "Example Oilfield Trader",
+              "website": "https://oilfield-trader.example",
+              "country": "AE",
+              "city": null,
+              "typeGuess": "trader",
+              "listsText": "ESP penetrators all sizes",
+              "evidence": [
+                {
+                  "url": "https://oilfield-trader.example/",
+                  "quote": "ESP penetrators all sizes"
+                }
+              ],
+              "possibleContactPages": ["https://oilfield-trader.example/contact"],
+              "regionFound": "uae"
+            }
+          }
+        ]
+      },
+      {
+        "stop_reason": "end_turn",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two suppliers in the UAE.",
+            "citations": null
+          }
+        ]
+      }
+    ],
+    "extraction": {
+      "candidates": [
+        {
+          "name": "Example Downhole Good FZE",
+          "website": "https://downhole-good.example",
+          "country": null,
+          "city": null,
+          "type": "stockist",
+          "unbranded": false,
+          "lists": "WHP-5K-4AWG listed, in stock",
+          "verdict": "WHP-5K-4AWG listed, in stock",
+          "exactPart": true,
+          "authorised": false,
+          "localStock": true,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://downhole-good.example/p/whp",
+              "quote": "WHP-5K-4AWG in stock"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://downhole-good.example/contact"]
+        },
+        {
+          "name": "Example Oilfield Trader",
+          "website": "https://oilfield-trader.example",
+          "country": null,
+          "city": null,
+          "type": "trader",
+          "unbranded": false,
+          "lists": "ESP penetrators all sizes",
+          "verdict": "ESP penetrators all sizes",
+          "exactPart": false,
+          "authorised": false,
+          "localStock": false,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://oilfield-trader.example/",
+              "quote": "ESP penetrators all sizes"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [
+            {
+              "kind": "email",
+              "value": "ceo@oilfield-trader.example",
+              "url": "https://directory.example/x"
+            }
+          ],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://oilfield-trader.example/contact"]
+        }
       ]
-     },
-     {
-      "type": "tool_use",
-      "id": "n1",
-      "name": "note_candidate",
-      "input": {
-       "name": "Example Downhole Good FZE",
-       "website": "https://downhole-good.example",
-       "country": "AE",
-       "city": null,
-       "typeGuess": "stockist",
-       "listsText": "WHP-5K-4AWG in stock",
-       "evidence": [
-        {
-         "url": "https://downhole-good.example/p/whp",
-         "quote": "WHP-5K-4AWG in stock"
-        }
-       ],
-       "possibleContactPages": [
-        "https://downhole-good.example/contact"
-       ],
-       "regionFound": "uae"
-      }
-     },
-     {
-      "type": "tool_use",
-      "id": "n2",
-      "name": "note_candidate",
-      "input": {
-       "name": "Example Oilfield Trader",
-       "website": "https://oilfield-trader.example",
-       "country": "AE",
-       "city": null,
-       "typeGuess": "trader",
-       "listsText": "ESP penetrators all sizes",
-       "evidence": [
-        {
-         "url": "https://oilfield-trader.example/",
-         "quote": "ESP penetrators all sizes"
-        }
-       ],
-       "possibleContactPages": [
-        "https://oilfield-trader.example/contact"
-       ],
-       "regionFound": "uae"
-      }
-     }
-    ]
-   },
-   {
-    "stop_reason": "end_turn",
-    "content": [
-     {
-      "type": "text",
-      "text": "Two suppliers in the UAE.",
-      "citations": null
-     }
-    ]
-   }
-  ],
-  "extraction": {
-   "candidates": [
-    {
-     "name": "Example Downhole Good FZE",
-     "website": "https://downhole-good.example",
-     "country": null,
-     "city": null,
-     "type": "stockist",
-     "unbranded": false,
-     "lists": "WHP-5K-4AWG listed, in stock",
-     "verdict": "WHP-5K-4AWG listed, in stock",
-     "exactPart": true,
-     "authorised": false,
-     "localStock": true,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://downhole-good.example/p/whp",
-       "quote": "WHP-5K-4AWG in stock"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://downhole-good.example/contact"
-     ]
     },
-    {
-     "name": "Example Oilfield Trader",
-     "website": "https://oilfield-trader.example",
-     "country": null,
-     "city": null,
-     "type": "trader",
-     "unbranded": false,
-     "lists": "ESP penetrators all sizes",
-     "verdict": "ESP penetrators all sizes",
-     "exactPart": false,
-     "authorised": false,
-     "localStock": false,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://oilfield-trader.example/",
-       "quote": "ESP penetrators all sizes"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [
-      {
-       "kind": "email",
-       "value": "ceo@oilfield-trader.example",
-       "url": "https://directory.example/x"
-      }
-     ],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://oilfield-trader.example/contact"
-     ]
+    "pages": {
+      "https://downhole-good.example/": "<p>Wellhead equipment</p>",
+      "https://downhole-good.example/p/whp": "<h1>WHP-5K-4AWG in stock</h1>",
+      "https://downhole-good.example/contact": "<a href=\"mailto:sales@downhole-good.example\">sales</a> +971 4 880 2140",
+      "https://oilfield-trader.example/": "<p>ESP penetrators all sizes</p> Call +971 2 555 0000",
+      "https://oilfield-trader.example/contact": "<form>Contact us</form>"
     }
-   ]
   },
-  "pages": {
-   "https://downhole-good.example/": "<p>Wellhead equipment</p>",
-   "https://downhole-good.example/p/whp": "<h1>WHP-5K-4AWG in stock</h1>",
-   "https://downhole-good.example/contact": "<a href=\"mailto:sales@downhole-good.example\">sales</a> +971 4 880 2140",
-   "https://oilfield-trader.example/": "<p>ESP penetrators all sizes</p> Call +971 2 555 0000",
-   "https://oilfield-trader.example/contact": "<form>Contact us</form>"
-  }
- },
- {
-  "id": "bearings-india",
-  "region": "india",
-  "deny": [
-   {
-    "term": "Sample Client Oilfield",
-    "kind": "company_name"
-   },
-   {
-    "term": "SC/RIG7/118",
-    "kind": "client_ref"
-   }
-  ],
-  "knownGood": [
-   "bearing-maker.example"
-  ],
-  "brief": "Trade group: Bearings\nParts:\n- 22220-E1-K · Spherical roller bearing · 12 pcs\nEquivalents: allowed, as alternatives to the named part.\nDeliver to: Dubai, UAE",
-  "turns": [
-   {
-    "stop_reason": "tool_use",
-    "content": [
-     {
-      "type": "server_tool_use",
-      "id": "s2",
-      "name": "web_search",
-      "input": {
-       "query": "22220-E1-K spherical roller bearing manufacturer India"
+  {
+    "id": "bearings-india",
+    "region": "india",
+    "deny": [
+      {
+        "term": "Sample Client Oilfield",
+        "kind": "company_name"
+      },
+      {
+        "term": "SC/RIG7/118",
+        "kind": "client_ref"
       }
-     },
-     {
-      "type": "web_search_tool_result",
-      "tool_use_id": "s2",
-      "content": [
-       {
-        "type": "web_search_result",
-        "url": "https://bearing-shop.example/",
-        "title": "Bearings shop",
-        "encrypted_content": "x",
-        "page_age": null
-       },
-       {
-        "type": "web_search_result",
-        "url": "https://bearing-maker.example/range",
-        "title": "Spherical roller bearings 22220",
-        "encrypted_content": "x",
-        "page_age": null
-       }
+    ],
+    "knownGood": ["bearing-maker.example"],
+    "brief": "Trade group: Bearings\nParts:\n- 22220-E1-K · Spherical roller bearing · 12 pcs\nEquivalents: allowed, as alternatives to the named part.\nDeliver to: Dubai, UAE",
+    "turns": [
+      {
+        "stop_reason": "tool_use",
+        "content": [
+          {
+            "type": "server_tool_use",
+            "id": "s2",
+            "name": "web_search",
+            "input": {
+              "query": "22220-E1-K spherical roller bearing manufacturer India"
+            }
+          },
+          {
+            "type": "web_search_tool_result",
+            "tool_use_id": "s2",
+            "content": [
+              {
+                "type": "web_search_result",
+                "url": "https://bearing-shop.example/",
+                "title": "Bearings shop",
+                "encrypted_content": "x",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "url": "https://bearing-maker.example/range",
+                "title": "Spherical roller bearings 22220",
+                "encrypted_content": "x",
+                "page_age": null
+              }
+            ]
+          },
+          {
+            "type": "tool_use",
+            "id": "n3",
+            "name": "note_candidate",
+            "input": {
+              "name": "Example Bearing Shop",
+              "website": "https://bearing-shop.example",
+              "country": "IN",
+              "city": null,
+              "typeGuess": "trader",
+              "listsText": "bearings of all kinds",
+              "evidence": [
+                {
+                  "url": "https://bearing-shop.example/",
+                  "quote": "bearings of all kinds"
+                }
+              ],
+              "possibleContactPages": ["https://bearing-shop.example/contact"],
+              "regionFound": "india"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "n4",
+            "name": "note_candidate",
+            "input": {
+              "name": "Example Bearing Maker Pvt Ltd",
+              "website": "https://bearing-maker.example",
+              "country": "IN",
+              "city": null,
+              "typeGuess": "manufacturer",
+              "listsText": "Spherical roller bearings 22220",
+              "evidence": [
+                {
+                  "url": "https://bearing-maker.example/range",
+                  "quote": "Spherical roller bearings 22220"
+                }
+              ],
+              "possibleContactPages": ["https://bearing-maker.example/contact"],
+              "regionFound": "india"
+            }
+          }
+        ]
+      },
+      {
+        "stop_reason": "end_turn",
+        "content": [
+          {
+            "type": "text",
+            "text": "Found a maker.",
+            "citations": null
+          }
+        ]
+      }
+    ],
+    "extraction": {
+      "candidates": [
+        {
+          "name": "Example Bearing Shop",
+          "website": "https://bearing-shop.example",
+          "country": null,
+          "city": null,
+          "type": "trader",
+          "unbranded": false,
+          "lists": "bearings of all kinds",
+          "verdict": "bearings of all kinds",
+          "exactPart": false,
+          "authorised": false,
+          "localStock": false,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://bearing-shop.example/",
+              "quote": "bearings of all kinds"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://bearing-shop.example/contact"]
+        },
+        {
+          "name": "Example Bearing Maker Pvt Ltd",
+          "website": "https://bearing-maker.example",
+          "country": null,
+          "city": null,
+          "type": "manufacturer",
+          "unbranded": false,
+          "lists": "Spherical roller bearings 22220",
+          "verdict": "Spherical roller bearings 22220",
+          "exactPart": true,
+          "authorised": false,
+          "localStock": false,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://bearing-maker.example/range",
+              "quote": "Spherical roller bearings 22220"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://bearing-maker.example/contact"]
+        }
       ]
-     },
-     {
-      "type": "tool_use",
-      "id": "n3",
-      "name": "note_candidate",
-      "input": {
-       "name": "Example Bearing Shop",
-       "website": "https://bearing-shop.example",
-       "country": "IN",
-       "city": null,
-       "typeGuess": "trader",
-       "listsText": "bearings of all kinds",
-       "evidence": [
-        {
-         "url": "https://bearing-shop.example/",
-         "quote": "bearings of all kinds"
-        }
-       ],
-       "possibleContactPages": [
-        "https://bearing-shop.example/contact"
-       ],
-       "regionFound": "india"
-      }
-     },
-     {
-      "type": "tool_use",
-      "id": "n4",
-      "name": "note_candidate",
-      "input": {
-       "name": "Example Bearing Maker Pvt Ltd",
-       "website": "https://bearing-maker.example",
-       "country": "IN",
-       "city": null,
-       "typeGuess": "manufacturer",
-       "listsText": "Spherical roller bearings 22220",
-       "evidence": [
-        {
-         "url": "https://bearing-maker.example/range",
-         "quote": "Spherical roller bearings 22220"
-        }
-       ],
-       "possibleContactPages": [
-        "https://bearing-maker.example/contact"
-       ],
-       "regionFound": "india"
-      }
-     }
-    ]
-   },
-   {
-    "stop_reason": "end_turn",
-    "content": [
-     {
-      "type": "text",
-      "text": "Found a maker.",
-      "citations": null
-     }
-    ]
-   }
-  ],
-  "extraction": {
-   "candidates": [
-    {
-     "name": "Example Bearing Shop",
-     "website": "https://bearing-shop.example",
-     "country": null,
-     "city": null,
-     "type": "trader",
-     "unbranded": false,
-     "lists": "bearings of all kinds",
-     "verdict": "bearings of all kinds",
-     "exactPart": false,
-     "authorised": false,
-     "localStock": false,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://bearing-shop.example/",
-       "quote": "bearings of all kinds"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://bearing-shop.example/contact"
-     ]
     },
-    {
-     "name": "Example Bearing Maker Pvt Ltd",
-     "website": "https://bearing-maker.example",
-     "country": null,
-     "city": null,
-     "type": "manufacturer",
-     "unbranded": false,
-     "lists": "Spherical roller bearings 22220",
-     "verdict": "Spherical roller bearings 22220",
-     "exactPart": true,
-     "authorised": false,
-     "localStock": false,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://bearing-maker.example/range",
-       "quote": "Spherical roller bearings 22220"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://bearing-maker.example/contact"
-     ]
+    "pages": {
+      "https://bearing-shop.example/": "<p>bearings of all kinds</p><a href=\"mailto:shop@bearing-shop.example\">mail</a>",
+      "https://bearing-maker.example/": "<p>Maker</p>",
+      "https://bearing-maker.example/range": "<h2>Spherical roller bearings 22220</h2>",
+      "https://bearing-maker.example/contact": "Export desk: <a href=\"mailto:export@bearing-maker.example\">export</a>"
     }
-   ]
   },
-  "pages": {
-   "https://bearing-shop.example/": "<p>bearings of all kinds</p><a href=\"mailto:shop@bearing-shop.example\">mail</a>",
-   "https://bearing-maker.example/": "<p>Maker</p>",
-   "https://bearing-maker.example/range": "<h2>Spherical roller bearings 22220</h2>",
-   "https://bearing-maker.example/contact": "Export desk: <a href=\"mailto:export@bearing-maker.example\">export</a>"
-  }
- },
- {
-  "id": "screens-china",
-  "region": "china",
-  "deny": [
-   {
-    "term": "Sample Client Oilfield",
-    "kind": "company_name"
-   },
-   {
-    "term": "SC/RIG7/118",
-    "kind": "client_ref"
-   }
-  ],
-  "knownGood": [
-   "screen-works.example"
-  ],
-  "brief": "Trade group: Shale-shaker screens\nParts:\n- API140-4P · API 140 screen, 4-panel set · 6 sets\nEquivalents: allowed, as alternatives to the named part.\nDeliver to: Dubai, UAE",
-  "turns": [
-   {
-    "stop_reason": "pause_turn",
-    "content": [
-     {
-      "type": "server_tool_use",
-      "id": "s3",
-      "name": "web_search",
-      "input": {
-       "query": "API 140 shale shaker screen 4 panel manufacturer China"
+  {
+    "id": "screens-china",
+    "region": "china",
+    "deny": [
+      {
+        "term": "Sample Client Oilfield",
+        "kind": "company_name"
+      },
+      {
+        "term": "SC/RIG7/118",
+        "kind": "client_ref"
       }
-     },
-     {
-      "type": "web_search_tool_result",
-      "tool_use_id": "s3",
-      "content": [
-       {
-        "type": "web_search_result",
-        "url": "https://screen-works.example/api140",
-        "title": "API 140 replacement screens",
-        "encrypted_content": "x",
-        "page_age": null
-       }
+    ],
+    "knownGood": ["screen-works.example"],
+    "brief": "Trade group: Shale-shaker screens\nParts:\n- API140-4P · API 140 screen, 4-panel set · 6 sets\nEquivalents: allowed, as alternatives to the named part.\nDeliver to: Dubai, UAE",
+    "turns": [
+      {
+        "stop_reason": "pause_turn",
+        "content": [
+          {
+            "type": "server_tool_use",
+            "id": "s3",
+            "name": "web_search",
+            "input": {
+              "query": "API 140 shale shaker screen 4 panel manufacturer China"
+            }
+          },
+          {
+            "type": "web_search_tool_result",
+            "tool_use_id": "s3",
+            "content": [
+              {
+                "type": "web_search_result",
+                "url": "https://screen-works.example/api140",
+                "title": "API 140 replacement screens",
+                "encrypted_content": "x",
+                "page_age": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "stop_reason": "tool_use",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "n5",
+            "name": "note_candidate",
+            "input": {
+              "name": "Example Screen Works Co.",
+              "website": "https://screen-works.example",
+              "country": "CN",
+              "city": null,
+              "typeGuess": "manufacturer",
+              "listsText": "API 140 replacement screens",
+              "evidence": [
+                {
+                  "url": "https://screen-works.example/api140",
+                  "quote": "API 140 replacement screens"
+                }
+              ],
+              "possibleContactPages": ["https://screen-works.example/contact"],
+              "regionFound": "china"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "n6",
+            "name": "note_candidate",
+            "input": {
+              "name": "Screen Market Store",
+              "website": "https://screen-market.example",
+              "country": "CN",
+              "city": null,
+              "typeGuess": "marketplace",
+              "listsText": "API 140 screens cheap",
+              "evidence": [
+                {
+                  "url": "https://screen-market.example/store/7",
+                  "quote": "API 140 screens cheap"
+                }
+              ],
+              "possibleContactPages": ["https://screen-market.example/contact"],
+              "regionFound": "china"
+            }
+          }
+        ]
+      },
+      {
+        "stop_reason": "end_turn",
+        "content": [
+          {
+            "type": "text",
+            "text": "Done.",
+            "citations": null
+          }
+        ]
+      }
+    ],
+    "extraction": {
+      "candidates": [
+        {
+          "name": "Screen Market Store",
+          "website": "https://screen-market.example",
+          "country": null,
+          "city": null,
+          "type": "marketplace",
+          "unbranded": false,
+          "lists": "API 140 screens cheap",
+          "verdict": "API 140 screens cheap",
+          "exactPart": true,
+          "authorised": false,
+          "localStock": false,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://screen-market.example/store/7",
+              "quote": "API 140 screens cheap"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://screen-market.example/contact"]
+        },
+        {
+          "name": "Example Screen Works Co.",
+          "website": "https://screen-works.example",
+          "country": null,
+          "city": null,
+          "type": "manufacturer",
+          "unbranded": false,
+          "lists": "API 140 replacement screens",
+          "verdict": "API 140 replacement screens",
+          "exactPart": true,
+          "authorised": false,
+          "localStock": false,
+          "shipsToUae": null,
+          "evidence": [
+            {
+              "url": "https://screen-works.example/api140",
+              "quote": "API 140 replacement screens"
+            }
+          ],
+          "riskSignals": [],
+          "namedContacts": [],
+          "marketplaceUrls": [],
+          "possibleContactPages": ["https://screen-works.example/contact"]
+        }
       ]
-     }
-    ]
-   },
-   {
-    "stop_reason": "tool_use",
-    "content": [
-     {
-      "type": "tool_use",
-      "id": "n5",
-      "name": "note_candidate",
-      "input": {
-       "name": "Example Screen Works Co.",
-       "website": "https://screen-works.example",
-       "country": "CN",
-       "city": null,
-       "typeGuess": "manufacturer",
-       "listsText": "API 140 replacement screens",
-       "evidence": [
-        {
-         "url": "https://screen-works.example/api140",
-         "quote": "API 140 replacement screens"
-        }
-       ],
-       "possibleContactPages": [
-        "https://screen-works.example/contact"
-       ],
-       "regionFound": "china"
-      }
-     },
-     {
-      "type": "tool_use",
-      "id": "n6",
-      "name": "note_candidate",
-      "input": {
-       "name": "Screen Market Store",
-       "website": "https://screen-market.example",
-       "country": "CN",
-       "city": null,
-       "typeGuess": "marketplace",
-       "listsText": "API 140 screens cheap",
-       "evidence": [
-        {
-         "url": "https://screen-market.example/store/7",
-         "quote": "API 140 screens cheap"
-        }
-       ],
-       "possibleContactPages": [
-        "https://screen-market.example/contact"
-       ],
-       "regionFound": "china"
-      }
-     }
-    ]
-   },
-   {
-    "stop_reason": "end_turn",
-    "content": [
-     {
-      "type": "text",
-      "text": "Done.",
-      "citations": null
-     }
-    ]
-   }
-  ],
-  "extraction": {
-   "candidates": [
-    {
-     "name": "Screen Market Store",
-     "website": "https://screen-market.example",
-     "country": null,
-     "city": null,
-     "type": "marketplace",
-     "unbranded": false,
-     "lists": "API 140 screens cheap",
-     "verdict": "API 140 screens cheap",
-     "exactPart": true,
-     "authorised": false,
-     "localStock": false,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://screen-market.example/store/7",
-       "quote": "API 140 screens cheap"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://screen-market.example/contact"
-     ]
     },
-    {
-     "name": "Example Screen Works Co.",
-     "website": "https://screen-works.example",
-     "country": null,
-     "city": null,
-     "type": "manufacturer",
-     "unbranded": false,
-     "lists": "API 140 replacement screens",
-     "verdict": "API 140 replacement screens",
-     "exactPart": true,
-     "authorised": false,
-     "localStock": false,
-     "shipsToUae": null,
-     "evidence": [
-      {
-       "url": "https://screen-works.example/api140",
-       "quote": "API 140 replacement screens"
-      }
-     ],
-     "riskSignals": [],
-     "namedContacts": [],
-     "marketplaceUrls": [],
-     "possibleContactPages": [
-      "https://screen-works.example/contact"
-     ]
+    "pages": {
+      "https://screen-works.example/api140": "<p>API 140 replacement screens</p>",
+      "https://screen-works.example/contact": "<a href=\"mailto:sales@screen-works.example\">sales</a> +86 532 0000 1111",
+      "https://screen-market.example/store/7": "<p>API 140 screens cheap</p>"
     }
-   ]
-  },
-  "pages": {
-   "https://screen-works.example/api140": "<p>API 140 replacement screens</p>",
-   "https://screen-works.example/contact": "<a href=\"mailto:sales@screen-works.example\">sales</a> +86 532 0000 1111",
-   "https://screen-market.example/store/7": "<p>API 140 screens cheap</p>"
   }
- }
 ]
