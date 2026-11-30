@@ -4238,6 +4238,9 @@ model ResearchCandidate {
   /// The directory company this candidate duplicates (status merged).
   dedupeCompanyId   String?        @db.Uuid
   notSuitableReason String?
+  /// What the extraction found, for the verify step: exactPart, authorised, localStock, unbranded, verdict,
+  /// possibleContactPages, namedContacts, marketplaceUrls, riskSignals.
+  facts             Json           @default("{}")
 
   @@index([runId])
   @@index([runId, tradeGroupId])

@@ -5,8 +5,8 @@
 --   research_cache      candidates found for an item signature in a region, reused until expiresAt (research.limits
 --                       cacheDays) so the same spec is never searched twice in a season.
 --   research_run        the Owner's extra allowance, the stop flag, the groups covered and where a resume starts.
---   research_candidate  evidence ({ url, quote }[]), its sweep, the directory company it duplicates, and why it was
---                       judged not suitable.
+--   research_candidate  evidence ({ url, quote, verified }[]), its sweep, the directory company it duplicates, why it
+--                       was judged not suitable, and what the extraction found for the verify step (facts).
 --   enquiry_line        the "do not offer" part numbers and who decided the equivalents policy, when (board 125).
 --   supplier_profile    which run found the supplier, its priority then, and who confirmed the guessed type (126).
 --
@@ -59,7 +59,8 @@ ALTER TABLE ops.research_candidate
   ADD COLUMN IF NOT EXISTS evidence            jsonb NOT NULL DEFAULT '[]',
   ADD COLUMN IF NOT EXISTS "sweepId"           uuid REFERENCES ops.research_sweep(id) ON DELETE SET NULL,
   ADD COLUMN IF NOT EXISTS "dedupeCompanyId"   uuid REFERENCES ops.company(id),
-  ADD COLUMN IF NOT EXISTS "notSuitableReason" text;
+  ADD COLUMN IF NOT EXISTS "notSuitableReason" text,
+  ADD COLUMN IF NOT EXISTS facts               jsonb NOT NULL DEFAULT '{}';
 
 ALTER TABLE ops.enquiry_line
   ADD COLUMN IF NOT EXISTS "doNotOfferPartNos"      text[] NOT NULL DEFAULT '{}',

@@ -57,6 +57,8 @@ export interface SweepInput {
   actionId?: string | null
   enquiryId?: string | null
   maxTokens?: number
+  /** Wall-clock budget for the sweep: no new turn starts after it (the Inngest step has 300 s). */
+  deadlineMs?: number
   ledger: AiLedger
   transport: Transport
   now?: () => Date
@@ -176,8 +178,11 @@ export async function runSweep(i: SweepInput): Promise<SweepResult> {
     callIds,
   })
 
+  const startedAt = Date.now()
   while (turns < i.limits.maxTurns) {
     if (await i.shouldStop?.()) return result('stopped', 'Stopped by a person')
+    if (i.deadlineMs !== undefined && Date.now() - startedAt > i.deadlineMs)
+      return result('done', 'Time limit reached')
     if (gteUsd(spent, i.subCapUsd)) return result('budget_reached', 'Sub-cap reached')
 
     const chars = systemChars + JSON.stringify(messages).length

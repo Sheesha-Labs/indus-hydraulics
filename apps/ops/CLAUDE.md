@@ -381,6 +381,7 @@ function ships.
 | `ops.rfq.ref.sweep` | cron `TZ=Asia/Dubai 50 2 * * *` (IH-RFQ refs reserved 30 days with nothing sent, or on an ended enquiry, released with the reason; 100 a night) | house | 2 | skip | S12 |
 | `ops.rfq.draft` | `ops/rfq.draft.requested` (Draft N RFQs on board 134: one email per supplier with opener, reply-by, RFQ PDF and identifier check; then the send_supplier_rfqs card) | live + rfqId · 1 | 1 | wait | S12 |
 | `ops.rfq.sent` | `ops/rfq.sent` (a supplier RFQ left: its Gmail message gets Indus/RFQ, created on first use) | house | 3 | exempt | S12 |
+| `ops.research.run` | `ops/research.requested` (one run's queued sweeps, regions in order; each sweep, candidate verification and cache write its own step; stop and cap checked before every sweep; a query naming the client fails the run) | bulk + enquiryId · 1 | 1 | wait | S13 |
 
 ## 17. Assistant actions
 
