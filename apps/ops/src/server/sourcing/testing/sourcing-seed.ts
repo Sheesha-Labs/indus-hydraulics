@@ -94,10 +94,18 @@ const slug = (s: string) =>
 
 export async function seedSourcing(
   db: typeof OpsDb,
-  opts: { tag: string; ref: string; stage?: 'sourcing' | 'qualifying'; suppliers?: boolean }
+  opts: {
+    tag: string
+    ref: string
+    stage?: 'sourcing' | 'qualifying'
+    suppliers?: boolean
+    /** S13: trades of this seed only, so other runs' suppliers on the shared trade names never cover its groups. */
+    isolateTrades?: boolean
+  }
 ): Promise<SourcingSeed> {
   const tradeIds: string[] = []
-  for (const [i, name] of S12_TRADES.entries()) {
+  for (const [i, base] of S12_TRADES.entries()) {
+    const name = opts.isolateTrades ? `${base} ${opts.tag}` : base
     const t = await db.trade.upsert({
       where: { name },
       update: { archivedAt: null },

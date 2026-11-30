@@ -274,7 +274,20 @@ export async function startResearchRun(i: {
     })
   )
   await bumpCounters([researchLiveKey(await enquiryRef(i.enquiryId))])
-  await i.emit(researchRequestedEvent(runId, i.enquiryId))
+  try {
+    await i.emit(researchRequestedEvent(runId, i.enquiryId))
+  } catch {
+    // Never leave a run queued that nothing will pick up.
+    await opsDb.researchRun.update({
+      where: { id: runId },
+      data: {
+        status: 'failed',
+        endedAt: new Date(),
+        stoppedReason: 'The search could not be started',
+      },
+    })
+    throw new SafeError('The search could not be started. Try again in a minute.')
+  }
   return { runId }
 }
 
