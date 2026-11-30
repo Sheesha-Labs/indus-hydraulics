@@ -92,6 +92,7 @@ const slotSelect = {
   toAddresses: true,
   companyId: true,
   contactId: true,
+  scheduledFor: true,
   mailbox: {
     select: {
       dailySendCap: true,
@@ -153,11 +154,14 @@ export async function computeSlot(
       weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS,
     })
 
+  // S14: a message deferred to a date (an RFQ update for a supplier on leave) never leaves before it.
+  const floor =
+    row.scheduledFor && row.scheduledFor.getTime() > now.getTime() ? row.scheduledFor : now
   let decision: SlotDecision
   if (rule && !rule.respectSendWindow) {
-    decision = { at: now.toISOString(), reason: 'no_window', held: false }
+    decision = { at: floor.toISOString(), reason: 'no_window', held: false }
   } else {
-    const slot = slotFrom(now)
+    const slot = slotFrom(floor)
     decision = { at: slot.at.toISOString(), reason: slot.reason, held: false }
   }
 

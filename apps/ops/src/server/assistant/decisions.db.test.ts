@@ -157,7 +157,7 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
     toProposal: () => ({ headline: 'x', reasons: [], checks: [], confidence: 'sure' }),
     effect: async () => ({ note: 'Decided' }),
   }
-  const fakeBatch = { ...fakeInternal, key: 'chase_suppliers', batchable: true }
+  const fakeBatch = { ...fakeInternal, key: 'production_chasing', batchable: true }
 
   beforeAll(async () => {
     ;({ opsDb: db } = await import('@indus/ops-db'))
@@ -191,7 +191,7 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
       data: { state: 'cancelled' },
     })
     registry.unregisterAction('revert_change')
-    registry.unregisterAction('chase_suppliers')
+    registry.unregisterAction('production_chasing')
     await disallowTestRecipient(db, TO)
     await cleanQueue(db, TAG)
     await db.$disconnect()
@@ -459,7 +459,7 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
   })
 
   it('batch approve takes batchable cards only', async () => {
-    const ok = await card({ actionKey: 'chase_suppliers', preview: null, options: [] })
+    const ok = await card({ actionKey: 'production_chasing', preview: null, options: [] })
     const no = await card()
     const out = await d.batchApprove(
       [

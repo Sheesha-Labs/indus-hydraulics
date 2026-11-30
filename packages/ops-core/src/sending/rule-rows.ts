@@ -21,7 +21,8 @@ export const SENDING_RULE_ROWS: readonly SendingRuleRow[] = [
     key: 'client_questions',
     label: 'Questions to the client',
     audience: 'client',
-    kinds: ['client_questions', 'client_question_reminder'],
+    // S14: supplier questions relayed to the client (board 108) are questions to the client.
+    kinds: ['client_questions', 'client_question_reminder', 'supplier_question_relay'],
   },
   {
     key: 'quotation',
@@ -48,7 +49,8 @@ export const SENDING_RULE_ROWS: readonly SendingRuleRow[] = [
     key: 'supplier_question_relay',
     label: 'Question relay to supplier',
     audience: 'supplier',
-    kinds: ['supplier_question_relay'],
+    // S14: the client's answer shared back with the suppliers (the row key is kept for saved forms).
+    kinds: ['client_answer_share'],
   },
   { key: 'supplier_po', label: 'Supplier PO', audience: 'supplier', kinds: ['supplier_po'] },
   {

@@ -382,6 +382,7 @@ function ships.
 | `ops.rfq.draft` | `ops/rfq.draft.requested` (Draft N RFQs on board 134: one email per supplier with opener, reply-by, RFQ PDF and identifier check; then the send_supplier_rfqs card) | live + rfqId · 1 | 1 | wait | S12 |
 | `ops.rfq.sent` | `ops/rfq.sent` (a supplier RFQ left: its Gmail message gets Indus/RFQ, created on first use) | house | 3 | exempt | S12 |
 | `ops.research.run` | `ops/research.requested` (one run's queued sweeps, regions in order; each sweep, candidate verification and cache write its own step; stop and cap checked before every sweep; a query naming the client fails the run) | bulk + enquiryId · 1 | 1 | wait | S13 |
+| `ops.chase.schedule` | cron `TZ=Asia/Dubai 0 9 * * 1-5` (UAE holidays skipped), `ops/rfq.recipient.changed`, `ops/contact.out_of_office` (recipients on that contact wait and reply-by moves past the return; then every sent recipient re-planned: No reply after reply-by, the next chaser drafted and checked, one chase_suppliers card per (rfq, n), the escalation after the last) | house | 2 | skip | S14 |
 
 ## 17. Assistant actions
 

@@ -92,7 +92,7 @@ export function linesText(lines: readonly RfqEmailLine[]): string {
     .join('\n')
 }
 
-function linesHtml(lines: readonly RfqEmailLine[]): string {
+export function linesHtml(lines: readonly RfqEmailLine[]): string {
   const cell = 'style="border:1px solid #d8dde6;padding:6px 8px;text-align:left;vertical-align:top"'
   const head = ['#', 'Our ref', 'Part number', 'Description', 'Qty', 'Make']
     .map((h) => `<th ${cell}>${h}</th>`)
