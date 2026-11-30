@@ -15,6 +15,9 @@ import * as qualify from './qualify-enquiry.v1'
 import * as supplierSummary from './supplier-reliability-summary.v1'
 import * as clientQuestions from './client-questions.v1'
 import * as matchAnswers from './match-client-answers.v1'
+import * as identifierCheck from './identifier-check.v1'
+import * as groupLines from './group-lines.v1'
+import * as rfqOpener from './rfq-opener.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -40,6 +43,12 @@ const RELEASED: Record<string, string> = {
   // S09-T07: the questions before sourcing (#7) and the answers read against them (board 171).
   'client_questions@1': '5487a9618159a537e027244e76332c2177887103344b7f65fabf61aa5fea1f7a',
   'match_client_answers@1': '17a1d1728e12c381e2c27888064aa13b8195c1ad08b70816f2defb8da7754309',
+  // S12-T01b: the model half of the identifier check; synthetic eval 120 cases, recall 100%, FP 0%, USD 0.18.
+  // S12-T02: action #9, asked only when more than a fifth of the lines have no trade.
+  'group_lines@1': 'f20f202095f0168da76d84827e806edb4b7c5c290934d867b612333891fdd05f',
+  // S12-T04: the RFQ opener, from one page of the supplier's own site, with a verbatim quote.
+  'rfq_opener@1': 'bbd28c88697d1b5fa6417c97822f0760aeeb985fa2453a9e6689def640db731e',
+  'identifier_check@1': '16dbe68930dea5908bf914d57e7636666108106b454699fc81618988eb53d510',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -58,6 +67,9 @@ describe('released prompts are byte-stable', () => {
     supplierSummary,
     clientQuestions,
     matchAnswers,
+    identifierCheck,
+    groupLines,
+    rfqOpener,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

@@ -120,8 +120,13 @@ describe.skipIf(!DB_URL)('suppliers · local database', () => {
     const list = await data.listSuppliers(
       data.suppliersSearchSchema.parse({ trade: seed.parityTradeId })
     )
-    expect(list.total).toBe(14)
-    expect(list.tierCounts.blocked).toBe(1)
+    // Other seeds (S12 sourcing) share sub-trade names; count only the rows that are not this seed's.
+    const others = await opsDb.supplierListRow.findMany({
+      where: { tradeIds: { has: seed.parityTradeId }, companyId: { notIn: seed.supplierIds } },
+      select: { tier: true },
+    })
+    expect(list.total).toBe(14 + others.length)
+    expect(list.tierCounts.blocked).toBe(1 + others.filter((o) => o.tier === 'blocked').length)
     const fast = await data.listSuppliers(
       data.suppliersSearchSchema.parse({ trade: seed.parityTradeId, fast: '1' })
     )

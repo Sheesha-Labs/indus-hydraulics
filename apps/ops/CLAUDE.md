@@ -378,6 +378,9 @@ function ships.
 | `ops.numbering.continuity` | cron `TZ=Asia/Dubai 45 2 * * *` (website-admin ENQ refs vs the Ops block; notification within 200, out-of-step flag), and `ops/numbering.check.requested` (S11: Check now for one key); S11 adds every seeded sequence's evidence run (Sent mail, website admin) and continuity status | house | 1 | exempt | S08, S11 |
 | `ops.supplier.stats` | cron `TZ=Asia/Dubai 30 1 * * *` (supplier figures in pages of 200; reliability paragraph requested on a material change) | house | 2 | skip | S10 |
 | `ops.reminders.documents` | cron `TZ=Asia/Dubai 0 8 * * *` (mark expired, suspend lapsed line cards, #16 reminders at 60/30/7, Indus's own documents, re-screen due) | house | 2 | skip | S10 |
+| `ops.rfq.ref.sweep` | cron `TZ=Asia/Dubai 50 2 * * *` (IH-RFQ refs reserved 30 days with nothing sent, or on an ended enquiry, released with the reason; 100 a night) | house | 2 | skip | S12 |
+| `ops.rfq.draft` | `ops/rfq.draft.requested` (Draft N RFQs on board 134: one email per supplier with opener, reply-by, RFQ PDF and identifier check; then the send_supplier_rfqs card) | live + rfqId · 1 | 1 | wait | S12 |
+| `ops.rfq.sent` | `ops/rfq.sent` (a supplier RFQ left: its Gmail message gets Indus/RFQ, created on first use) | house | 3 | exempt | S12 |
 
 ## 17. Assistant actions
 

@@ -233,15 +233,15 @@ export const LINE_STATUS_WORD = {
 } as const satisfies Record<LineStatus, VocabularyWord<'line'>>
 
 export const RECIPIENT_STATUS_WORD = {
-  draft: 'Drafted',
-  awaiting_approval: 'Awaiting approval',
+  draft: 'Draft',
+  awaiting_approval: 'Waiting approval',
   scheduled: 'Scheduled',
   sent: 'Sent',
-  opened: 'Opened',
+  opened: 'Opened?',
   auto_reply: 'Auto-reply',
   bounced: 'Bounced',
-  replied_question: 'Question',
-  partial_quote: 'Partial',
+  replied_question: 'Replied: question',
+  partial_quote: 'Partial quote',
   quoted: 'Quoted',
   regretted: 'Regretted',
   no_reply: 'No reply',

@@ -4,6 +4,8 @@ import {
   type EmailEdit,
   type EmailPreview,
   type StoredCheck,
+  type RfqSendPlan,
+  type RfqSendProposal,
 } from '@indus/ops-core'
 import type { $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
@@ -92,6 +94,8 @@ export interface ProposalCardData {
   options: Array<{ value: string; title: string; sub?: string }> | null
   onApproveText: string | null
   email: CardEmail | null
+  /** S12-T05: the send plan of a Send supplier RFQs card (boards 136, 105). */
+  rfqPlan: RfqSendPlan | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -234,6 +238,7 @@ export function toProposalCardData(
       })) ?? null,
     onApproveText: row.onApproveText,
     email,
+    rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,

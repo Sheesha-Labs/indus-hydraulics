@@ -67,6 +67,11 @@ export interface T4StreamProps extends T4Common {
   variant: 'stream'
   rail: ReactNode
   railLabel?: string
+  /**
+   * S12-T06 (board 105): 'wide' gives the rail more than half the body, for a card's per-supplier preview panel
+   * in place of the Done / Waiting rail. Default 'narrow'.
+   */
+  railSize?: 'narrow' | 'wide'
   /** Sticky at the foot of the stream while batchable rows are checked. */
   batchBar?: ReactNode
 }
@@ -98,7 +103,12 @@ export default function T4Review(props: T4ReviewProps) {
       {props.variant === 'stream' ? (
         <div
           data-slot="body"
-          className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_var(--io-w-wizard-rail)]"
+          className={cn(
+            'grid min-h-0 flex-1',
+            props.railSize === 'wide'
+              ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'
+              : 'grid-cols-[minmax(0,1fr)_var(--io-w-wizard-rail)]'
+          )}
         >
           <section
             data-slot="detail"
@@ -115,7 +125,10 @@ export default function T4Review(props: T4ReviewProps) {
           <aside
             data-slot="rail"
             aria-label={props.railLabel ?? 'Done today and waiting'}
-            className="border-io-line flex min-h-0 flex-col gap-5 overflow-y-auto border-l px-5 py-4"
+            className={cn(
+              'border-io-line flex min-h-0 flex-col gap-5 overflow-y-auto border-l px-5 py-4',
+              props.railSize === 'wide' && 'bg-io-paper'
+            )}
           >
             {props.rail}
           </aside>

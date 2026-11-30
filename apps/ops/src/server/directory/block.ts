@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { AccessError, type OpsUser } from '../../lib/access-core'
 import { SafeError } from '../../lib/safe-message'
 import { writeTracked } from '../assistant/write-tracked'
+import { transitionRecipient } from '../sourcing/recipient-transition'
 
 /**
  * Block a supplier (S10-T07, board 131; ADR-13). The effects are listed before confirming and the same list is
@@ -138,11 +139,8 @@ export async function blockSupplier(
           blockedById: user.id,
         },
       })
-      if (effects.draftRecipients.length)
-        await t.supplierRfqRecipient.updateMany({
-          where: { id: { in: effects.draftRecipients.map((d) => d.id) } },
-          data: { status: 'withdrawn' },
-        })
+      for (const d of effects.draftRecipients)
+        await transitionRecipient(t, d.id, 'withdrawn', { actor: { kind: 'user', id: user.id } })
       await t.supplierApproval.create({
         data: {
           supplierId,

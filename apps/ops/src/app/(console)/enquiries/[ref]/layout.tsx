@@ -60,12 +60,17 @@ export default async function EnquiryLayout({
     <RecordCockpit
       header={<StateRecordHeader state={overview} />}
       {...(tender ? { tenderHeader: <StateRecordHeader state={tender} /> } : {})}
-      tabHeaders={{ questions: <StateRecordHeader state={c.header('questions')} /> }}
+      tabHeaders={{
+        questions: <StateRecordHeader state={c.header('questions')} />,
+        suppliers: <StateRecordHeader state={c.header('suppliers')} />,
+        rfqs: <StateRecordHeader state={c.header('rfqs')} />,
+      }}
       strip={<RecordStrip state={overview} />}
       rail={<EnquiryRail c={c} />}
       bleed={['quotation']}
-      // Overview (board 05/167) and Questions (171) draw their own rails beside the tab body.
-      wide={['activity', '', 'questions']}
+      // Overview (board 05/167), Questions (171), Suppliers (134) and RFQs (137) draw their own columns.
+      wide={['activity', '', 'questions', 'suppliers', 'rfqs']}
+      bareNested={['rfqs']}
     >
       {children}
     </RecordCockpit>

@@ -83,6 +83,10 @@ const AWAITING = [
   'supplier_docs.request', // S10-T04
   'suppliers.trust', // S10-T05
   'documents.reminders', // S10-T08
+  'rfq.reply_by', // S12
+  'rfq.validity', // S12
+  'rfq.shortlist', // S12
+  'rfq.opened_tracking', // S12
 ]
 
 const USER_SELECT = {

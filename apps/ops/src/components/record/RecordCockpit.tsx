@@ -24,6 +24,8 @@ export interface RecordCockpitProps {
    * board 194, and its exceptions, 195–201): they render their own template, without the record header.
    */
   bare?: readonly string[]
+  /** Tabs whose own sub-pages draw their own frame (S12: one RFQ under rfqs/[rfqRef], boards 135, 136, 63). */
+  bareNested?: readonly string[]
   children: ReactNode
 }
 
@@ -42,11 +44,13 @@ export default function RecordCockpit({
   bleed = [],
   wide = [],
   bare = [],
+  bareNested = [],
   children,
 }: RecordCockpitProps) {
   const segments = useSelectedLayoutSegments().filter((s) => !s.startsWith('('))
   const first = segments[0] ?? ''
   if (bare.includes(first)) return children
+  if (bareNested.includes(first) && segments.length > 1) return children
   const shown = first === 'tender' && tenderHeader ? tenderHeader : (tabHeaders[first] ?? header)
   if (bleed.includes(segments.join('/')))
     return (
