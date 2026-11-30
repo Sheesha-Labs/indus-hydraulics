@@ -36,6 +36,7 @@ export default async function ReviewPage({
         isOwner={user.role === 'owner'}
         paused={pause ? { at: clockOf(pause.pausedAt), byYou: pause.pausedById === user.id } : null}
         rfqPanel={rfqPanel}
+        equivalence={expanded?.equivalence ?? null}
       />
     </div>
   )

@@ -14,7 +14,12 @@ import {
 } from '../../../../../../../../server/directory/create-from-candidate'
 import { bumpCounters } from '../../../../../../../../server/assistant/live-counter'
 import { draftableRfqs } from '../../../../../../../../server/sourcing/draft-rfq'
-import { researchLiveKey } from '../../../../../../../../server/sourcing/research'
+import {
+  buildGroupBriefs,
+  requestEquivalentsQuestions,
+  researchLiveKey,
+  verifyCandidate,
+} from '../../../../../../../../server/sourcing/research'
 import '../../../../../../../../server/assistant/actions'
 
 /**
@@ -160,5 +165,168 @@ export const addTopAAction = defineAction({
     await bumpCounters([researchLiveKey(run.enquiry.ref)])
     paths(input.enquiryRef, input.runId)
     return { added: top.length - skipped.length, skipped }
+  },
+})
+
+// ── Board 127 states (S13-T06) ───────────────────────────────────────────────────────────────────
+
+/** "Same supplier, two names": the first keeps its name; contacts and evidence are combined; the other is set aside. */
+export const mergeCandidatesAction = defineAction({
+  name: 'sourcing.research.merge_candidates',
+  schema: base.extend({ keepId: z.uuid(), dropId: z.uuid() }),
+  roles: ['owner', 'helper'],
+  handler: async (input, ctx) => {
+    const run = await candidateRun(input.keepId, input.runId)
+    await opsDb.$transaction(async (tx) => {
+      const [keep, drop] = await Promise.all(
+        [input.keepId, input.dropId].map((id) =>
+          tx.researchCandidate.findUniqueOrThrow({
+            where: { id },
+            select: { name: true, contacts: true, evidence: true, sourceUrls: true, status: true },
+          })
+        )
+      )
+      if (keep!.status === 'rejected' || drop!.status === 'rejected')
+        throw new SafeError('One of these was already set aside.')
+      const contacts = [...((keep!.contacts ?? []) as Array<{ value: string }>)]
+      for (const c of (drop!.contacts ?? []) as Array<{ value: string }>)
+        if (!contacts.some((x) => x.value.toLowerCase() === c.value.toLowerCase())) contacts.push(c)
+      const evidence = [
+        ...((keep!.evidence ?? []) as unknown[]),
+        ...((drop!.evidence ?? []) as unknown[]),
+      ]
+      await writeTracked(
+        tx,
+        {
+          actor: { kind: 'user', id: ctx.user.id },
+          enquiryId: run.enquiryId,
+          subjectType: 'research_run',
+          subjectId: input.runId,
+          changes: [
+            {
+              field: 'candidate',
+              before: drop!.name,
+              after: `merged into ${keep!.name}`,
+              kind: 'decision',
+            },
+          ],
+        },
+        async (t) => {
+          await t.researchCandidate.update({
+            where: { id: input.keepId },
+            data: {
+              contacts: contacts as never,
+              evidence: evidence as never,
+              sourceUrls: [...new Set([...keep!.sourceUrls, ...drop!.sourceUrls])],
+            },
+          })
+          await t.researchCandidate.update({
+            where: { id: input.dropId },
+            data: {
+              status: 'rejected',
+              reason: `Merged into ${keep!.name}`,
+              decidedById: ctx.user.id,
+            },
+          })
+        }
+      )
+    })
+    paths(input.enquiryRef, input.runId)
+    return { merged: true }
+  },
+})
+
+export const keepSeparateAction = defineAction({
+  name: 'sourcing.research.keep_separate',
+  schema: base.extend({ aId: z.uuid(), bId: z.uuid() }),
+  roles: ['owner', 'helper'],
+  handler: async (input) => {
+    await candidateRun(input.aId, input.runId)
+    const a = await opsDb.researchCandidate.findUniqueOrThrow({
+      where: { id: input.aId },
+      select: { facts: true },
+    })
+    const facts = (a.facts ?? {}) as { keepSeparate?: string[] }
+    await opsDb.researchCandidate.update({
+      where: { id: input.aId },
+      data: {
+        facts: { ...facts, keepSeparate: [...new Set([...(facts.keepSeparate ?? []), input.bId])] },
+      },
+    })
+    paths(input.enquiryRef, input.runId)
+    return { kept: true }
+  },
+})
+
+/**
+ * "Send via website form ↗": copy-only text from the group's brief (identifier-checked like every brief), for a
+ * person to paste into the supplier's contact form. Ops never fills or submits a form.
+ */
+export const websiteFormTextAction = defineAction({
+  name: 'sourcing.research.website_form_text',
+  schema: one,
+  roles: ['owner', 'helper'],
+  handler: async (input) => {
+    const run = await candidateRun(input.candidateId, input.runId)
+    const c = await opsDb.researchCandidate.findUniqueOrThrow({
+      where: { id: input.candidateId },
+      select: { tradeGroupId: true },
+    })
+    if (!c.tradeGroupId) throw new SafeError('This candidate has no group.')
+    const [brief] = await buildGroupBriefs(run.enquiryId, [c.tradeGroupId])
+    const parts = brief!.briefText
+      .split('\n')
+      .filter(
+        (l) => l.startsWith('- ') || l.startsWith('Equivalents') || l.startsWith('Do not offer')
+      )
+    const text = [
+      'Hello,',
+      '',
+      'We are an industrial and oilfield equipment supplier based in Dubai, UAE. Please quote the following for delivery to Dubai:',
+      ...parts,
+      '',
+      'Please include the unit price, lead time, price validity and country of origin, and reply by email.',
+      '',
+      'Thank you.',
+    ].join('\n')
+    return { text }
+  },
+})
+
+/** "Retry later" for sites that did not respond: re-verify them now (Ops never bypasses robots.txt). */
+export const retryUnreachableAction = defineAction({
+  name: 'sourcing.research.retry_unreachable',
+  schema: base.extend({ ids: z.array(z.uuid()).min(1).max(5) }),
+  roles: ['owner', 'helper'],
+  handler: async (input) => {
+    await candidateRun(input.ids[0]!, input.runId)
+    await opsDb.researchCandidate.updateMany({
+      where: {
+        id: { in: input.ids },
+        runId: input.runId,
+        status: { in: ['directory_only', 'marketplace_only', 'verified'] },
+      },
+      data: { status: 'found' },
+    })
+    let ok = 0
+    for (const id of input.ids) if ((await verifyCandidate(id)) === 'verified') ok++
+    paths(input.enquiryRef, input.runId)
+    return { verified: ok }
+  },
+})
+
+/** "Widen to equivalents": ask the equivalents question (board 125) for the group's lines. */
+export const widenEquivalentsAction = defineAction({
+  name: 'sourcing.research.widen_equivalents',
+  schema: base.extend({ groupId: z.uuid() }),
+  roles: ['owner', 'helper'],
+  handler: async (input) => {
+    const run = await opsDb.researchRun.findUniqueOrThrow({
+      where: { id: input.runId },
+      select: { enquiryId: true },
+    })
+    const n = await requestEquivalentsQuestions(run.enquiryId, [input.groupId])
+    if (!n) throw new SafeError('Every line here already has an equivalents decision.')
+    return { asked: n }
   },
 })

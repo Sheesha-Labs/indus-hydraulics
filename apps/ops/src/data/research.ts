@@ -510,6 +510,16 @@ export interface CandidateView {
     | { kind: 'open' }
   site: string | null
   status: string
+  /** Board 127 "Contact unverifiable": a site of its own with no email or phone on any page. */
+  formOnly: boolean
+}
+
+export interface CandidateStates {
+  noCandidates: { detail: string } | null
+  unreachable: { count: number; ids: string[] } | null
+  allKnown: boolean
+  allHighRisk: { detail: string; knownName: string | null } | null
+  duplicates: Array<{ keepId: string; keepName: string; dropId: string; dropName: string; why: string }>
 }
 
 export interface CandidatesView {
@@ -523,6 +533,7 @@ export interface CandidatesView {
   filters: CandidateFilters
   topA: number
   canAdd: boolean
+  states: CandidateStates
 }
 
 const HIGH_FLAGS = new Set(['marketplace_only', 'grey_market', 'certificate_mismatch', 'copied_spec'])
@@ -569,8 +580,6 @@ export async function getCandidates(
         runId,
         tradeGroupId: groupId,
         status: { notIn: ['rejected', 'found', 'verifying'] },
-        ...(filters.region !== 'all' ? { region: filters.region } : {}),
-        ...(filters.type !== 'all' ? { typeGuess: filters.type } : {}),
       },
       orderBy: [{ priority: 'asc' }, { createdAt: 'asc' }],
       select: {
@@ -589,11 +598,17 @@ export async function getCandidates(
         status: true,
         companyId: true,
         dedupeCompanyId: true,
+        region: true,
       },
     }),
     getSetting('research.risk_wording'),
     opsDb.researchSweep.aggregate({ where: { runId, tradeGroupId: groupId }, _sum: { costUsd: true } }),
   ])
+  const sweepStates = await opsDb.researchSweep.findMany({
+    where: { runId, tradeGroupId: groupId },
+    select: { status: true },
+  })
+  const finished = sweepStates.length > 0 && sweepStates.every((x) => !['queued', 'running'].includes(x.status))
   const knownIds = rows.filter((r) => r.status === 'merged').map((r) => r.dedupeCompanyId ?? r.companyId).filter((x): x is string => !!x)
   const known = knownIds.length
     ? await opsDb.company.findMany({
@@ -604,7 +619,7 @@ export async function getCandidates(
   const knownBy = new Map(known.map((k) => [k.id, k]))
   const rfq = group.rfqs[0] ?? null
 
-  let list: CandidateView[] = rows.map((r) => {
+  const all: CandidateView[] = rows.map((r) => {
     const contacts = (r.contacts ?? []) as unknown as FoundContact[]
     const facts = (r.facts ?? {}) as { website?: string | null; unbranded?: boolean }
     const flags = ((r.riskFlags ?? []) as Array<{ kind: string; evidenceUrl: string }>).filter((f) => f.evidenceUrl)
@@ -633,7 +648,18 @@ export async function getCandidates(
             : { kind: 'open' },
       site: facts.website ?? null,
       status: r.status,
+      formOnly:
+        !!facts.website &&
+        r.status !== 'merged' &&
+        !contacts.some((x) => x.verification === 'on_page' && (x.kind === 'email' || x.kind === 'phone')),
     }
+  })
+  let list = all.filter((c) => {
+    const row = rows.find((r) => r.id === c.id)!
+    return (
+      (filters.region === 'all' || row.region === filters.region) &&
+      (filters.type === 'all' || row.typeGuess === filters.type)
+    )
   })
   if (filters.verifiedOnly) list = list.filter((c) => c.email?.verified || c.phone?.verified)
   if (filters.risk === 'none') list = list.filter((c) => c.flags.length === 0)
@@ -642,6 +668,45 @@ export async function getCandidates(
       ((rows.find((r) => r.id === c.id)?.riskFlags ?? []) as Array<{ kind: string }>).some((f) => HIGH_FLAGS.has(f.kind))
     )
   const by = (p: string) => list.filter((c) => c.priority === p).length
+
+  // Board 127 states (on the unfiltered list).
+  const open = all.filter((c) => c.state.kind !== 'known')
+  const high = (id: string) =>
+    ((rows.find((r) => r.id === id)?.riskFlags ?? []) as Array<{ kind: string }>).some((f) => HIGH_FLAGS.has(f.kind))
+  const factsOf = (id: string) => (rows.find((r) => r.id === id)?.facts ?? {}) as { unreachable?: boolean; keepSeparate?: string[] }
+  const unreachableIds = all.filter((c) => factsOf(c.id).unreachable).map((c) => c.id)
+  const duplicates: CandidateStates['duplicates'] = []
+  for (let i = 0; i < open.length; i++)
+    for (let j = i + 1; j < open.length; j++) {
+      const a = open[i]!
+      const b = open[j]!
+      if ((factsOf(a.id).keepSeparate ?? []).includes(b.id) || (factsOf(b.id).keepSeparate ?? []).includes(a.id)) continue
+      const phone = (c: CandidateView) => (c.phone ? c.phone.value.replace(/\D/g, '').replace(/^00/, '') : null)
+      const domain = (c: CandidateView) => (c.site ? c.site.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : null)
+      const why =
+        phone(a) && phone(a) === phone(b) ? 'share a phone number' : domain(a) && domain(a) === domain(b) ? 'share a website' : null
+      if (why) duplicates.push({ keepId: a.id, keepName: a.name, dropId: b.id, dropName: b.name, why })
+    }
+  const knownOnRfq = await opsDb.supplierRfqRecipient.findFirst({
+    where: { rfq: { tradeGroupId: groupId }, removedAt: null, firstContact: false },
+    select: { supplier: { select: { name: true } } },
+  })
+  const states: CandidateStates = {
+    noCandidates:
+      finished && all.length === 0
+        ? { detail: `Group ${group.position + 1} · ${group.name}. Every region searched; nothing matched the spec.` }
+        : null,
+    unreachable: unreachableIds.length ? { count: unreachableIds.length, ids: unreachableIds } : null,
+    allKnown: all.length > 0 && open.length === 0,
+    allHighRisk:
+      open.length > 0 && open.every((c) => c.priority === 'c' && high(c.id))
+        ? {
+            detail: `${group.name}. ${open.length} candidate${open.length === 1 ? '' : 's'}, all C.`,
+            knownName: knownOnRfq?.supplier.name ?? null,
+          }
+        : null,
+    duplicates,
+  }
   const cost = (sweepCost._sum.costUsd ?? new Prisma.Decimal(0)).toFixed(2)
   return {
     runId,
@@ -658,6 +723,7 @@ export async function getCandidates(
     summary: `${list.length} candidate${list.length === 1 ? '' : 's'} · A ${by('a')} · B ${by('b')} · C ${by('c')} · research cost USD ${cost}`,
     filters,
     topA: list.filter((c) => c.priority === 'a' && c.state.kind === 'open' && (c.email?.verified ?? false)).length,
+    states,
     canAdd: ['new', 'qualifying', 'sourcing'].includes(run.enquiry.stage) && (user.role === 'owner' || user.role === 'helper'),
   }
 }

@@ -26,13 +26,25 @@ export interface CreatedSupplier {
   country: string | null
 }
 
-function directoryNote(contacts: readonly FoundContact[], at: Date): string | null {
+function directoryNote(
+  contacts: readonly FoundContact[],
+  flags: readonly { kind: string; evidenceUrl: string }[],
+  at: Date
+): string | null {
   const rows = contacts.filter((c) => c.verification === 'directory_only')
-  if (!rows.length) return null
-  return [
-    `Directory only (research ${at.toISOString().slice(0, 10)}), never used for sending:`,
-    ...rows.map((c) => `- ${c.kind} ${c.value}${c.sourceUrl ? ` (${c.sourceUrl})` : ''}`),
-  ].join('\n')
+  const parts: string[] = []
+  if (rows.length)
+    parts.push(
+      `Directory only (research ${at.toISOString().slice(0, 10)}), never used for sending:`,
+      ...rows.map((c) => `- ${c.kind} ${c.value}${c.sourceUrl ? ` (${c.sourceUrl})` : ''}`)
+    )
+  // Board 127 "Add one anyway": each risk flag stays on the supplier record.
+  if (flags.length)
+    parts.push(
+      'Risk flags when found:',
+      ...flags.map((f) => `- ${f.kind.replace(/_/g, ' ')} (${f.evidenceUrl})`)
+    )
+  return parts.length ? parts.join('\n') : null
 }
 
 export async function createSupplierFromCandidate(
@@ -52,6 +64,7 @@ export async function createSupplierFromCandidate(
       typeGuess: true,
       priority: true,
       status: true,
+      riskFlags: true,
       contacts: true,
       facts: true,
       companyId: true,
@@ -70,7 +83,13 @@ export async function createSupplierFromCandidate(
   let companyId = c.companyId ?? c.dedupeCompanyId ?? null
   let created = false
   if (!companyId) {
-    const note = directoryNote(contacts, now)
+    const note = directoryNote(
+      contacts,
+      ((c.riskFlags ?? []) as Array<{ kind: string; evidenceUrl: string }>).filter(
+        (f) => f.evidenceUrl
+      ),
+      now
+    )
     const company = await tx.company.create({
       data: {
         name: c.name,

@@ -2,6 +2,8 @@ import { NeedsRow } from '@indus/ops-ui/card'
 import { ButtonLink, Choices, Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
 import type { SendRfqsPanel } from '../../data/rfq-review-panel'
+import type { EquivalencePreview } from '@indus/ops-core'
+import DecideEquivalentPanel from './variants/DecideEquivalentPanel'
 import SendSupplierRfqsPanel from './variants/SendSupplierRfqsPanel'
 import { T4Review } from '@indus/ops-ui/templates'
 import { FAMILY_LABEL, REVIEW_FAMILIES, type ReviewFamily } from '@indus/ops-core'
@@ -45,6 +47,7 @@ export default function ReviewScreen({
   isOwner,
   paused,
   rfqPanel = null,
+  equivalence = null,
 }: {
   queue: ReviewQueue
   search: ReviewSearch
@@ -57,6 +60,8 @@ export default function ReviewScreen({
   paused: { at: string; byYou: boolean } | null
   /** Board 105 (S12-T06): the per-supplier preview of an expanded Send supplier RFQs card, in place of the rail. */
   rfqPanel?: SendRfqsPanel | null
+  /** S13-T06 (board 125): the expanded equivalents card's line and findings. */
+  equivalence?: EquivalencePreview | null
 }) {
   const keep = { type: search.type, record: search.record, group: search.group, sort: search.sort }
   const href = (over: Partial<ReviewSearch>) => `/review${reviewQuery(keep, over)}`
@@ -279,11 +284,20 @@ export default function ReviewScreen({
         rail={
           rfqPanel ? (
             <SendSupplierRfqsPanel panel={rfqPanel} />
+          ) : equivalence ? (
+            <DecideEquivalentPanel e={equivalence} />
           ) : (
             <ReviewRail done={done} waiting={waiting} />
           )
         }
-        {...(rfqPanel ? { railSize: 'wide' as const, railLabel: 'Preview per supplier' } : {})}
+        {...(rfqPanel
+          ? { railSize: 'wide' as const, railLabel: 'Preview per supplier' }
+          : equivalence
+            ? {
+                railSize: 'wide' as const,
+                railLabel: `Line ${equivalence.lineNo} · what research found`,
+              }
+            : {})}
       />
     </ReviewSelectionProvider>
   )

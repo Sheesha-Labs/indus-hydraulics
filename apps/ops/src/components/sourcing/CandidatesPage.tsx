@@ -12,8 +12,15 @@ import {
   addAndKeepAction,
   addToRfqAction,
   addTopAAction,
+  keepSeparateAction,
+  mergeCandidatesAction,
   notSuitableAction,
+  retryUnreachableAction,
+  websiteFormTextAction,
+  widenEquivalentsAction,
 } from '../../app/(console)/enquiries/[ref]/suppliers/research/[gapId]/actions/candidates'
+import { askNameplateAction } from '../../app/(console)/enquiries/[ref]/suppliers/actions/research'
+import DiscoveryStates from './DiscoveryStates'
 import type { CandidateView, CandidatesView, ContactRow } from '../../data/research'
 
 /**
@@ -22,7 +29,7 @@ import type { CandidateView, CandidatesView, ContactRow } from '../../data/resea
  * risk flags with the page that shows them, and directory duplicates as "Already known". Two clicks put one on
  * the RFQ: Add to this RFQ, then Draft RFQ (the header's one primary).
  */
-type Props = { view: CandidatesView; extra?: ReactNode }
+type Props = { view: CandidatesView }
 type Res = { success: true } | { success: false; error: string }
 
 const PRIORITY: Record<'a' | 'b' | 'c', string> = {
@@ -51,7 +58,7 @@ const FILTER_LABEL = {
   risk: { any: 'any', none: 'none', high: 'high' },
 } as const
 
-export default function CandidatesPage({ view, extra }: Props) {
+export default function CandidatesPage({ view }: Props) {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
@@ -73,6 +80,120 @@ export default function CandidatesPage({ view, extra }: Props) {
     else next.set(key, value)
     router.push(`${pathname}?${next.toString()}` as Route)
   }
+
+  const st = view.states
+  const go = (href: string) => router.push(href as Route)
+  const extra: ReactNode = (
+    <>
+      {st.noCandidates ? (
+        <DiscoveryStates
+          state={{
+            kind: 'no_candidates',
+            detail: st.noCandidates.detail,
+            options: [
+              {
+                value: 'widen',
+                title: 'Widen to equivalents',
+                sub: 'Search by dimensions and rating, not part number (board 125)',
+                onConfirm: () =>
+                  act('The equivalents question is in Review', () =>
+                    widenEquivalentsAction({ ...base, groupId: view.group.id })
+                  ),
+              },
+              {
+                value: 'drawing',
+                title: 'Ask the client for a drawing or nameplate photo',
+                sub: 'Only these lines wait',
+                onConfirm: () =>
+                  act('A question for the client is in Review', () =>
+                    askNameplateAction({
+                      enquiryId: view.enquiryId,
+                      enquiryRef: view.enquiryRef,
+                      groupId: view.group.id,
+                    })
+                  ),
+              },
+              {
+                value: 'regret',
+                title: 'Regret the lines',
+                sub: 'Board 168 · No source found',
+                onConfirm: () => go(`/enquiries/${view.enquiryRef}/lines`),
+              },
+            ],
+          }}
+        />
+      ) : null}
+      {st.unreachable ? (
+        <DiscoveryStates
+          state={{
+            kind: 'sources_unreachable',
+            count: st.unreachable.count,
+            onRetry: () =>
+              act('Checked those sites again', () =>
+                retryUnreachableAction({ ...base, ids: st.unreachable!.ids.slice(0, 5) })
+              ),
+          }}
+        />
+      ) : null}
+      {st.allKnown ? (
+        <DiscoveryStates
+          state={{ kind: 'all_known', shortlistHref: `/enquiries/${view.enquiryRef}/suppliers` }}
+        />
+      ) : null}
+      {st.allHighRisk ? (
+        <DiscoveryStates
+          state={{
+            kind: 'all_high_risk',
+            detail: st.allHighRisk.detail,
+            options: [
+              {
+                value: 'known',
+                title: st.allHighRisk.knownName
+                  ? `Ask ${st.allHighRisk.knownName} only (known)`
+                  : 'Ask the known suppliers only',
+                sub: 'Keep the thin group as it is',
+                onConfirm: () => go(`/enquiries/${view.enquiryRef}/suppliers`),
+              },
+              {
+                value: 'anyway',
+                title: 'Add one anyway',
+                sub: 'Each flag stays on the supplier record',
+                onConfirm: () => window.scrollTo({ top: 0 }),
+              },
+            ],
+          }}
+        />
+      ) : null}
+      {st.duplicates.map((d) => (
+        <DiscoveryStates
+          key={`${d.keepId}:${d.dropId}`}
+          state={{
+            kind: 'duplicate',
+            detail: `“${d.keepName}” and “${d.dropName}” ${d.why}.`,
+            options: [
+              {
+                value: 'merge',
+                title: `Merge into ${d.keepName}`,
+                sub: 'Contacts and evidence combined',
+                onConfirm: () =>
+                  act('Merged', () =>
+                    mergeCandidatesAction({ ...base, keepId: d.keepId, dropId: d.dropId })
+                  ),
+              },
+              {
+                value: 'separate',
+                title: 'Keep separate',
+                onConfirm: () =>
+                  act('Kept separate', () =>
+                    keepSeparateAction({ ...base, aId: d.keepId, bId: d.dropId })
+                  ),
+              },
+            ],
+          }}
+        />
+      ))}
+    </>
+  )
 
   const cols: CandidateView[][] = [[], [], []]
   view.candidates.forEach((c, i) => cols[i % 3]!.push(c))
@@ -169,6 +290,7 @@ export default function CandidatesPage({ view, extra }: Props) {
                       notSuitableAction({ ...base, candidateId: c.id, reason })
                     )
                   }
+                  formText={() => websiteFormTextAction({ ...base, candidateId: c.id })}
                 />
               ))}
             </div>
@@ -211,14 +333,19 @@ function CandidateCard({
   onAdd,
   onKeep,
   onNotSuitable,
+  formText,
 }: {
   c: CandidateView
   canAdd: boolean
   onAdd: () => void
   onKeep: () => void
   onNotSuitable: (reason: string) => void
+  formText: () => Promise<
+    { success: true; data: { text: string } } | { success: false; error: string }
+  >
 }) {
   const [asking, setAsking] = useState(false)
+  const [form, setForm] = useState<string | null>(null)
   const [reason, setReason] = useState('')
   const onRfq = c.state.kind === 'on_rfq'
   return (
@@ -299,6 +426,19 @@ function CandidateCard({
             Open ↗
           </Link>
         </p>
+      ) : null}
+      {c.formOnly ? (
+        <DiscoveryStates
+          state={{
+            kind: 'contact_unverifiable',
+            name: c.name,
+            text: form,
+            onFormText: async () => {
+              const r = await formText()
+              if (r.success) setForm(r.data.text)
+            },
+          }}
+        />
       ) : null}
       {asking ? (
         <form

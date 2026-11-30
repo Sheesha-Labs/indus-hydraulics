@@ -31,6 +31,7 @@ import {
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
 import { aiLedger } from '../assistant/ai-ledger'
+import { requestActionQuietly } from '../assistant/request'
 import { bumpCounters, recordCounterKey } from '../assistant/live-counter'
 import { assistantTransport } from '../assistant/model'
 import * as extractPrompt from '../assistant/prompts/research-extract.v1'
@@ -288,7 +289,44 @@ export async function startResearchRun(i: {
     })
     throw new SafeError('The search could not be started. Try again in a minute.')
   }
+  await requestEquivalentsQuestions(i.enquiryId, i.groupIds)
   return { runId }
+}
+
+/**
+ * S13-T06 (board 125): a line that names a brand, with no decision on equivalents yet, gets the decide_equivalent
+ * card (always asks) when research starts for its group. Quietly: a card that cannot be queued is asked again next
+ * time research starts.
+ */
+export async function requestEquivalentsQuestions(
+  enquiryId: string,
+  groupIds: readonly string[]
+): Promise<number> {
+  const lines = await opsDb.enquiryLine.findMany({
+    where: {
+      enquiryId,
+      tradeGroupId: { in: [...groupIds] },
+      cancelledAt: null,
+      equivalentsPolicy: 'unknown',
+      OR: [{ requestedMake: { not: null } }, { part: { brand: { not: '' } } }],
+    },
+    select: { id: true, updatedAt: true },
+  })
+  let n = 0
+  for (const l of lines)
+    if (
+      await requestActionQuietly({
+        actionKey: 'decide_equivalent',
+        subjectType: 'enquiry_line',
+        subjectId: l.id,
+        enquiryId,
+        trigger: 'research.started',
+        origin: 'live',
+        sourceVersion: `brand:${l.updatedAt.getTime()}`,
+      })
+    )
+      n++
+  return n
 }
 
 export async function stopResearchRun(runId: string, userId: string): Promise<void> {
@@ -621,6 +659,7 @@ export async function verifyCandidate(
 
   let contacts: FoundContact[] = []
   let pageSources = new SourceTexts()
+  let unreachable = false
   if (facts.website) {
     const r = await fetchContacts({
       website: facts.website,
@@ -634,6 +673,8 @@ export async function verifyCandidate(
     })
     contacts = r.contacts
     pageSources = r.sources
+    // Board 127 "Sources unreachable": nothing could be read (failed, or closed to us by robots.txt).
+    unreachable = r.pages.length > 0 && !r.pages.some((x) => x.outcome === 'ok')
   } else {
     contacts = (facts.namedContacts ?? []).map((n) => ({
       kind: n.kind,

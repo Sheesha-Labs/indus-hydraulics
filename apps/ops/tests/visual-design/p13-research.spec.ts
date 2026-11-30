@@ -2,6 +2,8 @@ import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
 import {
   seedCoverage,
+  seedEquivalenceCard,
+  seedResearchSupplier,
   seedRun,
   type ResearchSeed,
   type RunSeed,
@@ -39,6 +41,8 @@ const tag = `s13p${Date.now().toString(36)}`
 let seed: ResearchSeed
 let runSeed: ResearchSeed
 let run: RunSeed
+let cardRef = ''
+let supplierId = ''
 
 test.beforeAll(async () => {
   seed = await seedCoverage(db, { tag, ref: `ENQ-2092-${String(Date.now()).slice(-6)}` })
@@ -51,6 +55,10 @@ test.beforeAll(async () => {
     ref: `ENQ-2092-${String(Date.now() + 3).slice(-6)}`,
   })
   run = await seedRun(db, runSeed, { tag: `${tag}r`, startedById: owner.id })
+  cardRef = (await seedEquivalenceCard(db, runSeed, { tag: `${tag}r` })).ref
+  supplierId = (
+    await seedResearchSupplier(db, runSeed, run, { tag: `${tag}r`, addedById: owner.id })
+  ).supplierId
 })
 
 const FRAMES = [
@@ -73,6 +81,21 @@ const FRAMES = [
     path: () => `/enquiries/${runSeed.ref}/suppliers/research/${run.runId}?group=${run.espGroupId}`,
     limit: 0.14,
     note: 'Neutral run seed (supplier names, places and contacts differ); Add to this RFQ is secondary on every card (the header Draft RFQ is the one primary); Not suitable asks for a reason inline; risk flags carry an evidence link; more candidates than the board, so the grid runs longer; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '125',
+    path: () =>
+      `/review?record=${encodeURIComponent(`enquiry:${runSeed.enquiryId}`)}&card=${cardRef}`,
+    limit: 0.16,
+    note: 'Review keeps the one ProposalCard in the stream and puts the line, the variants and the possible equivalents in the wide rail (the board draws the context left and the card right, as S12 board 105); neutral seed names; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '126',
+    path: () => `/suppliers/${supplierId}`,
+    limit: 0.14,
+    note: 'The S10 supplier frame keeps its section tabs and Block above the 126 body (the board has no tabs); Promote to Trial is a link to the board 130 flow; a Confirm type control shows until a person confirms; neutral seed names and dates; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

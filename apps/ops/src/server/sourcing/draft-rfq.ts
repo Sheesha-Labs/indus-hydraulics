@@ -194,6 +194,8 @@ export async function prepareRfqDrafts(
               requestedMake: true,
               clientPartNo: true,
               clientItemCode: true,
+              equivalentsPolicy: true,
+              doNotOfferPartNos: true,
               part: { select: { partNo: true } },
             },
           },
@@ -245,6 +247,9 @@ export async function prepareRfqDrafts(
       qty: Number(l.qty.toString()).toString(),
       uom: l.uom,
       make: l.requestedMake?.trim() || 'Any approved',
+      // S13 (board 125): the equivalents decision and the variants not to offer print under the line.
+      equivalents: l.equivalentsPolicy,
+      doNotOffer: l.doNotOfferPartNos,
     }
   })
   await opsDb.$transaction(async (tx) => {

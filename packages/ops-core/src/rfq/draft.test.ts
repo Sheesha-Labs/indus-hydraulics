@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRfqEmail, internalLineRef, linesText, type RfqEmailInput } from '.'
+import { buildRfqEmail, internalLineRef, lineNote, linesText, type RfqEmailInput } from '.'
 
 /** S12-T04 · the RFQ email to one supplier (neutral fixtures). */
 const templates = {
@@ -96,5 +96,30 @@ describe('buildRfqEmail', () => {
     expect(linesText([line(3, { partNo: null })])).toBe(
       '3. 0444-03 · Deep groove ball bearing · 40 pcs · Make: Any approved'
     )
+  })
+})
+
+describe('the equivalents note under a line (S13-T06)', () => {
+  const line = {
+    position: 4,
+    internalRef: '0444-04',
+    partNo: 'XCKJ110541',
+    description: 'Limit switch',
+    qty: '6',
+    uom: 'pcs',
+    make: 'Telemecanique',
+  }
+  it('prints each decision', () => {
+    expect(
+      linesText([
+        { ...line, equivalents: 'exact_only', doNotOffer: ['XCKJ110541H29', 'XCKJ10541'] },
+      ])
+    ).toBe(
+      '4. 0444-04 · XCKJ110541 · Limit switch · 6 pcs · Make: Telemecanique\n   No alternatives, please.\n   Do not offer: XCKJ110541H29, XCKJ10541'
+    )
+    expect(lineNote({ equivalents: 'equivalents_allowed' })).toEqual([
+      'Equivalents may be offered as alternatives.',
+    ])
+    expect(lineNote({ equivalents: 'unknown' })).toEqual([])
   })
 })

@@ -541,3 +541,239 @@ export async function seedRun(
   }
   return { runId: run.id, espGroupId: esp, candidateIds: ids }
 }
+
+/**
+ * Board 125: the equivalents card for the limit-switch line (line 4), as decide_equivalent would propose it — three
+ * look-alike variants that are not equivalents, the exact part at two stockists, one possible equivalent.
+ */
+export async function seedEquivalenceCard(
+  db: typeof OpsDb,
+  seed: ResearchSeed,
+  opts: { tag: string }
+): Promise<{ actionId: string; ref: string; lineId: string }> {
+  const line = await db.enquiryLine.findFirstOrThrow({
+    where: { enquiryId: seed.enquiryId, no: 4 },
+    select: { id: true, no: true, description: true, partId: true },
+  })
+  await db.enquiryLine.update({
+    where: { id: line.id },
+    data: { requestedMake: 'Example Controls' },
+  })
+  const enquiry = await db.enquiry.findUniqueOrThrow({
+    where: { id: seed.enquiryId },
+    select: { ref: true },
+  })
+  const site = (s: string) => `https://${s}-${opts.tag}.example`
+  const model = {
+    notEquivalent: [
+      {
+        partNo: 'XCKJ110541H29',
+        reason: 'Different head: the H29 suffix means a different cable entry. Not interchangeable',
+        url: `${site('datasheets')}/xckj.pdf#p4`,
+      },
+      {
+        partNo: 'XCKJ110541 with a different roller lever',
+        reason: 'Lever is sold separately; a kit on one site bundles a different lever',
+        url: `${site('kits')}/xckj`,
+      },
+      {
+        partNo: 'XCKJ10541',
+        reason: 'Missing digit on a marketplace listing; a different switch body',
+        url: `${site('market')}/listing/42`,
+      },
+    ],
+    exact: {
+      where: 'Sample Electricals LLC, Sample Automation Spares',
+      url: `${site('stockists')}/xckj110541`,
+    },
+    possibleEquivalents: [
+      {
+        description: 'Unbranded limit switch, metal body, roller lever, 1 NO + 1 NC',
+        where: '2 makers in India and China · same mounting and rating per datasheets',
+        url: `${site('datasheets')}/generic`,
+      },
+    ],
+    reasons: [
+      'Exact part is in stock at 2 UAE stockists, so exact brand is quotable.',
+      'Equivalents would add 2 cheaper options at 4–6 weeks.',
+    ],
+  }
+  const input = {
+    enquiryId: seed.enquiryId,
+    enquiryRef: enquiry.ref,
+    lineId: line.id,
+    lineNo: line.no,
+    wording: 'Limit switch Example Controls XCKJ110541, qty 6, for pipe-handler end stops.',
+    make: 'Example Controls',
+    partNo: 'XCKJ110541',
+    partId: line.partId,
+    notes: [],
+    history: { accepted: 2, decided: 3 },
+    rfqSent: false,
+  }
+  const host = (u: string) => new URL(u).hostname
+  const a = await db.assistantAction.create({
+    data: {
+      ref: `A-S13E-${opts.tag}-${Date.now()}`,
+      actionKey: 'decide_equivalent',
+      levelAtTime: 'draft_and_ask',
+      guardrails: [],
+      subjectType: 'enquiry_line',
+      subjectId: line.id,
+      enquiryId: seed.enquiryId,
+      headline: 'Client asked for Example Controls XCKJ110541. Look for equivalents too?',
+      reasons: [
+        ...model.reasons.map((text) => ({ text })),
+        { text: 'This client accepted equivalents on 2 of 3 past enquiries.' },
+      ],
+      preview: {
+        type: 'equivalence',
+        equivalence: {
+          lineId: line.id,
+          lineNo: line.no,
+          enquiryRef: enquiry.ref,
+          wording: input.wording,
+          sourceHref: `/enquiries/${enquiry.ref}/files`,
+          sourceLabel: 'Client RFQ',
+          exact: {
+            text: 'XCKJ110541 · same code from 2 stockists',
+            where: model.exact.where,
+            url: model.exact.url,
+          },
+          variants: model.notEquivalent.map((v) => ({
+            partNo: v.partNo,
+            reason: v.reason,
+            url: v.url,
+            label: host(v.url),
+          })),
+          possible: model.possibleEquivalents.map((p) => ({
+            text: p.description,
+            where: p.where,
+            url: p.url,
+          })),
+        },
+      },
+      checks: [
+        { label: 'Every variant has the page that shows it', status: 'pass' },
+        { label: 'The exact part was found', status: 'pass', detail: model.exact.where },
+      ],
+      options: [
+        {
+          key: 'equivalents',
+          label: 'Yes, mark as alternatives',
+          consequence:
+            'Suppliers are asked for the named part and may offer equivalents; equivalents print as “Alternative” lines',
+        },
+        {
+          key: 'exact',
+          label: 'Exact brand only',
+          consequence: 'Only XCKJ110541 is asked for; the RFQ says “no alternatives”',
+        },
+        {
+          key: 'ask_client',
+          label: 'Ask the client',
+          consequence: 'Drafts a one-line question in the client’s thread. Only line 4 waits',
+        },
+      ],
+      confidence: 'likely',
+      onApproveText:
+        'the decision is saved on the line and printed in the supplier RFQ brief. The NOT-equivalent variants go into the RFQ as “do not offer”.',
+      state: 'proposed',
+      surface: 'review',
+      output: { model, input, suggested: 'equivalents' },
+      inputs: {
+        request: {
+          actionKey: 'decide_equivalent',
+          subjectType: 'enquiry_line',
+          subjectId: line.id,
+          enquiryId: seed.enquiryId,
+          trigger: 'test',
+          origin: 'live',
+          sourceVersion: opts.tag,
+        },
+      },
+    },
+    select: { id: true, ref: true },
+  })
+  return { actionId: a.id, ref: a.ref, lineId: line.id }
+}
+
+/**
+ * Board 126: the stockist found in the run, added as a Contact-only supplier the way "Add and keep" leaves it —
+ * company from research with provenance, the two contacts verified on its page as Contact rows, one person found
+ * in a directory only (kept on the candidate, never a Contact), and a learned line card.
+ */
+export async function seedResearchSupplier(
+  db: typeof OpsDb,
+  seed: ResearchSeed,
+  run: RunSeed,
+  opts: { tag: string; addedById: string }
+): Promise<{ supplierId: string }> {
+  const candidateId = run.candidateIds['Sample Downhole Supplies FZE']!
+  const c = await db.researchCandidate.findUniqueOrThrow({
+    where: { id: candidateId },
+    select: { name: true, contacts: true, facts: true },
+  })
+  const contacts = c.contacts as Array<{
+    kind: string
+    value: string
+    verification: string
+    sourceUrl: string | null
+    fetchedAt: string | null
+    label: string
+  }>
+  const website = (c.facts as { website?: string }).website ?? null
+  const company = await db.company.create({
+    data: {
+      name: c.name,
+      isSupplier: true,
+      source: 'research',
+      website,
+      primaryDomain: website ? new URL(website).hostname : null,
+      domains: website ? [new URL(website).hostname] : [],
+      country: 'AE',
+      city: 'Jebel Ali Free Zone',
+      supplierProfile: {
+        create: {
+          tier: 'contact_only',
+          type: 'stockist',
+          foundByRunId: run.runId,
+          foundPriority: 'a',
+          typeConfirmedById: opts.addedById,
+        },
+      },
+      contacts: {
+        create: contacts
+          .filter((k) => k.verification === 'on_page')
+          .map((k) => ({
+            ...(k.kind === 'email' ? { email: k.value } : { phone: k.value }),
+            sourceKind: 'verified_on_page' as const,
+            sourceUrl: k.sourceUrl,
+            verifiedAt: k.fetchedAt ? new Date(k.fetchedAt) : new Date(),
+          })),
+      },
+      lineCards: { create: { tradeId: seed.tradeIds[2]!, learned: true, evidenceUrl: website } },
+    },
+    select: { id: true },
+  })
+  await db.researchCandidate.update({
+    where: { id: candidateId },
+    data: {
+      companyId: company.id,
+      status: 'added',
+      decidedById: opts.addedById,
+      contacts: [
+        ...contacts,
+        {
+          kind: 'person',
+          value: 'Sample Person · Sales Manager',
+          verification: 'directory_only',
+          sourceUrl: `https://directory-${opts.tag}.example/listing`,
+          fetchedAt: null,
+          label: 'Directory',
+        },
+      ],
+    },
+  })
+  return { supplierId: company.id }
+}

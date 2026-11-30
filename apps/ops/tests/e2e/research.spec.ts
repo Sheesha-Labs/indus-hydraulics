@@ -2,6 +2,8 @@ import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
 import {
   seedCoverage,
+  seedEquivalenceCard,
+  seedResearchSupplier,
   seedRun,
   type ResearchSeed,
 } from '../../src/server/sourcing/testing/research-seed'
@@ -277,4 +279,134 @@ test('board 124 · candidates with verified contacts and flags; two clicks put o
     select: { firstContact: true, status: true },
   })
   expect(rec).toEqual({ firstContact: true, status: 'draft' })
+})
+
+test('board 125 · the equivalents question: variants, the exact part, and Exact brand only', async ({
+  page,
+  signedInAs,
+}) => {
+  const s = await seedCoverage(db, {
+    tag: `${tag}q`,
+    ref: `ENQ-2094-${String(Date.now() + 17).slice(-6)}`,
+  })
+  const card = await seedEquivalenceCard(db, s, { tag: `${tag}q` })
+  await signedInAs('owner')
+  await page.goto(`/review?record=${encodeURIComponent(`enquiry:${s.enquiryId}`)}&card=${card.ref}`)
+  const panel = page.locator('[data-built="decide-equivalent"]')
+  await expect(panel.getByText('Line 4 · client’s wording')).toBeVisible()
+  await expect(panel.getByText('XCKJ110541H29')).toBeVisible()
+  await expect(
+    panel.getByText('Exact part · Sample Electricals LLC, Sample Automation Spares')
+  ).toBeVisible()
+  await expect(
+    panel.getByText(
+      'Shown as alternatives on the RFQ and on the quotation, never as the named part.'
+    )
+  ).toBeVisible()
+  await expect(
+    page.getByText('Client asked for Example Controls XCKJ110541. Look for equivalents too?')
+  ).toBeVisible()
+  await page.locator('label[data-part="option"]').filter({ hasText: 'Exact brand only' }).click()
+  await expect(page.getByRole('radio', { name: /Exact brand only/ })).toBeChecked()
+  await page.getByRole('button', { name: 'Approve' }).first().click()
+  await expect
+    .poll(
+      async () =>
+        (
+          await db.enquiryLine.findUniqueOrThrow({
+            where: { id: card.lineId },
+            select: { equivalentsPolicy: true },
+          })
+        ).equivalentsPolicy,
+      { timeout: 30_000 }
+    )
+    .toBe('exact_only')
+  const line = await db.enquiryLine.findUniqueOrThrow({
+    where: { id: card.lineId },
+    select: { doNotOfferPartNos: true },
+  })
+  expect(line.doNotOfferPartNos).toContain('XCKJ110541H29')
+})
+
+test('board 126 · a supplier from research: where it came from, contacts with evidence, tiers', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const s = await seedCoverage(db, {
+    tag: `${tag}p`,
+    ref: `ENQ-2094-${String(Date.now() + 19).slice(-6)}`,
+  })
+  const r = await seedRun(db, s, { tag: `${tag}p`, startedById: owner.id })
+  const { supplierId } = await seedResearchSupplier(db, s, r, {
+    tag: `${tag}p`,
+    addedById: owner.id,
+  })
+  await signedInAs('owner')
+  await page.goto(`/suppliers/${supplierId}`)
+  const built = page.locator('[data-built="supplier-overview"]')
+  await expect(built.getByRole('region', { name: 'Where it came from' })).toContainText(
+    `Research run`
+  )
+  await expect(built.getByRole('region', { name: 'Where it came from' })).toContainText(s.ref)
+  const ev = built.getByRole('region', { name: 'Contacts · each with its source page' })
+  await expect(
+    ev.getByText('Verified on page · Contact page', { exact: false }).first()
+  ).toBeVisible()
+  await expect(ev.getByText('Found in directory only · not on their site')).toBeVisible()
+  await expect(
+    ev.getByText(
+      'No guessed addresses. A contact without a page is marked and never used for sending.'
+    )
+  ).toBeVisible()
+  await expect(built.getByRole('region', { name: 'Tiers' })).toContainText('Contact-only')
+  await expect(built.getByRole('region', { name: 'What triggers the checks' })).toContainText(
+    'Sending an RFQ'
+  )
+  await expect(page.getByRole('link', { name: 'Promote to Trial' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Send RFQ' })).toHaveAttribute(
+    'href',
+    /\/enquiries\//
+  )
+  const contacts = await db.contact.findMany({
+    where: { companyId: supplierId },
+    select: { sourceKind: true },
+  })
+  expect(contacts.every((c) => c.sourceKind === 'verified_on_page')).toBe(true)
+  const axe = await new AxeBuilder({ page }).include('[data-built="supplier-overview"]').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})
+
+test('board 127 · no candidates for a group, and website-form text for a site with no contact', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const s = await seedCoverage(db, {
+    tag: `${tag}n`,
+    ref: `ENQ-2094-${String(Date.now() + 23).slice(-6)}`,
+  })
+  const r = await seedRun(db, s, { tag: `${tag}n`, startedById: owner.id })
+  const limit = s.groups.find((g) => g.name === 'Limit switches')!.id
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${s.ref}/suppliers/research/${r.runId}?group=${limit}`)
+  const none = page.getByRole('region', { name: 'No candidates found' })
+  await expect(none).toContainText('Every region searched; nothing matched the spec.')
+  await expect(none.getByRole('radio', { name: /Widen to equivalents/ })).toBeChecked()
+  await expect(none.getByRole('radio', { name: /Regret the lines/ })).toBeVisible()
+
+  await page.goto(`/enquiries/${s.ref}/suppliers/research/${r.runId}?group=${r.espGroupId}`)
+  const tong = page.getByRole('article', { name: `Sample Tong & Tools WLL ${tag}n` })
+  const form = tong.getByRole('region', { name: 'Contact unverifiable' })
+  await form.getByRole('button', { name: 'Send via website form ↗' }).click()
+  const text = form.getByRole('textbox', { name: 'Text for the website form' })
+  await expect(text).toHaveValue(/Please quote the following for delivery to Dubai/)
+  await expect(text).toHaveValue(/WHP-5K-4AWG/)
+  expect(await text.inputValue()).not.toContain('Sample Client')
 })
