@@ -1,7 +1,13 @@
 import { PageHeader } from '@indus/ops-ui/shell'
 import { EmptyState } from '@indus/ops-ui/states'
+import CandidatesPage from '../../../../../../../components/sourcing/CandidatesPage'
 import ResearchRunPage from '../../../../../../../components/sourcing/ResearchRunPage'
-import { getResearchRun } from '../../../../../../../data/research'
+import {
+  CANDIDATE_FILTERS,
+  getCandidates,
+  getResearchRun,
+  type CandidateFilters,
+} from '../../../../../../../data/research'
 import { requireOpsUser } from '../../../../../../../lib/access'
 import { signInFor } from '../../../../../../../lib/page-access'
 import { enquiryRef, recordId, routeParam } from '../../../../../../../lib/route-params'
@@ -16,7 +22,7 @@ export default async function EnquiriesRefSuppliersResearchGapIdPage({
   searchParams,
 }: {
   params: Promise<{ ref: string; gapId: string }>
-  searchParams: Promise<{ group?: string | string[] }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { ref, gapId } = await params
   const user = await requireOpsUser().catch(
@@ -25,7 +31,23 @@ export default async function EnquiriesRefSuppliersResearchGapIdPage({
   routeParam(enquiryRef, ref)
   routeParam(recordId, gapId)
   const sp = await searchParams
-  void sp
+  const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined)
+  const group = one('group')
+  if (group && /^[0-9a-f-]{36}$/.test(group)) {
+    const pick = <T extends readonly string[]>(
+      list: T,
+      v: string | undefined,
+      d: T[number]
+    ): T[number] => (v && (list as readonly string[]).includes(v) ? (v as T[number]) : d)
+    const filters: CandidateFilters = {
+      region: pick(CANDIDATE_FILTERS.region, one('region'), 'all'),
+      type: pick(CANDIDATE_FILTERS.type, one('type'), 'all'),
+      risk: pick(CANDIDATE_FILTERS.risk, one('risk'), 'any'),
+      verifiedOnly: one('verified') === '1',
+    }
+    const candidates = await getCandidates(ref, gapId, group, filters, user)
+    if (candidates) return <CandidatesPage view={candidates} />
+  }
   const view = await getResearchRun(ref, gapId, user)
   if (!view)
     return (

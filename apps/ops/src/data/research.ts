@@ -3,13 +3,15 @@ import {
   estimateRunCost,
   formatEstimate,
   REGION_LABEL,
+  supplierTypeLabel,
   type Coverage,
+  type FoundContact,
   type ResearchRegion,
 } from '@indus/ops-core'
 import { opsDb, Prisma } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access'
 import { getCoverageGroups } from '../server/sourcing/coverage'
-import { getSettings } from '../server/settings/get'
+import { getSetting, getSettings } from '../server/settings/get'
 import { LEVEL_LABEL } from './proposal-mapper'
 
 /**
@@ -465,5 +467,197 @@ export async function getResearchRun(
     canStop: live && (user.role === 'owner' || user.role === 'helper'),
     isOwner: user.role === 'owner',
     live,
+  }
+}
+
+// ── Board 124 · candidates of one group ──────────────────────────────────────────────────────────
+
+export const CANDIDATE_FILTERS = {
+  region: ['all', 'uae', 'gcc', 'india', 'oem_authorised', 'china'],
+  type: ['all', 'manufacturer', 'distributor', 'stockist', 'trader', 'marketplace'],
+  risk: ['any', 'none', 'high'],
+} as const
+
+export interface CandidateFilters {
+  region: (typeof CANDIDATE_FILTERS.region)[number]
+  type: (typeof CANDIDATE_FILTERS.type)[number]
+  risk: (typeof CANDIDATE_FILTERS.risk)[number]
+  verifiedOnly: boolean
+}
+
+export interface ContactRow {
+  value: string
+  verified: boolean
+  label: string
+  href: string | null
+}
+
+export interface CandidateView {
+  id: string
+  name: string
+  priority: 'a' | 'b' | 'c' | null
+  where: string
+  typeLabel: string
+  verdict: string | null
+  lists: string | null
+  email: ContactRow | null
+  phone: ContactRow | null
+  ships: string | null
+  flags: Array<{ text: string; href: string }>
+  state:
+    | { kind: 'on_rfq'; ref: string }
+    | { kind: 'known'; since: string; quotes: number; companyId: string }
+    | { kind: 'open' }
+  site: string | null
+  status: string
+}
+
+export interface CandidatesView {
+  runId: string
+  enquiryId: string
+  enquiryRef: string
+  group: { id: string; title: string; name: string; groupNo: string }
+  rfq: { ref: string; recipients: number } | null
+  candidates: CandidateView[]
+  summary: string
+  filters: CandidateFilters
+  topA: number
+  canAdd: boolean
+}
+
+const HIGH_FLAGS = new Set(['marketplace_only', 'grey_market', 'certificate_mismatch', 'copied_spec'])
+
+function contactRow(cs: readonly FoundContact[], kind: 'email' | 'phone'): ContactRow | null {
+  const k = cs.find((c) => c.kind === kind && c.verification === 'on_page') ?? cs.find((c) => c.kind === kind)
+  if (!k) return null
+  return {
+    value: k.value,
+    verified: k.verification === 'on_page',
+    label: k.label ?? 'Page',
+    href: k.verification === 'on_page' ? k.sourceUrl : null,
+  }
+}
+
+export async function getCandidates(
+  ref: string,
+  runId: string,
+  groupId: string,
+  filters: CandidateFilters,
+  user: Pick<OpsUser, 'role'>
+): Promise<CandidatesView | null> {
+  const run = await opsDb.researchRun.findFirst({
+    where: { id: runId, enquiry: { ref }, groupIds: { has: groupId } },
+    select: { id: true, enquiryId: true, enquiry: { select: { ref: true, stage: true } } },
+  })
+  if (!run) return null
+  const [group, rows, wording, sweepCost] = await Promise.all([
+    opsDb.tradeGroup.findUniqueOrThrow({
+      where: { id: groupId },
+      select: {
+        id: true,
+        name: true,
+        position: true,
+        rfqs: {
+          where: { kind: 'primary', status: { notIn: ['released', 'withdrawn'] } },
+          take: 1,
+          select: { ref: true, _count: { select: { recipients: { where: { removedAt: null } } } } },
+        },
+      },
+    }),
+    opsDb.researchCandidate.findMany({
+      where: {
+        runId,
+        tradeGroupId: groupId,
+        status: { notIn: ['rejected', 'found', 'verifying'] },
+        ...(filters.region !== 'all' ? { region: filters.region } : {}),
+        ...(filters.type !== 'all' ? { typeGuess: filters.type } : {}),
+      },
+      orderBy: [{ priority: 'asc' }, { createdAt: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        country: true,
+        city: true,
+        typeGuess: true,
+        priority: true,
+        reason: true,
+        listsText: true,
+        shipsToUae: true,
+        riskFlags: true,
+        contacts: true,
+        facts: true,
+        status: true,
+        companyId: true,
+        dedupeCompanyId: true,
+      },
+    }),
+    getSetting('research.risk_wording'),
+    opsDb.researchSweep.aggregate({ where: { runId, tradeGroupId: groupId }, _sum: { costUsd: true } }),
+  ])
+  const knownIds = rows.filter((r) => r.status === 'merged').map((r) => r.dedupeCompanyId ?? r.companyId).filter((x): x is string => !!x)
+  const known = knownIds.length
+    ? await opsDb.company.findMany({
+        where: { id: { in: knownIds } },
+        select: { id: true, createdAt: true, _count: { select: { supplierQuotes: true } } },
+      })
+    : []
+  const knownBy = new Map(known.map((k) => [k.id, k]))
+  const rfq = group.rfqs[0] ?? null
+
+  let list: CandidateView[] = rows.map((r) => {
+    const contacts = (r.contacts ?? []) as unknown as FoundContact[]
+    const facts = (r.facts ?? {}) as { website?: string | null; unbranded?: boolean }
+    const flags = ((r.riskFlags ?? []) as Array<{ kind: string; evidenceUrl: string }>).filter((f) => f.evidenceUrl)
+    const kId = r.dedupeCompanyId ?? r.companyId
+    const k = r.status === 'merged' && kId ? knownBy.get(kId) : undefined
+    return {
+      id: r.id,
+      name: r.name,
+      priority: r.priority,
+      where: [r.country === 'AE' ? 'UAE' : r.country, r.city].filter(Boolean).join(' · ') || '—',
+      typeLabel: supplierTypeLabel(r.typeGuess, !!facts.unbranded),
+      verdict: r.reason,
+      lists: r.listsText,
+      email: contactRow(contacts, 'email'),
+      phone: contactRow(contacts, 'phone'),
+      ships: r.shipsToUae,
+      flags: flags.map((f) => ({
+        text: (wording as Record<string, string>)[f.kind] ?? f.kind.replace(/_/g, ' '),
+        href: f.evidenceUrl,
+      })),
+      state:
+        r.status === 'added_to_rfq' && rfq
+          ? { kind: 'on_rfq', ref: rfq.ref }
+          : k
+            ? { kind: 'known', since: String(k.createdAt.getUTCFullYear()), quotes: k._count.supplierQuotes, companyId: k.id }
+            : { kind: 'open' },
+      site: facts.website ?? null,
+      status: r.status,
+    }
+  })
+  if (filters.verifiedOnly) list = list.filter((c) => c.email?.verified || c.phone?.verified)
+  if (filters.risk === 'none') list = list.filter((c) => c.flags.length === 0)
+  if (filters.risk === 'high')
+    list = list.filter((c) =>
+      ((rows.find((r) => r.id === c.id)?.riskFlags ?? []) as Array<{ kind: string }>).some((f) => HIGH_FLAGS.has(f.kind))
+    )
+  const by = (p: string) => list.filter((c) => c.priority === p).length
+  const cost = (sweepCost._sum.costUsd ?? new Prisma.Decimal(0)).toFixed(2)
+  return {
+    runId,
+    enquiryId: run.enquiryId,
+    enquiryRef: run.enquiry.ref,
+    group: {
+      id: group.id,
+      title: `Group ${group.position + 1}`,
+      name: group.name,
+      groupNo: String(group.position + 1),
+    },
+    rfq: rfq ? { ref: rfq.ref, recipients: rfq._count.recipients } : null,
+    candidates: list,
+    summary: `${list.length} candidate${list.length === 1 ? '' : 's'} · A ${by('a')} · B ${by('b')} · C ${by('c')} · research cost USD ${cost}`,
+    filters,
+    topA: list.filter((c) => c.priority === 'a' && c.state.kind === 'open' && (c.email?.verified ?? false)).length,
+    canAdd: ['new', 'qualifying', 'sourcing'].includes(run.enquiry.stage) && (user.role === 'owner' || user.role === 'helper'),
   }
 }

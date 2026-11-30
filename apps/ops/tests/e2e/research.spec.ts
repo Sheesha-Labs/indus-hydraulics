@@ -222,3 +222,59 @@ test('board 127 · stopped by you, with Resume from India; the cap reached asks 
     )
     .toBe('3.00')
 })
+
+test('board 124 · candidates with verified contacts and flags; two clicks put one on the RFQ', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const s = await seedCoverage(db, {
+    tag: `${tag}k`,
+    ref: `ENQ-2094-${String(Date.now() + 13).slice(-6)}`,
+  })
+  const r = await seedRun(db, s, { tag: `${tag}k`, startedById: owner.id })
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${s.ref}/suppliers/research/${r.runId}?group=${r.espGroupId}`)
+  const built = page.locator('[data-built="research-candidates"]')
+  await expect(built.getByRole('heading', { name: 'Candidates · ESP penetrators' })).toBeVisible()
+  await expect(
+    built.getByText(/candidates · A \d · B \d · C \d · research cost USD 1\.01/)
+  ).toBeVisible()
+  const maker = built.getByRole('article', { name: `Example Penetrator Systems Pvt Ltd ${tag}k` })
+  await expect(maker.getByText('Manufacturer', { exact: true })).toBeVisible()
+  await expect(maker.getByText('✓ verified on page').first()).toBeVisible()
+  await expect(maker.getByRole('link', { name: 'Export page ↗' })).toBeVisible()
+  const trader = built.getByRole('article', { name: `Example Oilfield Trading LLC ${tag}k` })
+  await expect(trader.getByText('directory only')).toBeVisible()
+  await expect(trader.getByText('Claims OEM authorisation, not on the OEM’s locator')).toBeVisible()
+  const cheap = built.getByRole('article', { name: `Sample Petroleum Machinery ${tag}k` })
+  await expect(cheap.getByText('Manufacturer (unbranded)')).toBeVisible()
+  await expect(cheap.getByRole('listitem')).toHaveCount(2)
+  await expect(built.getByText(/Already known · supplier since \d{4}/)).toBeVisible()
+  await expect(page.locator('[data-variant="primary"]:visible')).toHaveCount(1)
+  const axe = await new AxeBuilder({ page }).include('[data-built="research-candidates"]').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+
+  // Verified contacts only hides the directory-only candidate.
+  await built.getByRole('button', { name: 'Verified contacts only' }).click()
+  await expect(page).toHaveURL(/verified=1/)
+  await expect(built.getByRole('article', { name: `Sample Tong & Tools WLL ${tag}k` })).toHaveCount(
+    0
+  )
+  await built.getByRole('button', { name: 'Verified contacts only' }).click()
+
+  await maker.getByRole('button', { name: 'Add to this RFQ' }).click()
+  await expect(maker.getByText(/✓ On IH-RFQ-/)).toBeVisible()
+  const draft = page.getByRole('link', { name: /Draft RFQ IH-RFQ-.* · 1/ })
+  await expect(draft).toBeVisible()
+  await draft.click()
+  await page.waitForURL(/\/rfqs\/IH-RFQ-/)
+  const rec = await db.supplierRfqRecipient.findFirstOrThrow({
+    where: { supplier: { name: `Example Penetrator Systems Pvt Ltd ${tag}k` } },
+    select: { firstContact: true, status: true },
+  })
+  expect(rec).toEqual({ firstContact: true, status: 'draft' })
+})

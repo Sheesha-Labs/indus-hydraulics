@@ -68,6 +68,13 @@ const FRAMES = [
     note: 'Neutral run seed (supplier names, places and the started time differ); the last search text is shown under the rule as proof it is the spec only; the started-by initials are a count tag; candidates list thirteen rows where the board shows eleven; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '124',
+    path: () => `/enquiries/${runSeed.ref}/suppliers/research/${run.runId}?group=${run.espGroupId}`,
+    limit: 0.14,
+    note: 'Neutral run seed (supplier names, places and contacts differ); Add to this RFQ is secondary on every card (the header Draft RFQ is the one primary); Not suitable asks for a reason inline; risk flags carry an evidence link; more candidates than the board, so the grid runs longer; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {
