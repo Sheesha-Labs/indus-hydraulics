@@ -141,6 +141,16 @@ function collectSources(content: readonly Block[], sources: SourceTexts): string
   return text
 }
 
+/** A web search or fetch in this turn failed because the request's max_uses was spent. */
+function usesExceeded(content: readonly Block[]): boolean {
+  return content.some(
+    (b) =>
+      (b.type === 'web_search_tool_result' || b.type === 'web_fetch_tool_result') &&
+      !Array.isArray(b.content) &&
+      (b.content as { type?: string; error_code?: string }).error_code === 'max_uses_exceeded'
+  )
+}
+
 function turnEstimate(price: Price, chars: number, maxTokens: number, searches: number): string {
   const tokens = estimateUsd({ chars, maxTokens, price })
   // searches × (USD per thousand × 10^4) / 1000 → USD × 10^4; to micro-dollars ÷ 100.
@@ -267,6 +277,16 @@ export async function runSweep(i: SweepInput): Promise<SweepResult> {
     messages.push({ role: 'assistant', content: res.content as unknown as Msg['content'] })
 
     if (res.stop_reason === 'pause_turn') continue
+    // The search allowance of one request ran out (the dynamic filter's code spends it fast) and the model stopped:
+    // a new request has a fresh allowance, so carry on within the turn cap and the sub-cap.
+    if (res.stop_reason === 'end_turn' && usesExceeded(res.content) && turns < i.limits.maxTurns) {
+      messages.push({
+        role: 'user',
+        content:
+          'You have more searches now. Continue searching this region, and record each supplier you find with note_candidate.',
+      })
+      continue
+    }
     if (res.stop_reason === 'refusal')
       return result(
         'failed',

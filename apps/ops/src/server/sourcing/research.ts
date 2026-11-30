@@ -5,6 +5,7 @@ import {
   buildBrief,
   extractCandidates,
   fetchContacts,
+  fetchEvidencePages,
   IdentifierInQueryError,
   runSweep,
   SourceTexts,
@@ -686,6 +687,18 @@ export async function verifyCandidate(
     }))
   }
 
+  // Evidence on other sites (a directory, a locator, a listing): Ops reads the page itself to check the quote.
+  const stillPending = evidence
+    .filter((e) => !e.verified && !pageSources.supports(e.url, e.quote))
+    .map((e) => e.url)
+  if (stillPending.length)
+    pageSources.merge(
+      await fetchEvidencePages(stillPending, {
+        userAgent: limits.userAgent,
+        cap: 3,
+        fetchPage: deps.fetchPage ?? safePageFetcher(),
+      })
+    )
   const checked = evidence.map((e) => ({
     ...e,
     verified: e.verified || pageSources.supports(e.url, e.quote),

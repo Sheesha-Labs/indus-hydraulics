@@ -6,7 +6,7 @@ import type { AiCallRecord, AiLedger, ReserveInput } from '../ledger'
 import type { CreateBody, Transport } from '../structured-call'
 import { BriefNotSafeError, buildBrief, groupSignature } from './brief'
 import { checkEvidence, type ExtractedCandidate } from './extract'
-import { fetchContacts, type FetchedPage } from './fetch-contacts'
+import { fetchContacts, fetchEvidencePages, type FetchedPage } from './fetch-contacts'
 import { addUsd, gteUsd, subUsd } from './money'
 import { parseRobots } from './robots'
 import { SourceTexts } from './sources'
@@ -275,6 +275,28 @@ describe('runSweep', () => {
     expect(bodies).toHaveLength(0)
   })
 
+  it('a turn that ran out of searches continues with a fresh request', async () => {
+    const ledger = new FakeLedger()
+    const spent = {
+      type: 'web_search_tool_result',
+      tool_use_id: 's2',
+      content: { type: 'web_search_tool_result_error', error_code: 'max_uses_exceeded' },
+    } as unknown as Block
+    const { t, bodies } = transport([
+      turn(
+        [search('s1', 'penetrator 5 kV'), spent, text('The search tool hit its limit.')],
+        'end_turn',
+        4
+      ),
+      turn([note('n', 'Example A', 'https://a.example', 'penetrator')], 'tool_use'),
+      turn([text('done')], 'end_turn'),
+    ])
+    const r = await runSweep(input(t, ledger))
+    expect(r).toMatchObject({ status: 'done', turns: 3 })
+    expect(r.noted).toHaveLength(1)
+    expect(JSON.stringify(bodies[1]!.messages.at(-1))).toContain('You have more searches now')
+  })
+
   it('a refusal ends the sweep as failed', async () => {
     const ledger = new FakeLedger()
     const { t } = transport([turn([], 'refusal')])
@@ -424,6 +446,44 @@ describe('fetchContacts', () => {
       fetchPage,
     })
     expect(asked.filter((u) => !u.endsWith('robots.txt'))).toHaveLength(4)
+  })
+})
+
+describe('fetchEvidencePages', () => {
+  it('reads evidence pages on other sites to check quotes, honouring robots and the cap', async () => {
+    const asked: string[] = []
+    const fetchPage = async (url: string): Promise<FetchedPage | null> => {
+      asked.push(url)
+      if (url === 'https://directory.example/robots.txt')
+        return {
+          url,
+          status: 200,
+          contentType: 'text/plain',
+          body: 'User-agent: *\nDisallow: /private',
+        }
+      if (url.endsWith('/robots.txt'))
+        return { url, status: 404, contentType: 'text/plain', body: '' }
+      return {
+        url,
+        status: 200,
+        contentType: 'text/html',
+        body: `<p>Listing ${url}: API 140 screens</p>`,
+      }
+    }
+    const s = await fetchEvidencePages(
+      [
+        'https://directory.example/listing/1',
+        'https://directory.example/private/2',
+        'http://plain.example/x',
+        'https://maker.example/a',
+        'https://maker.example/b',
+      ],
+      { userAgent: 'IndusOperations/1.0', cap: 2, fetchPage }
+    )
+    expect(s.supports('https://directory.example/listing/1', 'API 140 screens')).toBe(true)
+    expect(asked).not.toContain('https://directory.example/private/2')
+    expect(asked).not.toContain('http://plain.example/x')
+    expect(asked.filter((u) => !u.endsWith('robots.txt'))).toHaveLength(2)
   })
 })
 

@@ -183,3 +183,46 @@ function namedOnly(
     label: 'Directory',
   }))
 }
+
+/**
+ * Evidence pages on other sites (a directory, a maker's locator, a marketplace listing): Ops fetches each URL itself
+ * (robots.txt honoured, at most `cap` pages) only to check the quote is really on it. Nothing from these pages ever
+ * becomes a contact.
+ */
+export async function fetchEvidencePages(
+  urls: readonly string[],
+  opts: { userAgent: string; cap: number; fetchPage: PageFetcher }
+): Promise<SourceTexts> {
+  const sources = new SourceTexts()
+  const robotsByOrigin = new Map<string, RobotsPolicy>()
+  let n = 0
+  for (const raw of [...new Set(urls)]) {
+    if (n >= opts.cap) break
+    let u: URL
+    try {
+      u = new URL(raw)
+    } catch {
+      continue
+    }
+    if (u.protocol !== 'https:') continue
+    let robots = robotsByOrigin.get(u.origin)
+    if (!robots) {
+      const r = await opts
+        .fetchPage(`${u.origin}/robots.txt`, { userAgent: opts.userAgent })
+        .catch(() => null)
+      robots =
+        r && r.status >= 500
+          ? () => false
+          : r && r.status < 400
+            ? parseRobots(r.body, opts.userAgent)
+            : ALLOW_ALL
+      robotsByOrigin.set(u.origin, robots)
+    }
+    if (!robots(`${u.pathname}${u.search}`)) continue
+    n++
+    const page = await opts.fetchPage(u.toString(), { userAgent: opts.userAgent }).catch(() => null)
+    if (page && page.status < 400 && page.contentType.includes('html'))
+      sources.add(u.toString(), htmlText(page.body))
+  }
+  return sources
+}

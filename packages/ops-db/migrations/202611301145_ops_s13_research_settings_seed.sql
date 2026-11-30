@@ -1,7 +1,7 @@
 -- Indus Operations · S13 · settings defaults for supplier research (open item P08, all awaiting sign-off)
 --
 --   research.regions          the order a sweep works through regions (board 123).
---   research.limits           server-tool uses per turn, turns per sweep, candidates per sweep, contact pages fetched,
+--   research.limits           server-tool uses per request (8 searches, 4 fetches: the dynamic filter spends them fast), turns per sweep, candidates per sweep, contact pages fetched,
 --                             days a signature's results are reused, the smallest sweep sub-cap and the fetch user agent.
 --   research.priority_rules   the A/B/C text shown on board 124 (the thresholds themselves are code: candidate-priority).
 --   research.risk_wording     the sentence shown for each risk flag (board 124).
@@ -16,7 +16,7 @@ INSERT INTO "ops"."settings_entry" ("key", "value", "version", "ownerOnly", "sig
 VALUES
   ('research.regions', '{"order":["uae","gcc","india","oem_authorised","china"]}', 0, true, 'awaiting', now()),
   ('research.limits',
-   '{"webSearchUses":4,"webFetchUses":3,"maxTurnsPerSweep":6,"maxCandidatesPerSweep":10,"contactPageCap":4,"cacheDays":180,"minSweepUsd":0.3,"userAgent":"IndusOperations/1.0"}',
+   '{"webSearchUses":8,"webFetchUses":4,"maxTurnsPerSweep":6,"maxCandidatesPerSweep":10,"contactPageCap":4,"cacheDays":180,"minSweepUsd":0.3,"userAgent":"IndusOperations/1.0"}',
    0, true, 'awaiting', now()),
   ('research.priority_rules',
    '{"a":"The exact part or its listed range on their own site, a verified contact, and they make it, are authorised for it, or hold it in local stock.","b":"A plausible range and a verified contact, but no exact evidence of the part, or one low-risk flag.","c":"Any high-risk flag, a marketplace store only, or no verified contact."}',
