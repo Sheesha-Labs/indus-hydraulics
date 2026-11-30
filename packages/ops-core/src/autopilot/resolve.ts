@@ -167,7 +167,11 @@ export function resolveLevel(input: ResolveInput): ResolvedLevel {
     lower('draft_and_ask')
   }
 
-  if (def.key === 'chase_suppliers') {
+  if (def.key === 'chase_suppliers' && ctx.chaseEscalation) {
+    const text = 'No reply after the last chaser: you choose what happens next'
+    hits.push({ key: 'rule:chaser_escalation', kind: 'rule', effect: 'ask', text })
+    lower('draft_and_ask')
+  } else if (def.key === 'chase_suppliers') {
     const max = ctx.maxChasers ?? (typeof rules.max === 'number' ? rules.max : 3)
     if (!ctx.firstChaserApproved) {
       const text = 'The first chaser of an RFQ waits for you'

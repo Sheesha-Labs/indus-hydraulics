@@ -8,6 +8,8 @@ import {
   type RfqSendProposal,
   type EquivalenceProposal,
   type EquivalencePreview,
+  type RfqMessagesPreview,
+  type RfqMessagesProposal,
 } from '@indus/ops-core'
 import type { $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
@@ -100,6 +102,8 @@ export interface ProposalCardData {
   rfqPlan: RfqSendPlan | null
   /** S13-T06 (board 125): the equivalents question's line, variants and possible equivalents. */
   equivalence: EquivalencePreview | null
+  /** S14: follow-ups to an RFQ's suppliers (chasers, escalation, change, withdrawal, answer share). */
+  messages: RfqMessagesPreview | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -244,6 +248,7 @@ export function toProposalCardData(
     email,
     rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
     equivalence: p && p.kind === 'equivalence' ? (p as EquivalenceProposal).equivalence : null,
+    messages: p && p.kind === 'rfq_messages' ? (p as RfqMessagesProposal).messages : null,
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,

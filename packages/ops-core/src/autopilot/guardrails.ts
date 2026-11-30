@@ -248,6 +248,8 @@ export interface GuardrailContext {
   chasersSent?: number
   /** #13: the most chasers the action's rules allow (3). */
   maxChasers?: number
+  /** #13 (S14): the escalation after the last chaser — always a person's choice, never a chaser. */
+  chaseEscalation?: boolean
   /** Computed by the server from working hours and the calendar (workingHoursState). */
   outsideHours?: 'hours' | 'holiday' | 'ramadan' | null
   /** The send would go over the mailbox's daily cap. */

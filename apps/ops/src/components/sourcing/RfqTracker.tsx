@@ -1,5 +1,5 @@
 import { RECIPIENT_STATUSES, RECIPIENT_STATUS_WORD } from '@indus/ops-core'
-import { Choices } from '@indus/ops-ui/controls'
+import { Choices, Segmented } from '@indus/ops-ui/controls'
 import { Chip } from '@indus/ops-ui/status'
 import { DataTable, type Column } from '@indus/ops-ui/table'
 import type { Route } from 'next'
@@ -14,6 +14,9 @@ import RfqsLive from './RfqsLive'
  */
 interface RfqTrackerProps {
   tracker: Tracker
+  /** S14-T02: the Chasing view replaces the table (board 138). */
+  view?: 'tracker' | 'chasing'
+  children?: React.ReactNode
 }
 
 const FILTER_LABEL: Record<TrackerFilter, string> = {
@@ -57,13 +60,34 @@ const columns: Column<TrackerRow>[] = [
   { key: 'last', label: 'Last message', type: 'muted', value: (r) => r.lastMessage },
 ]
 
-export default function RfqTracker({ tracker }: RfqTrackerProps) {
+export default function RfqTracker({ tracker, view = 'tracker', children }: RfqTrackerProps) {
   const base = `/enquiries/${tracker.enquiryRef}/rfqs`
   const hrefFor = (f: TrackerFilter) => (f === 'all' ? base : `${base}?filter=${f}`)
+  const views = (
+    <Segmented<'tracker' | 'chasing'>
+      aria-label="View"
+      size="sm"
+      value={view}
+      options={[
+        { value: 'tracker', label: 'Tracker' },
+        { value: 'chasing', label: 'Chasing' },
+      ]}
+      hrefFor={(v) => (v === 'chasing' ? `${base}?view=chasing` : base)}
+    />
+  )
+  if (view === 'chasing')
+    return (
+      <div data-built="enquiry-rfqs" className="flex flex-col gap-4">
+        <RfqsLive enquiryRef={tracker.enquiryRef} />
+        <div className="flex items-center justify-between gap-4">{views}</div>
+        {children}
+      </div>
+    )
   return (
     <div data-built="enquiry-rfqs" className="flex flex-col gap-4">
       <RfqsLive enquiryRef={tracker.enquiryRef} />
       <div className="flex items-center justify-between gap-4">
+        {views}
         <Choices
           aria-label="Show"
           value={tracker.filter}

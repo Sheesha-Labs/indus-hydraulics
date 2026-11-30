@@ -668,3 +668,27 @@ export async function closeChaseTask(tx: Prisma.TransactionClient, taskId: strin
     data: { status: 'done', completedAt: new Date() },
   })
 }
+
+/**
+ * Board 138 batch approve: only chaser cards (chase_suppliers on an RFQ, waiting) may be in the batch. A quotation, an
+ * escalation (it has options) or any other card is refused with its ref before anything is decided.
+ */
+export async function assertChaserCards(actionIds: readonly string[]): Promise<void> {
+  const rows = await opsDb.assistantAction.findMany({
+    where: { id: { in: [...actionIds] } },
+    select: { id: true, ref: true, actionKey: true, subjectType: true, state: true },
+  })
+  const bad = actionIds.filter((id) => {
+    const a = rows.find((r) => r.id === id)
+    return (
+      !a ||
+      a.actionKey !== 'chase_suppliers' ||
+      a.subjectType !== 'supplier_rfq' ||
+      (a.state !== 'proposed' && a.state !== 'later')
+    )
+  })
+  if (bad.length)
+    throw new SafeError(
+      `Only waiting chasers can be approved together; ${bad.length === 1 ? 'one card is' : `${bad.length} cards are`} not.`
+    )
+}

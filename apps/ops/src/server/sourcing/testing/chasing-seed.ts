@@ -204,3 +204,121 @@ export async function seedSentRfq(
     salesMailboxId,
   }
 }
+
+/**
+ * Board 138 history for one recipient: `sent` chasers already gone in its thread (rows sent, emails sent with the
+ * S14 wording), its count and last chase, and optionally an auto-reply naming a stand-in on the supplier's own
+ * domain (the out-of-office card). Written straight, as a fixture: the engine is tested in chasers.db.test.ts.
+ */
+export async function seedChaseHistory(
+  db: typeof OpsDb,
+  s: SentRfqSeed,
+  index: number,
+  opts: { tag: string; sent: number; now?: Date; outOfOffice?: boolean }
+): Promise<{ recipientId: string; supplierId: string }> {
+  const now = opts.now ?? new Date()
+  const recipientId = s.recipientIds[index]!
+  const r = await db.supplierRfqRecipient.findUniqueOrThrow({
+    where: { id: recipientId },
+    select: {
+      supplierId: true,
+      threadId: true,
+      contactId: true,
+      contact: { select: { email: true } },
+      supplier: { select: { domains: true, name: true } },
+    },
+  })
+  const rfq = await db.supplierRfq.findUniqueOrThrow({
+    where: { id: s.rfqId },
+    select: { ref: true, tradeGroup: { select: { name: true } } },
+  })
+  const lastDays = [-5, -3, -1]
+  for (let n = 1; n <= opts.sent; n += 1) {
+    const at = new Date(now.getTime() + (lastDays[n - 1] ?? -1) * DAY)
+    const out = await db.outboundEmail.create({
+      data: {
+        kind: 'supplier_chaser',
+        mailboxId: s.purchaseMailboxId,
+        threadId: r.threadId,
+        toAddresses: [r.contact!.email!],
+        ccAddresses: [],
+        bccAddresses: [],
+        subject: `Re: RFQ ${rfq.ref} — ${rfq.tradeGroup?.name ?? 'RFQ'}`,
+        bodyText: `Dear Sir or Madam,\n\nA short follow-up on our RFQ ${rfq.ref} for ${(rfq.tradeGroup?.name ?? 'the items').toLowerCase()} (2 lines, below). A price for either line would help.`,
+        bodyHtml: '<p>Follow-up</p>',
+        status: 'sent',
+        sentAt: at,
+        gmailMessageId: `s14h-${opts.tag}-${index}-${n}`,
+        idempotencyKey: `chaser:${s.rfqId}:${n}:${recipientId}`,
+        enquiryId: s.enquiryId,
+        companyId: r.supplierId,
+        contactId: r.contactId,
+        subjectType: 'supplier_rfq_recipient',
+        subjectId: recipientId,
+      },
+      select: { id: true },
+    })
+    await db.rfqChaser.upsert({
+      where: { recipientId_n: { recipientId, n } },
+      create: { rfqId: s.rfqId, recipientId, n, dueAt: at, status: 'sent', outboundId: out.id },
+      update: { status: 'sent', dueAt: at, outboundId: out.id },
+    })
+  }
+  await db.company.update({ where: { id: r.supplierId }, data: { phone: '+971 4 000 0000' } })
+  await db.supplierRfqRecipient.update({
+    where: { id: recipientId },
+    data: {
+      status: 'no_reply',
+      chasersSent: opts.sent,
+      lastChasedAt: new Date(now.getTime() + (lastDays[opts.sent - 1] ?? -1) * DAY),
+    },
+  })
+  if (opts.outOfOffice && r.threadId) {
+    const domain = r.supplier.domains[0] ?? r.contact!.email!.split('@')[1]!
+    const until = new Date(now.getTime() - 8 * DAY)
+    await db.mailMessage.create({
+      data: {
+        mailboxId: s.purchaseMailboxId,
+        threadId: r.threadId,
+        gmailMessageId: `s14h-${opts.tag}-${index}-ooo`,
+        direction: 'inbound',
+        origin: 'live',
+        classification: 'auto_reply',
+        fromAddress: r.contact!.email!,
+        fromName: 'Sales Desk',
+        toAddresses: ['purchase@example.test'],
+        ccAddresses: [],
+        subject: 'Automatic reply',
+        bodyText: 'Away until the date below.',
+        sentAt: new Date(now.getTime() - 10 * DAY),
+        outOfOfficeUntil: until,
+        labelsApplied: [],
+      },
+    })
+    const standIn = await db.contact.create({
+      data: {
+        companyId: r.supplierId,
+        name: 'Stand In',
+        email: `export@${domain}`,
+        sourceKind: 'email_signature',
+      },
+      select: { id: true },
+    })
+    await db.supplierRfqRecipient.update({
+      where: { id: recipientId },
+      data: { outOfOfficeUntil: until, proposedCcContactId: standIn.id },
+    })
+    await db.activityEvent.create({
+      data: {
+        actorKind: 'assistant',
+        kind: 'terms',
+        enquiryId: s.enquiryId,
+        subjectType: 'supplier_rfq_recipient',
+        subjectId: recipientId,
+        field: 'replyBy',
+        note: 'Reply-by moved from 27 Nov to 28 Nov; chasers wait',
+      },
+    })
+  }
+  return { recipientId, supplierId: r.supplierId }
+}

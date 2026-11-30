@@ -111,5 +111,63 @@ if (step === 'map-sheet') {
   console.log(
     JSON.stringify({ actionId: decided.actionId, ref: decided.ref, state: decided.state })
   )
+} else if (step === 'chase-plan') {
+  // ops.chase.schedule's work for one RFQ (S14): plan, draft and check each due chaser (the identifier check's
+  // model answers "clear" from here: no network), then request each card down the runner's own path.
+  await import('../../src/server/assistant/actions')
+  const { planChasers, draftChasers } = await import('../../src/server/sourcing/chasers')
+  const { runActionForTest } = await import('../../src/server/assistant/testing/run-action')
+  const { opsDb } = await import('@indus/ops-db')
+  const clear = async () =>
+    ({
+      ok: true,
+      value: { findings: [] },
+      usage: {},
+      costUsd: '0',
+      stopReason: 'end_turn',
+      model: 'fixture',
+      attempts: 1,
+      callIds: [],
+    }) as never
+  const rfq = await opsDb.supplierRfq.findUniqueOrThrow({
+    where: { id: arg },
+    select: { enquiryId: true },
+  })
+  const mailbox = await opsDb.mailbox.findFirst({
+    where: { role: 'supplier', status: 'live', canSend: true },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  })
+  const plan = await planChasers(new Date(), { rfqId: arg })
+  const cards: unknown[] = []
+  for (const g of plan.groups) {
+    await draftChasers(g.rfqId, g.n, g.recipientIds, { model: clear })
+    cards.push(
+      await runActionForTest({
+        actionKey: 'chase_suppliers',
+        subjectType: 'supplier_rfq',
+        subjectId: g.rfqId,
+        enquiryId: rfq.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: `n${g.n}`,
+        mailboxId: mailbox?.id ?? null,
+      })
+    )
+  }
+  for (const id of plan.escalations)
+    cards.push(
+      await runActionForTest({
+        actionKey: 'chase_suppliers',
+        subjectType: 'supplier_rfq_recipient',
+        subjectId: id,
+        enquiryId: rfq.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: 'escalate',
+        mailboxId: mailbox?.id ?? null,
+      })
+    )
+  console.log(JSON.stringify({ cards }))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

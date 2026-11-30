@@ -149,8 +149,8 @@ async function gatherEscalation(recipientId: string): Promise<EscalateIn> {
   const tz = r.supplierTimezone ?? tzForCountry(r.supplier.country)
   const reasons = [
     quick
-      ? `They replied in under a day on ${quick} earlier RFQ${quick === 1 ? '' : 's'}.`
-      : `${r.chasersSent} chasers sent with no reply.`,
+      ? `${r.supplier.name} replied in under a day on ${quick} earlier RFQ${quick === 1 ? '' : 's'}.`
+      : `${r.supplier.name}: ${r.chasersSent} chasers sent with no reply.`,
     others.length
       ? `${others.map((o) => o.supplier.name).join(', ')} ${others.length === 1 ? 'has' : 'have'} quoted on ${r.rfq.ref}.`
       : `No other supplier has quoted ${r.rfq.ref} yet.`,
@@ -335,7 +335,7 @@ const definition: ActionDefinition<ChaseInput, ChaseOut> = {
     if (o.variant === 'escalate') {
       const sent = o.preview.escalation!.timeline.filter((t) => t.label.startsWith('Chaser')).length
       return {
-        headline: `${o.preview.escalation!.supplier}: ${sent || 3} chasers, no reply. What next?`,
+        headline: `${sent || 3} chasers, no reply. What next?`,
         reasons: o.reasons.map((text) => ({ text })),
         preview: { messages: o.preview } as never,
         checks: v.checks,
@@ -512,7 +512,8 @@ const definition: ActionDefinition<ChaseInput, ChaseOut> = {
     const n = nOf(request)
     // The most chasers any supplier on this card already had: a card can never carry a fourth.
     const onCard = await opsDb.rfqChaser.findMany({
-      where: { rfqId: request.subjectId, n },
+      // The suppliers this card is for: its chaser rows still waiting (another supplier's sent chaser n is not).
+      where: { rfqId: request.subjectId, n, status: { in: ['planned', 'proposed'] } },
       select: { recipient: { select: { chasersSent: true } } },
     })
     const sent = Math.max(n - 1, ...onCard.map((c) => c.recipient.chasersSent))
