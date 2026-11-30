@@ -137,6 +137,15 @@ describe('resolveEnquiryHeader', () => {
     expect(resolveEnquiryHeader(input({ stage: 'qualifying' })).stageLabel).toBe('Enquiry')
   })
 
+  it('S13: on Suppliers, a group with no supplier leads to Find suppliers (board 122), else Draft RFQs', () => {
+    const sup = (n: number) =>
+      resolveEnquiryHeader(
+        input({ stage: 'sourcing', tab: 'suppliers', counts: { ...COUNTS, groupsNoSupplier: n } })
+      ).cta
+    expect(sup(2)).toEqual({ label: 'Find suppliers', href: `${R}/suppliers?gap=all` })
+    expect(sup(0)).toEqual({ label: 'Draft RFQs', href: `${R}/suppliers#draft-rfqs` })
+  })
+
   it('pastTense keeps unknown verbs, lower-cased', () => {
     expect(pastTense('Reply to Sample Buyer')).toBe('replied to Sample Buyer')
     expect(pastTense('Tidy RFQ')).toBe('tidy RFQ')

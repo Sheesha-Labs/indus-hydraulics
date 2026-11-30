@@ -6,6 +6,8 @@ import {
   type StoredCheck,
   type RfqSendPlan,
   type RfqSendProposal,
+  type EquivalenceProposal,
+  type EquivalencePreview,
 } from '@indus/ops-core'
 import type { $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
@@ -96,6 +98,8 @@ export interface ProposalCardData {
   email: CardEmail | null
   /** S12-T05: the send plan of a Send supplier RFQs card (boards 136, 105). */
   rfqPlan: RfqSendPlan | null
+  /** S13-T06 (board 125): the equivalents question's line, variants and possible equivalents. */
+  equivalence: EquivalencePreview | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -239,6 +243,7 @@ export function toProposalCardData(
     onApproveText: row.onApproveText,
     email,
     rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
+    equivalence: p && p.kind === 'equivalence' ? (p as EquivalenceProposal).equivalence : null,
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,

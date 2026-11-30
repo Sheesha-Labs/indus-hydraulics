@@ -3314,6 +3314,10 @@ model SupplierProfile {
   lastScreenedAt      DateTime?                 @db.Timestamptz(3)
   trialTpiEachPo      Boolean                   @default(true)
   version             Int                       @default(0)
+  /// S13: the research run that found this supplier, its priority then (a|b|c), who confirmed the guessed type.
+  foundByRunId        String?                   @db.Uuid
+  foundPriority       String?
+  typeConfirmedById   String?                   @db.Uuid
 
   @@index([tier])
   @@index([type])
@@ -3895,6 +3899,10 @@ model EnquiryLine {
   specNotes              String?
   requestedMake          String?
   equivalentsPolicy      EquivalentsPolicy  @default(unknown)
+  /// S13 (board 125): variants that are not equivalents; printed "Do not offer: …" on the RFQ.
+  doNotOfferPartNos      String[]           @default([])
+  equivalentsDecidedById String?            @db.Uuid
+  equivalentsDecidedAt   DateTime?          @db.Timestamptz(3)
   requiredCertification  String?
   partId                 String?            @db.Uuid
   part                   Part?              @relation(fields: [partId], references: [id])
@@ -3998,6 +4006,7 @@ model TradeGroup {
   lines              EnquiryLine[]
   rfqs               SupplierRfq[]
   researchCandidates ResearchCandidate[]
+  researchSweeps     ResearchSweep[]
 
   @@index([enquiryId])
   @@map("trade_group")
@@ -4179,8 +4188,17 @@ model ResearchRun {
   startedAt     DateTime?         @db.Timestamptz(3)
   endedAt       DateTime?         @db.Timestamptz(3)
   stoppedReason String?
+  /// S13: the Owner's "Allow USD 3 more" (research.cap allowMoreUsd), added once per run.
+  extraAllowanceUsd Decimal   @default(0) @db.Decimal(12, 6)
+  stopRequestedAt   DateTime? @db.Timestamptz(3)
+  stopRequestedById String?   @db.Uuid
+  groupIds          String[]  @db.Uuid
+  /// uae | gcc | india | oem_authorised | china
+  resumeFromRegion  String?
 
   candidates ResearchCandidate[]
+  sweeps     ResearchSweep[]
+  cache      ResearchCache[]
 
   @@index([enquiryId])
   @@index([status])
@@ -4213,9 +4231,69 @@ model ResearchCandidate {
   status       CandidateStatus    @default(found)
   decidedById  String?            @db.Uuid
   createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  /// S13: [{ url, quote }], at least one; a quote is verbatim text from that page.
+  evidence          Json           @default("[]")
+  sweepId           String?        @db.Uuid
+  sweep             ResearchSweep? @relation(fields: [sweepId], references: [id])
+  /// The directory company this candidate duplicates (status merged).
+  dedupeCompanyId   String?        @db.Uuid
+  notSuitableReason String?
+  /// What the extraction found, for the verify step: exactPart, authorised, localStock, unbranded, verdict,
+  /// possibleContactPages, namedContacts, marketplaceUrls, riskSignals.
+  facts             Json           @default("{}")
 
   @@index([runId])
+  @@index([runId, tradeGroupId])
   @@map("research_candidate")
+  @@schema("ops")
+}
+
+/// S13-T00: one sweep per (run, trade group, region), the unit `ops.research.run` works through.
+model ResearchSweep {
+  id                String              @id @default(uuid(7)) @db.Uuid
+  runId             String              @db.Uuid
+  run               ResearchRun         @relation(fields: [runId], references: [id], onDelete: Cascade)
+  enquiryId         String              @db.Uuid
+  tradeGroupId      String              @db.Uuid
+  tradeGroup        TradeGroup          @relation(fields: [tradeGroupId], references: [id])
+  /// uae | gcc | india | oem_authorised | china
+  region            String
+  /// queued | running | done | stopped | budget_reached | failed | skipped_cached
+  status            String              @default("queued")
+  subCapUsd         Decimal             @db.Decimal(12, 6)
+  costUsd           Decimal             @default(0) @db.Decimal(12, 6)
+  turns             Int                 @default(0)
+  currentSearchText String?
+  /// The queries and fetch URLs that actually ran: [{ kind: search|fetch, text, at }].
+  queries           Json                @default("[]")
+  candidatesFound   Int                 @default(0)
+  signature         String?
+  error             String?
+  startedAt         DateTime?           @db.Timestamptz(3)
+  endedAt           DateTime?           @db.Timestamptz(3)
+
+  candidates ResearchCandidate[]
+
+  @@unique([runId, tradeGroupId, region])
+  @@index([enquiryId, status])
+  @@map("research_sweep")
+  @@schema("ops")
+}
+
+/// S13-T00: candidates found for an item signature in a region, reused until expiresAt.
+model ResearchCache {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  signature   String
+  region      String
+  candidates  Json
+  sourceRunId String?      @db.Uuid
+  sourceRun   ResearchRun? @relation(fields: [sourceRunId], references: [id])
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  expiresAt   DateTime     @db.Timestamptz(3)
+
+  @@unique([signature, region])
+  @@index([expiresAt])
+  @@map("research_cache")
   @@schema("ops")
 }
 

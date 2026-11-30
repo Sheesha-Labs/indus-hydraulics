@@ -87,6 +87,7 @@ interface RowA {
   quotesCaptured: number
   openQuestions: number
   questionLines: number
+  groupsNoSupplier: number
   holidays: HolidayRow[] | null
 }
 
@@ -112,6 +113,13 @@ async function readA(ref: string): Promise<RowA | null> {
            (SELECT count(*)::int FROM ops.supplier_rfq r WHERE r."enquiryId" = e.id AND r.status IN ('sent', 'closed')) AS "rfqsSent",
            (SELECT count(*)::int FROM ops.supplier_quote q WHERE q."enquiryId" = e.id AND q.status = 'confirmed') AS "quotesCaptured",
            q.open AS "openQuestions", q.lines AS "questionLines",
+           (SELECT count(*)::int FROM ops.trade_group g
+             WHERE g."enquiryId" = e.id
+               AND EXISTS (SELECT 1 FROM ops.enquiry_line gl WHERE gl."tradeGroupId" = g.id AND gl."cancelledAt" IS NULL)
+               AND NOT EXISTS (
+                 SELECT 1 FROM ops.supplier_rfq_recipient rr JOIN ops.supplier_rfq sr ON sr.id = rr."rfqId"
+                  WHERE sr."tradeGroupId" = g.id AND sr.status NOT IN ('released', 'withdrawn')
+                    AND rr."removedAt" IS NULL AND rr.status <> 'withdrawn')) AS "groupsNoSupplier",
            (SELECT json_agg(json_build_object('country', h.country, 'date', to_char(h.date, 'YYYY-MM-DD'),
                                               'kind', h.kind, 'hoursStart', h."hoursStart", 'hoursEnd', h."hoursEnd"))
               FROM ops.holiday h
@@ -177,6 +185,7 @@ async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boo
     quotesCaptured: a.quotesCaptured,
     openQuestions: a.openQuestions,
     questionLines: a.questionLines,
+    groupsNoSupplier: a.groupsNoSupplier,
   }
   const meta: readonly [HeaderMeta, HeaderMeta, HeaderMeta, HeaderMeta] = [
     { label: 'Client', value: a.clientName ?? 'Not set' },

@@ -401,6 +401,42 @@ const rfqValidity = z.strictObject({ minDays: wholeNumber(1, 365, 'days') })
 const rfqShortlist = z.strictObject({ maxPerGroup: wholeNumber(1, 20, 'suppliers') })
 const rfqOpenedTracking = z.strictObject({ enabled: z.boolean() })
 
+// ── Supplier research (S13, P08) ──────────────────────────────────────────────────────────────
+
+export const RESEARCH_REGIONS = ['uae', 'gcc', 'india', 'oem_authorised', 'china'] as const
+const researchRegions = z.strictObject({
+  order: z
+    .array(z.enum(RESEARCH_REGIONS))
+    .min(1, 'Keep at least one region.')
+    .refine(unique, 'Use each region once.'),
+})
+const researchLimits = z.strictObject({
+  webSearchUses: wholeNumber(1, 10, 'searches'),
+  webFetchUses: wholeNumber(0, 10, 'pages'),
+  maxTurnsPerSweep: wholeNumber(1, 20, 'turns'),
+  maxCandidatesPerSweep: wholeNumber(1, 30, 'candidates'),
+  contactPageCap: wholeNumber(1, 10, 'pages'),
+  cacheDays: wholeNumber(0, 730, 'days'),
+  minSweepUsd: z.number().finite().min(0.05).max(5),
+  userAgent: z.string().trim().min(3).max(80),
+})
+const researchPriorityRules = z.strictObject({
+  a: z.string().trim().min(10).max(400),
+  b: z.string().trim().min(10).max(400),
+  c: z.string().trim().min(10).max(400),
+})
+const riskSentence = z.string().trim().min(5).max(200)
+const researchRiskWording = z.strictObject({
+  marketplace_only: riskSentence,
+  grey_market: riskSentence,
+  certificate_mismatch: riskSentence,
+  oem_claim_unverified: riskSentence,
+  copied_spec: riskSentence,
+})
+const researchGreyMarket = z.strictObject({
+  brands: z.array(z.string().trim().min(1).max(80)).max(200),
+})
+
 // ── The registry ───────────────────────────────────────────────────────────────────────────
 
 export type SettingDef<S extends z.ZodType = z.ZodType> = {
@@ -564,6 +600,41 @@ export const SETTINGS = {
     ownerOnly: true,
     signoff: true,
     label: 'Supplier research cap',
+    section: 'assistant',
+  }),
+  'research.regions': def({
+    schema: researchRegions,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier research regions, in order',
+    section: 'assistant',
+  }),
+  'research.limits': def({
+    schema: researchLimits,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier research limits',
+    section: 'assistant',
+  }),
+  'research.priority_rules': def({
+    schema: researchPriorityRules,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Candidate priority A, B and C',
+    section: 'assistant',
+  }),
+  'research.risk_wording': def({
+    schema: researchRiskWording,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier risk flag wording',
+    section: 'assistant',
+  }),
+  'research.grey_market': def({
+    schema: researchGreyMarket,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Grey-market brands',
     section: 'assistant',
   }),
   links: def({

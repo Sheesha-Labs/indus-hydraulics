@@ -8,6 +8,7 @@
  *   bun run --filter @indus/ops eval -- --suite extract [--model …] [--repeat 2] (S08-T02; extract_lines@2 since S09-T04)
  *   bun run --filter @indus/ops eval -- --suite qualify                     (S09-T06, qualify_enquiry@1)
  *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
+ *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -16,7 +17,8 @@
  * The golden set is private (real mail, labelled by Ayush) and lives only in the ops-evals bucket; golden.ts
  * copies it to $TMPDIR/ops-evals for the run. It is never written into the repository.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   anthropicClient,
@@ -50,6 +52,14 @@ import { judgeWithModel, type CheckContent } from '../src/server/identity/check'
 import { factLines } from '../src/server/identity/fact-lines'
 import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v1'
 import { scoreIdentifier, type IdentifierCase, type IdentifierOutcome } from './scorers/identifier'
+import { scoreResearch } from './scorers/research'
+import {
+  replayFetcher,
+  replayTransport,
+  runResearchBrief,
+  type ResearchFixture,
+} from './research-suite'
+import { safePageFetcher } from '../src/server/sourcing/page-fetch'
 import { scoreClassify, type ClassifyCase } from './scorers/classify'
 import { scoreLink, type LinkCase } from './scorers/link'
 import { scoreLearn, type LearnCase } from './scorers/learn'
@@ -77,7 +87,7 @@ import {
   SYSTEM_PARTS as LEARN_SYSTEM,
 } from '../src/server/assistant/prompts/learn-preferences.v1'
 
-type Suite = 'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier'
+type Suite = 'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier' | 'research'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -524,6 +534,66 @@ async function runExtract(
   return { score: scoreExtract(results), escalations, skipped, results }
 }
 
+/**
+ * S13-T07: the research suite. Replay by default (no spend); --live runs real sweeps (by hand; the cost is printed
+ * and written with the scores to $TMPDIR/s13-research-eval.json, never into the repository).
+ */
+async function runResearchSuite(set: Set, ledger: MemoryLedger): Promise<void> {
+  const live = process.argv.includes('--live')
+  const limit = Number(arg('limit', '0'))
+  let cases =
+    set === 'golden'
+      ? await loadGolden<ResearchFixture>('research')
+      : loadSynthetic<ResearchFixture>('research')
+  const only = arg('only')
+  if (only) cases = cases.filter((c) => c.id === only)
+  if (limit > 0) cases = cases.slice(0, limit)
+  const key = process.env.OPS_ANTHROPIC_API_KEY
+  if (live && !key) throw new Error('--live needs OPS_ANTHROPIC_API_KEY')
+  console.log(
+    `suite research · set ${set} · ${cases.length} briefs · ${live ? 'LIVE (spends money)' : 'replay'}`
+  )
+  const outcomes = []
+  for (const c of cases) {
+    const transport = live ? anthropicTransport(anthropicClient(key!)) : replayTransport(c)
+    const fetchPage = live ? safePageFetcher() : replayFetcher(c)
+    const o = await runResearchBrief(c, {
+      transport,
+      fetchPage,
+      ledger,
+      ...(live
+        ? { subCapUsd: arg('sweep-cap', '0.600000')!, maxTurns: Number(arg('turns', '4')) }
+        : {}),
+    })
+    console.log(
+      `${o.id}: ${o.ranked.length} kept · top ${
+        o.ranked
+          .slice(0, 3)
+          .map((r) => `${r.priority.toUpperCase()} ${r.name}`)
+          .join(', ') || '—'
+      } · USD ${o.costUsd} · ${o.ms} ms`
+    )
+    outcomes.push(o)
+  }
+  const score = scoreResearch(outcomes)
+  console.log(JSON.stringify(score, null, 2))
+  console.log(
+    `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompts research_sweep@1, research_extract@1`
+  )
+  writeFileSync(
+    join(tmpdir(), 's13-research-eval.json'),
+    JSON.stringify(
+      { set, live, score, outcomes: outcomes.map((o) => ({ ...o, pages: [...o.pages.keys()] })) },
+      null,
+      2
+    )
+  )
+  // The known-good bar needs the golden set; synthetic live runs only size cost and check the other bars.
+  const gate =
+    set === 'golden' || !live ? score.passes : score.guessedEmails === 0 && score.queryLeaks === 0
+  if (!gate) process.exitCode = 1
+}
+
 async function main(): Promise<void> {
   const suite = (arg('suite', 'classify') as Suite) ?? 'classify'
   const set = (arg('set', 'synthetic') as Set) ?? 'synthetic'
@@ -570,6 +640,10 @@ async function main(): Promise<void> {
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${IDENTIFIER_PROMPT}`
     )
     if (!skipped.length && !score.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'research') {
+    await runResearchSuite(set, ledger)
     return
   }
   if (suite === 'qualify') {

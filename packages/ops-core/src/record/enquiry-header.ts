@@ -31,6 +31,8 @@ export interface EnquiryHeaderCounts {
   openQuestions: number
   /** Lines those open questions hold. */
   questionLines: number
+  /** S13 (board 122): trade groups whose RFQ has no supplier yet. */
+  groupsNoSupplier?: number
 }
 
 export interface EnquiryHeaderInput {
@@ -174,7 +176,11 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
     cta = { label: 'Add question', href: `${base(i.ref)}/questions?add=1` }
   // S12 (boards 134, 137): drafting from the Suppliers tab; the tracker leads to Compare.
   if (i.tab === 'suppliers' && ['new', 'qualifying', 'sourcing'].includes(i.stage))
-    cta = { label: 'Draft RFQs', href: `${base(i.ref)}/suppliers#draft-rfqs` }
+    cta =
+      // S13 (board 122): a group nobody known covers leads to discovery first.
+      (i.counts.groupsNoSupplier ?? 0) > 0
+        ? { label: 'Find suppliers', href: `${base(i.ref)}/suppliers?gap=all` }
+        : { label: 'Draft RFQs', href: `${base(i.ref)}/suppliers#draft-rfqs` }
   if (i.tab === 'rfqs' && ['sourcing', 'quotes_in'].includes(i.stage))
     cta = { label: 'Compare quotes', href: `${base(i.ref)}/compare` }
   const c = chip(i.counts)

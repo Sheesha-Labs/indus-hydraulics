@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import ProfileHeader from '../../../../components/directory/ProfileHeader'
 import SupplierTabs from '../../../../components/directory/SupplierTabs'
+import { sendRfqHref } from '../../../../data/research-supplier'
 import { supplierProfileOnce, TIER_TONE, TIER_WORD } from '../../../../data/suppliers'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
@@ -12,8 +13,8 @@ import { recordId, routeParam } from '../../../../lib/route-params'
 
 /**
  * Board 129 · the supplier profile frame (S10-T03): header (name, type tag, tier chip, place, website, "Quotes in",
- * "Usually <incoterm> <place>"), Block (secondary) and Send RFQ (the one primary; disabled until supplier RFQs land
- * in S12), and the section tabs. The bank-change banner (board 132) sits above it. Pages under it call
+ * "Usually <incoterm> <place>"), Block (secondary), Promote to Trial for a Contact-only supplier (S13, board 126), and
+ * Send RFQ (the one primary: the matching open enquiry's Suppliers tab, S13), and the section tabs. The bank-change banner (board 132) sits above it. Pages under it call
  * requireOpsUser() themselves; this read is the same one the page uses (React cache).
  */
 export default async function SupplierLayout({
@@ -25,7 +26,7 @@ export default async function SupplierLayout({
 }) {
   const id = routeParam(recordId, (await params).id)
   const user = await requireOpsUser().catch(signInFor(`/suppliers/${id}`))
-  const page = await supplierProfileOnce(id, user)
+  const [page, rfqHref] = await Promise.all([supplierProfileOnce(id, user), sendRfqHref(id)])
   if (!page) notFound()
   const h = page.header
   return (
@@ -79,12 +80,18 @@ export default async function SupplierLayout({
             {h.tier !== 'blocked' ? (
               <ButtonLink href={`/suppliers/${h.id}/block` as Route}>Block</ButtonLink>
             ) : null}
-            <Button variant="primary" disabled aria-describedby="send-rfq-later">
-              Send RFQ
-            </Button>
-            <span id="send-rfq-later" className="sr-only">
-              Supplier RFQs arrive with S12
-            </span>
+            {h.tier === 'contact_only' ? (
+              <ButtonLink href={`/suppliers/${h.id}/promote` as Route}>Promote to Trial</ButtonLink>
+            ) : null}
+            {h.tier !== 'blocked' ? (
+              <ButtonLink variant="primary" href={rfqHref as Route}>
+                Send RFQ
+              </ButtonLink>
+            ) : (
+              <Button variant="primary" disabled>
+                Send RFQ
+              </Button>
+            )}
           </>
         }
         below={

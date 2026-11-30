@@ -10,7 +10,26 @@ import {
   type ShortlistInputs,
 } from '../../sourcing/shortlist'
 import { registerAction } from '../registry'
-import type { ActionDefinition, Check, ProposalDraft } from '../types'
+import { actionRequestEvent } from '../request'
+import type { ActionDefinition, Check, EffectEvent, ProposalDraft } from '../types'
+
+/** S13-T02: groups the picks leave uncovered ask for action #11 (research_suppliers), once per pick. */
+export function researchRequest(enquiryId: string, actionId: string): EffectEvent {
+  const e = actionRequestEvent({
+    actionKey: 'research_suppliers',
+    subjectType: 'enquiry',
+    subjectId: enquiryId,
+    enquiryId,
+    trigger: 'suppliers.picked',
+    origin: 'live',
+    sourceVersion: `picked:${actionId}`,
+  })
+  return {
+    name: e.name,
+    id: e.id,
+    data: JSON.parse(JSON.stringify(e.data)) as EffectEvent['data'],
+  }
+}
 
 /**
  * Action #10 `pick_suppliers` (S12-T03; seeded key, Draft and ask): known suppliers for every trade group that has
@@ -184,9 +203,11 @@ const definition: ActionDefinition<PickInput, PickOut> = {
         actionId: ctx.actionId,
         picks: g.writes,
       })
+    const uncovered = v.out.groups.some((g) => g.coverage === 'uncovered')
     return {
       note: `${added} supplier${added === 1 ? '' : 's'} added to the RFQs as drafts`,
       undoable: true,
+      ...(uncovered ? { emit: [researchRequest(enquiryId, ctx.actionId)] } : {}),
     }
   },
 

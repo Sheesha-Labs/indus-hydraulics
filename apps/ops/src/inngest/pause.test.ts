@@ -33,6 +33,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.reminders.documents': 'skip',
   'ops.rfq.ref.sweep': 'skip',
   'ops.rfq.draft': 'wait',
+  'ops.research.run': 'wait',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

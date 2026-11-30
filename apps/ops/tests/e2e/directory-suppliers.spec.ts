@@ -79,7 +79,8 @@ test('board-129: header, rail, reliability and sections', async ({ page, signedI
   await expect(
     page.getByRole('heading', { level: 1, name: 'Sample Instruments Ltd' })
   ).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Send RFQ' })).toBeDisabled()
+  // S13: Send RFQ opens the matching open enquiry's Suppliers tab, or the enquiries in sourcing.
+  await expect(page.getByRole('link', { name: 'Send RFQ' })).toHaveAttribute('href', /^\/enquiries/)
   await expect(page.locator('[data-part="reliability"]')).toContainText('From 29 RFQs')
   await expect(page.getByRole('region', { name: 'Contacts' })).toContainText(
     'Bouncing · removed from RFQs'

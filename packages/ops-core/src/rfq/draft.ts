@@ -18,6 +18,23 @@ export interface RfqEmailLine {
   uom: string
   /** The make asked, or "Any approved". */
   make: string
+  /** S13 (board 125): the equivalents decision for the line, printed under it. */
+  equivalents?: 'unknown' | 'exact_only' | 'equivalents_allowed'
+  /** S13 (board 125): variants found that are not equivalents. */
+  doNotOffer?: readonly string[]
+}
+
+/**
+ * The note printed under a line (S13-T06): "No alternatives, please." for exact only, "Equivalents may be offered
+ * as alternatives." when allowed, and "Do not offer: …" for the variants that are not equivalents.
+ */
+export function lineNote(l: Pick<RfqEmailLine, 'equivalents' | 'doNotOffer'>): string[] {
+  const out: string[] = []
+  if (l.equivalents === 'exact_only') out.push('No alternatives, please.')
+  if (l.equivalents === 'equivalents_allowed')
+    out.push('Equivalents may be offered as alternatives.')
+  if (l.doNotOffer?.length) out.push(`Do not offer: ${l.doNotOffer.join(', ')}`)
+  return out
 }
 
 export interface RfqEmailTemplates {
@@ -60,14 +77,17 @@ export function linesText(lines: readonly RfqEmailLine[]): string {
   return lines
     .map((l) =>
       [
-        `${l.position}. ${l.internalRef}`,
-        l.partNo,
-        l.description,
-        `${l.qty} ${l.uom}`,
-        `Make: ${l.make}`,
-      ]
-        .filter(Boolean)
-        .join(' · ')
+        [
+          `${l.position}. ${l.internalRef}`,
+          l.partNo,
+          l.description,
+          `${l.qty} ${l.uom}`,
+          `Make: ${l.make}`,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        ...lineNote(l).map((n) => `   ${n}`),
+      ].join('\n')
     )
     .join('\n')
 }
@@ -80,7 +100,13 @@ function linesHtml(lines: readonly RfqEmailLine[]): string {
   const rows = lines
     .map(
       (l) =>
-        `<tr><td ${cell}>${l.position}</td><td ${cell}>${escapeHtml(l.internalRef)}</td><td ${cell}>${escapeHtml(l.partNo ?? '—')}</td><td ${cell}>${escapeHtml(l.description)}</td><td ${cell}>${escapeHtml(`${l.qty} ${l.uom}`)}</td><td ${cell}>${escapeHtml(l.make)}</td></tr>`
+        `<tr><td ${cell}>${l.position}</td><td ${cell}>${escapeHtml(l.internalRef)}</td><td ${cell}>${escapeHtml(l.partNo ?? '—')}</td><td ${cell}>${escapeHtml(l.description)}${lineNote(
+          l
+        )
+          .map((n) => `<br><em>${escapeHtml(n)}</em>`)
+          .join(
+            ''
+          )}</td><td ${cell}>${escapeHtml(`${l.qty} ${l.uom}`)}</td><td ${cell}>${escapeHtml(l.make)}</td></tr>`
     )
     .join('')
   return `<table style="border-collapse:collapse;font-size:13px"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`

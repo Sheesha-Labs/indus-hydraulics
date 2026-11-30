@@ -135,8 +135,9 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
     })
   }
 
+  // A seeded internal key with no definition yet (S13 built decide_equivalent, which this used to borrow).
   const fakeInternal: ActionDefinition<Record<string, never>, Record<string, never>> = {
-    key: 'decide_equivalent',
+    key: 'revert_change',
     group: 'sourcing',
     aiPurpose: 'other',
     external: false,
@@ -189,7 +190,7 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
       where: { ref: { startsWith: REF_PREFIX }, state: { in: ['proposed', 'later'] } },
       data: { state: 'cancelled' },
     })
-    registry.unregisterAction('decide_equivalent')
+    registry.unregisterAction('revert_change')
     registry.unregisterAction('chase_suppliers')
     await disallowTestRecipient(db, TO)
     await cleanQueue(db, TAG)
@@ -379,7 +380,7 @@ describe.skipIf(!DB_URL)('review decisions · local database', () => {
   })
 
   it('an internal action runs now and carries the internal undo window', async () => {
-    const a = await card({ actionKey: 'decide_equivalent', preview: null, options: [] })
+    const a = await card({ actionKey: 'revert_change', preview: null, options: [] })
     const out = await d.approve({ actionId: a.id, version: a.version }, owner)
     expect(out.state).toBe('done')
     expect(out.undoRemainingMs).toBeGreaterThan(0)
