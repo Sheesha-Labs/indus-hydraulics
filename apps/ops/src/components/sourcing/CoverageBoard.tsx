@@ -136,7 +136,7 @@ export default function CoverageBoard({ view }: Props) {
             contact on a page, and adds nothing to an RFQ without you. The client’s name is never
             part of a search.
           </p>
-          <dl className="rounded-io-control border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
+          <dl className="rounded-io-ctl border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
             <div className="flex justify-between gap-3">
               <dt className="text-io-ink-2">Groups</dt>
               <dd className="text-io-ink m-0 tabular-nums">
@@ -273,7 +273,7 @@ function GroupCard({
           {c.suppliers.map((s) => (
             <li
               key={s.id}
-              className="rounded-io-control border-io-line bg-io-card text-io-ink border px-2.5 py-1 text-[12.5px]"
+              className="rounded-io-ctl border-io-line bg-io-card text-io-ink border px-2.5 py-1 text-[12.5px]"
             >
               {s.label}
             </li>

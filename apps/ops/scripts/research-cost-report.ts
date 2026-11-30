@@ -73,10 +73,18 @@ async function main(): Promise<void> {
     console.log(
       `Supplier research · last ${days} days · ${runs.length} runs · ${sweeps.length} sweeps`
     )
-    console.log('per sweep (USD)   ', JSON.stringify(stats(sweeps.map((s) => Number(s.costUsd)))))
-    console.log('turns per sweep   ', JSON.stringify(stats(sweeps.map((s) => s.turns))))
-    console.log('per group (USD)   ', JSON.stringify(stats(sum(sweeps, 'tradeGroupId'))))
-    console.log('per enquiry (USD) ', JSON.stringify(stats(sum(sweeps, 'enquiryId'))))
+    console.log(
+      `${'per sweep (USD)'.padEnd(18)}${JSON.stringify(stats(sweeps.map((s) => Number(s.costUsd))))}`
+    )
+    console.log(
+      `${'turns per sweep'.padEnd(18)}${JSON.stringify(stats(sweeps.map((s) => s.turns)))}`
+    )
+    console.log(
+      `${'per group (USD)'.padEnd(18)}${JSON.stringify(stats(sum(sweeps, 'tradeGroupId')))}`
+    )
+    console.log(
+      `${'per enquiry (USD)'.padEnd(18)}${JSON.stringify(stats(sum(sweeps, 'enquiryId')))}`
+    )
     console.log(
       `runs at the cap    ${capped} of ${runs.length}${runs.length ? ` (${Math.round((capped / runs.length) * 100)} %)` : ''}`
     )

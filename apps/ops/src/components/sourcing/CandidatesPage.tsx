@@ -403,7 +403,7 @@ function CandidateCard({
           {c.flags.map((f) => (
             <li
               key={f.text}
-              className="bg-io-note-warn text-io-banner-warn-ink rounded-io-control px-3 py-2 text-[12.5px]"
+              className="bg-io-note-warn text-io-banner-warn-ink rounded-io-ctl px-3 py-2 text-[12.5px]"
             >
               <span aria-hidden>! </span>
               <span className="sr-only">Risk: </span>
@@ -456,7 +456,7 @@ function CandidateCard({
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Why not? (e.g. no penetrators)"
-            className="rounded-io-control border-io-stroke text-io-ink io-focus-field h-8 min-w-0 flex-1 border px-2 text-[12.5px]"
+            className="rounded-io-ctl border-io-stroke text-io-ink io-focus-field h-8 min-w-0 flex-1 border px-2 text-[12.5px]"
           />
           <Button size="sm" variant="secondary" type="submit" disabled={reason.trim().length < 3}>
             Set aside
@@ -465,7 +465,7 @@ function CandidateCard({
       ) : null}
       <div className="flex flex-wrap items-center gap-2 pt-1">
         {onRfq ? (
-          <span className="rounded-io-control border-io-ok text-io-ok inline-flex h-8 items-center border px-3 text-[12.5px]">
+          <span className="rounded-io-ctl border-io-ok text-io-ok inline-flex h-8 items-center border px-3 text-[12.5px]">
             ✓ On {(c.state as { ref: string }).ref}
           </span>
         ) : c.state.kind === 'open' && canAdd ? (

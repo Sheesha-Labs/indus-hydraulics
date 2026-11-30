@@ -4,10 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { emitEventOrThrow } from '../../../../../../inngest/emit'
 import { defineAction } from '../../../../../../lib/define-action'
-import { SafeError } from '../../../../../../lib/safe-message'
 import { requestAction } from '../../../../../../server/assistant/request'
 import { startResearchRun } from '../../../../../../server/sourcing/research'
-import { opsDb } from '@indus/ops-db'
+import { groupLineNumbers } from '../../../../../../server/sourcing/research-candidates'
 import '../../../../../../server/assistant/actions'
 
 /**
@@ -44,12 +43,8 @@ export const askNameplateAction = defineAction({
   }),
   roles: ['owner', 'helper'],
   handler: async (input, ctx) => {
-    const g = await opsDb.tradeGroup.findFirst({
-      where: { id: input.groupId, enquiryId: input.enquiryId },
-      select: { name: true, lines: { where: { cancelledAt: null }, select: { no: true } } },
-    })
-    if (!g || !g.lines.length) throw new SafeError('That group has no lines.')
-    const nos = g.lines.map((l) => l.no).sort((a, b) => a - b)
+    const g = await groupLineNumbers(input.enquiryId, input.groupId)
+    const nos = g.nos
     await requestAction({
       actionKey: 'ask_client_questions',
       subjectType: 'enquiry',

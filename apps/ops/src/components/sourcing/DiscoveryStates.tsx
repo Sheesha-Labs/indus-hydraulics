@@ -193,7 +193,7 @@ export default function DiscoveryStates({ state }: { state: DiscoveryState }) {
               aria-label="Text for the website form"
               value={state.text}
               rows={6}
-              className="rounded-io-control border-io-line text-io-ink w-full border p-2 text-[12.5px]"
+              className="rounded-io-ctl border-io-line text-io-ink w-full border p-2 text-[12.5px]"
             />
           ) : null}
           <p className="text-io-ink-3 m-0 text-[12px]">

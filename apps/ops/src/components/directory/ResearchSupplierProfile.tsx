@@ -44,7 +44,7 @@ export function ProvenanceCard({ p }: { p: ResearchProvenance }) {
         {p.addedBy ? <Tag kind="count">{p.addedBy}</Tag> : null}
         {p.addedAt ? <span className="text-io-ink">{p.addedAt}</span> : null}
       </p>
-      <dl className="rounded-io-control border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
+      <dl className="rounded-io-ctl border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
         <div className="flex justify-between gap-3">
           <dt className="text-io-ink-2">Country</dt>
           <dd className="text-io-ink m-0">{p.place}</dd>
@@ -138,7 +138,7 @@ export function CategoriesCard({ p }: { p: ResearchProvenance }) {
           {p.categories.map((c) => (
             <li
               key={c}
-              className="rounded-io-control border-io-line text-io-ink border px-2.5 py-1 text-[12.5px]"
+              className="rounded-io-ctl border-io-line text-io-ink border px-2.5 py-1 text-[12.5px]"
             >
               {c}
             </li>
@@ -183,7 +183,7 @@ export function TierExplainer() {
             <li
               key={t.key}
               aria-current={now ? 'step' : undefined}
-              className={`rounded-io-control flex items-start gap-2.5 border px-3.5 py-3 ${now ? 'border-io-accent bg-io-accent-wash border-2' : 'border-io-line'}`}
+              className={`rounded-io-ctl flex items-start gap-2.5 border px-3.5 py-3 ${now ? 'border-io-accent bg-io-accent-wash border-2' : 'border-io-line'}`}
             >
               <span
                 aria-hidden

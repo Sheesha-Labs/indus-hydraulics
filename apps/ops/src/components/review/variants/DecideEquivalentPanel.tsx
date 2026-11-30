@@ -18,7 +18,7 @@ export default function DecideEquivalentPanel({ e }: { e: EquivalencePreview }) 
         <span id="eq-line" className="io-eyebrow">
           Line {e.lineNo} · client’s wording
         </span>
-        <blockquote className="rounded-io-control border-io-line bg-io-paper text-io-ink m-0 border px-3.5 py-3 text-[13px]">
+        <blockquote className="rounded-io-ctl border-io-line bg-io-paper text-io-ink m-0 border px-3.5 py-3 text-[13px]">
           “{e.wording}”
         </blockquote>
         <p className="text-io-ink-2 m-0 text-[12.5px]">

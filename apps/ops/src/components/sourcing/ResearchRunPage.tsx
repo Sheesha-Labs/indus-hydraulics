@@ -170,7 +170,7 @@ export default function ResearchRunPage({ view }: Props) {
               <h2 id="brief-title" className="text-io-ink m-0 text-[15px] font-medium">
                 {view.current.name}
               </h2>
-              <dl className="rounded-io-control border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
+              <dl className="rounded-io-ctl border-io-line m-0 flex flex-col gap-1.5 border px-3 py-2.5 text-[12.5px]">
                 {(
                   [
                     ['Parts', view.brief.parts],
