@@ -322,3 +322,53 @@ export async function seedChaseHistory(
   }
   return { recipientId, supplierId: r.supplierId }
 }
+
+/**
+ * The client's side of the S14 seed (board 108): the enquiry's contact and the client's enquiry email in the sales
+ * mailbox, recorded as the enquiry's intake, so a relay replies in the client's own thread from sales@.
+ */
+export async function seedClientThread(
+  db: typeof OpsDb,
+  s: SentRfqSeed,
+  tag: string
+): Promise<{ threadId: string; contactEmail: string; messageId: string }> {
+  const contact = await db.contact.findFirstOrThrow({
+    where: { companyId: s.seed.clientId },
+    select: { id: true, email: true },
+  })
+  await db.enquiry.update({ where: { id: s.enquiryId }, data: { contactId: contact.id } })
+  const t = await db.mailThread.create({
+    data: {
+      mailboxId: s.salesMailboxId,
+      gmailThreadId: `s14c-${tag}`,
+      subject: `RFQ SC/RIG7/${tag} — Rig spares`,
+      lastMessageAt: new Date(Date.now() - 9 * DAY),
+      enquiryId: s.enquiryId,
+    },
+    select: { id: true },
+  })
+  const m = await db.mailMessage.create({
+    data: {
+      mailboxId: s.salesMailboxId,
+      threadId: t.id,
+      gmailMessageId: `s14c-${tag}-in`,
+      rfcMessageId: `<s14c-${tag}@client.example>`,
+      direction: 'inbound',
+      origin: 'live',
+      classification: 'client_enquiry',
+      fromAddress: contact.email!,
+      fromName: 'Jordan Example',
+      toAddresses: ['sales@example.test'],
+      ccAddresses: [],
+      subject: `RFQ SC/RIG7/${tag} — Rig spares`,
+      bodyText: 'Please quote the attached list.',
+      sentAt: new Date(Date.now() - 9 * DAY),
+      labelsApplied: [],
+    },
+    select: { id: true },
+  })
+  await db.intakeBatch.create({
+    data: { source: 'mail', mailMessageId: m.id, status: 'confirmed', enquiryId: s.enquiryId },
+  })
+  return { threadId: t.id, contactEmail: contact.email!, messageId: m.id }
+}

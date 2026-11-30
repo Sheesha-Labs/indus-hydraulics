@@ -156,11 +156,16 @@ const PAST: Record<string, string> = {
   group: 'grouped',
   pick: 'picked',
   shortlist: 'shortlisted',
+  share: 'shared',
+  relay: 'relayed',
+  escalate: 'escalated',
+  update: 'updated',
 }
 
 /** "Acknowledge Sample Client LLC: …" → "acknowledged Sample Client LLC: …" (the strip's deterministic voice). */
 export function pastTense(headline: string): string {
-  const m = /^(\S+)(\s.*)?$/.exec(headline.trim())
+  // The strip joins several with commas, so a headline's closing full stop goes.
+  const m = /^(\S+)(\s.*)?$/.exec(headline.trim().replace(/\.$/, ''))
   if (!m) return headline
   const verb = m[1]!.toLowerCase()
   const past = PAST[verb]

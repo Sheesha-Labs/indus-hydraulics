@@ -10,6 +10,7 @@ import {
   openQuestionIds,
   setQuestionRouting,
 } from '../../../../../../server/sourcing/supplier-questions'
+import { answeredQuestionIds, prepareShare } from '../../../../../../server/sourcing/answers'
 
 /**
  * Board 64 · questions from suppliers (S14-T05): the routing toggles (Owner and Helper, saved against the value the
@@ -49,7 +50,10 @@ export const answerFromIndusAction = defineAction({
   handler: async (input, ctx) => {
     if (ctx.user.role !== 'owner' && !ctx.user.canSendSupplierMail)
       throw new SafeError('Only someone who may write to suppliers can answer here.')
-    const { sourceVersion } = await answerAsIndus({ ...input, userId: ctx.user.id })
+    await answerAsIndus({ ...input, userId: ctx.user.id })
+    const ids = await answeredQuestionIds(input.enquiryId)
+    const prep = await prepareShare(input.enquiryId, ids)
+    const sourceVersion = `share:${prep.version}`
     await requestAction({
       actionKey: 'share_client_answers',
       subjectType: 'enquiry',

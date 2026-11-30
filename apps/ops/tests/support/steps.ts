@@ -7,7 +7,14 @@ import { spawnSync } from 'node:child_process'
  */
 export function runStep(
   step:
-    'map-sheet' | 'same-as-before' | 'route-classified' | 'action' | 'chase-plan' | 'lines-change',
+    | 'map-sheet'
+    | 'same-as-before'
+    | 'route-classified'
+    | 'action'
+    | 'chase-plan'
+    | 'lines-change'
+    | 'question-world'
+    | 'relay-card',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {

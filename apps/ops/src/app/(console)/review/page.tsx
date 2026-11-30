@@ -38,10 +38,11 @@ export default async function ReviewPage({
         rfqPanel={rfqPanel}
         equivalence={expanded?.equivalence ?? null}
         followUp={
-          expanded?.messages && ['change', 'withdraw'].includes(expanded.messages.variant)
+          expanded?.messages && ['change', 'withdraw', 'share'].includes(expanded.messages.variant)
             ? expanded.messages
             : null
         }
+        relay={expanded?.email?.relay ?? null}
       />
     </div>
   )

@@ -11,6 +11,7 @@ import {
   type MatchAnswersOut,
 } from '../prompts/match-client-answers.v1'
 import { registerAction } from '../registry'
+import { linkClientAnswers } from '../../sourcing/answers'
 import type { ActionDefinition, ProposalDraft } from '../types'
 
 /**
@@ -256,9 +257,26 @@ const definition: ActionDefinition<MatchInput, MatchOut> = {
         implies: a.implies,
       })),
     })
+    // S14-T06: a client question that relayed supplier questions answers them too; the share back (#15) follows.
+    const linked = await linkClientAnswers(tx, {
+      enquiryId: input.enquiryId,
+      actionId: ctx.actionId,
+      answers: answered.map((a) => ({ clientQuestionId: a.id, answerText: a.answerQuote })),
+    })
     return {
       note: `${out.answered} answered from the client’s reply (${spans.length} quoted)${out.open ? `; ${out.open} still open` : '; none left open'}`,
       undoable: false,
+      ...(linked.length
+        ? {
+            emit: [
+              {
+                name: 'ops/rfq.answers.ready' as const,
+                id: `answers-ready:${ctx.actionId}`,
+                data: { enquiryId: input.enquiryId },
+              },
+            ],
+          }
+        : {}),
     }
   },
 }

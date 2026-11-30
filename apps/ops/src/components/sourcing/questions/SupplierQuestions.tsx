@@ -6,7 +6,7 @@ import QuestionActions from './QuestionActions'
 import RoutingToggles from './RoutingToggles'
 
 /**
- * Board 64 · questions from suppliers (S14-T05): the Assistant's strip, then three columns — the questions (each
+ * Board 64 · questions from suppliers (S14-T05), under the record's Assistant strip: three columns — the questions (each
  * "{code} · {supplier} · line #n" with where it stands), the selected question's thread (asked verbatim, relayed with
  * names removed, the client's answer, shared back as the same text) with the footer, and the effect: the line, each
  * supplier's quote, reply-by moves, how it prints on the quotation, and the routing toggles.
@@ -27,14 +27,6 @@ export default function SupplierQuestions({
       aria-label="Questions from suppliers"
       className="flex flex-col"
     >
-      {v.banner ? (
-        <div className="bg-io-accent-faint border-io-line flex items-center gap-3 border-b px-7 py-2.5 text-[13px]">
-          <span className="bg-io-navy rounded-io-tag px-2 py-0.5 text-[10.5px] font-semibold tracking-wide text-white uppercase">
-            Assistant
-          </span>
-          <span className="text-io-ink">{v.banner}</span>
-        </div>
-      ) : null}
       <div className="grid min-h-0 grid-cols-[330px_minmax(0,1fr)_330px]">
         <nav aria-label="Supplier questions" className="border-io-line border-r">
           <ul className="m-0 list-none p-0">
@@ -153,8 +145,10 @@ export default function SupplierQuestions({
                   <dl className="rounded-io-card border-io-line m-0 flex flex-col gap-1.5 border px-3.5 py-3 text-[12.5px]">
                     {v.effect.replyBys.map((r) => (
                       <div key={r.label} className="flex justify-between gap-3">
-                        <dt className="text-io-ink-2 truncate">{r.label}</dt>
-                        <dd className="text-io-ink m-0 tabular-nums">{r.value}</dd>
+                        <dt className="text-io-ink-2 min-w-0 truncate">{r.label}</dt>
+                        <dd className="text-io-ink m-0 shrink-0 whitespace-nowrap tabular-nums">
+                          {r.value}
+                        </dd>
                       </div>
                     ))}
                   </dl>

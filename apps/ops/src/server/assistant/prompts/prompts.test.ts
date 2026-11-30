@@ -23,6 +23,7 @@ import * as researchExtract from './research-extract.v1'
 import * as decideEquivalent from './decide-equivalent.v1'
 import * as supplierQuestions from './extract-supplier-questions.v1'
 import * as answerFromEnquiry from './answer-from-enquiry.v1'
+import * as relayQuestions from './relay-supplier-questions.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -63,6 +64,8 @@ const RELEASED: Record<string, string> = {
   'extract_supplier_questions@1':
     '44b6c618197fb8fc3986ae8f79bf3f067124c7f6718388936a08c7a478d23a71',
   'answer_from_enquiry@1': 'c9db2f131369a6073ea9ec357f6f60ce7e18b4e74feca5aa3978a79a830dd41a',
+  // S14-T06: #14, supplier questions rewritten for the client (board 108); never sees a supplier's identity.
+  'relay_supplier_questions@1': '23e0a318f191df8526b824310135e590a31095e3735220161852f79bc2f7f6ec',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -89,6 +92,7 @@ describe('released prompts are byte-stable', () => {
     decideEquivalent,
     supplierQuestions,
     answerFromEnquiry,
+    relayQuestions,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

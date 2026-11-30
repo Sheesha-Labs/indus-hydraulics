@@ -237,5 +237,14 @@ if (step === 'map-sheet') {
     )
   }
   console.log(JSON.stringify({ cards, untouched: rec.untouched }))
+} else if (step === 'question-world' || step === 'relay-card') {
+  // S14-T06: boards 64 and 108 built down the real path with fixture model answers (tests/support/question-world.ts).
+  const { buildQuestionWorld } = await import('./question-world')
+  const input = JSON.parse(readFileSync(arg, 'utf8'))
+  console.log(
+    JSON.stringify(
+      await buildQuestionWorld({ ...input, stopAtRelay: step === 'relay-card' }, input.tag)
+    )
+  )
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

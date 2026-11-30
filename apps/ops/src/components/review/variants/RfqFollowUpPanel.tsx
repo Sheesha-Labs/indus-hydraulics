@@ -36,6 +36,14 @@ export default function RfqFollowUpPanel({ m }: { m: RfqMessagesPreview }) {
           ) : null}
         </section>
       ) : null}
+      {m.answer ? (
+        <section aria-label="The answer" className={card}>
+          <h2 className="io-eyebrow m-0">The answer · as every supplier gets it</h2>
+          <p className="bg-io-paper rounded-io-ctl text-io-ink m-0 px-3.5 py-3 text-[13px] whitespace-pre-line">
+            {m.answer}
+          </p>
+        </section>
+      ) : null}
       {m.rows.length ? <FollowUpRecipients messages={m} /> : null}
       {m.effect.length ? (
         <section aria-label="Effect" className={card}>

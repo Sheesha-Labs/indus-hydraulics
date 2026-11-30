@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
 import {
   seedChaseHistory,
+  seedClientThread,
   seedSentRfq,
   type SentRfqSeed,
 } from '../../src/server/sourcing/testing/chasing-seed'
@@ -45,6 +46,59 @@ let c: SentRfqSeed
 let changeCard = ''
 let w: SentRfqSeed
 let withdrawCard = ''
+let q: SentRfqSeed
+let relayCard = ''
+let qw: SentRfqSeed
+
+/** Boards 64 and 108: supplier questions down the real path (tests/support/question-world.ts). */
+async function questionInput(x: SentRfqSeed, t: string): Promise<string> {
+  const client = await seedClientThread(db, x, t)
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const dir = join(process.cwd(), 'test-results', 'p14')
+  mkdirSync(dir, { recursive: true })
+  const file = join(dir, `${t}-questions.json`)
+  writeFileSync(
+    file,
+    JSON.stringify({
+      tag: t,
+      enquiryId: x.enquiryId,
+      rfqId: x.rfqId,
+      recipientIds: x.recipientIds,
+      threadIds: x.threadIds,
+      purchaseMailboxId: x.purchaseMailboxId,
+      salesMailboxId: x.salesMailboxId,
+      clientThreadId: client.threadId,
+      contactEmail: client.contactEmail,
+      ownerId: owner.id,
+    })
+  )
+  return file
+}
+
+async function seedQuestions(): Promise<void> {
+  qw = await seedSentRfq(db, {
+    tag: `${tag}x`,
+    ref: `ENQ-2091-${String(Date.now() + 17).slice(-6)}`,
+    recipients: [
+      { supplier: 5, replyByDays: 3 },
+      { supplier: 6, replyByDays: 3 },
+    ],
+  })
+  runStep('question-world', await questionInput(qw, `${tag}x`))
+  q = await seedSentRfq(db, {
+    tag: `${tag}q`,
+    ref: `ENQ-2091-${String(Date.now() + 13).slice(-6)}`,
+    recipients: [
+      { supplier: 3, replyByDays: 3 },
+      { supplier: 4, replyByDays: 3 },
+    ],
+  })
+  relayCard = (runStep('relay-card', await questionInput(q, `${tag}q`)) as { relayRef: string })
+    .relayRef
+}
 
 /** Board 140: every line of a sent RFQ dropped; the withdrawal card. */
 async function seedWithdraw(): Promise<void> {
@@ -157,9 +211,24 @@ test.beforeAll(async () => {
   runStep('chase-plan', s.rfqId)
   await seedChange()
   await seedWithdraw()
+  await seedQuestions()
 })
 
 const FRAMES = [
+  {
+    board: '64',
+    path: () => `/enquiries/${qw.seed.ref}/questions`,
+    limit: 0.16,
+    note: 'Neutral S14 seed (four questions down the real path: shared back, answered by Indus, with the client, new); the selected question is the newest; names, refs and dates differ; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '108',
+    path: () => `/review?record=${encodeURIComponent(`enquiry:${q.enquiryId}`)}&card=${relayCard}`,
+    limit: 0.16,
+    note: 'Review keeps the one ProposalCard: the kit preview shows the email as text lines (as every email card since S05) where the board draws the full Email part, and the rewrite table sits in the card aside in the stream and puts the source emails and open questions in the wide rail (as boards 105, 125, 139); neutral seed names; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
   {
     board: '138',
     path: () => `/enquiries/${s.seed.ref}/rfqs/${rfqRef}/${escalatedSupplier}`,

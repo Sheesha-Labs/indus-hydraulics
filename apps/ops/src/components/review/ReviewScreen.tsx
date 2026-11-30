@@ -6,6 +6,8 @@ import type { EquivalencePreview } from '@indus/ops-core'
 import DecideEquivalentPanel from './variants/DecideEquivalentPanel'
 import SendSupplierRfqsPanel from './variants/SendSupplierRfqsPanel'
 import RfqFollowUpPanel from './variants/RfqFollowUpPanel'
+import RelaySourcesPanel from './variants/RelaySourcesPanel'
+import type { CardEmail } from '../../data/proposal-mapper'
 import type { RfqMessagesPreview } from '@indus/ops-core'
 import { T4Review } from '@indus/ops-ui/templates'
 import { FAMILY_LABEL, REVIEW_FAMILIES, type ReviewFamily } from '@indus/ops-core'
@@ -51,6 +53,7 @@ export default function ReviewScreen({
   rfqPanel = null,
   equivalence = null,
   followUp = null,
+  relay = null,
 }: {
   queue: ReviewQueue
   search: ReviewSearch
@@ -67,6 +70,8 @@ export default function ReviewScreen({
   equivalence?: EquivalencePreview | null
   /** S14 (boards 139, 140): an RFQ update or withdrawal card's cause, recipients and effect. */
   followUp?: RfqMessagesPreview | null
+  /** S14-T06 (board 108): the relay card's source emails and open questions. */
+  relay?: NonNullable<CardEmail['relay']> | null
 }) {
   const keep = { type: search.type, record: search.record, group: search.group, sort: search.sort }
   const href = (over: Partial<ReviewSearch>) => `/review${reviewQuery(keep, over)}`
@@ -293,6 +298,8 @@ export default function ReviewScreen({
             <DecideEquivalentPanel e={equivalence} />
           ) : followUp ? (
             <RfqFollowUpPanel m={followUp} />
+          ) : relay ? (
+            <RelaySourcesPanel relay={relay} />
           ) : (
             <ReviewRail done={done} waiting={waiting} />
           )

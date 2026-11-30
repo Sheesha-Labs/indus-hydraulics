@@ -81,6 +81,8 @@ export interface CardEmail {
   } | null
   /** S09-T06: a switch on the body ("glad to quote on"); off sends `textOff`. */
   toggle?: { name: string; label: string; defaultOn: boolean } | null
+  /** S14-T06 (board 108): the relay's rewrite table, source emails and open questions. */
+  relay?: NonNullable<EmailPreview['relay']> | null
 }
 export interface ProposalCardData {
   id: string
@@ -205,6 +207,7 @@ export function toProposalCardData(
       html: edit.body === undefined ? (e.html ?? null) : null,
       whyDate: e.whyDate ?? null,
       reasonChips: e.reasonChips ?? null,
+      relay: e.relay ?? null,
       // The switch is shown only while the body is the drafted one (an edit replaces both versions).
       toggle:
         e.toggle && edit.body === undefined

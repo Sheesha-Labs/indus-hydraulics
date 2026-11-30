@@ -151,4 +151,11 @@ describe('resolveEnquiryHeader', () => {
     expect(pastTense('Tidy RFQ')).toBe('tidy RFQ')
     expect(pastTense('')).toBe('')
   })
+
+  it('S14: the strip voice for shares and relays, without the closing full stop', () => {
+    expect(pastTense('Share the answer on line 5 with 2 suppliers.')).toBe(
+      'shared the answer on line 5 with 2 suppliers'
+    )
+    expect(pastTense('Relay 2 questions')).toBe('relayed 2 questions')
+  })
 })

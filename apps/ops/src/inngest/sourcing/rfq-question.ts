@@ -5,6 +5,7 @@ import {
   routeSupplierQuestions,
 } from '../../server/sourcing/supplier-questions'
 import { opsDb } from '@indus/ops-db'
+import { answeredQuestionIds, prepareShare } from '../../server/sourcing/answers'
 import { defineOpsFunction } from '../define'
 
 export const RFQ_QUESTION_RECEIVED = 'ops/rfq.question.received' as const
@@ -23,14 +24,35 @@ export const rfqQuestion = defineOpsFunction(
     retries: 2,
     pause: 'wait',
   },
-  { event: RFQ_QUESTION_RECEIVED },
+  [{ event: RFQ_QUESTION_RECEIVED }, { event: 'ops/rfq.answers.ready' }],
   async ({ event, step }) => {
+    // S14-T06: the client answered relayed questions (S09 matching): draft and check the share back, ask the card.
+    if (event.name === 'ops/rfq.answers.ready') {
+      const enquiryId = String(event.data.enquiryId)
+      const ids = await step.run('answered', () => answeredQuestionIds(enquiryId))
+      if (!ids.length) return { shared: 0 }
+      const prep = await step.run('share-draft', () => prepareShare(enquiryId, ids))
+      await step.run('share', () =>
+        requestAction({
+          actionKey: 'share_client_answers',
+          subjectType: 'enquiry',
+          subjectId: enquiryId,
+          enquiryId,
+          trigger: 'client.answered',
+          origin: 'live',
+          sourceVersion: `share:${prep.version}`,
+        })
+      )
+      return { shared: ids.length }
+    }
     const messageId = String(event.data.messageId)
     const rec = await step.run('record', () => recordSupplierQuestions(messageId))
     if (!rec.enquiryId || !rec.recorded.length) return rec
     const enquiryId = rec.enquiryId
     const routed = await step.run('route', () => routeSupplierQuestions(enquiryId))
-    if (routed.answered.length)
+    if (routed.answered.length) {
+      const ids = await step.run('answered', () => answeredQuestionIds(enquiryId))
+      const prep = await step.run('share-draft', () => prepareShare(enquiryId, ids))
       await step.run('share', () =>
         requestAction({
           actionKey: 'share_client_answers',
@@ -39,9 +61,10 @@ export const rfqQuestion = defineOpsFunction(
           enquiryId,
           trigger: 'rfq.question',
           origin: 'live',
-          sourceVersion: bundleVersion('share', routed.answered),
+          sourceVersion: `share:${prep.version}`,
         })
       )
+    }
     if (routed.relay)
       await step.run('relay', async () => {
         const open = await opsDb.supplierQuestion.findMany({

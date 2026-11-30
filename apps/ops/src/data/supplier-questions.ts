@@ -38,7 +38,6 @@ export interface SupplierQuestionsView {
   enquiryId: string
   enquiryRef: string
   open: number
-  banner: string | null
   rows: SupplierQuestionRow[]
   selectedId: string | null
   line: { title: string; sub: string } | null
@@ -156,13 +155,8 @@ export async function getSupplierQuestions(
     chip: chipOf(q),
   }))
   const open = all.filter((q) => ['received', 'bundled', 'relayed'].includes(q.status)).length
-  const sel = all.find((q) => q.id === questionId) ?? all.find((q) => q.status === 'received') ?? all[0] ?? null
+  const sel = all.find((q) => q.id === questionId) ?? all[0] ?? null
 
-  const relayedN = all.filter((q) => q.status !== 'received').length
-  const sharedN = all.filter((q) => q.status === 'shared_back').length
-  const banner = all.length
-    ? `relayed ${relayedN} supplier question${relayedN === 1 ? '' : 's'} with names removed; ${sharedN} client answer${sharedN === 1 ? '' : 's'} shared`
-    : null
 
   let line: SupplierQuestionsView['line'] = null
   const events: ThreadEvent[] = []
@@ -262,7 +256,6 @@ export async function getSupplierQuestions(
     enquiryId: e.id,
     enquiryRef: e.ref,
     open,
-    banner,
     rows,
     selectedId: sel?.id ?? null,
     line,
