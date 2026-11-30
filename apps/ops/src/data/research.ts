@@ -6,7 +6,7 @@ import {
   type Coverage,
   type ResearchRegion,
 } from '@indus/ops-core'
-import { opsDb } from '@indus/ops-db'
+import { opsDb, Prisma } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access'
 import { getCoverageGroups } from '../server/sourcing/coverage'
 import { getSettings } from '../server/settings/get'
@@ -176,3 +176,294 @@ export async function getCoverage(
 }
 
 export const regionLabel = (r: string) => REGION_LABEL[r as ResearchRegion] ?? r
+
+// ── Board 123 · the run ──────────────────────────────────────────────────────────────────────────
+
+export type CandidateChip = { label: string; tone: 'ok' | 'warn' | 'n' | 'acc' | 'bad' }
+
+export function candidateChip(status: string, reason: string | null): CandidateChip {
+  switch (status) {
+    case 'found':
+      return { label: 'Checking site…', tone: 'acc' }
+    case 'verifying':
+      return { label: 'Verifying contact…', tone: 'acc' }
+    case 'verified':
+      return { label: 'Verified · page', tone: 'ok' }
+    case 'directory_only':
+      return { label: 'Directory only', tone: 'warn' }
+    case 'marketplace_only':
+      return { label: 'Marketplace only', tone: 'warn' }
+    case 'merged':
+      return { label: 'Already known · merged', tone: 'n' }
+    case 'not_suitable':
+      return { label: reason ? `Not suitable · ${reason}` : 'Not suitable', tone: 'n' }
+    case 'added':
+      return { label: 'Added', tone: 'ok' }
+    case 'added_to_rfq':
+      return { label: 'On the RFQ', tone: 'ok' }
+    default:
+      return { label: 'Rejected', tone: 'n' }
+  }
+}
+
+export interface RunGroup {
+  id: string
+  title: string
+  name: string
+  status: 'running' | 'done' | 'queued' | 'stopped' | 'cap' | 'failed'
+  summary: string
+  regions: Array<{ region: string; label: string; state: 'done' | 'now' | 'todo' | 'stopped' | 'cap' | 'failed' }>
+  found: number
+  currentSearchText: string | null
+}
+
+export interface RunBrief {
+  groupTitle: string
+  parts: string
+  spec: string
+  equivalents: string
+  quantity: string
+  deliverTo: string
+}
+
+export interface RunView {
+  runId: string
+  enquiryId: string
+  enquiryRef: string
+  status: string
+  startedLabel: string
+  startedBy: string | null
+  groups: RunGroup[]
+  current: RunGroup | null
+  brief: RunBrief | null
+  spentUsd: string
+  capUsd: string
+  capFraction: number
+  candidates: Array<{ id: string; name: string; where: string; chip: CandidateChip; groupId: string | null }>
+  candidateCount: number
+  stopped: { at: string; spent: string; kept: number; resumeFrom: string | null; resumeLabel: string | null } | null
+  cap: { unfinished: number; unfinishedGroups: string[]; nextRegions: string[]; extraAllowed: boolean } | null
+  canStop: boolean
+  isOwner: boolean
+  live: boolean
+}
+
+const STATE_OF: Record<string, RunGroup['regions'][number]['state']> = {
+  done: 'done',
+  skipped_cached: 'done',
+  running: 'now',
+  queued: 'todo',
+  stopped: 'stopped',
+  budget_reached: 'cap',
+  failed: 'failed',
+}
+
+const POLICY: Record<string, string> = {
+  equivalents_allowed: 'Allowed',
+  exact_only: 'Exact part only',
+  unknown: 'Not decided',
+}
+
+const TIME = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', hour12: false })
+const hhmm = (d: Date) => TIME.format(d)
+
+export async function getResearchRun(
+  ref: string,
+  runId: string,
+  user: Pick<OpsUser, 'role'>
+): Promise<RunView | null> {
+  const run = await opsDb.researchRun.findFirst({
+    where: { id: runId, enquiry: { ref } },
+    select: {
+      id: true,
+      status: true,
+      startedAt: true,
+      endedAt: true,
+      stopRequestedAt: true,
+      capUsd: true,
+      extraAllowanceUsd: true,
+      regionsOrder: true,
+      resumeFromRegion: true,
+      groupIds: true,
+      enquiryId: true,
+      enquiry: { select: { ref: true } },
+      startedById: true,
+      sweeps: {
+        select: {
+          tradeGroupId: true,
+          region: true,
+          status: true,
+          costUsd: true,
+          candidatesFound: true,
+          currentSearchText: true,
+          startedAt: true,
+          endedAt: true,
+        },
+      },
+      candidates: {
+        where: { status: { not: 'rejected' } },
+        orderBy: { createdAt: 'asc' },
+        take: 50,
+        select: {
+          id: true,
+          name: true,
+          country: true,
+          city: true,
+          status: true,
+          notSuitableReason: true,
+          tradeGroupId: true,
+        },
+      },
+      _count: { select: { candidates: { where: { status: { not: 'rejected' } } } } },
+    },
+  })
+  if (!run) return null
+  const [starter, groups] = await Promise.all([
+    run.startedById
+      ? opsDb.user.findUnique({ where: { id: run.startedById }, select: { initials: true } })
+      : null,
+    opsDb.tradeGroup.findMany({
+    where: { id: { in: run.groupIds } },
+    orderBy: { position: 'asc' },
+    select: {
+      id: true,
+      name: true,
+      position: true,
+      lines: {
+        where: { cancelledAt: null },
+        orderBy: { no: 'asc' },
+        select: {
+          description: true,
+          qty: true,
+          uom: true,
+          equivalentsPolicy: true,
+          equivalentsDecidedAt: true,
+          part: { select: { partNo: true } },
+        },
+      },
+    },
+  }),
+  ])
+
+  const order = run.regionsOrder
+  const views: RunGroup[] = groups.map((g) => {
+    const sweeps = run.sweeps
+      .filter((s) => s.tradeGroupId === g.id)
+      .sort((a, b) => order.indexOf(a.region) - order.indexOf(b.region))
+    const regions = sweeps.map((s) => ({
+      region: s.region,
+      label: regionLabel(s.region),
+      state: STATE_OF[s.status] ?? 'todo',
+    }))
+    const found = sweeps.reduce((n, s) => n + s.candidatesFound, 0)
+    const done = regions.filter((r) => r.state === 'done').map((r) => r.label)
+    const status: RunGroup['status'] = regions.some((r) => r.state === 'now')
+      ? 'running'
+      : regions.every((r) => r.state === 'done')
+        ? 'done'
+        : regions.some((r) => r.state === 'cap')
+          ? 'cap'
+          : regions.some((r) => r.state === 'stopped')
+            ? 'stopped'
+            : regions.every((r) => r.state === 'failed')
+              ? 'failed'
+              : regions.some((r) => r.state === 'done')
+                ? 'running'
+                : 'queued'
+    const summary =
+      status === 'done'
+        ? `Done · ${found} found`
+        : status === 'queued'
+          ? 'Queued'
+          : `${done.length ? `${done.join(', ')} done` : 'Starting'} · ${found} found`
+    const now = sweeps.find((s) => s.status === 'running')
+    return {
+      id: g.id,
+      title: `Group ${g.position + 1} · ${g.name}`,
+      name: g.name,
+      status,
+      summary,
+      regions,
+      found,
+      currentSearchText: now?.currentSearchText ?? sweeps.filter((s) => s.currentSearchText).at(-1)?.currentSearchText ?? null,
+    }
+  })
+
+  const current =
+    views.find((v) => v.status === 'running') ??
+    views.find((v) => v.status === 'queued' || v.status === 'stopped' || v.status === 'cap') ??
+    views[0] ??
+    null
+  const cg = current ? groups.find((g) => g.id === current.id) : null
+  const first = cg?.lines[0]
+  const policyLine = cg?.lines.find((l) => l.equivalentsPolicy !== 'unknown') ?? first
+  const brief: RunBrief | null = cg
+    ? {
+        groupTitle: current!.title,
+        parts: cg.lines.map((l) => l.part?.partNo).filter(Boolean).join(' · ') || '—',
+        spec: first ? shortSpec(first.description) : '—',
+        equivalents: policyLine
+          ? `${POLICY[policyLine.equivalentsPolicy]}${policyLine.equivalentsDecidedAt ? ` · decided ${hhmm(policyLine.equivalentsDecidedAt)}` : ''}`
+          : 'Not decided',
+        quantity: first ? `${Number(first.qty.toString())} ${first.uom}` : '—',
+        deliverTo: 'Dubai',
+      }
+    : null
+
+  const spentD = run.sweeps.reduce((s, x) => s.plus(x.costUsd), new Prisma.Decimal(0))
+  const capD = run.capUsd.plus(run.extraAllowanceUsd)
+  const spent = spentD.toFixed(2)
+  const live = run.status === 'queued' || run.status === 'running'
+  const unfinished = views.filter((v) => v.status === 'cap')
+  const stoppedAt = run.stopRequestedAt ?? run.endedAt
+  const resumeFrom = run.resumeFromRegion
+  return {
+    runId: run.id,
+    enquiryId: run.enquiryId,
+    enquiryRef: run.enquiry.ref,
+    status: run.status,
+    startedLabel: run.startedAt ? `Started ${hhmm(run.startedAt)}` : 'Starting',
+    startedBy: starter?.initials ?? null,
+    groups: views,
+    current,
+    brief,
+    spentUsd: spent,
+    capUsd: capD.toFixed(2),
+    // A bar width, not money: the fraction is only drawn.
+    capFraction: capD.isZero() ? 0 : Math.min(1, spentD.div(capD).toNumber()),
+    candidates: run.candidates.map((c) => ({
+      id: c.id,
+      name: c.name,
+      where: [c.country === 'AE' ? 'UAE' : c.country, c.city].filter(Boolean).join(' · ') || '—',
+      chip: candidateChip(c.status, c.notSuitableReason),
+      groupId: c.tradeGroupId,
+    })),
+    candidateCount: run._count.candidates,
+    stopped:
+      run.status === 'stopped' && stoppedAt
+        ? {
+            at: hhmm(stoppedAt),
+            spent,
+            kept: run._count.candidates,
+            resumeFrom,
+            resumeLabel: resumeFrom ? `Resume from ${regionLabel(resumeFrom)}` : null,
+          }
+        : null,
+    cap:
+      run.status === 'budget_reached'
+        ? {
+            unfinished: unfinished.length,
+            unfinishedGroups: unfinished.map((u) => u.title.split(' · ')[0]!),
+            nextRegions: [
+              ...new Set(
+                run.sweeps.filter((s) => s.status === 'budget_reached').map((s) => regionLabel(s.region))
+              ),
+            ],
+            extraAllowed: run.extraAllowanceUsd.isZero(),
+          }
+        : null,
+    canStop: live && (user.role === 'owner' || user.role === 'helper'),
+    isOwner: user.role === 'owner',
+    live,
+  }
+}

@@ -1,6 +1,11 @@
 import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
-import { seedCoverage, type ResearchSeed } from '../../src/server/sourcing/testing/research-seed'
+import {
+  seedCoverage,
+  seedRun,
+  type ResearchSeed,
+  type RunSeed,
+} from '../../src/server/sourcing/testing/research-seed'
 import { expect, test } from '../signed-in'
 import { prepare, settle } from '../visual/helpers'
 import { compareToBoardPng, recordParity, type Mask } from './compare'
@@ -32,9 +37,20 @@ async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]
 
 const tag = `s13p${Date.now().toString(36)}`
 let seed: ResearchSeed
+let runSeed: ResearchSeed
+let run: RunSeed
 
 test.beforeAll(async () => {
   seed = await seedCoverage(db, { tag, ref: `ENQ-2092-${String(Date.now()).slice(-6)}` })
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  runSeed = await seedCoverage(db, {
+    tag: `${tag}r`,
+    ref: `ENQ-2092-${String(Date.now() + 3).slice(-6)}`,
+  })
+  run = await seedRun(db, runSeed, { tag: `${tag}r`, startedById: owner.id })
 })
 
 const FRAMES = [
@@ -43,6 +59,13 @@ const FRAMES = [
     path: () => `/enquiries/${seed.ref}/suppliers?gap=all`,
     limit: 0.12,
     note: 'Neutral seed (client, title, refs and supplier names differ); each group card has a checkbox to choose what the run covers; the group and panel Find suppliers buttons are secondary because the header Find suppliers is the one primary (one-primary rule); the strip keeps the overview sentence; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '123',
+    path: () => `/enquiries/${runSeed.ref}/suppliers/research/${run.runId}`,
+    limit: 0.12,
+    note: 'Neutral run seed (supplier names, places and the started time differ); the last search text is shown under the rule as proof it is the spec only; the started-by initials are a count tag; candidates list thirteen rows where the board shows eleven; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

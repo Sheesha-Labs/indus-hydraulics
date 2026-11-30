@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
-import { seedCoverage, type ResearchSeed } from '../../src/server/sourcing/testing/research-seed'
+import {
+  seedCoverage,
+  seedRun,
+  type ResearchSeed,
+} from '../../src/server/sourcing/testing/research-seed'
 import { expect, test } from '../signed-in'
 
 /**
@@ -105,4 +109,116 @@ test('board 122 · every group covered: the empty state, Find suppliers still th
   await page.goto(`/enquiries/${s.ref}/suppliers?gap=all`)
   await expect(page.getByText('Every group has 2 or more known suppliers.')).toBeVisible()
   await expect(page.getByText('Find suppliers stays available for a wider field.')).toBeVisible()
+})
+
+test('board 123 · the run shows the brief, regions, cost and candidates; Stop asks the run to stop', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const s = await seedCoverage(db, {
+    tag: `${tag}r`,
+    ref: `ENQ-2094-${String(Date.now() + 5).slice(-6)}`,
+  })
+  const r = await seedRun(db, s, { tag: `${tag}r`, startedById: owner.id })
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${s.ref}/suppliers/research/${r.runId}`)
+  const built = page.locator('[data-built="research-run"]')
+  await expect(built.getByRole('heading', { name: 'Finding suppliers · 4 groups' })).toBeVisible()
+  await expect(built.getByText('Brief · Group 3')).toBeVisible()
+  const regions = built.getByRole('list', { name: 'Regions in order' })
+  await expect(regions.getByRole('listitem')).toHaveText([
+    'UAE ✓',
+    'GCC ✓',
+    'India · now',
+    'OEM / authorised',
+    'China',
+  ])
+  await expect(
+    built.getByText('Search text: the part spec only. No client name, reference or site.')
+  ).toBeVisible()
+  await expect(built.getByLabel('Last search')).toContainText(
+    'WHP-5K-4AWG 5 kV #4 AWG penetrator manufacturer India'
+  )
+  await expect(built.getByText('USD 1.84 of 5.00')).toBeVisible()
+  await expect(built.getByText('Candidates · 13 so far')).toBeVisible()
+  await expect(built.getByText('Verified · page').first()).toBeVisible()
+  await expect(built.getByText('Already known · merged')).toBeVisible()
+  await expect(built.getByText('Not suitable · no penetrators')).toBeVisible()
+  await expect(page.locator('[data-variant="primary"]:visible')).toHaveCount(0)
+  const axe = await new AxeBuilder({ page }).include('[data-built="research-run"]').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+
+  await built.getByRole('button', { name: 'Stop' }).click()
+  await expect(page.getByText('Stopping before the next search')).toBeVisible()
+  await expect
+    .poll(
+      async () =>
+        (
+          await db.researchRun.findUniqueOrThrow({
+            where: { id: r.runId },
+            select: { stopRequestedAt: true },
+          })
+        ).stopRequestedAt
+    )
+    .not.toBeNull()
+})
+
+test('board 127 · stopped by you, with Resume from India; the cap reached asks the Owner', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const s = await seedCoverage(db, {
+    tag: `${tag}s`,
+    ref: `ENQ-2094-${String(Date.now() + 9).slice(-6)}`,
+  })
+  const stopped = await seedRun(db, s, { tag: `${tag}s`, startedById: owner.id, status: 'stopped' })
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${s.ref}/suppliers/research/${stopped.runId}`)
+  const state = page.getByRole('region', { name: 'Stopped by you' })
+  await expect(state).toContainText(/Stopped at \d\d:\d\d · USD 1\.84 spent · 13 candidates kept\./)
+  await state.getByRole('button', { name: 'Resume from India' }).click()
+  await expect
+    .poll(
+      async () =>
+        (
+          await db.researchRun.findUniqueOrThrow({
+            where: { id: stopped.runId },
+            select: { status: true },
+          })
+        ).status
+    )
+    .toBe('queued')
+
+  const s2 = await seedCoverage(db, {
+    tag: `${tag}b`,
+    ref: `ENQ-2094-${String(Date.now() + 11).slice(-6)}`,
+  })
+  const capped = await seedRun(db, s2, {
+    tag: `${tag}b`,
+    startedById: owner.id,
+    status: 'budget_reached',
+  })
+  await page.goto(`/enquiries/${s2.ref}/suppliers/research/${capped.runId}`)
+  const cap = page.getByRole('region', { name: 'Research budget reached' })
+  await expect(cap).toContainText(`Cap of USD 5.00 reached on ${s2.ref}.`)
+  await expect(cap.getByText('Allow USD 3 more for this enquiry')).toBeVisible()
+  await cap.getByRole('button', { name: 'Continue' }).click()
+  await expect
+    .poll(async () =>
+      (
+        await db.researchRun.findUniqueOrThrow({
+          where: { id: capped.runId },
+          select: { extraAllowanceUsd: true },
+        })
+      ).extraAllowanceUsd.toFixed(2)
+    )
+    .toBe('3.00')
 })

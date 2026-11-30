@@ -70,6 +70,11 @@ export function bumpLiveKeys(): void {
 export interface UseLiveKeysOptions {
   /** Called when a followed key's value changes after the first reading (not for the first reading). */
   onChange?: (key: LiveKey, value: number, previous: number) => void
+  /**
+   * S13 (board 123): while set and the tab is visible, ask for fresh counts this often (one cached counts read per
+   * tick) instead of waiting for the shared 30 s cadence. Pass undefined to stop (e.g. once the run has ended).
+   */
+  fastMs?: number
 }
 
 /** The current counts for `keys` (absent until the first reading arrives). */
@@ -101,6 +106,15 @@ export function useLiveKeys(
       setCounts(mine)
     })
   }, [signature])
+
+  const fastMs = options.fastMs
+  useEffect(() => {
+    if (!fastMs || fastMs < 2_000) return
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') shared?.requestFresh()
+    }, fastMs)
+    return () => clearInterval(t)
+  }, [fastMs])
 
   return counts
 }
