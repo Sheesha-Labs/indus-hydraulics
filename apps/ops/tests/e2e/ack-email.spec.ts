@@ -19,6 +19,12 @@ const tag = `e2eack${Date.now()}`
 const created: string[] = []
 
 test.afterAll(async () => {
+  // A sales@ this spec made must not stay a client mailbox for later suites (board 85 reads the Cc from the live
+  // one; a disconnected one would raise a banner): it becomes a live Personal mailbox, which never sends.
+  await db.mailbox.updateMany({
+    where: { address: `${tag}-sales@example.test` },
+    data: { role: 'personal', canSend: false },
+  })
   if (created.length)
     await db.enquiry.updateMany({
       where: { id: { in: created } },

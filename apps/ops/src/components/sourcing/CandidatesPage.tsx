@@ -199,7 +199,7 @@ export default function CandidatesPage({ view }: Props) {
   view.candidates.forEach((c, i) => cols[i % 3]!.push(c))
 
   return (
-    <div data-built="research-candidates" className="flex min-h-0 flex-1 flex-col">
+    <div data-template="T2" data-built="research-candidates" className="flex min-h-0 flex-1 flex-col">
       <div className="border-io-line bg-io-card border-b px-6 py-3">
         <PageHeader
           crumb={`Enquiries / ${view.enquiryRef} / Suppliers / ${view.group.title}`}

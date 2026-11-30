@@ -51,7 +51,7 @@ export default async function EnquiriesRefSuppliersResearchGapIdPage({
   const view = await getResearchRun(ref, gapId, user)
   if (!view)
     return (
-      <div data-built="research-run" className="flex min-h-0 flex-1 flex-col">
+      <div data-template="T2" data-built="research-run" className="flex min-h-0 flex-1 flex-col">
         <div className="border-io-line bg-io-card border-b px-6 py-3">
           <PageHeader crumb={`Enquiries / ${ref} / Suppliers`} title="Finding suppliers" />
         </div>

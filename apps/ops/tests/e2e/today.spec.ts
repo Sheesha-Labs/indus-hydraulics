@@ -133,6 +133,8 @@ test('board-178: the Owner’s Today, with Approve inline', async ({ page, signe
       async () => (await db.assistantAction.findUniqueOrThrow({ where: { id: ids.action! } })).state
     )
     .not.toBe('proposed')
+  // The success toast fades in; scanned mid-fade, its navy reads half-transparent and fails contrast.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   const axe = await new AxeBuilder({ page }).analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
 })

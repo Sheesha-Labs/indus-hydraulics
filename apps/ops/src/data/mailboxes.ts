@@ -223,7 +223,10 @@ export async function getMailboxesPage(user: OpsUser, now = new Date()): Promise
     getSetting('mail.test_allowlist'),
   ])
   const counts = new Map(today.map((t) => [t.mailboxId, t._count._all]))
-  const clientAddress = rows.find((r) => r.role === 'client')?.address ?? null
+  // The Cc on supplier mail is the live client mailbox (as the send envelope uses), not a disconnected one.
+  const clientAddress =
+    (rows.find((r) => r.role === 'client' && r.status === 'live') ?? rows.find((r) => r.role === 'client'))
+      ?.address ?? null
 
   const cards = rows.map((r): MailboxCardView => {
     const role = r.role as MailboxRoleValue

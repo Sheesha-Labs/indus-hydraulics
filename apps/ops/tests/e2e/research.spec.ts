@@ -292,19 +292,15 @@ test('board 125 · the equivalents question: variants, the exact part, and Exact
   const card = await seedEquivalenceCard(db, s, { tag: `${tag}q` })
   await signedInAs('owner')
   await page.goto(`/review?record=${encodeURIComponent(`enquiry:${s.enquiryId}`)}&card=${card.ref}`)
-  const panel = page.locator('[data-built="decide-equivalent"]')
-  await expect(panel.getByText('Line 4 · client’s wording')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  const panel = page.locator('[data-built="decide-equivalent"]').first()
+  await expect(panel.getByRole('region', { name: 'Line 4 · client’s wording' })).toBeVisible()
   await expect(panel.getByText('XCKJ110541H29')).toBeVisible()
+  await expect(panel.getByText('Exact part · Sample Electricals LLC, Sample Automation Spares')).toBeVisible()
+  await expect(panel.getByText('Shown as alternatives on the RFQ and on the quotation, never as the named part.')).toBeVisible()
+  // The Review receipt may repeat an earlier run's headline; the card's own heading is the one that counts.
   await expect(
-    panel.getByText('Exact part · Sample Electricals LLC, Sample Automation Spares')
-  ).toBeVisible()
-  await expect(
-    panel.getByText(
-      'Shown as alternatives on the RFQ and on the quotation, never as the named part.'
-    )
-  ).toBeVisible()
-  await expect(
-    page.getByText('Client asked for Example Controls XCKJ110541. Look for equivalents too?')
+    page.getByRole('article', { name: 'Client asked for Example Controls XCKJ110541. Look for equivalents too?' }).first()
   ).toBeVisible()
   await page.locator('label[data-part="option"]').filter({ hasText: 'Exact brand only' }).click()
   await expect(page.getByRole('radio', { name: /Exact brand only/ })).toBeChecked()

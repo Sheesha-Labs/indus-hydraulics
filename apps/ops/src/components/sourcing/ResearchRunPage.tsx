@@ -71,7 +71,7 @@ export default function ResearchRunPage({ view }: Props) {
     `/enquiries/${view.enquiryRef}/suppliers/research/${view.runId}${groupId ? `?group=${groupId}` : ''}` as Route
 
   return (
-    <div data-built="research-run" className="flex min-h-0 flex-1 flex-col">
+    <div data-template="T2" data-built="research-run" className="flex min-h-0 flex-1 flex-col">
       <div className="border-io-line bg-io-card border-b px-6 py-3">
         <PageHeader
           crumb={`Enquiries / ${view.enquiryRef} / Suppliers`}
