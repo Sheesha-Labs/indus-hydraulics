@@ -2017,6 +2017,43 @@ const HEROES: readonly { slug: string; alt: string; caption?: string }[] = [
     caption:
       'Mud pump discharge and standpipe manifolds are among the main uses DEMCO lists for its DM gate valves.',
   },
+  // Interchangeable oilfield valves (O'Drill MCM wave), 2026-11-30.
+  {
+    slug: 'demco-dm-gate-valve-equivalent',
+    alt: 'Green threaded-end gate valve with T-bar handwheel on a workshop bench beside its gate, two seats, stem and packing rings',
+    caption:
+      'Gate, seats, stem and packing are the parts a DM-type repair kit replaces, so they are where interchange has to hold.',
+  },
+  {
+    slug: 'oteco-model-72-gate-valve-equivalent',
+    alt: 'Yellow mud gate valves with spoked handwheels installed in a red standpipe manifold line on a land drilling rig at sunset',
+    caption:
+      'Model 72-type mud gate valves sit in standpipe and pump manifolds, where a replacement has to fit the same piping.',
+  },
+  {
+    slug: 'shear-relief-valve-demco-oteco-equivalents',
+    alt: 'Green shear relief valve with aluminium cap and an orange shear relief valve on a bench by a mud pump, with spare shear pins',
+    caption:
+      'The valve body is interchangeable only if its shear pins and settings match too, so the pins are part of the order.',
+  },
+  {
+    slug: 'reset-relief-valve-type-b-type-c-equivalent',
+    alt: 'Two reset relief valves with red coil load springs mounted on the discharge line of a blue triplex mud pump on a rig',
+    caption:
+      'Type B and Type C reset relief valves protect the mud pump discharge; the load spring sets the opening pressure.',
+  },
+  {
+    slug: 'baker-float-valve-equivalent-part-numbers',
+    alt: 'Red plunger-type drill pipe float valve with spring and seal rings on the rig floor beside an open float sub and racked pipe',
+    caption:
+      'A float valve has to match the recess bored in the float sub, which is why the model and size decide the part number.',
+  },
+  {
+    slug: 'interchangeable-oilfield-valves-buying-guide',
+    alt: 'Gate valves, a lug butterfly valve and a reset relief valve on a receiving-inspection bench with a clipboard and caliper',
+    caption:
+      'Check dimensions, end connections and markings against the data sheet at receiving, whichever maker built the valve.',
+  },
 ] as const
 
 /**
