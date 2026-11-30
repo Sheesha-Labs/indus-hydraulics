@@ -17,6 +17,7 @@ import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
 import { rfqChange } from './sourcing/rfq-change'
+import { rfqQuestion } from './sourcing/rfq-question'
 import { supplierStats } from './directory/supplier-stats'
 import { gmailBackfill } from './gmail/backfill'
 import { gmailHealth } from './gmail/health'
@@ -70,4 +71,5 @@ export const opsFunctions = [
   researchRun,
   chaseSchedule,
   rfqChange,
+  rfqQuestion,
 ]

@@ -7,6 +7,7 @@ import { requestAction, requestActionQuietly } from '../assistant/request'
 import { isMailPipelineEnabled } from '../assistant/pipeline-switch'
 import { markStaleOnInbound } from '../assistant/staleness'
 import { handleBounce } from './bounce'
+import { emitEvent } from '../../inngest/emit'
 import { noteRegistrationRequest } from '../sourcing/rfq-states'
 
 /**
@@ -78,6 +79,13 @@ export async function routeClassified(data: {
     await startEmailIntake(null, data.messageId).catch(() => null)
   // S09-T07: a client reply in the thread of an enquiry with questions waiting is read against them.
   if (cls === 'client_reply') await requestAnswerMatch(data.messageId)
+  // S14-T05 (board 64): a supplier's question on an RFQ is read, pauses its reply-by and is routed (ops.rfq.question).
+  if (cls === 'supplier_question')
+    await emitEvent({
+      name: 'ops/rfq.question.received',
+      id: `rfq-question:${data.messageId}`,
+      data: { messageId: data.messageId },
+    })
   // S14-T04 (board 141): a supplier asking for portal registration or an NDA on an RFQ → a task for the Owner.
   if (cls.startsWith('supplier_')) await noteRegistrationRequest(data.messageId).catch(() => null)
   // S10-T07 (board 132): mail from a known supplier asking to change bank details blocks payments at once.

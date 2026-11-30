@@ -33,6 +33,8 @@ export interface EnquiryHeaderCounts {
   questionLines: number
   /** S13 (board 122): trade groups whose RFQ has no supplier yet. */
   groupsNoSupplier?: number
+  /** S14 (board 64): supplier questions not yet answered back. */
+  supplierQuestionsOpen?: number
 }
 
 export interface EnquiryHeaderInput {
@@ -112,7 +114,10 @@ function stageCta(i: EnquiryHeaderInput): EnquiryHeaderResolution['cta'] {
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-function chip(c: EnquiryHeaderCounts): EnquiryHeaderResolution['chip'] {
+function chip(c: EnquiryHeaderCounts, tab?: EnquiryTab): EnquiryHeaderResolution['chip'] {
+  // S14 (board 64): on the Questions tab, the supplier questions still open.
+  if (tab === 'questions' && (c.supplierQuestionsOpen ?? 0) > 0)
+    return { tone: 'warn', label: `${c.supplierQuestionsOpen} open` }
   if (c.openQuestions > 0)
     return { tone: 'warn', label: `Waiting on client · ${plural(c.questionLines, 'line')}` }
   if (c.noSource > 0) return { tone: 'bad', label: `No source · ${c.noSource}` }
@@ -173,7 +178,14 @@ function did(i: EnquiryHeaderInput): string {
 export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolution {
   let cta = stageCta(i)
   if (i.tab === 'questions' && !['won', 'lost', 'regretted', 'closed'].includes(i.stage))
-    cta = { label: 'Add question', href: `${base(i.ref)}/questions?add=1` }
+    cta =
+      // S14 (board 64): open supplier questions lead to the bundled relay card in Review.
+      (i.counts.supplierQuestionsOpen ?? 0) > 0
+        ? {
+            label: 'Relay to client',
+            href: `/review?record=${encodeURIComponent(`enquiry:${i.id}`)}`,
+          }
+        : { label: 'Add question', href: `${base(i.ref)}/questions?add=1` }
   // S12 (boards 134, 137): drafting from the Suppliers tab; the tracker leads to Compare.
   if (i.tab === 'suppliers' && ['new', 'qualifying', 'sourcing'].includes(i.stage))
     cta =
@@ -183,7 +195,7 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
         : { label: 'Draft RFQs', href: `${base(i.ref)}/suppliers#draft-rfqs` }
   if (i.tab === 'rfqs' && ['sourcing', 'quotes_in'].includes(i.stage))
     cta = { label: 'Compare quotes', href: `${base(i.ref)}/compare` }
-  const c = chip(i.counts)
+  const c = chip(i.counts, i.tab)
   return {
     stageLabel: ENQUIRY_STAGE_WORD[i.stage],
     stageTrack: track(i.stage),

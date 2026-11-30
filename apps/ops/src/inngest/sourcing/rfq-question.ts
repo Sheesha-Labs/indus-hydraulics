@@ -1,0 +1,66 @@
+import { requestAction } from '../../server/assistant/request'
+import {
+  bundleVersion,
+  recordSupplierQuestions,
+  routeSupplierQuestions,
+} from '../../server/sourcing/supplier-questions'
+import { opsDb } from '@indus/ops-db'
+import { defineOpsFunction } from '../define'
+
+export const RFQ_QUESTION_RECEIVED = 'ops/rfq.question.received' as const
+
+/**
+ * ops.rfq.question (S14-T05, board 64): a supplier's reply in an RFQ thread classified as a question. Read the
+ * questions (Sonnet, verbatim quotes resolved into the email), pause that supplier's reply-by, then route by the
+ * enquiry's toggles: an answer the enquiry already holds is shared back (#15), the rest are bundled for the client
+ * (#14). The model step holds no connection. Live lane, one at a time per message.
+ */
+export const rfqQuestion = defineOpsFunction(
+  {
+    id: 'ops.rfq.question',
+    lane: 'live',
+    perKey: { key: 'event.data.messageId', limit: 1 },
+    retries: 2,
+    pause: 'wait',
+  },
+  { event: RFQ_QUESTION_RECEIVED },
+  async ({ event, step }) => {
+    const messageId = String(event.data.messageId)
+    const rec = await step.run('record', () => recordSupplierQuestions(messageId))
+    if (!rec.enquiryId || !rec.recorded.length) return rec
+    const enquiryId = rec.enquiryId
+    const routed = await step.run('route', () => routeSupplierQuestions(enquiryId))
+    if (routed.answered.length)
+      await step.run('share', () =>
+        requestAction({
+          actionKey: 'share_client_answers',
+          subjectType: 'enquiry',
+          subjectId: enquiryId,
+          enquiryId,
+          trigger: 'rfq.question',
+          origin: 'live',
+          sourceVersion: bundleVersion('share', routed.answered),
+        })
+      )
+    if (routed.relay)
+      await step.run('relay', async () => {
+        const open = await opsDb.supplierQuestion.findMany({
+          where: { status: 'received', answerText: null, recipient: { rfq: { enquiryId } } },
+          select: { id: true },
+        })
+        return requestAction({
+          actionKey: 'relay_supplier_questions',
+          subjectType: 'enquiry',
+          subjectId: enquiryId,
+          enquiryId,
+          trigger: 'rfq.question',
+          origin: 'live',
+          sourceVersion: bundleVersion(
+            'relay',
+            open.map((q) => q.id)
+          ),
+        })
+      })
+    return { recorded: rec.recorded.length, answered: routed.answered.length, relay: routed.relay }
+  }
+)
