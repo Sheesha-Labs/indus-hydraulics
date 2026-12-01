@@ -31,6 +31,41 @@ export interface AskOpenCopyInput {
   fromName: string | null
   subject: string
   files: string[]
+  /** S15-T03: why we ask. A password-protected file (S05) is drafted by the model; the quote reasons use wording. */
+  reason: AskReason
+  /** S15: the quote asked about, its lines with an unclear currency, and the template wording. */
+  quoteId: string | null
+  lines: string[]
+  template: { subject: string; body: string } | null
+}
+
+export type AskReason = 'password_protected' | 'currency_unclear' | 'clearer_copy'
+
+const TEMPLATE_FOR: Record<Exclude<AskReason, 'password_protected'>, string> = {
+  currency_unclear: 'supplier_query_currency',
+  clearer_copy: 'supplier_query_clearer_copy',
+}
+
+/** `currency:<quoteId>` / `clearer:<quoteId>` on a supplier_quote subject (S15); a message is S05's open copy. */
+export function askReasonOf(subjectType: string, sourceVersion: string | number): AskReason {
+  if (subjectType !== 'supplier_quote') return 'password_protected'
+  return String(sourceVersion).startsWith('currency') ? 'currency_unclear' : 'clearer_copy'
+}
+
+function fill(t: string, vars: Record<string, string>): string {
+  return t.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '')
+}
+
+/** The S15 wording: salutation, the subject in the thread and the lines asked about, filled by code. */
+export function quoteQueryText(input: AskOpenCopyInput): { subject: string; text: string } {
+  const t = input.template!
+  const vars = {
+    salutation: input.fromName ? `Dear ${input.fromName.split(/\s+/)[0]},` : 'Dear Sir or Madam,',
+    original_subject: input.subject.replace(/^(re|aw|fw|fwd):\s*/i, ''),
+    files: filesPhrase(input.files.length ? input.files : ['your quotation']),
+    lines: input.lines.map((l) => `- ${l}`).join('\n'),
+  }
+  return { subject: fill(t.subject, vars), text: fill(t.body, vars) }
 }
 
 export interface AskOpenCopyOut {
@@ -47,6 +82,72 @@ export function filesPhrase(files: readonly string[]): string {
   return `${files.slice(0, -1).join(', ')} and ${files.at(-1)}`
 }
 
+/** S15: the supplier's message the quote came from, the lines to ask about, and the wording. */
+async function gatherQuote(quoteId: string, reason: Exclude<AskReason, 'password_protected'>) {
+  const q = await opsDb.supplierQuote.findUniqueOrThrow({
+    where: { id: quoteId },
+    select: {
+      id: true,
+      flags: true,
+      sources: {
+        where: { messageId: { not: null } },
+        orderBy: { createdAt: 'asc' },
+        take: 1,
+        select: {
+          message: {
+            select: {
+              id: true,
+              mailboxId: true,
+              threadId: true,
+              rfcMessageId: true,
+              referencesRfcIds: true,
+              fromAddress: true,
+              fromName: true,
+              subject: true,
+              mailbox: { select: { address: true } },
+            },
+          },
+        },
+      },
+      lines: {
+        orderBy: { createdAt: 'asc' },
+        select: {
+          offeredPartNo: true,
+          offeredDescription: true,
+          printedUnitPrice: true,
+          unreadable: true,
+        },
+      },
+    },
+  })
+  const m = q.sources[0]?.message
+  if (!m) throw new Error('A manual capture has no thread to ask in')
+  const template = await opsDb.emailTemplate.findUnique({ where: { key: TEMPLATE_FOR[reason] } })
+  const file = ((q.flags as { file?: string | null } | null)?.file ?? null) as string | null
+  const lines = q.lines
+    .filter((l) => (reason === 'currency_unclear' ? !!l.printedUnitPrice : l.unreadable))
+    .map((l, i) =>
+      `Line ${i + 1}: ${l.offeredPartNo ?? l.offeredDescription ?? ''} ${l.printedUnitPrice ?? ''}`.trim()
+    )
+  const input: AskOpenCopyInput = {
+    messageId: m.id,
+    mailboxId: m.mailboxId,
+    mailboxAddress: m.mailbox.address,
+    threadId: m.threadId,
+    rfcMessageId: m.rfcMessageId,
+    referencesRfcIds: m.referencesRfcIds,
+    fromAddress: m.fromAddress.toLowerCase(),
+    fromName: m.fromName,
+    subject: m.subject ?? '',
+    files: file ? [file] : [],
+    reason,
+    quoteId: q.id,
+    lines,
+    template: template ? { subject: template.subjectTemplate, body: template.bodyTemplate } : null,
+  }
+  return { input, versions: { quote: q.id, reason, thread: await threadVersion(m.threadId) } }
+}
+
 const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
   key: 'ask_open_copy',
   group: 'sourcing',
@@ -60,6 +161,8 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
   estimate: () => ({ chars: 2_500, maxTokens: 400 }),
 
   async gather({ request }) {
+    const reason = askReasonOf(request.subjectType, request.sourceVersion)
+    if (reason !== 'password_protected') return gatherQuote(request.subjectId, reason)
     const m = await opsDb.mailMessage.findUniqueOrThrow({
       where: { id: request.subjectId },
       select: {
@@ -87,6 +190,10 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
       fromName: m.fromName,
       subject: m.subject ?? '',
       files,
+      reason,
+      quoteId: null,
+      lines: [],
+      template: null,
     }
     return {
       input,
@@ -99,6 +206,18 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
   },
 
   async propose(input, ai) {
+    if (input.reason !== 'password_protected')
+      return {
+        ok: true,
+        out: {
+          note: '',
+          problem: input.template ? null : 'The wording is missing in Settings › Templates',
+        },
+        costUsd: '0.000000',
+        model: null,
+        promptVersion: null,
+        callIds: [],
+      }
     const res = await ai.call({
       route: 'draft',
       system: SYSTEM_PARTS,
@@ -129,7 +248,17 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
     }
   },
 
-  async verify(out) {
+  async verify(out, input) {
+    if (input.reason !== 'password_protected')
+      return {
+        out,
+        checks: [
+          { label: 'Same thread and mailbox', status: 'pass' },
+          { label: 'Wording from the template', status: out.problem ? 'fail' : 'pass' },
+        ],
+        confidence: out.problem ? 'unsure' : 'sure',
+        ...(out.problem ? { unsure: [{ field: 'template', why: out.problem }] } : {}),
+      }
     const c = checkNote(out.note, ['files'])
     return {
       out: { ...out, problem: c.ok ? null : (c.why ?? 'The note did not pass the checks') },
@@ -145,6 +274,35 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
   },
 
   toProposal(v, input): ProposalDraft {
+    if (input.reason !== 'password_protected') {
+      const q = input.template
+        ? quoteQueryText(input)
+        : { subject: replySubject(input.subject), text: '' }
+      return {
+        headline:
+          input.reason === 'currency_unclear'
+            ? `Ask ${input.fromName ?? input.fromAddress} which currency the prices are in`
+            : `Ask ${input.fromName ?? input.fromAddress} for a clearer copy`,
+        reasons: [
+          {
+            text:
+              input.reason === 'currency_unclear'
+                ? 'No currency is printed for these prices; AED is likely but not assumed'
+                : 'Some values could not be read',
+          },
+        ],
+        preview: {
+          mailbox: input.mailboxAddress,
+          to: [input.fromAddress],
+          subject: q.subject,
+          text: q.text,
+        },
+        checks: v.checks,
+        confidence: v.confidence,
+        unsureAbout: v.out.problem,
+        onApproveText: `Sends from ${input.mailboxAddress} in the supplier's thread`,
+      }
+    }
     const files = filesPhrase(input.files)
     const body = fillNote(v.out.note, { files })
     return {
@@ -174,6 +332,29 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
 
   outbound(v, input): OutboundDraft | null {
     if (v.out.problem) return null
+    if (input.reason !== 'password_protected') {
+      const q = quoteQueryText(input)
+      return {
+        kind: 'supplier_query',
+        mailboxId: input.mailboxId,
+        to: [input.fromAddress],
+        subject: q.subject.startsWith('RE:') ? q.subject : replySubject(input.subject),
+        bodyHtml: q.text
+          .split('\n\n')
+          .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+          .join(''),
+        bodyText: q.text,
+        threadId: input.threadId,
+        ...(input.rfcMessageId
+          ? {
+              inReplyToRfcId: input.rfcMessageId,
+              referencesRfcIds: replyReferences(input.referencesRfcIds, input.rfcMessageId),
+            }
+          : {}),
+        subjectType: 'supplier_quote',
+        subjectId: input.quoteId,
+      }
+    }
     const text = fillNote(v.out.note, { files: filesPhrase(input.files) })
     return {
       kind: 'other',

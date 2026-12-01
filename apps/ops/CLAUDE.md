@@ -386,6 +386,7 @@ function ships.
 | `ops.rfq.change` | `ops/enquiry.lines.changed` (lines changed after sending: per touched RFQ an rfq_change, lines as sent updated, captured quote lines on a changed line marked stale; one checked update per affected supplier, a supplier on leave dated to their return; one rfq_change_followup card per change; an RFQ left empty asks withdraw_rfq) | house | 2 | wait | S14 |
 | `ops.rfq.question` | `ops/rfq.question.received` (a supplier's question on an RFQ: read with verbatim quotes, reply-by paused, routed by the enquiry's toggles: an answer the enquiry holds shared back (#15), the rest bundled for the client (#14)) | live + messageId · 1 | 2 | wait | S14 |
 | `ops.fx.fetch` | cron `TZ=Asia/Dubai 0 6,8,10 * * 1-5` (the Central Bank daily rates: 06:00, retried at 08:00 and 10:00 only while today is not stored; UAE holidays skipped; sanity-checked, a failing row keeps yesterday's marked stale; a stored day logs update_fx_rates and emits `ops/fx.rates.stored`) | house | 2 | exempt | S15 |
+| `ops.quote.capture` | `ops/quote.capture.requested` (a reply classified supplier_quote, or a manual drop: load → capture with no connection held (capture_supplier_quote@1, spans, code-parsed money, mapping) → persist per message (duplicate / fragment / v2 / new, exceptions, FX lock, recipient outcome) → #17 card or automatic confirm, ask_open_copy for an unclear currency or unreadable copy, a portal task; labels re-planned) | live + messageId · 1 | 2 | wait | S15 |
 
 ## 17. Assistant actions
 

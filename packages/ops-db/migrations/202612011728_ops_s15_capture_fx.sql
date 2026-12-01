@@ -13,6 +13,7 @@
 --   quote_exception      the options drawn on the board 143 card and the one chosen.
 --   quotation_line, quotation, line_selection
 --                        "supplier revised": work built on a quote that a v2 has superseded (board 145).
+--   sending_rule         supplier_query (ask_open_copy's currency and clearer-copy questions): purchase@, RFQ thread.
 --
 -- The new enum values (202612011727) are not used here. Idempotent throughout.
 
@@ -117,5 +118,10 @@ CREATE INDEX IF NOT EXISTS quote_exception_line_idx ON ops.quote_exception ("quo
 ALTER TABLE ops.quotation_line ADD COLUMN IF NOT EXISTS "sourceRevisedAt" timestamptz(3);
 ALTER TABLE ops.quotation ADD COLUMN IF NOT EXISTS "supplierRevisedAt" timestamptz(3);
 ALTER TABLE ops.line_selection ADD COLUMN IF NOT EXISTS "sourceSupersededAt" timestamptz(3);
+
+-- Sending rule (board 87) for ask_open_copy's quote questions: from purchase@ in the supplier's RFQ thread.
+INSERT INTO ops.sending_rule ("kind", "fromRole", "ccRole", "ccSpecial", "threadMode", "updatedAt") VALUES
+  ('supplier_query', 'supplier', 'client', NULL, 'rfq_thread', now())
+ON CONFLICT DO NOTHING;
 
 COMMIT;
