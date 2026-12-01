@@ -405,6 +405,25 @@ const rfqOpenedTracking = z.strictObject({ enabled: z.boolean() })
 /** S14-T05: after a question is answered, reply-by resumes no sooner than this many working days later. */
 const rfqReplyByResume = z.strictObject({ minWorkingDays: wholeNumber(0, 10, 'working days') })
 
+// ── FX lock and supplier quote capture (S15, P11) ─────────────────────────────────────────────────
+
+const fxCbuae = z.strictObject({
+  url: z.url({ protocol: /^https$/ }),
+  userAgent: z.string().trim().min(3).max(80),
+  timeoutMs: z.number().int().min(1_000).max(60_000),
+})
+const fxSanity = z.strictObject({
+  usdPeg: positiveAmount,
+  usdTolerance: z.number().finite().min(0).max(0.5),
+  dayMoveMaxPct: pct.refine((n) => n > 0, 'Use a limit above zero.'),
+  lockMaxAgeWorkingDays: wholeNumber(1, 30, 'working days'),
+})
+const captureRules = z.strictObject({
+  autoConfirmRequireAllSure: z.boolean(),
+  escalatePages: wholeNumber(1, 500, 'pages'),
+  escalateUnsurePct: pct,
+})
+
 // ── Supplier research (S13, P08) ──────────────────────────────────────────────────────────────
 
 export const RESEARCH_REGIONS = ['uae', 'gcc', 'india', 'oem_authorised', 'china'] as const
@@ -605,6 +624,27 @@ export const SETTINGS = {
     signoff: true,
     label: 'Reply-by after a supplier question is answered',
     section: 'sending',
+  }),
+  'fx.cbuae': def({
+    schema: fxCbuae,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Central Bank exchange-rate page',
+    section: 'money',
+  }),
+  'fx.sanity': def({
+    schema: fxSanity,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Exchange-rate checks and lock age',
+    section: 'money',
+  }),
+  'capture.rules': def({
+    schema: captureRules,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier quote capture',
+    section: 'assistant',
   }),
   'research.cap': def({
     schema: researchCap,

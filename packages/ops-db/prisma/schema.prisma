@@ -946,6 +946,11 @@ enum QuoteExceptionKind {
   total_mismatch
   password_protected
   portal_link
+  price_basis_conversion
+  uom_conversion
+  kit_covers_lines
+  unmatched_line
+  fx_stale
 
   @@schema("ops")
 }
@@ -1702,6 +1707,7 @@ enum FxSource {
   bank
   zoho
   manual
+  cbuae_monthly
 
   @@schema("ops")
 }
@@ -3149,11 +3155,41 @@ model FxRate {
   rateDate  DateTime @db.Date
   source    FxSource
   fetchedAt DateTime @default(now()) @db.Timestamptz(3)
+  /// The page's unit: 1, or 100 for JPY ("per 100"). rateToAed = printedRate / quoteUnit.
+  quoteUnit   Int      @default(1)
+  printedRate Decimal? @db.Decimal(20, 10)
+  rawSha256   String?  @db.Char(64)
+  sourceUrl   String?
+  checks      Json?
+  /// Kept from an earlier day because today's row failed its sanity checks (S15-T02). The only updatable column.
+  stale       Boolean  @default(false)
+  enteredById String?  @db.Uuid
+  note        String?
 
   supplierQuotes SupplierQuote[]
 
   @@unique([currency, rateDate, source])
+  @@index([currency, rateDate(sort: Desc)], map: "fx_rate_currency_date_idx")
   @@map("fx_rate")
+  @@schema("ops")
+}
+
+/// One CBUAE fetch slot (06, 08, 10 GST), a manual entry or a back-fill, with its outcome (S15-T02).
+model FxFetchAttempt {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  rateDate   DateTime? @db.Date
+  /// '06' | '08' | '10' | 'manual' | 'backfill'
+  slot       String
+  /// 'stored' | 'unchanged' | 'failed' | 'sanity_failed' | 'skipped_holiday'
+  status     String
+  rowsStored Int       @default(0)
+  rawSha256  String?   @db.Char(64)
+  error      String?
+  at         DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([rateDate])
+  @@index([at(sort: Desc)])
+  @@map("fx_fetch_attempt")
   @@schema("ops")
 }
 
@@ -4663,6 +4699,13 @@ model SupplierQuote {
   fxRate           FxRate?               @relation(fields: [fxRateId], references: [id])
   fxRateToAed      Decimal?              @db.Decimal(20, 10)
   fxLockedAt       DateTime?             @db.Timestamptz(3)
+  fxRateDate       DateTime?             @db.Date
+  /// Confirmed by the Assistant on its own: no flags, every line Sure, a level that allows it (S15-T03).
+  autoConfirmed    Boolean               @default(false)
+  /// The capture prompt version that read it.
+  captureVersion   String?
+  /// sha256 of the content it was read from (body or file), for de-duplication.
+  contentSha256    String?               @db.Char(64)
   receivedAt       DateTime              @db.Timestamptz(3)
   arrivedAtMailbox String?
   language         String?               @db.VarChar(8)
@@ -4687,6 +4730,8 @@ model SupplierQuote {
   @@index([rfqId])
   @@index([status])
   @@index([fileHash])
+  @@index([contentSha256])
+  @@index([supplierId, rfqId])
   @@map("supplier_quote")
   @@schema("ops")
 }
@@ -4741,6 +4786,19 @@ model SupplierQuoteLine {
   /// { documentId, page, bbox: [x,y,w,h] } or { messageId, start, end }.
   sourceHighlight    Json?
   sourceSourceId     String?               @db.Uuid
+  weightKg           Decimal?              @db.Decimal(12, 3)
+  volumeM3           Decimal?              @db.Decimal(12, 4)
+  hsCode             String?
+  /// 'piece' | 'set' | 'pair' | 'metre' | 'reel' | 'kg' | 'lot' | 'unknown'; with basisQty ("per set of 2").
+  priceBasis         String?
+  basisQty           Decimal?              @db.Decimal(18, 4)
+  printedQty         String?
+  printedLineTotal   String?
+  /// 'internal_ref' | 'part_no' | 'description' | 'model' | 'manual'
+  mappingMethod      String?
+  mappingConfidence  Confidence?
+  sourceSpanIds      String[]              @default([]) @db.Uuid
+  isAlternativeMake  Boolean               @default(false)
   createdAt          DateTime              @default(now()) @db.Timestamptz(3)
 
   selectedFor    EnquiryLine?     @relation("SelectedQuoteLine")
@@ -4771,8 +4829,13 @@ model QuoteException {
   resolvedById String?              @db.Uuid
   resolvedAt   DateTime?            @db.Timestamptz(3)
   actionId     String?              @db.Uuid
+  /// The board 143 options (exception-options), each with its computed effect.
+  options      Json?
+  chosenOption String?
+  createdAt    DateTime             @default(now()) @db.Timestamptz(3)
 
   @@index([quoteId, status])
+  @@index([quoteLineId])
   @@map("quote_exception")
   @@schema("ops")
 }
@@ -4870,6 +4933,8 @@ model LineSelection {
   userId              String?           @db.Uuid
   isCurrent           Boolean           @default(true)
   selectedAt          DateTime          @default(now()) @db.Timestamptz(3)
+  /// The quote line's quote was superseded by a v2 (board 145).
+  sourceSupersededAt  DateTime?         @db.Timestamptz(3)
 
   @@index([enquiryLineId, isCurrent])
   @@map("line_selection")
@@ -4980,6 +5045,8 @@ model Quotation {
   createdById          String?                  @db.Uuid
   createdAt            DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt            DateTime                 @updatedAt @db.Timestamptz(3)
+  /// A supplier quote behind one of its lines was revised (board 145).
+  supplierRevisedAt    DateTime?                @db.Timestamptz(3)
   searchTsv            Unsupported("tsvector")?
 
   lines      QuotationLine[]
@@ -5028,6 +5095,8 @@ model QuotationLine {
   priceGuardFlags    Json?
   sourceQuoteLineId  String?             @db.Uuid
   sourceQuoteLine    SupplierQuoteLine?  @relation(fields: [sourceQuoteLineId], references: [id])
+  /// The supplier quote this line was priced from was revised (v2, board 145); prices unchanged until rebuilt.
+  sourceRevisedAt    DateTime?           @db.Timestamptz(3)
 
   orderLines OrderLine[]
 
