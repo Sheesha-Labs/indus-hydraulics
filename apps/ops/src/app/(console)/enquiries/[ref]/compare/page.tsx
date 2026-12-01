@@ -6,6 +6,7 @@ import { Banner, Chip, Tag } from '@indus/ops-ui/status'
 import { DataTable, type Column } from '@indus/ops-ui/table'
 import { cn } from '@indus/ops-ui/lib/cn'
 import { T6Compare } from '@indus/ops-ui/templates'
+import AskPricePanel from '../../../../../components/compare/AskPricePanel'
 import CompareGrid from '../../../../../components/compare/CompareGrid'
 import CompareStates from '../../../../../components/compare/CompareStates'
 import LessonCards from '../../../../../components/compare/LessonCards'
@@ -20,6 +21,7 @@ import {
   getCompare,
   getCoverage,
   getLandedBreakdown,
+  getPriceAsk,
   type CompareViewKey,
 } from '../../../../../data/compare'
 import { listCapturedQuotes, type CapturedQuoteRow } from '../../../../../data/quotes'
@@ -111,7 +113,9 @@ export default async function EnquiriesRefComparePage({
   }
   const landed =
     sp.landed && /^[0-9a-f-]{36}$/.test(sp.landed) ? await getLandedBreakdown(ref, sp.landed) : null
-  const coverage = view === 'coverage' && !landed ? await getCoverage(c, ref) : null
+  const ask =
+    !landed && sp.ask && /^[0-9a-f-]{36}$/.test(sp.ask) ? await getPriceAsk(ref, sp.ask) : null
+  const coverage = view === 'coverage' && !landed && !ask ? await getCoverage(c, ref) : null
   const labels = VIEW_LABEL(c.quotationCurrency)
   const canPick = user.role === 'owner' || user.role === 'helper'
   const cols = columns.map((col) =>
@@ -175,7 +179,7 @@ export default async function EnquiriesRefComparePage({
               'grid items-start gap-4',
               landed
                 ? 'grid-cols-[minmax(0,1fr)_480px]'
-                : coverage
+                : coverage || ask
                   ? 'grid-cols-[minmax(0,1fr)_440px]'
                   : 'grid-cols-1'
             )}
@@ -190,6 +194,8 @@ export default async function EnquiriesRefComparePage({
                   canEdit={canPick}
                 />
               </LandedDrawer>
+            ) : ask ? (
+              <AskPricePanel enquiryRef={ref} a={ask} closeHref={keep({})} />
             ) : coverage ? (
               <CoveragePanel c={coverage} enquiryRef={ref} canAct={canPick} />
             ) : null}

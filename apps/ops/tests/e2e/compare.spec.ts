@@ -240,3 +240,28 @@ test('@b169 no source: the way out, Quote as Not quoted with a reason', async ({
   const axe = await new AxeBuilder({ page }).include('#content').analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
 })
+
+test('@s16-negotiate the cell popover opens Ask for better price beside the grid', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const grid = page.getByRole('table', { name: 'Compare quotes by line' })
+  await expect(grid).toBeVisible({ timeout: 90_000 })
+  await grid
+    .locator('[data-line="1"]')
+    .getByRole('button', { name: /pick .* for line 1$/ })
+    .first()
+    .click()
+  await page
+    .getByRole('dialog', { name: 'Pick this source' })
+    .getByRole('link', { name: 'Ask for better price' })
+    .click()
+  await expect(page).toHaveURL(/[?&]ask=/)
+  const panel = page.getByRole('region', { name: /^Ask .* for a better price$/ })
+  await expect(panel).toBeVisible()
+  // The compare world's quotes were entered without a supplier email, so there is no thread to ask in.
+  await expect(panel).toContainText('there is no supplier thread to ask in')
+  await expect(panel.getByRole('button', { name: 'Draft the ask' })).toBeDisabled()
+})

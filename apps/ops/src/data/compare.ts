@@ -685,3 +685,61 @@ export async function getCoverage(c: CompareView, ref: string): Promise<Coverage
     marketMoved,
   }
 }
+
+// ── "Ask for better price" (S16-T06) ───────────────────────────────────────────────────────────────────────────────
+
+export interface PriceAskView {
+  quoteId: string
+  supplier: string
+  lines: { id: string; no: number; text: string; landed: string | null }[]
+  canAsk: boolean
+  why: string | null
+}
+
+export async function getPriceAsk(ref: string, quoteId: string): Promise<PriceAskView | null> {
+  const q = await opsDb.supplierQuote.findFirst({
+    where: { id: quoteId, enquiry: { ref } },
+    select: {
+      id: true,
+      status: true,
+      currency: true,
+      priceAskOutcome: true,
+      supplier: { select: { name: true } },
+      sources: { where: { messageId: { not: null } }, select: { id: true }, take: 1 },
+      lines: {
+        where: { enquiryLineId: { not: null }, unitPrice: { not: null } },
+        select: {
+          id: true,
+          supplierItemNo: true,
+          offeredPartNo: true,
+          unitPrice: true,
+          enquiryLine: { select: { no: true, description: true } },
+          landedCosts: { where: { isCurrent: true }, select: { landedUnitAed: true } },
+        },
+      },
+    },
+  })
+  if (!q) return null
+  const why =
+    q.status !== 'confirmed'
+      ? 'Confirm the quote first.'
+      : !q.sources.length
+        ? 'This quote came by hand: there is no supplier thread to ask in.'
+        : q.priceAskOutcome === 'pending'
+          ? 'Already asked; waiting for the supplier.'
+          : null
+  return {
+    quoteId: q.id,
+    supplier: q.supplier.name,
+    lines: q.lines
+      .sort((a, b) => (a.enquiryLine?.no ?? 0) - (b.enquiryLine?.no ?? 0))
+      .map((l) => ({
+        id: l.id,
+        no: l.enquiryLine?.no ?? 0,
+        text: `#${l.enquiryLine?.no} ${l.supplierItemNo ?? l.offeredPartNo ?? l.enquiryLine?.description ?? ''} · ${money(q.currency, l.unitPrice!.toFixed(2))}`,
+        landed: l.landedCosts[0] ? aed(l.landedCosts[0].landedUnitAed.toFixed(2)) : null,
+      })),
+    canAsk: !why,
+    why,
+  }
+}
