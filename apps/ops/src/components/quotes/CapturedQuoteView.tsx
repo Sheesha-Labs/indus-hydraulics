@@ -141,6 +141,18 @@ export default function CapturedQuoteView({ view, isOwner }: { view: View; isOwn
               follow={follow}
             />
           </div>
+          {view.sources.length ? (
+            <div aria-label="Sources" className="flex flex-wrap items-center gap-1.5 text-[12px]">
+              <span className="text-io-ink-3">
+                {view.sources.every((x) => x.startsWith('quote'))
+                  ? 'Forwarded twice: one quote, sources'
+                  : 'One quote from several emails'}
+              </span>
+              {view.sources.map((x) => (
+                <Chip key={x} tone="n" label={x} />
+              ))}
+            </div>
+          ) : null}
           <p className="text-io-ink-3 m-0 text-[12px] leading-[1.5]">
             Every captured value is in the source as printed. Click a value on the right to see
             where it was read.

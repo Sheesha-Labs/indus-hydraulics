@@ -1,5 +1,5 @@
 import 'server-only'
-import { rateTrim, SUPPLIER_QUOTE_STATUS_WORD } from '@indus/ops-core'
+import { partNoNorm, rateTrim, revisionDiff, SUPPLIER_QUOTE_STATUS_WORD } from '@indus/ops-core'
 import { opsDb, type $Enums } from '@indus/ops-db'
 import { parseEmail } from '../server/intake/parse/email'
 import { parseStoredFile } from '../server/intake/parse/index'
@@ -75,6 +75,8 @@ export interface CapturedQuoteView {
   autoConfirmed: boolean
   threadId: string | null
   enquiryLines: Array<{ id: string; label: string }>
+  /** Board 147: one quote from several emails, or forwarded twice, lists each source. */
+  sources: string[]
 }
 
 const TIER: Record<string, string> = {
@@ -189,7 +191,9 @@ export async function getCapturedQuote(quoteId: string): Promise<CapturedQuoteVi
         orderBy: { createdAt: 'asc' },
         select: {
           contributes: true,
-          message: { select: { id: true, threadId: true, bodyText: true, bodyTextHash: true, subject: true, attachments: { select: { filename: true, mimeType: true, file: { select: { id: true, bucket: true, path: true } } } } } },
+          manual: true,
+          createdAt: true,
+          message: { select: { id: true, receivedAt: true, threadId: true, bodyText: true, bodyTextHash: true, subject: true, attachments: { select: { filename: true, mimeType: true, file: { select: { id: true, bucket: true, path: true } } } } } },
         },
       },
       lines: {
@@ -334,6 +338,14 @@ export async function getCapturedQuote(quoteId: string): Promise<CapturedQuoteVi
     autoConfirmed: q.autoConfirmed,
     threadId: first?.threadId ?? null,
     enquiryLines: q.enquiry.lines.map((l) => ({ id: l.id, label: `${l.no} · ${l.description.slice(0, 40)}` })),
+    sources:
+      q.sources.length > 1
+        ? q.sources.map((s) => {
+            const at = dm(s.message?.receivedAt ?? s.createdAt)
+            const what = s.contributes === 'all' ? (s.manual ? 'dropped in' : 'quote') : s.contributes.replace('_', ' ')
+            return `${what} ${at}`
+          })
+        : [],
   }
 }
 
@@ -362,13 +374,27 @@ export interface CapturedQuoteRow {
   fx: string
 }
 
-/** The interim Compare list (until S16's grid). */
-export async function listCapturedQuotes(ref: string): Promise<{ enquiryRef: string; rows: CapturedQuoteRow[] } | null> {
+/** The interim Compare list (until S16's grid), and the suppliers a quote can be dropped for (board 147). */
+export async function listCapturedQuotes(ref: string): Promise<{
+  enquiryRef: string
+  rows: CapturedQuoteRow[]
+  recipients: Array<{ id: string; label: string }>
+} | null> {
   const e = await opsDb.enquiry.findUnique({
     where: { ref },
     select: {
       ref: true,
       _count: { select: { lines: { where: { cancelledAt: null } } } },
+      rfqs: {
+        where: { status: { in: ['sent', 'closed'] } },
+        select: {
+          ref: true,
+          recipients: {
+            where: { status: { notIn: ['draft', 'awaiting_approval', 'withdrawn'] } },
+            select: { id: true, supplier: { select: { name: true } } },
+          },
+        },
+      },
       supplierQuotes: {
         where: { status: { notIn: ['duplicate'] } },
         orderBy: [{ receivedAt: 'desc' }],
@@ -390,6 +416,9 @@ export async function listCapturedQuotes(ref: string): Promise<{ enquiryRef: str
   if (!e) return null
   return {
     enquiryRef: e.ref,
+    recipients: e.rfqs.flatMap((r) =>
+      r.recipients.map((x) => ({ id: x.id, label: `${x.supplier.name} · ${r.ref}` }))
+    ),
     rows: e.supplierQuotes.map((q) => ({
       id: q.id,
       supplier: q.supplier.name,
@@ -401,5 +430,106 @@ export async function listCapturedQuotes(ref: string): Promise<{ enquiryRef: str
       received: `${dm(q.receivedAt)} ${hm(q.receivedAt)}`,
       fx: q.currency === 'AED' ? '—' : q.fxRateToAed && q.fxRateDate ? `${rateTrim(q.fxRateToAed.toString())} · ${dm(q.fxRateDate)}` : 'Not locked',
     })),
+  }
+}
+
+// ── Board 145 · revised quote (S15-T06) ────────────────────────────────────────────────────────────────
+
+export interface RevisionView {
+  quoteId: string
+  v1Id: string
+  enquiryRef: string
+  supplier: string
+  title: string
+  dates: string
+  rows: ReturnType<typeof revisionDiff>
+  quotations: Array<{ id: string; label: string; status: string; flagged: boolean }>
+  selections: number
+  fx: string | null
+  decided: boolean
+}
+
+const QUOTE_SIDE = {
+  supplierRef: true,
+  quoteDate: true,
+  receivedAt: true,
+  currency: true,
+  incoterm: true,
+  incotermPlace: true,
+  validityDays: true,
+  paymentTerms: true,
+  fxRateToAed: true,
+  fxRateDate: true,
+  lines: {
+    orderBy: { createdAt: 'asc' as const },
+    select: { id: true, enquiryLineId: true, offeredPartNo: true, unitPrice: true, printedUnitPrice: true, leadTimeDays: true, leadTimeText: true, enquiryLine: { select: { no: true } } },
+  },
+} as const
+
+export async function getRevision(quoteId: string): Promise<RevisionView | null> {
+  const v2 = await opsDb.supplierQuote.findUnique({
+    where: { id: quoteId },
+    select: {
+      id: true,
+      version: true,
+      enquiry: { select: { ref: true } },
+      supplier: { select: { name: true } },
+      supersedes: { select: { id: true, ...QUOTE_SIDE } },
+      ...QUOTE_SIDE,
+    },
+  })
+  if (!v2 || !v2.supersedes) return null
+  const v1 = v2.supersedes
+  const v1LineIds = v1.lines.map((l) => l.id)
+  const [qls, selections] = await Promise.all([
+    opsDb.quotationLine.findMany({
+      where: { OR: [{ sourceQuoteLineId: { in: v1LineIds } }, { sourceQuoteLine: { quoteId: v2.id }, priceGuardFlags: { path: ['needsReprice'], equals: true } }] },
+      select: { sourceRevisedAt: true, quotation: { select: { id: true, number: true, status: true } } },
+    }),
+    opsDb.lineSelection.count({ where: { supplierQuoteLineId: { in: v1LineIds }, isCurrent: true, sourceSupersededAt: { not: null } } }),
+  ])
+  const sideOf = (q: typeof v1) => ({
+    currency: q.currency,
+    incoterm: [q.incoterm, q.incotermPlace].filter(Boolean).join(' ') || null,
+    validityDays: q.validityDays,
+    payment: q.paymentTerms,
+    lines: q.lines.map((l) => ({
+      key: l.enquiryLineId ?? partNoNorm(l.offeredPartNo),
+      label: l.offeredPartNo ?? '—',
+      position: l.enquiryLine?.no ?? null,
+      unitPrice: l.unitPrice?.toString() ?? null,
+      printed: l.printedUnitPrice,
+      leadTimeDays: l.leadTimeDays,
+      leadTimeText: l.leadTimeText,
+    })),
+  })
+  const quotations = new Map<string, { id: string; label: string; status: string; flagged: boolean }>()
+  for (const l of qls) {
+    const q = l.quotation
+    const cur = quotations.get(q.id)
+    quotations.set(q.id, {
+      id: q.id,
+      label: q.number ?? 'draft',
+      status: q.status,
+      flagged: (cur?.flagged ?? false) || !!l.sourceRevisedAt,
+    })
+  }
+  return {
+    quoteId: v2.id,
+    v1Id: v1.id,
+    enquiryRef: v2.enquiry.ref,
+    supplier: v2.supplier.name,
+    title: `${v2.supplierRef ?? 'Quote'} · v${v2.version}`,
+    dates: `v1 ${dm(v1.quoteDate ?? v1.receivedAt)} · v${v2.version} ${dm(v2.quoteDate ?? v2.receivedAt)}`,
+    rows: revisionDiff(sideOf(v1), sideOf(v2 as unknown as typeof v1)),
+    quotations: [...quotations.values()],
+    selections,
+    fx:
+      v2.currency && v2.currency !== 'AED' && v2.fxRateToAed && v2.fxRateDate
+        ? `${v2.currency} → AED ${rateTrim(v2.fxRateToAed.toString())}, ${dm(v2.fxRateDate)}`
+        : v2.currency === 'AED'
+          ? 'AED, none needed'
+          : null,
+    decided: !qls.some((l) => l.sourceRevisedAt) && selections === 0,
   }
 }

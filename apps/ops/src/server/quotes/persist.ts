@@ -308,6 +308,16 @@ async function applyFragment(
   )
 }
 
+/** The deviation sentence printed for the client, from what was asked and what was offered (no model). */
+export function deviationText(
+  l: { position: number; offeredMake: string | null; offeredPartNo: string | null },
+  asked: { position: number; make: string | null; partNo: string | null } | null
+): string {
+  const offered = [l.offeredMake, l.offeredPartNo].filter(Boolean).join(' ') || 'an alternative'
+  const instead = asked ? [asked.make, asked.partNo].filter(Boolean).join(' ') : ''
+  return `Line ${asked?.position ?? l.position}: offered ${offered}${instead ? ` in place of ${instead}` : ''}; client approval needed.`
+}
+
 const EXCEPTION_KINDS = new Set<string>([
   'quantity_differs',
   'moq',
@@ -448,6 +458,27 @@ async function createQuote(
       select: { id: true },
     })
     lineIds.push(row.id)
+    // An alternative the supplier offered on its own (no make question to decide) opens a pending deviation for the
+    // client (S16 board 150 decides it); an exception-driven one opens when a person accepts it (board 143).
+    if (
+      m.kind === 'alternative' &&
+      m.enquiryLineId &&
+      !m.hints.some((h) => h.kind === 'make_differs')
+    )
+      await tx.deviation.create({
+        data: {
+          enquiryLineId: m.enquiryLineId,
+          supplierQuoteLineId: row.id,
+          field: l.offeredMake ? 'make' : 'other',
+          asked: ctx.lines.find((x) => x.enquiryLineId === m.enquiryLineId)?.partNo ?? null,
+          offered: [l.offeredMake, l.offeredPartNo].filter(Boolean).join(' ') || null,
+          status: 'pending',
+          printText: deviationText(
+            l,
+            ctx.lines.find((x) => x.enquiryLineId === m.enquiryLineId) ?? null
+          ),
+        },
+      })
     for (const h of m.hints) {
       if (!EXCEPTION_KINDS.has(h.kind)) continue
       await tx.quoteException.create({

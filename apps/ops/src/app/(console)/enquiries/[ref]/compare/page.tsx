@@ -2,6 +2,7 @@ import { Card } from '@indus/ops-ui/card'
 import { Chip } from '@indus/ops-ui/status'
 import { DataTable, type Column } from '@indus/ops-ui/table'
 import { T6Compare } from '@indus/ops-ui/templates'
+import ManualDrop from '../../../../../components/quotes/ManualDrop'
 import type { Route } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
@@ -89,6 +90,7 @@ export default async function EnquiriesRefComparePage({
               </p>
             }
           />
+          <ManualDrop enquiryRef={ref} recipients={list.recipients} />
           <p className="text-io-ink-3 m-0 text-[12px]">
             The side-by-side grid on landed cost arrives with Compare (S16).{' '}
             <Link

@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import CapturedQuoteView from '../../../../../../../components/quotes/CapturedQuoteView'
-import { getCapturedQuote } from '../../../../../../../data/quotes'
+import RevisionDiff from '../../../../../../../components/quotes/RevisionDiff'
+import { getCapturedQuote, getRevision } from '../../../../../../../data/quotes'
 import { requireOpsUser } from '../../../../../../../lib/access'
 import { signInFor } from '../../../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../../../lib/route-params'
@@ -12,15 +13,23 @@ import { enquiryRef, routeParam } from '../../../../../../../lib/route-params'
  */
 export default async function EnquiriesRefCompareQuotePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ ref: string; quoteId: string }>
+  searchParams: Promise<{ v?: string }>
 }) {
   const { ref, quoteId } = await params
+  const { v } = await searchParams
   const user = await requireOpsUser().catch(
     signInFor(`/enquiries/${ref}/compare/quotes/${quoteId}`)
   )
   routeParam(enquiryRef, ref)
   if (!z.uuid().safeParse(quoteId).success) notFound()
+  if (v && v !== '1') {
+    const rev = await getRevision(quoteId)
+    if (rev && rev.enquiryRef === ref)
+      return <RevisionDiff view={rev} isOwner={user.role === 'owner'} />
+  }
   const view = await getCapturedQuote(quoteId)
   if (!view || view.enquiryRef !== ref) notFound()
   return <CapturedQuoteView view={view} isOwner={user.role === 'owner'} />

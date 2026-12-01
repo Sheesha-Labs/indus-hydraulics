@@ -181,6 +181,19 @@ export async function buildQuoteWorld(input: { tag: string; ref: string }): Prom
     await inboundReply(db, s, v1.body, { recipient: 1, at: new Date(Date.now() - 3 * 86_400_000) }),
     v1.answer
   )
+  // Compare had picked v1's first line before v2 arrived (board 145 "built on v1").
+  const v1First = await db.supplierQuoteLine.findFirstOrThrow({
+    where: { quoteId: b1.persisted.quotes[0]!.quoteId },
+    orderBy: { createdAt: 'asc' },
+  })
+  await db.lineSelection.create({
+    data: {
+      enquiryLineId: v1First.enquiryLineId!,
+      supplierQuoteLineId: v1First.id,
+      selectedBy: 'user',
+      scenario: 'custom',
+    },
+  })
   const v2 = replyFor(s, {
     no,
     currency: 'USD',

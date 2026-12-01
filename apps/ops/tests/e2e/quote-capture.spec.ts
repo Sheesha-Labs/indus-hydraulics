@@ -119,3 +119,57 @@ test('board 143: each exception has its options; Apply decides it; the last one 
   })
   expect(line.unitPrice?.toString()).toBe('692.5')
 })
+
+test('board 144: partial, regret, alternative and conditional from the captured lines', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.enquiryRef}/compare?panel=states`)
+  await expect(page).toHaveURL(new RegExp(`/compare/states$`))
+  const main = page.locator('#content')
+  await expect(main.getByRole('heading', { name: 'Quote states', level: 1 })).toBeVisible()
+  for (const k of ['partial', 'regret', 'alternative', 'conditional'])
+    await expect(main.locator(`[data-state-card="${k}"]`).first()).toBeVisible()
+  await expect(main.locator('[data-state-card="partial"]').first()).toContainText(
+    'chasers count from the promised date'
+  )
+  await expect(main.locator('[data-state-card="regret"]').first()).toContainText(
+    'Counted as a reply and a regret'
+  )
+  await expect(main.locator('[data-state-card="alternative"]').first()).toContainText(
+    'client approval needed'
+  )
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})
+
+test('board 145: v2 against v1, the effect, and the Owner’s decision', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.enquiryRef}/compare/quotes/${w.v2QuoteId}?v=2`)
+  const main = page.locator('#content')
+  await expect(main.getByText('v1 Superseded')).toBeVisible()
+  await expect(main.getByText('v2 Current')).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Changes v1 → v2' })).toBeVisible()
+  await expect(main.getByRole('table')).toContainText('−')
+  await expect(main.getByText('FX relocked at v2 capture')).toBeVisible()
+  await expect(main.getByRole('button', { name: 'Rebuild quotation lines' })).toBeVisible()
+})
+
+test('board 147: the capture states sheet', async ({ page }) => {
+  await page.goto('/_kit/quote-states')
+  for (const t of [
+    'Password-protected PDF',
+    'Poor image',
+    'Quote over 3 emails',
+    'Portal link instead of a file',
+    'Currency not stated',
+    'Forwarded twice',
+    'Manual path',
+    'Capturing',
+  ])
+    await expect(page.getByRole('region', { name: t })).toBeVisible()
+})

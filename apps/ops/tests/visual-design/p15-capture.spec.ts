@@ -62,11 +62,32 @@ const FRAMES = [
     masks: ['[data-part="sidebar"]'],
   },
   {
+    board: '144',
+    path: () => `/enquiries/${w.enquiryRef}/compare/states`,
+    limit: 0.16,
+    note: 'Neutral quote world: one supplier gives all four kinds (alternative, to follow, regret, condition), so the cards are that supplier’s; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '145',
+    path: () => `/enquiries/${w.enquiryRef}/compare/quotes/${w.v2QuoteId}?v=2`,
+    limit: 0.16,
+    note: 'Neutral quote world (v1 three days before v2, prices and lead time changed); no quotation draft yet (S17), so the effect lists none and Rebuild has nothing to move; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
     board: '146',
     path: () => `/enquiries/${w.enquiryRef}/compare/validity`,
     limit: 0.16,
     note: 'Neutral quote world (AED, USD v2, EUR, JPY; decision date 20 days out, so every quote covers it); the board’s right card is #23 (S23) and is not drawn yet; sidebar masked',
     masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '147',
+    path: () => '/_kit/quote-states',
+    limit: 0.08,
+    note: 'The states sheet with neutral names; each state also renders live in its owner screen (Review card, 142 sources and Unsure, Compare drop, Today task)',
+    masks: [],
   },
 ] as const
 

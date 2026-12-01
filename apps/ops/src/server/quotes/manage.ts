@@ -217,3 +217,46 @@ export async function rejectQuote(quoteId: string, reason: string, who: Person):
     await bumpCounters([rfqsLiveKey(q.enquiry.ref)], 1, tx)
   }, TX_OPTIONS)
 }
+
+/** Board 144 (S15-T06): the date a supplier promised the lines "to follow"; chasers count from it. */
+export async function setPromisedDate(
+  recipientId: string,
+  date: string,
+  who: Person
+): Promise<void> {
+  await opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: who.id })
+    const r = await tx.supplierRfqRecipient.findUniqueOrThrow({
+      where: { id: recipientId },
+      select: {
+        promisedBy: true,
+        rfq: { select: { enquiryId: true, enquiry: { select: { ref: true } } } },
+      },
+    })
+    const at = new Date(`${date}T00:00:00Z`)
+    await writeTracked(
+      tx,
+      {
+        actor: { kind: 'user', id: who.id },
+        enquiryId: r.rfq.enquiryId,
+        subjectType: 'supplier_rfq_recipient',
+        subjectId: recipientId,
+        changes: [
+          {
+            field: 'promisedBy',
+            before: r.promisedBy?.toISOString().slice(0, 10) ?? null,
+            after: date,
+            kind: 'terms',
+          },
+        ],
+        note: 'Promised date for the lines to follow',
+      },
+      (t) =>
+        t.supplierRfqRecipient.update({
+          where: { id: recipientId },
+          data: { promisedBy: at, nextChaseAt: null },
+        })
+    )
+    await bumpCounters([rfqsLiveKey(r.rfq.enquiry.ref)], 1, tx)
+  }, TX_OPTIONS)
+}
