@@ -33,6 +33,23 @@ export interface SentRfqSeed {
 
 const DAY = 86_400_000
 
+/** Client mailboxes this module created; `releaseSeedMailboxes` hands them back (see below). */
+const CREATED_CLIENT_MAILBOXES = new Set<string>()
+
+/**
+ * Teardown for every S14 test file: a client mailbox the seed had to create is made Personal again (as ack-email's
+ * spec does), because several screens read "the live client mailbox" (the purchase@ Cc on board 85, setup, the
+ * relay) and a stray one changes what other suites see. Files run one at a time against the local database.
+ */
+export async function releaseSeedMailboxes(db: typeof OpsDb): Promise<void> {
+  if (!CREATED_CLIENT_MAILBOXES.size) return
+  await db.mailbox.updateMany({
+    where: { id: { in: [...CREATED_CLIENT_MAILBOXES] }, role: 'client' },
+    data: { role: 'personal' },
+  })
+  CREATED_CLIENT_MAILBOXES.clear()
+}
+
 /** A live mailbox of the role that can send, the oldest, or a new one for this tag. */
 export async function liveMailbox(
   db: typeof OpsDb,
@@ -59,6 +76,7 @@ export async function liveMailbox(
     },
     select: { id: true },
   })
+  if (role === 'client') CREATED_CLIENT_MAILBOXES.add(m.id)
   return m.id
 }
 

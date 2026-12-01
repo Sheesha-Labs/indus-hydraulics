@@ -3,7 +3,7 @@ import { opsDb } from '@indus/ops-db'
 import type { StructuredResult } from '@indus/ops-ai'
 import type { IdentifierFindings } from '../assistant/prompts/identifier-check.v1'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
-import { seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
+import { releaseSeedMailboxes, seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
 
 /**
  * S14-T03 on the local database: a quantity change and an added line in the same trade reach only the RFQ they
@@ -104,6 +104,7 @@ describe.skipIf(!DB_URL)('RFQ changes after sending · local database', () => {
   })
 
   afterAll(async () => {
+    await releaseSeedMailboxes(opsDb)
     // Nothing this file queued stays queued for other suites' sweeps.
     await opsDb.outboundEmail.updateMany({
       where: { enquiryId: s.enquiryId, status: { in: ['scheduled', 'held'] } },

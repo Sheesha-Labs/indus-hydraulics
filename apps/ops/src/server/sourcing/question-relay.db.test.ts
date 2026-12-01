@@ -4,7 +4,12 @@ import type { StructuredResult } from '@indus/ops-ai'
 import type { IdentifierFindings } from '../assistant/prompts/identifier-check.v1'
 import type { SupplierQuestionsOut } from '../assistant/prompts/extract-supplier-questions.v1'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
-import { seedClientThread, seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
+import {
+  releaseSeedMailboxes,
+  seedClientThread,
+  seedSentRfq,
+  type SentRfqSeed,
+} from './testing/chasing-seed'
 
 /**
  * S14-T06 on the local database, the full loop: a supplier asks about line 1 → #14 relays it to the client from
@@ -158,6 +163,7 @@ describe.skipIf(!DB_URL)('supplier question relay and answer share · local data
   })
 
   afterAll(async () => {
+    await releaseSeedMailboxes(opsDb)
     await opsDb.outboundEmail.updateMany({
       where: { enquiryId: s.enquiryId, status: { in: ['scheduled', 'held'] } },
       data: { status: 'cancelled' },

@@ -3,7 +3,7 @@ import { opsDb } from '@indus/ops-db'
 import type { StructuredResult } from '@indus/ops-ai'
 import type { IdentifierFindings } from '../assistant/prompts/identifier-check.v1'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
-import { seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
+import { releaseSeedMailboxes, seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
 
 /**
  * S14-T01 on the local database: planning moves an overdue recipient to No reply and plans chaser 1 once; the
@@ -77,6 +77,7 @@ describe.skipIf(!DB_URL)('chasers · local database', () => {
   })
 
   afterAll(async () => {
+    await releaseSeedMailboxes(opsDb)
     // Nothing this file queued stays queued for other suites' sweeps.
     await opsDb.outboundEmail.updateMany({
       where: { enquiryId: s.enquiryId, status: { in: ['scheduled', 'held'] } },

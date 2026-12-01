@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
 import {
+  releaseSeedMailboxes,
   seedChaseHistory,
   seedClientThread,
   seedSentRfq,
@@ -286,3 +287,7 @@ for (const f of FRAMES) {
     expect(ratio).toBeLessThanOrEqual(f.limit)
   })
 }
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
+})

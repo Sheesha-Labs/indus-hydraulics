@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
 import {
+  releaseSeedMailboxes,
   seedChaseHistory,
   seedSentRfq,
   type SentRfqSeed,
@@ -96,7 +97,9 @@ test('board 138 · the supplier page: timeline, rule and "Call them" stops the c
     await expect(timeline.getByText(t, { exact: true })).toBeVisible()
   await expect(timeline.getByText(/^Escalated to /)).toBeVisible()
   await expect(page.getByRole('region', { name: 'Chaser 3 · in the same thread' })).toBeVisible()
-  await expect(page.getByText('Proposed as a CC on the next message')).toBeVisible()
+  await expect(
+    page.locator('#content').getByText('Proposed as a CC on the next message')
+  ).toBeVisible()
   const rule = page.getByRole('region', { name: 'Rule' })
   await expect(rule.getByText('1 working day after reply-by')).toBeVisible()
   await expect(rule.getByText('every 2 working days')).toBeVisible()
@@ -128,4 +131,8 @@ test('board 138 · the supplier page: timeline, rule and "Call them" stops the c
       where: { recipientId: escalated.recipientId, status: { in: ['planned', 'proposed'] } },
     })
   ).toBe(0)
+})
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
 })

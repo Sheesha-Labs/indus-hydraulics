@@ -4,7 +4,7 @@ import type { StructuredResult } from '@indus/ops-ai'
 import type { SupplierQuestionsOut } from '../assistant/prompts/extract-supplier-questions.v1'
 import type { AnswerFromEnquiryOut } from '../assistant/prompts/answer-from-enquiry.v1'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
-import { seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
+import { releaseSeedMailboxes, seedSentRfq, type SentRfqSeed } from './testing/chasing-seed'
 
 /**
  * S14-T05 on the local database: a supplier's question is recorded with its verbatim quote as a span and mapped to
@@ -106,6 +106,7 @@ describe.skipIf(!DB_URL)('supplier questions · local database', () => {
   })
 
   afterAll(async () => {
+    await releaseSeedMailboxes(opsDb)
     await opsDb.$disconnect()
   })
 

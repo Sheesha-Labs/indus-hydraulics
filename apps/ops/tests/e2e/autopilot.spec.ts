@@ -149,6 +149,7 @@ test('S07-T07: Compare modes and Settings home list the defaults awaiting sign-o
     'Email wording',
   ])
     await expect(list).toContainText(area)
-  await list.getByRole('link', { name: 'Supplier chaser' }).click()
+  // S14 adds "Supplier chaser · second" and "· last" templates beside the S07 action row.
+  await list.getByRole('link', { name: 'Supplier chaser', exact: true }).click()
   await expect(page.getByRole('dialog', { name: 'Chase suppliers' })).toBeVisible()
 })

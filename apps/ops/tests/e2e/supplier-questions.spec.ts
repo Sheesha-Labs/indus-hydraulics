@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
 import {
+  releaseSeedMailboxes,
   seedClientThread,
   seedSentRfq,
   type SentRfqSeed,
@@ -73,6 +74,7 @@ test.beforeAll(async () => {
 })
 
 test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
   for (const s of [relay, world].filter(Boolean)) {
     await db.outboundEmail.updateMany({
       where: { enquiryId: s.enquiryId, status: { in: ['scheduled', 'held'] } },
@@ -93,12 +95,14 @@ test('board 108 · the relay card: one email to the client, names removed, the s
   await page.goto(
     `/review?record=${encodeURIComponent(`enquiry:${relay.enquiryId}`)}&card=${relayRef}`
   )
-  const table = page.locator('[data-part="relay-table"]')
+  // A cold dev server can briefly hold a second copy of the page outside #content.
+  const main = page.locator('#content')
+  const table = main.locator('[data-part="relay-table"]')
   await expect(table).toBeVisible()
-  await expect(page.getByText(/2 questions from 2 suppliers in one email\.$/)).toBeVisible()
-  await expect(page.getByText('Supplier names and references removed')).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Open questions on this enquiry' })).toBeVisible()
-  const sources = page.getByRole('region', { name: /^From / })
+  await expect(main.getByText(/2 questions from 2 suppliers in one email\.$/)).toBeVisible()
+  await expect(main.getByText('Supplier names and references removed')).toBeVisible()
+  await expect(main.getByRole('region', { name: 'Open questions on this enquiry' })).toBeVisible()
+  const sources = main.getByRole('region', { name: /^From / })
   await expect(sources).toHaveCount(2)
 
   const axe = await new AxeBuilder({ page }).include('[data-part="relay-table"]').analyze()

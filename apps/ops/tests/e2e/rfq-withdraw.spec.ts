@@ -2,7 +2,11 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
-import { seedSentRfq, type SentRfqSeed } from '../../src/server/sourcing/testing/chasing-seed'
+import {
+  releaseSeedMailboxes,
+  seedSentRfq,
+  type SentRfqSeed,
+} from '../../src/server/sourcing/testing/chasing-seed'
 import { expect, test } from '../signed-in'
 import { runStep } from '../support/steps'
 
@@ -55,7 +59,7 @@ test.beforeAll(async () => {
 test('board 140 · withdraw an RFQ quietly', async ({ page, signedInAs }) => {
   await signedInAs('owner')
   await page.goto(`/review?record=${encodeURIComponent(`enquiry:${s.enquiryId}`)}&card=${cardRef}`)
-  const panel = page.locator('[data-built="review-follow-up-panel"]')
+  const panel = page.locator('#content [data-built="review-follow-up-panel"]')
   await expect(panel).toBeVisible()
   await expect(
     panel.getByRole('region', { name: 'Why' }).getByText(/^Client dropped lines? /)
@@ -63,7 +67,7 @@ test('board 140 · withdraw an RFQ quietly', async ({ page, signedInAs }) => {
   await expect(
     panel.getByRole('region', { name: 'Effect' }).getByText('Chasers cancelled')
   ).toBeVisible()
-  const card = page.locator(`#proposal-${cardRef}`)
+  const card = page.locator(`#content #proposal-${cardRef}`)
   await expect(card.getByText(/^Withdraw IH-RFQ-/)).toBeVisible()
   await expect(card.getByRole('radio', { name: /Send a polite note/ })).toBeChecked()
 
@@ -103,4 +107,8 @@ test('board 141 · the RFQ states sheet', async ({ page }) => {
   await expect(page.getByText('purchase@ reached 500 sends today. 4 RFQs queued.')).toBeVisible()
   const axe = await new AxeBuilder({ page }).analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
 })

@@ -2,7 +2,11 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
-import { seedSentRfq, type SentRfqSeed } from '../../src/server/sourcing/testing/chasing-seed'
+import {
+  releaseSeedMailboxes,
+  seedSentRfq,
+  type SentRfqSeed,
+} from '../../src/server/sourcing/testing/chasing-seed'
 import { expect, test } from '../signed-in'
 import { runStep } from '../support/steps'
 
@@ -87,7 +91,7 @@ test('board 139 · the RFQ update reaches only the affected suppliers, in their 
 }) => {
   await signedInAs('owner')
   await page.goto(`/review?record=${encodeURIComponent(`enquiry:${s.enquiryId}`)}&card=${cardRef}`)
-  const panel = page.locator('[data-built="review-follow-up-panel"]')
+  const panel = page.locator('#content [data-built="review-follow-up-panel"]')
   await expect(panel).toBeVisible()
   const who = panel.getByRole('region', { name: 'Who gets it' })
   await expect(who.getByText(/^Quoted line \d+ · revise and add$/)).toBeVisible()
@@ -99,7 +103,7 @@ test('board 139 · the RFQ update reaches only the affected suppliers, in their 
   await expect(
     panel.getByRole('region', { name: 'Effect' }).getByText(/awaiting revision” on Compare\.$/)
   ).toBeVisible()
-  const card = page.locator(`#proposal-${cardRef}`)
+  const card = page.locator(`#content #proposal-${cardRef}`)
   await expect(
     card.getByText(
       /Further to our RFQ, please revise line 1 quantity to 30 pcs and please also quote:/
@@ -119,4 +123,8 @@ test('board 139 · the RFQ update reaches only the affected suppliers, in their 
       })
     )
     .toBe(3)
+})
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
 })

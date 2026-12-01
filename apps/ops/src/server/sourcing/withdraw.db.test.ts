@@ -3,7 +3,7 @@ import { opsDb } from '@indus/ops-db'
 import type { StructuredResult } from '@indus/ops-ai'
 import type { IdentifierFindings } from '../assistant/prompts/identifier-check.v1'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
-import { seedSentRfq } from './testing/chasing-seed'
+import { releaseSeedMailboxes, seedSentRfq } from './testing/chasing-seed'
 
 /**
  * S14-T04 on the local database: every line of an RFQ dropped → a withdrawal card with "Send a polite note" and
@@ -71,6 +71,7 @@ describe.skipIf(!DB_URL)('withdrawals and RFQ states · local database', () => {
   })
 
   afterAll(async () => {
+    await releaseSeedMailboxes(opsDb)
     // Nothing this file queued stays queued for other suites' sweeps.
     await opsDb.outboundEmail.updateMany({
       where: { idempotencyKey: { startsWith: 'withdraw:' }, status: { in: ['scheduled', 'held'] } },
@@ -272,6 +273,9 @@ describe.skipIf(!DB_URL)('withdrawals and RFQ states · local database', () => {
     })
     expect(r.status).toBe('bounced')
     expect(r.bounceReason).toContain('mailbox full')
+    // The shell's "failed to send" banner counts bounces of the last 24 hours on the shared purchase@; age this one
+    // so other suites (shell-surfaces, team) do not see it.
+    await opsDb.$executeRaw`UPDATE ops.outbound_email SET "updatedAt" = now() - interval '30 days' WHERE id = ${s.rfqOutboundIds[0]!}::uuid`
   })
 
   it('blocking a supplier closes its sent RFQs quietly, not counted', async () => {
