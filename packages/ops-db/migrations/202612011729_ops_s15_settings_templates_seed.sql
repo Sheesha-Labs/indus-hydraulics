@@ -10,6 +10,7 @@
 --   supplier_query_open_copy     the attachment is password-protected: an open copy, please.
 --   supplier_query_currency      which currency is this price in?
 --   supplier_query_clearer_copy  the copy is hard to read: a clearer one, please.
+--   supplier_query_question      one question about the quotation (board 143 "Ask the supplier" options).
 --
 -- Wording only; code fills {placeholders} and never leaves one unfilled. No company is named except Indus itself.
 -- ON CONFLICT DO NOTHING keeps any value or wording the Owner has changed.
@@ -43,6 +44,10 @@ VALUES
   ('supplier_query_clearer_copy', 'Supplier query · clearer copy', 'supplier', 'RE: {original_subject}',
    E'{salutation}\n\nThank you for your quotation. Some values in {files} are hard to read; could you send a clearer copy of the quotation?',
    ARRAY['salutation', 'original_subject', 'files'],
+   'awaiting', now()),
+  ('supplier_query_question', 'Supplier query · question on the quotation', 'supplier', 'RE: {original_subject}',
+   E'{salutation}\n\nThank you for your quotation. {lines}',
+   ARRAY['salutation', 'original_subject', 'lines'],
    'awaiting', now())
 ON CONFLICT ("key") DO NOTHING;
 

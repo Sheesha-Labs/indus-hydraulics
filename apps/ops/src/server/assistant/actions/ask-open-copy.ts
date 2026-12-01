@@ -39,17 +39,23 @@ export interface AskOpenCopyInput {
   template: { subject: string; body: string } | null
 }
 
-export type AskReason = 'password_protected' | 'currency_unclear' | 'clearer_copy'
+export type AskReason = 'password_protected' | 'currency_unclear' | 'clearer_copy' | 'question'
 
 const TEMPLATE_FOR: Record<Exclude<AskReason, 'password_protected'>, string> = {
   currency_unclear: 'supplier_query_currency',
   clearer_copy: 'supplier_query_clearer_copy',
+  question: 'supplier_query_question',
 }
 
 /** `currency:<quoteId>` / `clearer:<quoteId>` on a supplier_quote subject (S15); a message is S05's open copy. */
 export function askReasonOf(subjectType: string, sourceVersion: string | number): AskReason {
   if (subjectType !== 'supplier_quote') return 'password_protected'
-  return String(sourceVersion).startsWith('currency') ? 'currency_unclear' : 'clearer_copy'
+  const v = String(sourceVersion)
+  return v.startsWith('currency')
+    ? 'currency_unclear'
+    : v.startsWith('question')
+      ? 'question'
+      : 'clearer_copy'
 }
 
 function fill(t: string, vars: Record<string, string>): string {
@@ -63,7 +69,10 @@ export function quoteQueryText(input: AskOpenCopyInput): { subject: string; text
     salutation: input.fromName ? `Dear ${input.fromName.split(/\s+/)[0]},` : 'Dear Sir or Madam,',
     original_subject: input.subject.replace(/^(re|aw|fw|fwd):\s*/i, ''),
     files: filesPhrase(input.files.length ? input.files : ['your quotation']),
-    lines: input.lines.map((l) => `- ${l}`).join('\n'),
+    lines:
+      input.reason === 'question'
+        ? input.lines.join(' ')
+        : input.lines.map((l) => `- ${l}`).join('\n'),
   }
   return { subject: fill(t.subject, vars), text: fill(t.body, vars) }
 }
@@ -83,7 +92,11 @@ export function filesPhrase(files: readonly string[]): string {
 }
 
 /** S15: the supplier's message the quote came from, the lines to ask about, and the wording. */
-async function gatherQuote(quoteId: string, reason: Exclude<AskReason, 'password_protected'>) {
+async function gatherQuote(
+  quoteId: string,
+  reason: Exclude<AskReason, 'password_protected'>,
+  sourceVersion: string
+) {
   const q = await opsDb.supplierQuote.findUniqueOrThrow({
     where: { id: quoteId },
     select: {
@@ -124,7 +137,15 @@ async function gatherQuote(quoteId: string, reason: Exclude<AskReason, 'password
   if (!m) throw new Error('A manual capture has no thread to ask in')
   const template = await opsDb.emailTemplate.findUnique({ where: { key: TEMPLATE_FOR[reason] } })
   const file = ((q.flags as { file?: string | null } | null)?.file ?? null) as string | null
-  const lines = q.lines
+  // A board 143 question: the exception's id after "question:", its question in the resolution.
+  const asked =
+    reason === 'question'
+      ? await opsDb.quoteException.findUnique({
+          where: { id: sourceVersion.split(':')[1] ?? '' },
+          select: { resolution: true },
+        })
+      : null
+  const lines = (asked?.resolution ? [] : q.lines)
     .filter((l) => (reason === 'currency_unclear' ? !!l.printedUnitPrice : l.unreadable))
     .map((l, i) =>
       `Line ${i + 1}: ${l.offeredPartNo ?? l.offeredDescription ?? ''} ${l.printedUnitPrice ?? ''}`.trim()
@@ -142,10 +163,13 @@ async function gatherQuote(quoteId: string, reason: Exclude<AskReason, 'password
     files: file ? [file] : [],
     reason,
     quoteId: q.id,
-    lines,
+    lines: asked?.resolution ? [asked.resolution.replace(/^Asked: /, '')] : lines,
     template: template ? { subject: template.subjectTemplate, body: template.bodyTemplate } : null,
   }
-  return { input, versions: { quote: q.id, reason, thread: await threadVersion(m.threadId) } }
+  return {
+    input,
+    versions: { quote: q.id, reason, ask: sourceVersion, thread: await threadVersion(m.threadId) },
+  }
 }
 
 const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
@@ -162,7 +186,8 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
 
   async gather({ request }) {
     const reason = askReasonOf(request.subjectType, request.sourceVersion)
-    if (reason !== 'password_protected') return gatherQuote(request.subjectId, reason)
+    if (reason !== 'password_protected')
+      return gatherQuote(request.subjectId, reason, String(request.sourceVersion))
     const m = await opsDb.mailMessage.findUniqueOrThrow({
       where: { id: request.subjectId },
       select: {
@@ -282,13 +307,17 @@ const definition: ActionDefinition<AskOpenCopyInput, AskOpenCopyOut> = {
         headline:
           input.reason === 'currency_unclear'
             ? `Ask ${input.fromName ?? input.fromAddress} which currency the prices are in`
-            : `Ask ${input.fromName ?? input.fromAddress} for a clearer copy`,
+            : input.reason === 'question'
+              ? `Ask ${input.fromName ?? input.fromAddress} about the quotation`
+              : `Ask ${input.fromName ?? input.fromAddress} for a clearer copy`,
         reasons: [
           {
             text:
               input.reason === 'currency_unclear'
                 ? 'No currency is printed for these prices; AED is likely but not assumed'
-                : 'Some values could not be read',
+                : input.reason === 'question'
+                  ? (input.lines[0] ?? 'A question on the quotation')
+                  : 'Some values could not be read',
           },
         ],
         preview: {

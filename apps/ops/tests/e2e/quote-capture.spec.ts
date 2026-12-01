@@ -80,3 +80,42 @@ test('board 146: validity and FX against the decision date', async ({ page, sign
   await expect(table).toContainText('Covers')
   await expect(main.getByText(/Source: Central Bank of the UAE daily rate/)).toBeVisible()
 })
+
+test('board 143: each exception has its options; Apply decides it; the last one confirms the quote', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/review/quotes/${w.enquiryRef}`)
+  const main = page.locator('#content')
+  await expect(
+    main.getByRole('heading', { name: /^Quote mapping · \d+ exceptions?$/, level: 1 })
+  ).toBeVisible()
+  await expect(main.getByRole('complementary', { name: 'Rule' })).toContainText('never retyped')
+  const basis = main.locator('[data-exception="price_basis_conversion"]')
+  await expect(basis).toContainText('Supplier wrote')
+  await expect(basis.getByRole('radio', { name: /EUR 692\.50 per piece/ })).toBeChecked()
+  const moq = main.locator('[data-exception="moq"]')
+  await expect(moq).toContainText('Keep')
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+  await moq.getByRole('button', { name: 'Apply' }).click()
+  await expect(main.locator('[data-exception="moq"]')).toHaveCount(0)
+  for (const kind of ['price_basis_conversion', 'unmatched_line']) {
+    const card = main.locator(`[data-exception="${kind}"]`)
+    if (await card.count()) {
+      await card.getByRole('button', { name: 'Apply' }).click()
+      await expect(card).toHaveCount(0)
+    }
+  }
+  await expect
+    .poll(
+      async () =>
+        (await db.supplierQuote.findUniqueOrThrow({ where: { id: w.exceptionsQuoteId } })).status
+    )
+    .toBe('confirmed')
+  const line = await db.supplierQuoteLine.findFirstOrThrow({
+    where: { quoteId: w.exceptionsQuoteId, printedUnitPrice: '1.385,00' },
+  })
+  expect(line.unitPrice?.toString()).toBe('692.5')
+})

@@ -55,6 +55,13 @@ const FRAMES = [
     masks: ['[data-part="sidebar"]'],
   },
   {
+    board: '143',
+    path: () => `/review/quotes/${w.enquiryRef}`,
+    limit: 0.16,
+    note: 'Neutral quote world: the exceptions this world raised (per set of 2, MOQ above the ask, a one-digit look-alike), not the board’s five; the grid, cards, options and rule note as drawn; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
     board: '146',
     path: () => `/enquiries/${w.enquiryRef}/compare/validity`,
     limit: 0.16,

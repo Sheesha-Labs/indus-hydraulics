@@ -84,6 +84,25 @@ export interface CardEmail {
   /** S14-T06 (board 108): the relay's rewrite table, source emails and open questions. */
   relay?: NonNullable<EmailPreview['relay']> | null
 }
+export interface QuoteCapturePreview {
+  kind: 'quote_exceptions' | 'quote_confirm'
+  quoteId: string
+  enquiryRef: string
+  exceptions: number
+}
+
+function quoteCaptureOf(actionKey: string, detail: unknown): QuoteCapturePreview | null {
+  if (actionKey !== 'capture_supplier_quotes' || !detail || typeof detail !== 'object') return null
+  const d = detail as { kind?: string; quoteId?: string; enquiryRef?: string; exceptions?: unknown[] }
+  if (!d.quoteId || !d.enquiryRef) return null
+  return {
+    kind: d.kind === 'quote_exceptions' ? 'quote_exceptions' : 'quote_confirm',
+    quoteId: d.quoteId,
+    enquiryRef: d.enquiryRef,
+    exceptions: Array.isArray(d.exceptions) ? d.exceptions.length : 0,
+  }
+}
+
 export interface ProposalCardData {
   id: string
   ref: string
@@ -106,6 +125,8 @@ export interface ProposalCardData {
   equivalence: EquivalencePreview | null
   /** S14: follow-ups to an RFQ's suppliers (chasers, escalation, change, withdrawal, answer share). */
   messages: RfqMessagesPreview | null
+  /** S15 (#17): the captured quote behind the card, and its open exceptions (board 143). */
+  quoteCapture: QuoteCapturePreview | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -252,6 +273,7 @@ export function toProposalCardData(
     rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
     equivalence: p && p.kind === 'equivalence' ? (p as EquivalenceProposal).equivalence : null,
     messages: p && p.kind === 'rfq_messages' ? (p as RfqMessagesProposal).messages : null,
+    quoteCapture: quoteCaptureOf(row.actionKey, p && p.kind === 'notice' ? (p as { detail?: unknown }).detail : null),
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,

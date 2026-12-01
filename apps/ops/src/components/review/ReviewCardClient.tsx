@@ -15,6 +15,7 @@ import EmailEditor from './EmailEditor'
 import SendPlan from '../sourcing/SendPlan'
 import FollowUpRecipients from '../sourcing/FollowUpRecipients'
 import RelayTable from './variants/RelayTable'
+import QuoteCaptureAside from './variants/QuoteCaptureAside'
 import StaleBanner from './StaleBanner'
 
 /**
@@ -144,21 +145,26 @@ export default function ReviewCardClient({
         : {})}
       {...(aside
         ? { aside }
-        : card.email?.relay && card.email.relay.rows.length
-          ? { aside: <RelayTable relay={card.email.relay} /> }
-          : card.rfqPlan
-            ? { aside: <SendPlan plan={card.rfqPlan} /> }
-            : card.messages &&
-                card.messages.rows.length &&
-                ['chase', 'share'].includes(card.messages.variant)
-              ? { aside: <FollowUpRecipients messages={card.messages} /> }
-              : card.email?.whyDate
-                ? {
-                    aside: (
-                      <WhyDate title={card.email.whyDate.title} steps={card.email.whyDate.steps} />
-                    ),
-                  }
-                : {})}
+        : card.quoteCapture
+          ? { aside: <QuoteCaptureAside capture={card.quoteCapture} /> }
+          : card.email?.relay && card.email.relay.rows.length
+            ? { aside: <RelayTable relay={card.email.relay} /> }
+            : card.rfqPlan
+              ? { aside: <SendPlan plan={card.rfqPlan} /> }
+              : card.messages &&
+                  card.messages.rows.length &&
+                  ['chase', 'share'].includes(card.messages.variant)
+                ? { aside: <FollowUpRecipients messages={card.messages} /> }
+                : card.email?.whyDate
+                  ? {
+                      aside: (
+                        <WhyDate
+                          title={card.email.whyDate.title}
+                          steps={card.email.whyDate.steps}
+                        />
+                      ),
+                    }
+                  : {})}
       {...(card.edited
         ? { note: `Edited by ${card.edited.by ?? 'you'} · ${card.edited.fields.join(', ')}` }
         : {})}
@@ -166,7 +172,7 @@ export default function ReviewCardClient({
       raised
       batchable={card.batchable}
       readOnly={card.readOnly || blocked}
-      approveDisabled={locked}
+      approveDisabled={locked || (card.quoteCapture?.exceptions ?? 0) > 0}
       actions={{
         approve: async (i) => {
           const r = await approveProposalAction({

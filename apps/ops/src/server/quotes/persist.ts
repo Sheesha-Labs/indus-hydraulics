@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import {
   canTransitionRecipient,
+  optionsFor,
   fragmentOf,
   isDuplicate,
   isRevision,
@@ -460,6 +461,12 @@ async function createQuote(
             printed: l.unitPricePrinted,
             partNo: l.offeredPartNo,
           } as Prisma.InputJsonValue,
+          options: optionsFor(h.kind, {
+            ...h.details,
+            printed: l.unitPricePrinted,
+            currency: q.currency,
+            position: l.position,
+          }) as unknown as Prisma.InputJsonValue,
         },
       })
       exceptions++
@@ -475,6 +482,11 @@ async function createQuote(
           ...h.details,
           ...(h.line === null ? {} : { line: q.lines[h.line]?.position }),
         } as Prisma.InputJsonValue,
+        options: optionsFor(h.kind, {
+          ...h.details,
+          currency: q.currency,
+          ...(h.line === null ? {} : { position: q.lines[h.line]?.position }),
+        }) as unknown as Prisma.InputJsonValue,
       },
     })
     exceptions++
@@ -507,7 +519,13 @@ async function createQuote(
             ? { rate: lock.pick.latest.rateToAed, date: lock.pick.latest.rateDate }
             : null,
           ageWorkingDays: lock.pick.ageWorkingDays,
+          latestRate: lock.pick.latest?.rateToAed ?? null,
+          latestDate: lock.pick.latest?.rateDate ?? null,
         } as Prisma.InputJsonValue,
+        options: optionsFor('fx_stale', {
+          latestRate: lock.pick.latest?.rateToAed ?? null,
+          latestDate: lock.pick.latest?.rateDate ?? null,
+        }) as unknown as Prisma.InputJsonValue,
       },
     })
     exceptions++
