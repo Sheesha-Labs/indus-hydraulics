@@ -53,6 +53,14 @@ export function mul(a: Fixed | DecimalString, b: Fixed | DecimalString): Fixed {
   return divRound(toFixed(a) * toFixed(b), UNIT)
 }
 
+/** a ÷ b (b ≠ 0), rounded half away from zero to 4 dp. S15: per-set → per-piece prices. */
+export function div(a: Fixed | DecimalString, b: Fixed | DecimalString): Fixed {
+  const d = toFixed(b)
+  if (d === 0n) throw new RangeError('division by zero')
+  const n = toFixed(a) * UNIT
+  return d < 0n ? -divRound(n, -d) : divRound(n, d)
+}
+
 /** Round to `dp` decimal places (0–4), half away from zero. The result keeps the 10^4 scale. */
 export function round(v: Fixed | DecimalString, dp: number): Fixed {
   if (!Number.isInteger(dp) || dp < 0 || dp > DECIMAL_SCALE)
