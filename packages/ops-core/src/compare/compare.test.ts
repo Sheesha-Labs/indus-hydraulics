@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { enquiryCoverage } from './coverage'
+import { detectNoSource } from './no-source'
 import {
   buildCompareMatrix,
   dearerPct,
@@ -193,5 +194,60 @@ describe('recommend · candidates, figures and placeholder reasons', () => {
     expect(reasonProblem('{{S9}} cheaper', ok)).toBe('uses an unknown placeholder {{S9}}')
     expect(reasonProblem('x'.repeat(141), ok)).toMatch(/longer than/)
     expect(reasonProblem('{{S1} broken', ok)).toBe('has a broken placeholder')
+  })
+})
+
+describe('detectNoSource · board 169', () => {
+  const base = { quotes: 0, maxChasers: 3, research: { finished: true, candidates: 0 } }
+  it('all regretted and research found nothing → no source', () => {
+    expect(
+      detectNoSource({
+        ...base,
+        asked: [
+          { status: 'regretted', chasersSent: 0 },
+          { status: 'regretted', chasersSent: 1 },
+        ],
+      })
+    ).toEqual({ noSource: true })
+  })
+  it('two regretted and one silent after three chasers → no source', () => {
+    expect(
+      detectNoSource({
+        ...base,
+        asked: [
+          { status: 'regretted', chasersSent: 0 },
+          { status: 'regretted', chasersSent: 0 },
+          { status: 'no_reply', chasersSent: 3 },
+        ],
+      })
+    ).toEqual({ noSource: true })
+  })
+  it('a supplier still inside its chasers, research pending or found, or a quote → not yet', () => {
+    expect(detectNoSource({ ...base, asked: [{ status: 'no_reply', chasersSent: 2 }] })).toEqual({
+      noSource: false,
+      why: 'waiting',
+    })
+    expect(
+      detectNoSource({
+        ...base,
+        research: { finished: false, candidates: 0 },
+        asked: [{ status: 'regretted', chasersSent: 0 }],
+      })
+    ).toEqual({ noSource: false, why: 'research_pending' })
+    expect(
+      detectNoSource({ ...base, research: null, asked: [{ status: 'regretted', chasersSent: 0 }] })
+    ).toEqual({ noSource: false, why: 'research_pending' })
+    expect(
+      detectNoSource({
+        ...base,
+        research: { finished: true, candidates: 2 },
+        asked: [{ status: 'regretted', chasersSent: 0 }],
+      })
+    ).toEqual({ noSource: false, why: 'research_found' })
+    expect(detectNoSource({ ...base, quotes: 1, asked: [] })).toEqual({
+      noSource: false,
+      why: 'quoted',
+    })
+    expect(detectNoSource({ ...base, asked: [] })).toEqual({ noSource: false, why: 'not_asked' })
   })
 })

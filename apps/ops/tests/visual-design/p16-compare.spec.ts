@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from '@playwright/test'
 import { expect, test } from '../signed-in'
-import type { CompareWorld } from '../support/compare-world'
+import type { CompareWorldOut as CompareWorld } from '../support/compare-world'
 import { runStep } from '../support/steps'
 import { prepare, settle } from '../visual/helpers'
 import { compareToBoardPng, recordParity, type Mask } from './compare'
@@ -73,6 +73,20 @@ const FRAMES = [
     path: () => `/enquiries/${w.ref}/deviations`,
     limit: 0.16,
     note: 'Neutral compare world: the one alternative make in the world, accepted; no client RFQ clause stored yet, so the clause card is not drawn; Review draft secondary (one primary per view); sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '152',
+    path: () => `/enquiries/${w.ref}/compare`,
+    limit: 0.2,
+    note: 'Neutral compare world with one supplier lesson: the chip in the cells and the lesson card under the grid; the board draws one line with two lessons and the explainer and Why? cards beside it; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '169',
+    path: () => `/enquiries/${w.ref}/lines`,
+    limit: 0.2,
+    note: 'Neutral compare world: eleven lines, the no-source line regretted by two suppliers with research done; the board draws fourteen hose lines; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

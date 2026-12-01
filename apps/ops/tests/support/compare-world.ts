@@ -1,11 +1,15 @@
 import { opsDb } from '@indus/ops-db'
-import { seedCompareWorld, type CompareWorld } from '../../src/server/quotes/testing/compare-seed'
+import {
+  seedCompareWorld,
+  seedNoSourceLine,
+  type CompareWorld,
+} from '../../src/server/quotes/testing/compare-seed'
 
 /**
  * S16 e2e and parity world (run in its own process by run-step): four suppliers, three currencies, landed; with
  * `picks`, the Assistant's pick accepted on every quoted line and one person's override, like board 148.
  */
-export type { CompareWorld }
+export type CompareWorldOut = CompareWorld & { noSourceNo: number | null }
 
 export async function buildCompareWorld(input: {
   tag: string
@@ -47,5 +51,21 @@ export async function buildCompareWorld(input: {
     })
     if (dev) await setDeviationStatus({ ref: input.ref, id: dev.id, status: 'accepted' }, owner)
   }
-  return w
+  let noSourceNo: number | null = null
+  if (input.noSource) noSourceNo = (await seedNoSourceLine(opsDb, w)).no
+  if (input.lesson) {
+    const owner = await opsDb.user.findFirstOrThrow({
+      where: { role: 'owner', status: 'active' },
+      select: { id: true },
+    })
+    await opsDb.lesson.create({
+      data: {
+        scope: 'supplier',
+        companyId: w.supplierIds[0]!,
+        text: 'Trims came three weeks late last time; check the promised date',
+        savedById: owner.id,
+      },
+    })
+  }
+  return { ...w, noSourceNo }
 }

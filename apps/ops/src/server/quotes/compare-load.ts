@@ -43,6 +43,7 @@ export async function loadCompare(ref: string, now = new Date()) {
             status: true,
             notQuotedReason: true,
             marketAcceptedAt: true,
+            tradeGroup: { select: { tradeId: true } },
             selections: {
               where: { isCurrent: true },
               select: {
@@ -127,6 +128,46 @@ export async function loadCompare(ref: string, now = new Date()) {
     getSetting('compare.staleness'),
   ])
   if (!e) return null
+  // Board 152: lessons on a supplier in the matrix (any of its lines, or one trade) and on a line's trade.
+  const supplierIdsAll = [
+    ...new Set([
+      ...e.supplierQuotes.map((q) => q.supplierId),
+      ...e.rfqs.flatMap((r) => r.recipients.map((x) => x.supplierId)),
+    ]),
+  ]
+  const tradeIds = [
+    ...new Set(e.lines.map((l) => l.tradeGroup?.tradeId).filter((t): t is string => !!t)),
+  ]
+  const lessons = await opsDb.lesson.findMany({
+    where: {
+      active: true,
+      OR: [
+        { scope: 'supplier', companyId: { in: supplierIdsAll } },
+        ...(tradeIds.length ? [{ scope: 'trade' as const, tradeId: { in: tradeIds } }] : []),
+      ],
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 20,
+    select: {
+      id: true,
+      scope: true,
+      text: true,
+      companyId: true,
+      tradeId: true,
+      createdAt: true,
+      savedById: true,
+      company: { select: { name: true } },
+      trade: { select: { name: true } },
+    },
+  })
+  // The cell chip: a lesson on that supplier, for any trade or this line's trade (board 152 "Cell chip").
+  const lessonFor = (supplierId: string, tradeId: string | null | undefined) =>
+    lessons.filter(
+      (l) =>
+        l.scope === 'supplier' &&
+        l.companyId === supplierId &&
+        (!l.tradeId || l.tradeId === tradeId)
+    )
   const today = ISO(now)
   const deadline = e.requiredBy ? ISO(e.requiredBy) : null
   const live = e.supplierQuotes.filter((q) => q.status === 'confirmed')
@@ -173,7 +214,12 @@ export async function loadCompare(ref: string, now = new Date()) {
             (q.validUntil != null && ISO(q.validUntil) < today) ||
             (q.quoteDate ?? q.receivedAt) < staleBefore,
           supplierRevised: !!q.supersedesId,
-          lesson: !!lc?.components.length,
+          lesson:
+            !!lc?.components.length ||
+            lessonFor(
+              q.supplierId,
+              e.lines.find((x) => x.id === l.enquiryLineId)?.tradeGroup?.tradeId
+            ).length > 0,
           blocked: !!q.supplier.supplierProfile?.blockedAt,
           askedNoChange: q.priceAskOutcome === 'no_change',
         }
@@ -236,7 +282,7 @@ export async function loadCompare(ref: string, now = new Date()) {
         : []
     })
   )
-  return { e, today, deadline, live, matrix, scenarios: scen, current, staleness }
+  return { e, today, deadline, live, matrix, scenarios: scen, current, staleness, lessons }
 }
 
 export type CompareLoad = NonNullable<Awaited<ReturnType<typeof loadCompare>>>

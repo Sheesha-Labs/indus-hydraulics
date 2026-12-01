@@ -7,6 +7,8 @@ import { DataTable, type Column } from '@indus/ops-ui/table'
 import { cn } from '@indus/ops-ui/lib/cn'
 import { T6Compare } from '@indus/ops-ui/templates'
 import CompareGrid from '../../../../../components/compare/CompareGrid'
+import CompareStates from '../../../../../components/compare/CompareStates'
+import LessonCards from '../../../../../components/compare/LessonCards'
 import CoveragePanel from '../../../../../components/compare/CoveragePanel'
 import LandedBreakdown from '../../../../../components/compare/LandedBreakdown'
 import LandedDrawer from '../../../../../components/compare/LandedDrawer'
@@ -135,6 +137,7 @@ export default async function EnquiriesRefComparePage({
               {c.fx.stale}
             </Banner>
           ) : null}
+          <CompareStates enquiryRef={ref} states={c.states} />
           {c.notLanded ? (
             <Banner
               tone="info"
@@ -191,6 +194,7 @@ export default async function EnquiriesRefComparePage({
               <CoveragePanel c={coverage} enquiryRef={ref} canAct={canPick} />
             ) : null}
           </div>
+          {landed ? null : <LessonCards lessons={c.lessons} />}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-io-ink-3 text-[12px]">{c.footnote}</span>
             {c.fx ? <Tag kind="level">{c.fx.tag}</Tag> : null}

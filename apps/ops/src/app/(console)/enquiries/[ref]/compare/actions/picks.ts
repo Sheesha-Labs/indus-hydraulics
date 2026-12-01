@@ -6,7 +6,12 @@ import '../../../../../../server/assistant/actions'
 import { z } from 'zod'
 import { defineAction } from '../../../../../../lib/define-action'
 import { computeLandedForEnquiry } from '../../../../../../server/quotes/landed'
-import { acceptPick, pickCell, selectScenario } from '../../../../../../server/quotes/selection'
+import {
+  acceptPick,
+  keepRevised,
+  pickCell,
+  selectScenario,
+} from '../../../../../../server/quotes/selection'
 
 /**
  * Board 148 picks (S16-T02). A Helper may pick (pricing stays the Owner's in S17). Each server function runs its
@@ -81,5 +86,20 @@ export const recomputeLandedAction = defineAction({
     const written = await computeLandedForEnquiry(i.enquiryId)
     refresh(i.enquiryRef)
     return { written }
+  },
+})
+
+/** Board 153 "Keep v2" on a pick whose quote the supplier revised. */
+export const keepRevisedAction = defineAction({
+  name: 'compare.keep_revised',
+  schema: z.object({ enquiryRef: ref, enquiryLineId: z.uuid() }),
+  roles: ['owner', 'helper'],
+  handler: async (i, ctx) => {
+    await keepRevised(
+      { ref: i.enquiryRef, enquiryLineId: i.enquiryLineId },
+      { id: ctx.user.id, initials: ctx.user.initials }
+    )
+    refresh(i.enquiryRef)
+    return null
   },
 })

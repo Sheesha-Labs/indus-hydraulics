@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { opsDb as db } from '@indus/ops-db'
 import { releaseSeedMailboxes } from '../../src/server/sourcing/testing/chasing-seed'
 import { expect, test } from '../signed-in'
-import type { CompareWorld } from '../support/compare-world'
+import type { CompareWorldOut as CompareWorld } from '../support/compare-world'
 import { runStep } from '../support/steps'
 
 /**
@@ -22,7 +22,15 @@ test.beforeAll(async () => {
   const dir = join(process.cwd(), 'test-results', 'e2e-s16')
   mkdirSync(dir, { recursive: true })
   const file = join(dir, `${tag}.json`)
-  writeFileSync(file, JSON.stringify({ tag, ref: `ENQ-2094-${String(Date.now()).slice(-6)}` }))
+  writeFileSync(
+    file,
+    JSON.stringify({
+      tag,
+      ref: `ENQ-2094-${String(Date.now()).slice(-6)}`,
+      noSource: true,
+      lesson: true,
+    })
+  )
   w = runStep('compare-world', file) as unknown as CompareWorld
 })
 
@@ -178,6 +186,57 @@ test('@b150 deviations: accept prints on the quotation; ask client waits on the 
   await page.getByRole('menuitem', { name: 'Ask client' }).click()
   await expect(row).toContainText('Ask client')
   await expect(page.getByRole('region', { name: /^Ask client · 1/ })).toBeVisible()
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})
+
+test('@b152 lessons: the chip in the cell and the card on Compare', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const grid = page.getByRole('table', { name: 'Compare quotes by line' })
+  await expect(grid).toBeVisible({ timeout: 90_000 })
+  await expect(grid.locator('[data-line="1"]')).toContainText('Lesson')
+  await expect(page.getByRole('region', { name: 'Lessons' })).toContainText(
+    'Trims came three weeks late last time'
+  )
+})
+
+test('@b153 states: one banner, the most severe first, the rest behind +n more', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const states = page.locator('[data-part="compare-states"]')
+  await expect(states).toBeVisible({ timeout: 90_000 })
+  await expect(states.getByRole('alert').or(states.getByRole('status')).first()).toBeVisible()
+  const more = states.getByRole('button', { name: /^\+\d+ more$/ })
+  if (await more.count()) {
+    await more.click()
+    await expect(states).toContainText('Freight is a 4% default on')
+  } else await expect(states).toContainText(/Freight is a 4% default on|regretted/)
+})
+
+test('@b169 no source: the way out, Quote as Not quoted with a reason', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/lines`)
+  const table = page.getByRole('table', { name: 'Lines' })
+  await expect(table).toBeVisible({ timeout: 90_000 })
+  const row = table.locator(`[data-line="${w.noSourceNo}"]`)
+  await expect(row).toContainText('No source found')
+  await expect(
+    page.getByRole('region', { name: `Line ${w.noSourceNo} · no source found` })
+  ).toContainText('2 asked · 0 quoted')
+  await page.getByRole('radio', { name: /Quote as Not quoted/ }).check()
+  await page.getByLabel('Reason the quotation prints').fill('no source available')
+  await page.getByRole('button', { name: 'Go ahead' }).click()
+  await expect(row).toContainText('Not quoted')
   const axe = await new AxeBuilder({ page }).include('#content').analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
 })

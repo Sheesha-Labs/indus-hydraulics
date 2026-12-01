@@ -212,4 +212,97 @@ describe.skipIf(!DB_URL)('Compare · local database', () => {
       dev.setDeviationStatus({ ref: 'ENQ-2000-0001', id: rows[0]!.id, status: 'excluded' }, owner)
     ).rejects.toThrow('not on this enquiry')
   })
+
+  it('board 169: a line every supplier regretted, with research finding nothing, has a way out', async () => {
+    const seed = await import('./testing/compare-seed')
+    const ns = await seed.seedNoSourceLine(opsDb, w)
+    const lines = await import('../../data/lines')
+    const v = (await lines.getLines(w.ref, null))!
+    expect(v.rows.find((r) => r.no === ns.no)?.chip).toEqual({
+      label: 'No source found',
+      tone: 'bad',
+    })
+    expect(v.panel).toMatchObject({ no: ns.no, asked: 2, quoted: 0 })
+    expect(v.summary).toMatch(/needs you$/)
+    const { applyNoSourceWayOut } = await import('../enquiry/no-source')
+    await expect(
+      applyNoSourceWayOut(
+        { ref: w.ref, lineId: ns.lineId, option: 'not_quoted', reason: 'x' },
+        { id: owner.id, role: 'helper' }
+      )
+    ).rejects.toThrow('Owner')
+    await applyNoSourceWayOut(
+      { ref: w.ref, lineId: ns.lineId, option: 'not_quoted', reason: 'no source available' },
+      { id: owner.id, role: 'owner' }
+    )
+    const l = await opsDb.enquiryLine.findUniqueOrThrow({ where: { id: ns.lineId } })
+    expect([l.status, l.notQuotedReason]).toEqual(['not_quoted', 'no source available'])
+    const after = (await lines.getLines(w.ref, null))!
+    expect(after.rows.find((r) => r.no === ns.no)?.chip.label).toBe('Not quoted')
+    const ev = await opsDb.activityEvent.findMany({
+      where: { subjectId: ns.lineId },
+      orderBy: { at: 'asc' },
+    })
+    expect(ev.map((e) => e.after)).toEqual(expect.arrayContaining(['no_source', 'not_quoted']))
+  })
+
+  it('board 152: a lesson on a supplier shows as a cell chip and a card', async () => {
+    await opsDb.lesson.create({
+      data: {
+        scope: 'supplier',
+        companyId: w.supplierIds[0]!,
+        text: 'trims came three weeks late last time',
+        savedById: owner.id,
+      },
+    })
+    const c = (await view())!
+    const cell = c.rows[0]!.cells[0]!
+    expect(cell.kind === 'quote' && cell.chips.map((x) => x.label)).toContain('Lesson')
+    expect(c.lessons[0]).toMatchObject({
+      text: '“trims came three weeks late last time”',
+      saved: expect.stringMatching(/^Saved .* by /),
+    })
+  })
+
+  it('board 153: a pick whose quote was revised shows the banner; Keep v2 picks the revised line', async () => {
+    await sel.pickCell(
+      { enquiryLineId: w.lineIds[0]!, supplierQuoteLineId: w.cell['0:1']!, reason: 'faster' },
+      owner
+    )
+    const v1 = w.quoteIds[1]!
+    const base = await opsDb.supplierQuote.findUniqueOrThrow({ where: { id: v1 } })
+    const v2 = await opsDb.supplierQuote.create({
+      data: {
+        enquiryId: base.enquiryId,
+        rfqId: base.rfqId,
+        recipientId: base.recipientId,
+        supplierId: base.supplierId,
+        status: 'confirmed',
+        currency: base.currency,
+        incoterm: base.incoterm,
+        fxRateToAed: base.fxRateToAed,
+        fxLockedAt: base.fxLockedAt,
+        receivedAt: new Date(),
+        version: 2,
+        supersedesId: v1,
+        lines: { create: [{ enquiryLineId: w.lineIds[0]!, unitPrice: '10.90', leadTimeDays: 42 }] },
+      },
+      select: { id: true, lines: { select: { id: true } } },
+    })
+    await opsDb.supplierQuote.update({ where: { id: v1 }, data: { status: 'superseded' } })
+    await opsDb.lineSelection.updateMany({
+      where: { enquiryLineId: w.lineIds[0]!, isCurrent: true },
+      data: { sourceSupersededAt: new Date() },
+    })
+    const c = (await view())!
+    expect(c.states.map((x) => x.key)).toContain(`superseded-${w.lineIds[0]}`)
+    await sel.keepRevised({ ref: w.ref, enquiryLineId: w.lineIds[0]! }, owner)
+    const cur = await opsDb.lineSelection.findFirstOrThrow({
+      where: { enquiryLineId: w.lineIds[0]!, isCurrent: true },
+    })
+    expect([cur.supplierQuoteLineId, cur.reason]).toEqual([
+      v2.lines[0]!.id,
+      'Kept the revised quote (v2)',
+    ])
+  })
 })

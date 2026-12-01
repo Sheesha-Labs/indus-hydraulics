@@ -75,8 +75,14 @@ export async function gatherAsk(
   // S16-T04 (board 150): `deviation:8.12@…` asks whether the client accepts what suppliers offered on lines that are
   // already sourced; those lines are never held (holdForQuestions holds only open lines).
   const deviation = String(sourceVersion).startsWith('deviation:')
+  // S16-T05 (board 169): `nosource:13@…` asks for a drawing or a nameplate photo for a line nobody could quote.
+  const noSource = String(sourceVersion).startsWith('nosource:')
   const { lineNos } = parseScopeVersion(
-    deviation ? `lines:${String(sourceVersion).slice(10)}` : sourceVersion
+    deviation
+      ? `lines:${String(sourceVersion).slice(10)}`
+      : noSource
+        ? `lines:${String(sourceVersion).slice(9)}`
+        : sourceVersion
   )
   const devs = deviation
     ? await opsDb.deviation.findMany({
@@ -122,9 +128,8 @@ export async function gatherAsk(
     enquiryDenyList(e.id),
   ])
   const asked = e.lines.filter((l) => lineNos.includes(l.no))
-  const askable = deviation
-    ? asked
-    : asked.filter((l) => l.status === 'open' || l.status === 'held')
+  const askable =
+    deviation || noSource ? asked : asked.filter((l) => l.status === 'open' || l.status === 'held')
   return {
     enquiryId: e.id,
     ref: e.ref,
@@ -136,21 +141,25 @@ export async function gatherAsk(
       no: l.no,
       description: l.description,
       qty: `${l.qty.toString().replace(/\.0+$/, '')} ${l.uom}`,
-      unclear: deviation
-        ? devs
-            .filter((d) => d.enquiryLine.no === l.no)
-            .map(
-              (d) =>
-                `${d.field.replace('_', ' ')}: asked ${d.asked ?? 'not stated'}; a supplier offers ${d.offered ?? 'something else'}. Does the client accept it?`
-            )
-        : [
-            ...(l.extractionConfidence && l.extractionConfidence !== 'sure'
-              ? ['read from the document with doubt']
-              : []),
-            ...(!l.requestedMake && !l.clientPartNo ? ['no make or part number'] : []),
-            ...(l.equivalentsPolicy === 'unknown' ? ['equivalents not stated'] : []),
-            ...(l.specNotes ? [`notes: ${l.specNotes.slice(0, 120)}`] : []),
-          ],
+      unclear: noSource
+        ? [
+            'no supplier could quote it as described; a drawing, a nameplate photo or a measured sample would let a maker build or match it',
+          ]
+        : deviation
+          ? devs
+              .filter((d) => d.enquiryLine.no === l.no)
+              .map(
+                (d) =>
+                  `${d.field.replace('_', ' ')}: asked ${d.asked ?? 'not stated'}; a supplier offers ${d.offered ?? 'something else'}. Does the client accept it?`
+              )
+          : [
+              ...(l.extractionConfidence && l.extractionConfidence !== 'sure'
+                ? ['read from the document with doubt']
+                : []),
+              ...(!l.requestedMake && !l.clientPartNo ? ['no make or part number'] : []),
+              ...(l.equivalentsPolicy === 'unknown' ? ['equivalents not stated'] : []),
+              ...(l.specNotes ? [`notes: ${l.specNotes.slice(0, 120)}`] : []),
+            ],
     })),
     skipped: asked.filter((l) => !askable.includes(l)).map((l) => l.no),
     others: e.lines.length - askable.length,

@@ -156,3 +156,61 @@ export async function seedCompareWorld(
   }
   return { ref: opts.ref, enquiryId: s.enquiryId, lineIds, supplierIds, quoteIds, cell }
 }
+
+/**
+ * Board 169's line (S16-T05): another group's RFQ sent to two suppliers who both regretted, and supplier research
+ * for that group finished with no candidate. Returns the line's number.
+ */
+export async function seedNoSourceLine(
+  db: typeof OpsDb,
+  w: CompareWorld
+): Promise<{ lineId: string; no: number }> {
+  const line = await db.enquiryLine.findFirstOrThrow({
+    where: { enquiryId: w.enquiryId, id: { notIn: w.lineIds }, tradeGroupId: { not: null } },
+    orderBy: { no: 'asc' },
+    select: { id: true, no: true, tradeGroupId: true },
+  })
+  const rfq = await db.supplierRfq.findFirstOrThrow({
+    where: { enquiryId: w.enquiryId, tradeGroupId: line.tradeGroupId! },
+    select: { id: true },
+  })
+  await db.supplierRfq.update({ where: { id: rfq.id }, data: { status: 'sent' } })
+  await db.supplierRfqLine.upsert({
+    where: { rfqId_lineId: { rfqId: rfq.id, lineId: line.id } },
+    create: { rfqId: rfq.id, lineId: line.id, position: 1, qtyAsked: '1', sentDescription: 'line' },
+    update: { droppedAt: null },
+  })
+  for (const s of w.supplierIds.slice(0, 2))
+    await db.supplierRfqRecipient.create({
+      data: {
+        rfqId: rfq.id,
+        supplierId: s,
+        status: 'regretted',
+        sentAt: new Date(),
+        repliedAt: new Date(),
+      },
+    })
+  const run = await db.researchRun.create({
+    data: {
+      enquiryId: w.enquiryId,
+      briefs: {},
+      capUsd: '5',
+      status: 'done',
+      groupIds: [line.tradeGroupId!],
+    },
+    select: { id: true },
+  })
+  await db.researchSweep.create({
+    data: {
+      runId: run.id,
+      enquiryId: w.enquiryId,
+      tradeGroupId: line.tradeGroupId!,
+      region: 'uae',
+      subCapUsd: '1',
+      status: 'done',
+      candidatesFound: 0,
+    },
+  })
+  await db.enquiryLine.update({ where: { id: line.id }, data: { status: 'sourcing' } })
+  return { lineId: line.id, no: line.no }
+}

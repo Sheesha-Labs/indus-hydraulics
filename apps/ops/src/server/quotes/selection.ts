@@ -135,6 +135,21 @@ export async function pickCell(
   const reason = input.reason.trim()
   if (reason.length < 3) throw new SafeError('Say why you pick this source.')
   const l = await enquiryOf(input.enquiryLineId)
+  // Board 152's rule: an override that differs from #18's pick is evidence for the learner; one equal to it is not.
+  const rec = await opsDb.assistantAction.findFirst({
+    where: {
+      actionKey: 'recommend_sources',
+      subjectId: l.enquiryId,
+      state: { in: ['proposed', 'done'] },
+    },
+    orderBy: { createdAt: 'desc' },
+    select: { id: true, output: true },
+  })
+  const suggested = (
+    rec?.output as {
+      lines?: { lineId: string; supplierId: string; quoteLineId: string; no: number }[]
+    } | null
+  )?.lines?.find((x) => x.lineId === input.enquiryLineId)
   await opsDb.$transaction(async (tx) => {
     await setActor(tx, { kind: 'user', id: who.id })
     await selectIn(tx, {
@@ -146,6 +161,27 @@ export async function pickCell(
       reason,
       userId: who.id,
     })
+    if (rec && suggested && suggested.quoteLineId !== input.supplierQuoteLineId) {
+      const chosen = await tx.supplierQuoteLine.findUniqueOrThrow({
+        where: { id: input.supplierQuoteLineId },
+        select: { quote: { select: { supplierId: true } } },
+      })
+      await tx.preferenceSignal.create({
+        data: {
+          kind: 'override',
+          actionId: rec.id,
+          actionKey: 'recommend_sources',
+          companyId: chosen.quote.supplierId,
+          payload: {
+            lineNo: suggested.no,
+            suggestedSupplierId: suggested.supplierId,
+            chosenSupplierId: chosen.quote.supplierId,
+            reason,
+          } as Prisma.InputJsonValue,
+          createdById: who.id,
+        },
+      })
+    }
     await bumpCounters([recordCounterKey(l.enquiry.ref)], 1, tx)
   }, TX_OPTIONS)
   return { enquiryRef: l.enquiry.ref }
@@ -244,4 +280,39 @@ export async function assistantSelect(
       n++
   }
   return n
+}
+
+/** Board 153 "Keep v2": the supplier revised a picked quote; the person keeps the revised line (the same line on v2). */
+export async function keepRevised(
+  input: { ref: string; enquiryLineId: string },
+  who: Picker
+): Promise<void> {
+  const l = await enquiryOf(input.enquiryLineId)
+  if (l.enquiry.ref !== input.ref) throw new SafeError('That line is not on this enquiry.')
+  const cur = await opsDb.lineSelection.findFirst({
+    where: { enquiryLineId: input.enquiryLineId, isCurrent: true },
+    select: { scenario: true, supplierQuoteLine: { select: { quoteId: true } } },
+  })
+  if (!cur) throw new SafeError('Nothing is picked on that line.')
+  const v2 = await opsDb.supplierQuoteLine.findFirst({
+    where: {
+      enquiryLineId: input.enquiryLineId,
+      quote: { supersedesId: cur.supplierQuoteLine.quoteId, status: 'confirmed' },
+    },
+    select: { id: true },
+  })
+  if (!v2) throw new SafeError('The revised quote has no price for this line yet.')
+  await opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: who.id })
+    await selectIn(tx, {
+      enquiryId: l.enquiryId,
+      enquiryLineId: input.enquiryLineId,
+      supplierQuoteLineId: v2.id,
+      by: 'user',
+      scenario: cur.scenario,
+      reason: 'Kept the revised quote (v2)',
+      userId: who.id,
+    })
+    await bumpCounters([recordCounterKey(l.enquiry.ref)], 1, tx)
+  }, TX_OPTIONS)
 }

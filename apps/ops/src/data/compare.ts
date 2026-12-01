@@ -75,7 +75,25 @@ export interface ScenarioCardView {
   selected: boolean
 }
 
+export interface LessonCardView {
+  id: string
+  eyebrow: string
+  text: string
+  saved: string
+  why: string
+}
+
+export interface CompareStateView {
+  key: string
+  tone: 'bad' | 'warn' | 'info'
+  title: string
+  body: string
+  actions: { label: string; href?: string; keepV2?: { lineId: string } }[]
+}
+
 export interface CompareView {
+  lessons: LessonCardView[]
+  states: CompareStateView[]
   enquiryId: string
   ref: string
   view: CompareViewKey
@@ -298,11 +316,88 @@ export async function getCompare(
     : `Nothing picked yet · Recommend sources: ${levelLabel}`
 
   const anyQuote = c.matrix.rows.some((r) => r.quoteCount > 0)
+
+  // Board 152: the lessons that apply here, with why they are shown.
+  const savers = [...new Set(c.lessons.map((l) => l.savedById).filter((x): x is string => !!x))]
+  const who = savers.length
+    ? new Map((await opsDb.user.findMany({ where: { id: { in: savers } }, select: { id: true, initials: true } })).map((u) => [u.id, u.initials]))
+    : new Map<string, string>()
+  const lessons: LessonCardView[] = c.lessons.slice(0, 4).map((l) => ({
+    id: l.id,
+    eyebrow: `Lesson · ${l.scope === 'supplier' ? (l.company?.name ?? 'supplier') : (l.trade?.name ?? 'trade')}`,
+    text: `“${l.text}”`,
+    saved: `Saved ${DAY.format(l.createdAt)}${l.savedById && who.get(l.savedById) ? ` by ${who.get(l.savedById)}` : ''}`,
+    why:
+      l.scope === 'supplier'
+        ? `Shown because ${l.company?.name ?? 'this supplier'} quoted on this enquiry${l.trade ? ` for ${l.trade.name}` : ''}.`
+        : `Shown because lines here are ${l.trade?.name ?? 'in this trade'}.`,
+  }))
+
+  // Board 153: the states this page owns, most severe first (one banner, the rest behind "+n more").
+  const states: CompareStateView[] = []
+  const base = `/enquiries/${c.e.ref}`
+  const blocked = c.matrix.rows.some((r) => Object.values(r.cells).some((x) => isQuoteCell(x) && x.chips.includes('blocked')))
+  if (blocked)
+    states.push({ key: 'blocked', tone: 'bad', title: 'A blocked supplier’s quotes are excluded.', body: 'Its cells are struck through and cannot be picked.', actions: [] })
+  for (const [lineId, s] of c.current) {
+    if (!s.superseded) continue
+    const no = c.e.lines.find((l) => l.id === lineId)?.no
+    states.push({
+      key: `superseded-${lineId}`,
+      tone: 'warn',
+      title: `${names.get(s.supplierId) ?? 'The supplier'} sent a revised quote after you picked it (#${no}).`,
+      body: 'Keep the revised quote or pick again on the grid.',
+      actions: [{ label: 'Keep v2', keepV2: { lineId } }],
+    })
+  }
+  const regrettedAll = c.matrix.rows.filter((r) => {
+    if (r.quoteCount) return false
+    const words = Object.values(r.cells).flatMap((x) => (x.kind === 'word' && x.word !== 'not_asked' ? [x.word] : []))
+    return words.length > 0 && words.every((w) => w === 'regretted')
+  })
+  for (const r of regrettedAll)
+    states.push({
+      key: `regretted-${r.line.id}`,
+      tone: 'warn',
+      title: `Every supplier asked regretted #${r.line.no}.`,
+      body: 'Find more suppliers, or choose a way out for the line.',
+      actions: [
+        { label: 'Ways out', href: `${base}/lines?line=${r.line.no}` },
+        { label: 'Find suppliers', href: `${base}/suppliers?gap=all` },
+      ],
+    })
+  const staleQuotes = new Set(
+    c.matrix.rows.flatMap((r) => Object.values(r.cells).flatMap((x) => (isQuoteCell(x) && x.chips.includes('stale') ? [x.quoteId] : [])))
+  ).size
+  if (staleQuotes)
+    states.push({
+      key: 'stale',
+      tone: 'warn',
+      title: `${staleQuotes} quote${staleQuotes === 1 ? ' is' : 's are'} past ${staleQuotes === 1 ? 'its' : 'their'} validity.`,
+      body: 'Ask the suppliers to extend before you quote on them.',
+      actions: [{ label: 'Ask to extend', href: `${base}/compare/validity` }],
+    })
+  const freightDefaults = c.live.flatMap((q) =>
+    q.lines.flatMap((l) => (l.landedCosts[0]?.warnings.includes('missing_freight_data') ? [l.id] : []))
+  )
+  if (freightDefaults.length) {
+    const d = await opsDb.settingsEntry.findUnique({ where: { key: 'landed.defaults' }, select: { value: true } })
+    const pct = String((d?.value as { freightPct?: number } | null)?.freightPct ?? 4)
+    states.push({
+      key: 'freight',
+      tone: 'info',
+      title: `Freight is a ${pct}% default on ${freightDefaults.length} line${freightDefaults.length === 1 ? '' : 's'}.`,
+      body: 'Add a forwarder rate card and the landed costs are worked out from weight and mode.',
+      actions: [{ label: 'Add a rate card', href: `${base}/compare?landed=${freightDefaults[0]}` }],
+    })
+  }
   const notLanded = c.matrix.rows.reduce(
     (n, r) => n + Object.values(r.cells).filter((x) => isQuoteCell(x) && !x.landedUnitAed).length,
     0
   )
   return {
+    lessons,
+    states,
     enquiryId: c.e.id,
     ref: c.e.ref,
     view,

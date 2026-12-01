@@ -71,8 +71,8 @@ export default async function EnquiryLayout({
       rail={<EnquiryRail c={c} />}
       bleed={['quotation']}
       // Overview (board 05/167), Questions (171), Suppliers (134) and RFQs (137) draw their own columns.
-      // S16: Compare (148) and Deviations (150) are full width.
-      wide={['activity', '', 'questions', 'suppliers', 'rfqs', 'compare', 'deviations']}
+      // S16: Compare (148), Deviations (150) and Lines (164/169) are full width.
+      wide={['activity', '', 'questions', 'suppliers', 'rfqs', 'compare', 'deviations', 'lines']}
       bareNested={['rfqs', 'suppliers', 'compare']}
     >
       {children}
