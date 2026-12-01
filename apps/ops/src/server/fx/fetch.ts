@@ -27,14 +27,24 @@ export type FxSlot = '06' | '08' | '10'
 export type FetchOutcome =
   | { status: 'skipped_holiday'; attemptId: string; rateDate: string }
   | { status: 'unchanged'; attemptId: string; rateDate: string; reason: string }
-  | { status: 'stored'; attemptId: string; rateDate: string; stored: string[]; failed: SanityVerdict[] }
+  | {
+      status: 'stored'
+      attemptId: string
+      rateDate: string
+      stored: string[]
+      failed: SanityVerdict[]
+    }
   | { status: 'sanity_failed'; attemptId: string; rateDate: string; failed: SanityVerdict[] }
   | { status: 'failed'; attemptId: string; rateDate: string | null; error: string }
 
 export interface FetchDeps {
   now?: Date
   /** Tests pass the page; production fetches it. */
-  fetchHtml?: (url: string, ua: string, timeoutMs: number) => Promise<{ status: number; body: string }>
+  fetchHtml?: (
+    url: string,
+    ua: string,
+    timeoutMs: number
+  ) => Promise<{ status: number; body: string }>
 }
 
 async function httpGet(url: string, ua: string, timeoutMs: number) {
@@ -51,7 +61,14 @@ async function httpGet(url: string, ua: string, timeoutMs: number) {
 const toDate = (k: string) => new Date(`${k}T00:00:00Z`)
 
 async function attempt(
-  data: { slot: string; status: string; rateDate: string | null; rowsStored?: number; rawSha256?: string | null; error?: string | null },
+  data: {
+    slot: string
+    status: string
+    rateDate: string | null
+    rowsStored?: number
+    rawSha256?: string | null
+    error?: string | null
+  },
   db: Pick<Prisma.TransactionClient, 'fxFetchAttempt'> = opsDb
 ): Promise<string> {
   const row = await db.fxFetchAttempt.create({
@@ -151,7 +168,11 @@ export async function fetchCbuae(slot: FxSlot, deps: FetchDeps = {}): Promise<Fe
     holidaysFor(['AE'], toDate(today), 2),
   ])
   if (!isFxPublishingDay(today, holidays, weekends ?? DEFAULT_COUNTRY_WEEKENDS))
-    return { status: 'skipped_holiday', rateDate: today, attemptId: await attempt({ slot, status: 'skipped_holiday', rateDate: today }) }
+    return {
+      status: 'skipped_holiday',
+      rateDate: today,
+      attemptId: await attempt({ slot, status: 'skipped_holiday', rateDate: today }),
+    }
   if (slot !== '06') {
     const have = await opsDb.fxRate.count({ where: { source: 'cbuae', rateDate: toDate(today) } })
     if (have)
@@ -168,30 +189,64 @@ export async function fetchCbuae(slot: FxSlot, deps: FetchDeps = {}): Promise<Fe
   } catch (e) {
     const error = e instanceof Error ? e.name : 'fetch failed'
     const attemptId = await attempt({ slot, status: 'failed', rateDate: null, error })
-    if (slot === '10') await alert('Central Bank rates not fetched today', `The 10:00 try failed (${error}). Yesterday's rates stay in use.`, today)
+    if (slot === '10')
+      await alert(
+        'Central Bank rates not fetched today',
+        `The 10:00 try failed (${error}). Yesterday's rates stay in use.`,
+        today
+      )
     return { status: 'failed', rateDate: null, error, attemptId }
   }
   const sha = createHash('sha256').update(page.body).digest('hex')
   if (page.status !== 200) {
     const error = `HTTP ${page.status}${/just a moment|challenge/i.test(page.body) ? ' (bot challenge)' : ''}`
-    const attemptId = await attempt({ slot, status: 'failed', rateDate: null, rawSha256: sha, error })
-    if (slot === '10') await alert('Central Bank rates not fetched today', `${error}. Yesterday's rates stay in use; enter today's rate by hand if a quote needs it.`, today)
+    const attemptId = await attempt({
+      slot,
+      status: 'failed',
+      rateDate: null,
+      rawSha256: sha,
+      error,
+    })
+    if (slot === '10')
+      await alert(
+        'Central Bank rates not fetched today',
+        `${error}. Yesterday's rates stay in use; enter today's rate by hand if a quote needs it.`,
+        today
+      )
     return { status: 'failed', rateDate: null, error, attemptId }
   }
   const table = parseCbuaeTable(page.body)
   if (!table.rateDate || !table.rows.length) {
     const error = !table.rateDate ? 'no rate date on the page' : 'no rates on the page'
-    const attemptId = await attempt({ slot, status: 'failed', rateDate: table.rateDate, rawSha256: sha, error })
-    if (slot === '10') await alert('Central Bank page not readable', `${error}. Yesterday's rates stay in use.`, today)
+    const attemptId = await attempt({
+      slot,
+      status: 'failed',
+      rateDate: table.rateDate,
+      rawSha256: sha,
+      error,
+    })
+    if (slot === '10')
+      await alert(
+        'Central Bank page not readable',
+        `${error}. Yesterday's rates stay in use.`,
+        today
+      )
     return { status: 'failed', rateDate: table.rateDate, error, attemptId }
   }
-  const already = await opsDb.fxRate.count({ where: { source: 'cbuae', rateDate: toDate(table.rateDate) } })
+  const already = await opsDb.fxRate.count({
+    where: { source: 'cbuae', rateDate: toDate(table.rateDate) },
+  })
   if (already)
     return {
       status: 'unchanged',
       rateDate: table.rateDate,
       reason: 'that rate date is stored',
-      attemptId: await attempt({ slot, status: 'unchanged', rateDate: table.rateDate, rawSha256: sha }),
+      attemptId: await attempt({
+        slot,
+        status: 'unchanged',
+        rateDate: table.rateDate,
+        rawSha256: sha,
+      }),
     }
   const verdicts = checkRates(table.rows, await previousRates(table.rateDate), sanity)
   const r = await storeRates({
@@ -210,6 +265,17 @@ export async function fetchCbuae(slot: FxSlot, deps: FetchDeps = {}): Promise<Fe
       table.rateDate
     )
   return r.stored.length
-    ? { status: 'stored', attemptId: r.attemptId, rateDate: table.rateDate, stored: r.stored, failed: r.failed }
-    : { status: 'sanity_failed', attemptId: r.attemptId, rateDate: table.rateDate, failed: r.failed }
+    ? {
+        status: 'stored',
+        attemptId: r.attemptId,
+        rateDate: table.rateDate,
+        stored: r.stored,
+        failed: r.failed,
+      }
+    : {
+        status: 'sanity_failed',
+        attemptId: r.attemptId,
+        rateDate: table.rateDate,
+        failed: r.failed,
+      }
 }

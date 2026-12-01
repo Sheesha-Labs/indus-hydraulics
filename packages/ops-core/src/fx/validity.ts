@@ -8,13 +8,19 @@ export type ValidityCoverage =
   | { kind: 'short'; days: number; label: string }
   | { kind: 'unknown'; label: string }
 
-const day = (k: string) => Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10)))
+const day = (k: string) =>
+  Date.UTC(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8, 10)))
 
-export function validityCoverage(args: { validUntil: string | null; decisionDate: string | null }): ValidityCoverage {
-  if (!args.validUntil || !args.decisionDate) return { kind: 'unknown', label: 'No date to compare' }
+export function validityCoverage(args: {
+  validUntil: string | null
+  decisionDate: string | null
+}): ValidityCoverage {
+  if (!args.validUntil || !args.decisionDate)
+    return { kind: 'unknown', label: 'No date to compare' }
   const gap = Math.round((day(args.decisionDate) - day(args.validUntil)) / 86_400_000)
   if (gap <= 0) return { kind: 'covers' }
-  if (gap <= 2) return { kind: 'short', days: gap, label: `${gap} day${gap === 1 ? '' : 's'} short` }
+  if (gap <= 2)
+    return { kind: 'short', days: gap, label: `${gap} day${gap === 1 ? '' : 's'} short` }
   return { kind: 'early', days: gap, label: `Expires ${gap} days early` }
 }
 

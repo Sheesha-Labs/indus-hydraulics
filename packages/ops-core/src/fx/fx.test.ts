@@ -3,7 +3,7 @@ import { dayAfter, isFxPublishingDay, pickLockRate, type RateRow } from './lock'
 import { pageDate, parseCbuaeTable } from './parse-cbuae'
 import { rateDiv, rateTrim } from './rate-decimal'
 import { checkRates } from './sanity'
-import { coverage, validUntilOf } from './validity'
+import { validityCoverage, validUntilOf } from './validity'
 
 /** A hand-written page with an invented layout shaped like the Central Bank's rate table. */
 const PAGE = `<html><body>
@@ -27,7 +27,9 @@ describe('parseCbuaeTable', () => {
   it('reads currencies by name, units from the label, per-1 rates at 10 places', () => {
     const t = parseCbuaeTable(PAGE)
     expect(t.rateDate).toBe('2026-11-18')
-    expect(t.rows.map((r) => [r.currency, r.printedRate, r.quoteUnit, r.aedPerUnit, r.unitLabelled])).toEqual([
+    expect(
+      t.rows.map((r) => [r.currency, r.printedRate, r.quoteUnit, r.aedPerUnit, r.unitLabelled])
+    ).toEqual([
       ['USD', '3.6725', 1, '3.6725000000', false],
       ['EUR', '3.981', 1, '3.9810000000', false],
       ['JPY', '2.412', 100, '0.0241200000', true],
@@ -49,7 +51,11 @@ describe('parseCbuaeTable', () => {
 describe('checkRates', () => {
   const rows = parseCbuaeTable(PAGE).rows
   it('passes a normal day', () => {
-    const prev = new Map([['USD', '3.6725'], ['EUR', '3.95'], ['JPY', '0.0240']])
+    const prev = new Map([
+      ['USD', '3.6725'],
+      ['EUR', '3.95'],
+      ['JPY', '0.0240'],
+    ])
     expect(checkRates(rows, prev, SETTINGS).every((v) => v.ok)).toBe(true)
   })
   it('USD off the peg fails', () => {
@@ -57,13 +63,17 @@ describe('checkRates', () => {
     expect(checkRates(bad, new Map(), SETTINGS)[0]).toMatchObject({ ok: false, reason: 'usd_peg' })
   })
   it('a 12 % EUR move fails', () => {
-    const v = checkRates(rows, new Map([['EUR', '3.5500']]), SETTINGS).find((x) => x.currency === 'EUR')
+    const v = checkRates(rows, new Map([['EUR', '3.5500']]), SETTINGS).find(
+      (x) => x.currency === 'EUR'
+    )
     expect(v).toMatchObject({ ok: false, reason: 'day_move' })
   })
   it('JPY with no unit printed, ~100× the last per-1 rate, fails as unit_unclear', () => {
     const html = PAGE.replace('Japanese Yen (100)', 'Japanese Yen')
     const t = parseCbuaeTable(html)
-    const v = checkRates(t.rows, new Map([['JPY', '0.02405']]), SETTINGS).find((x) => x.currency === 'JPY')
+    const v = checkRates(t.rows, new Map([['JPY', '0.02405']]), SETTINGS).find(
+      (x) => x.currency === 'JPY'
+    )
     expect(v).toMatchObject({ ok: false, reason: 'unit_unclear' })
   })
 })
@@ -72,25 +82,51 @@ describe('pickLockRate', () => {
   const rates: RateRow[] = [
     { id: 'a', currency: 'USD', rateToAed: '3.6725', rateDate: '2026-11-13', source: 'cbuae' },
     { id: 'b', currency: 'USD', rateToAed: '3.6725', rateDate: '2026-11-13', source: 'manual' },
-    { id: 'c', currency: 'EUR', rateToAed: '3.98', rateDate: '2026-11-01', source: 'cbuae_monthly' },
+    {
+      id: 'c',
+      currency: 'EUR',
+      rateToAed: '3.98',
+      rateDate: '2026-11-01',
+      source: 'cbuae_monthly',
+    },
   ]
   const q = { holidays: [], weekends: WEEKENDS, maxAgeWorkingDays: 5 }
   it('a weekend quote date locks Friday’s Central Bank rate', () => {
     expect(pickLockRate(rates, { ...q, currency: 'USD', quoteDate: '2026-11-15' })).toEqual({
-      kind: 'locked', rateId: 'a', rate: '3.6725', rateDate: '2026-11-13', source: 'cbuae',
+      kind: 'locked',
+      rateId: 'a',
+      rate: '3.6725',
+      rateDate: '2026-11-13',
+      source: 'cbuae',
     })
   })
   it('too old is stale', () => {
-    expect(pickLockRate(rates, { ...q, currency: 'EUR', quoteDate: '2026-11-18' })).toMatchObject({ kind: 'stale', ageWorkingDays: 13 })
+    expect(pickLockRate(rates, { ...q, currency: 'EUR', quoteDate: '2026-11-18' })).toMatchObject({
+      kind: 'stale',
+      ageWorkingDays: 13,
+    })
   })
   it('no rate at all is stale; AED needs none', () => {
-    expect(pickLockRate(rates, { ...q, currency: 'JPY', quoteDate: '2026-11-18' })).toEqual({ kind: 'stale', latest: null, ageWorkingDays: null })
-    expect(pickLockRate(rates, { ...q, currency: 'AED', quoteDate: '2026-11-18' })).toEqual({ kind: 'none_needed', rate: '1' })
+    expect(pickLockRate(rates, { ...q, currency: 'JPY', quoteDate: '2026-11-18' })).toEqual({
+      kind: 'stale',
+      latest: null,
+      ageWorkingDays: null,
+    })
+    expect(pickLockRate(rates, { ...q, currency: 'AED', quoteDate: '2026-11-18' })).toEqual({
+      kind: 'none_needed',
+      rate: '1',
+    })
   })
   it('publishing days', () => {
     expect(isFxPublishingDay('2026-11-18', [], WEEKENDS)).toBe(true)
     expect(isFxPublishingDay('2026-11-21', [], WEEKENDS)).toBe(false)
-    expect(isFxPublishingDay('2026-12-02', [{ country: 'AE', date: '2026-12-02', kind: 'public_holiday' }], WEEKENDS)).toBe(false)
+    expect(
+      isFxPublishingDay(
+        '2026-12-02',
+        [{ country: 'AE', date: '2026-12-02', kind: 'public_holiday' }],
+        WEEKENDS
+      )
+    ).toBe(false)
     expect(dayAfter('2026-11-30')).toBe('2026-12-01')
   })
 })

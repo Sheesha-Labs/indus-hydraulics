@@ -63,7 +63,10 @@ export default function ValidityFxPanel({
     <div data-built="quote-validity" className="flex min-h-0 flex-1 flex-col">
       <header className="border-io-line bg-io-card border-b px-7 py-3.5">
         <nav aria-label="Breadcrumb" className="text-io-ink-3 text-[11.5px]">
-          <Link href={`/enquiries/${view.enquiryRef}/compare` as Route} className="hover:text-io-ink io-focus">
+          <Link
+            href={`/enquiries/${view.enquiryRef}/compare` as Route}
+            className="hover:text-io-ink io-focus"
+          >
             {view.enquiryRef} / Compare
           </Link>
         </nav>
@@ -77,13 +80,17 @@ export default function ValidityFxPanel({
             columns={columns}
             rows={view.rows}
             rowKey={(r) => r.quoteId}
-            empty={<p className="text-io-ink-3 px-4 py-6 text-[13px]">No supplier quotes captured yet.</p>}
+            empty={
+              <p className="text-io-ink-3 px-4 py-6 text-[13px]">
+                No supplier quotes captured yet.
+              </p>
+            }
           />
           <p className="text-io-ink-3 m-0 text-[12px] leading-[1.5]">
             FX locks at capture. Source: Central Bank of the UAE daily rate
             {view.rateDate ? `, rate date ${view.rateDate}` : ''}
-            {view.fetchedAt ? `, fetched ${view.fetchedAt}` : ', not fetched yet'}. Client decision date from the
-            enquiry.
+            {view.fetchedAt ? `, fetched ${view.fetchedAt}` : ', not fetched yet'}. Client decision
+            date from the enquiry.
           </p>
         </Card>
         <div className="flex flex-col gap-4">
@@ -93,15 +100,22 @@ export default function ValidityFxPanel({
                 {view.shortfalls.map((r) => (
                   <li key={r.quoteId} className="text-io-ink flex justify-between gap-3">
                     <span>{`${r.supplier} · ${r.supplierRef}`}</span>
-                    <span className="text-io-ink-3">{'label' in r.coverage ? r.coverage.label : ''}</span>
+                    <span className="text-io-ink-3">
+                      {'label' in r.coverage ? r.coverage.label : ''}
+                    </span>
                   </li>
                 ))}
               </ul>
-              <p className="text-io-ink-3 m-0 text-[12px]">Ask to hold prices arrives with price holds.</p>
+              <p className="text-io-ink-3 m-0 text-[12px]">
+                Ask to hold prices arrives with price holds.
+              </p>
             </Card>
           ) : null}
           {isOwner && needsRate ? (
-            <Card eyebrow="Enter a rate" text="A quote waits for a Central Bank rate the fetch did not store.">
+            <Card
+              eyebrow="Enter a rate"
+              text="A quote waits for a Central Bank rate the fetch did not store."
+            >
               <EnterRateForm enquiryRef={view.enquiryRef} today={today} />
             </Card>
           ) : null}

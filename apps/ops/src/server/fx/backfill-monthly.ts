@@ -15,7 +15,10 @@ import { previousRates, storeRates } from './fetch'
  * refuses to run against a client that does not know it.
  */
 export function monthlyRows(text: string): Array<{ rateDate: string; rows: CbuaeRow[] }> {
-  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean)
+  const lines = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
   const head = lines.find((l) => (l.match(/\b[A-Z]{3}\b/g) ?? []).length >= 3)
   if (!head) return []
   const cols = [...head.matchAll(/\b([A-Z]{3})\b(\s*\(\s*100\s*\))?/g)].map((m) => ({
@@ -45,7 +48,9 @@ export function monthlyRows(text: string): Array<{ rateDate: string; rows: Cbuae
   return out
 }
 
-export async function backfillFromMonthlyPdf(bytes: Uint8Array): Promise<{ days: number; stored: number; failed: number } | { error: string }> {
+export async function backfillFromMonthlyPdf(
+  bytes: Uint8Array
+): Promise<{ days: number; stored: number; failed: number } | { error: string }> {
   if (!('cbuae_monthly' in $Enums.FxSource))
     return { error: 'The monthly back-fill needs the S15 deploy.' }
   const doc = await parsePdf(bytes)

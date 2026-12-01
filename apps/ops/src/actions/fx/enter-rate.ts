@@ -12,12 +12,18 @@ import { enterManualRate } from '../../server/fx/manual-entry'
  * why; the sanity checks still run; a stored rate is never replaced. Reached from the board 146 panel's stale note.
  */
 const schema = z.object({
-  currency: z.string().regex(/^[A-Z]{3}$/, 'Use a three-letter currency code.').refine((c) => c !== 'AED', 'AED needs no rate.'),
+  currency: z
+    .string()
+    .regex(/^[A-Z]{3}$/, 'Use a three-letter currency code.')
+    .refine((c) => c !== 'AED', 'AED needs no rate.'),
   rateDate: z.iso.date('Use a date.'),
   printedRate: z.string().regex(/^\d+(\.\d{1,10})?$/, 'Type the rate as printed, e.g. 3.6725.'),
   quoteUnit: z.union([z.literal(1), z.literal(100), z.literal(1000)]),
   note: z.string().trim().min(5, 'Say where the rate came from.').max(300),
-  sourceUrl: z.url({ protocol: /^https$/ }).optional().nullable(),
+  sourceUrl: z
+    .url({ protocol: /^https$/ })
+    .optional()
+    .nullable(),
   enquiryRef: z.string().optional(),
 })
 

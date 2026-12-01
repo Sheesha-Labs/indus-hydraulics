@@ -27,7 +27,7 @@ export function rateDiv(a: string, b: string): string {
   if (d === 0n) throw new RangeError('division by zero')
   const n = rateToFixed(a) * UNIT
   const q = ((n < 0n ? -n : n) * 2n + (d < 0n ? -d : d)) / (2n * (d < 0n ? -d : d))
-  return rateToString((n < 0n) !== (d < 0n) ? -q : q)
+  return rateToString(n < 0n !== d < 0n ? -q : q)
 }
 
 /** Trailing zeros off for display: "0.0241200000" → "0.02412", "3.6725000000" → "3.6725". */

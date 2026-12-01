@@ -26,19 +26,58 @@ export interface CbuaeTable {
 }
 
 const NAMES: Record<string, string> = {
-  'us dollar': 'USD', euro: 'EUR', 'pound sterling': 'GBP', 'british pound': 'GBP', 'japanese yen': 'JPY',
-  'swiss franc': 'CHF', 'chinese yuan': 'CNY', 'chinese renminbi': 'CNY', 'indian rupee': 'INR',
-  'saudi riyal': 'SAR', 'qatari riyal': 'QAR', 'omani riyal': 'OMR', 'kuwaiti dinar': 'KWD',
-  'bahraini dinar': 'BHD', 'singapore dollar': 'SGD', 'hong kong dollar': 'HKD', 'australian dollar': 'AUD',
-  'canadian dollar': 'CAD', 'swedish krona': 'SEK', 'norwegian krone': 'NOK', 'danish krone': 'DKK',
-  'south korean won': 'KRW', 'korean won': 'KRW', 'malaysian ringgit': 'MYR', 'thai baht': 'THB',
-  'south african rand': 'ZAR', 'egyptian pound': 'EGP', 'pakistani rupee': 'PKR', 'turkish lira': 'TRY',
-  'new zealand dollar': 'NZD', 'polish zloty': 'PLN', 'russian ruble': 'RUB', 'philippine peso': 'PHP',
-  'indonesian rupiah': 'IDR', 'bangladesh taka': 'BDT', 'sri lanka rupee': 'LKR', 'jordanian dinar': 'JOD',
+  'us dollar': 'USD',
+  euro: 'EUR',
+  'pound sterling': 'GBP',
+  'british pound': 'GBP',
+  'japanese yen': 'JPY',
+  'swiss franc': 'CHF',
+  'chinese yuan': 'CNY',
+  'chinese renminbi': 'CNY',
+  'indian rupee': 'INR',
+  'saudi riyal': 'SAR',
+  'qatari riyal': 'QAR',
+  'omani riyal': 'OMR',
+  'kuwaiti dinar': 'KWD',
+  'bahraini dinar': 'BHD',
+  'singapore dollar': 'SGD',
+  'hong kong dollar': 'HKD',
+  'australian dollar': 'AUD',
+  'canadian dollar': 'CAD',
+  'swedish krona': 'SEK',
+  'norwegian krone': 'NOK',
+  'danish krone': 'DKK',
+  'south korean won': 'KRW',
+  'korean won': 'KRW',
+  'malaysian ringgit': 'MYR',
+  'thai baht': 'THB',
+  'south african rand': 'ZAR',
+  'egyptian pound': 'EGP',
+  'pakistani rupee': 'PKR',
+  'turkish lira': 'TRY',
+  'new zealand dollar': 'NZD',
+  'polish zloty': 'PLN',
+  'russian ruble': 'RUB',
+  'philippine peso': 'PHP',
+  'indonesian rupiah': 'IDR',
+  'bangladesh taka': 'BDT',
+  'sri lanka rupee': 'LKR',
+  'jordanian dinar': 'JOD',
 }
 
 const MONTHS: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
 }
 
 const strip = (s: string) =>
@@ -84,7 +123,9 @@ function unitOf(label: string): 1 | 100 | 1000 | null {
 /** "18-11-2026", "18/11/2026", "18 Nov 2026", "2026-11-18" near "last updated" / "date". */
 export function pageDate(text: string): string | null {
   const t = strip(text)
-  const near = /(?:last updated|updated on|rates? (?:as )?(?:on|for)|date)[:\s]*([^|]{0,40})/i.exec(t)?.[1] ?? t
+  const near =
+    /(?:last updated|updated on|rates? (?:as )?(?:on|for)|date)[:\s]*([^|]{0,40})/i.exec(t)?.[1] ??
+    t
   let m = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(near)
   if (m) return `${m[1]}-${m[2]}-${m[3]}`
   m = /\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/.exec(near)
@@ -102,7 +143,9 @@ export function parseCbuaeTable(html: string): CbuaeTable {
     if (!label) continue
     const currency = currencyOf(label)!
     if (currency === 'AED' || rows.some((r) => r.currency === currency)) continue
-    const rateCell = cells.filter((c) => c !== label).find((c) => /^\d[\d.,]*$/.test(c.replace(/\s/g, '')))
+    const rateCell = cells
+      .filter((c) => c !== label)
+      .find((c) => /^\d[\d.,]*$/.test(c.replace(/\s/g, '')))
     if (!rateCell) continue
     const printed = printedRate(rateCell)
     if (!printed || rateToFixed(printed) <= 0n) continue

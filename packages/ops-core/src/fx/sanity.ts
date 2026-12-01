@@ -13,7 +13,12 @@ export interface FxSanitySettings {
 
 export type SanityVerdict =
   | { currency: string; ok: true }
-  | { currency: string; ok: false; reason: 'usd_peg' | 'day_move' | 'unit_unclear' | 'not_positive'; detail: string }
+  | {
+      currency: string
+      ok: false
+      reason: 'usd_peg' | 'day_move' | 'unit_unclear' | 'not_positive'
+      detail: string
+    }
 
 export function checkRates(
   rows: readonly CbuaeRow[],
@@ -35,7 +40,10 @@ export function checkRates(
     if (prev) {
       const p = Number(prev)
       const ratio = v / p
-      if (!r.unitLabelled && (Math.abs(ratio - 100) / 100 <= 0.1 || Math.abs(ratio - 0.01) / 0.01 <= 0.1))
+      if (
+        !r.unitLabelled &&
+        (Math.abs(ratio - 100) / 100 <= 0.1 || Math.abs(ratio - 0.01) / 0.01 <= 0.1)
+      )
         return {
           currency: r.currency,
           ok: false,

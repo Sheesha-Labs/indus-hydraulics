@@ -55,15 +55,27 @@ const definition: ActionDefinition<FxLogInput, FxLogInput> = {
   },
 
   async propose(input) {
-    return { ok: true, out: input, costUsd: '0.000000', model: null, promptVersion: null, callIds: [] }
+    return {
+      ok: true,
+      out: input,
+      costUsd: '0.000000',
+      model: null,
+      promptVersion: null,
+      callIds: [],
+    }
   },
 
   async verify(out) {
     return {
       out,
       checks: [
-        { label: `${out.rowsStored} rate${out.rowsStored === 1 ? '' : 's'} stored`, status: out.rowsStored ? 'pass' : 'warn' },
-        ...(out.error ? [{ label: 'Some rates failed a check; yesterday’s kept', status: 'warn' as const }] : []),
+        {
+          label: `${out.rowsStored} rate${out.rowsStored === 1 ? '' : 's'} stored`,
+          status: out.rowsStored ? 'pass' : 'warn',
+        },
+        ...(out.error
+          ? [{ label: 'Some rates failed a check; yesterday’s kept', status: 'warn' as const }]
+          : []),
       ],
       confidence: 'sure',
     }

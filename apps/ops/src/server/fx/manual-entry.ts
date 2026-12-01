@@ -20,10 +20,12 @@ export interface ManualRateInput {
 }
 
 export type ManualRateResult =
-  | { ok: true; rateId: string; aedPerUnit: string }
-  | { ok: false; error: string }
+  { ok: true; rateId: string; aedPerUnit: string } | { ok: false; error: string }
 
-export async function enterManualRate(input: ManualRateInput, userId: string): Promise<ManualRateResult> {
+export async function enterManualRate(
+  input: ManualRateInput,
+  userId: string
+): Promise<ManualRateResult> {
   const aedPerUnit = rateDiv(input.printedRate, String(input.quoteUnit))
   const sanity = await getSetting('fx.sanity')
   const [v] = checkRates(
@@ -70,7 +72,10 @@ export async function enterManualRate(input: ManualRateInput, userId: string): P
     return { ok: true, rateId: row.id, aedPerUnit: rateTrim(aedPerUnit) }
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002')
-      return { ok: false, error: `A ${input.currency} rate for ${input.rateDate} was already entered; rates are never replaced.` }
+      return {
+        ok: false,
+        error: `A ${input.currency} rate for ${input.rateDate} was already entered; rates are never replaced.`,
+      }
     throw e
   }
 }

@@ -29,7 +29,13 @@ export type LockPick =
   | { kind: 'locked'; rateId: string; rate: string; rateDate: string; source: FxSourceKind }
   | { kind: 'stale'; latest: RateRow | null; ageWorkingDays: number | null }
 
-const PREFER: Record<FxSourceKind, number> = { cbuae: 0, cbuae_monthly: 1, manual: 2, bank: 3, zoho: 4 }
+const PREFER: Record<FxSourceKind, number> = {
+  cbuae: 0,
+  cbuae_monthly: 1,
+  manual: 2,
+  bank: 3,
+  zoho: 4,
+}
 
 const toCal = (k: string): CalendarDate => {
   const [y, m, d] = k.split('-').map(Number) as [number, number, number]
@@ -50,12 +56,30 @@ export function pickLockRate(
   if (q.currency === 'AED') return { kind: 'none_needed', rate: '1' }
   const usable = rates
     .filter((r) => r.currency === q.currency && r.rateDate <= q.quoteDate)
-    .sort((a, b) => (a.rateDate === b.rateDate ? PREFER[a.source] - PREFER[b.source] : a.rateDate < b.rateDate ? 1 : -1))
+    .sort((a, b) =>
+      a.rateDate === b.rateDate
+        ? PREFER[a.source] - PREFER[b.source]
+        : a.rateDate < b.rateDate
+          ? 1
+          : -1
+    )
   const best = usable[0] ?? null
   if (!best) return { kind: 'stale', latest: null, ageWorkingDays: null }
-  const age = workingDaysBetween(toCal(best.rateDate), toCal(q.quoteDate), 'AE', q.holidays, q.weekends)
+  const age = workingDaysBetween(
+    toCal(best.rateDate),
+    toCal(q.quoteDate),
+    'AE',
+    q.holidays,
+    q.weekends
+  )
   if (age > q.maxAgeWorkingDays) return { kind: 'stale', latest: best, ageWorkingDays: age }
-  return { kind: 'locked', rateId: best.id, rate: best.rateToAed, rateDate: best.rateDate, source: best.source }
+  return {
+    kind: 'locked',
+    rateId: best.id,
+    rate: best.rateToAed,
+    rateDate: best.rateDate,
+    source: best.source,
+  }
 }
 
 /** Is today a day the Central Bank publishes (a UAE working day)? */

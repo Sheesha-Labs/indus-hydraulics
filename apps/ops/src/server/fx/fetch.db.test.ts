@@ -43,12 +43,19 @@ const ok = (body: string) => async () => ({ status: 200, body })
 
 describe.skipIf(!DB_URL)('ops.fx.fetch · local database', () => {
   it('06:00 stores the day with unit and hash; 08:00 does nothing once stored', async () => {
-    const r = await fetchCbuae('06', { now: dubai(DAY1, '06'), fetchHtml: ok(page(DAY1, '3.9810')) })
+    const r = await fetchCbuae('06', {
+      now: dubai(DAY1, '06'),
+      fetchHtml: ok(page(DAY1, '3.9810')),
+    })
     expect(r).toMatchObject({ status: 'stored', rateDate: DAY1, stored: ['USD', 'EUR', 'JPY'] })
     const jpy = await opsDb.fxRate.findFirstOrThrow({
       where: { currency: 'JPY', rateDate: new Date(`${DAY1}T00:00:00Z`), source: 'cbuae' },
     })
-    expect([jpy.quoteUnit, jpy.printedRate?.toString(), jpy.rateToAed.toString()]).toEqual([100, '2.412', '0.02412'])
+    expect([jpy.quoteUnit, jpy.printedRate?.toString(), jpy.rateToAed.toString()]).toEqual([
+      100,
+      '2.412',
+      '0.02412',
+    ])
     expect(jpy.rawSha256).toMatch(/^[0-9a-f]{64}$/)
     const fetchHtml = vi.fn(ok(page(DAY1, '3.9810')))
     const again = await fetchCbuae('08', { now: dubai(DAY1, '08'), fetchHtml })
@@ -57,11 +64,16 @@ describe.skipIf(!DB_URL)('ops.fx.fetch · local database', () => {
   })
 
   it('a 12 % EUR move keeps yesterday’s EUR, marked stale, and alerts', async () => {
-    const r = await fetchCbuae('06', { now: dubai(DAY2, '06'), fetchHtml: ok(page(DAY2, '4.4600')) })
+    const r = await fetchCbuae('06', {
+      now: dubai(DAY2, '06'),
+      fetchHtml: ok(page(DAY2, '4.4600')),
+    })
     expect(r.status).toBe('stored')
     if (r.status !== 'stored') return
     expect(r.stored).toEqual(['USD', 'JPY'])
-    expect(r.failed).toEqual([expect.objectContaining({ currency: 'EUR', ok: false, reason: 'day_move' })])
+    expect(r.failed).toEqual([
+      expect.objectContaining({ currency: 'EUR', ok: false, reason: 'day_move' }),
+    ])
     const eur1 = await opsDb.fxRate.findFirstOrThrow({
       where: { currency: 'EUR', rateDate: new Date(`${DAY1}T00:00:00Z`), source: 'cbuae' },
     })
@@ -72,7 +84,9 @@ describe.skipIf(!DB_URL)('ops.fx.fetch · local database', () => {
   })
 
   it('a Saturday is skipped', async () => {
-    const sat = new Date(Date.parse(`${DAY1}T00:00:00Z`) + 4 * 86_400_000).toISOString().slice(0, 10)
+    const sat = new Date(Date.parse(`${DAY1}T00:00:00Z`) + 4 * 86_400_000)
+      .toISOString()
+      .slice(0, 10)
     const fetchHtml = vi.fn(ok(''))
     const r = await fetchCbuae('06', { now: dubai(sat, '06'), fetchHtml })
     expect(r.status).toBe('skipped_holiday')
@@ -80,7 +94,9 @@ describe.skipIf(!DB_URL)('ops.fx.fetch · local database', () => {
   })
 
   it('a bot challenge page is a failed attempt; nothing stored', async () => {
-    const day = new Date(Date.parse(`${DAY1}T00:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10)
+    const day = new Date(Date.parse(`${DAY1}T00:00:00Z`) + 7 * 86_400_000)
+      .toISOString()
+      .slice(0, 10)
     const r = await fetchCbuae('06', {
       now: dubai(day, '06'),
       fetchHtml: async () => ({ status: 403, body: '<title>Just a moment...</title> challenge' }),
