@@ -21,6 +21,9 @@ import * as rfqOpener from './rfq-opener.v1'
 import * as researchSweep from './research-sweep.v1'
 import * as researchExtract from './research-extract.v1'
 import * as decideEquivalent from './decide-equivalent.v1'
+import * as supplierQuestions from './extract-supplier-questions.v1'
+import * as answerFromEnquiry from './answer-from-enquiry.v1'
+import * as relayQuestions from './relay-supplier-questions.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -57,6 +60,12 @@ const RELEASED: Record<string, string> = {
   'research_extract@1': '5158fbd116626506e9197be208e71b4b20ccfe4f9e29d6f83fbe013792952002',
   // S13-T06: the equivalents question (board 125); the model lists, code suggests.
   'decide_equivalent@1': '2fafc071c4d1d2093b1e75956bdf4564410e9dabc3cdd16cf19fa85835891ccb',
+  // S14-T05: supplier questions read from an RFQ reply (board 64), and an answer the enquiry already holds.
+  'extract_supplier_questions@1':
+    '44b6c618197fb8fc3986ae8f79bf3f067124c7f6718388936a08c7a478d23a71',
+  'answer_from_enquiry@1': 'c9db2f131369a6073ea9ec357f6f60ce7e18b4e74feca5aa3978a79a830dd41a',
+  // S14-T06: #14, supplier questions rewritten for the client (board 108); never sees a supplier's identity.
+  'relay_supplier_questions@1': '23e0a318f191df8526b824310135e590a31095e3735220161852f79bc2f7f6ec',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -81,6 +90,9 @@ describe('released prompts are byte-stable', () => {
     researchSweep,
     researchExtract,
     decideEquivalent,
+    supplierQuestions,
+    answerFromEnquiry,
+    relayQuestions,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

@@ -337,7 +337,11 @@ export async function approve(
   })
 
   // S12-T05: one approval, many emails (send_supplier_rfqs). The drafts already exist; they are scheduled together.
-  if (def?.scheduleMany && !(option && NO_SEND_OPTIONS.has(option))) {
+  if (
+    def?.scheduleMany &&
+    !(option && NO_SEND_OPTIONS.has(option)) &&
+    (def.sendsMany ? def.sendsMany(verifiedOf(a)) : true)
+  ) {
     try {
       const scheduled = await def.scheduleMany(verifiedOf(a), {
         actionId: a.id,
@@ -680,7 +684,9 @@ export async function batchApprove(
     try {
       const a = await load(it.actionId)
       const def = actionDefinition(a.actionKey)
-      if (!def?.batchable || a.def.lockedLevel !== null)
+      // S14: a card that asks for a choice (an escalation's options) is decided on its own, whatever its action.
+      const choices = Array.isArray(a.options) ? a.options.length : 0
+      if (!def?.batchable || a.def.lockedLevel !== null || choices > 1)
         throw new DecisionError('forbidden', 'This card is decided one at a time.')
       await approve({ actionId: it.actionId, version: it.version }, user)
       out.push({ actionId: it.actionId, ok: true })
@@ -841,9 +847,24 @@ export async function settleActionForOutbound(
         chosenOption: true,
       },
     })
+    const multi = a ? actionDefinition(a.actionKey) : undefined
+    // S14: a Do-and-tell action that scheduled its emails in its effect is already done; it still follows each row
+    // (a chaser counts once it has left), without changing the action's state.
+    if (a?.state === 'done' && multi?.onOutboundSettled) {
+      const row = await tx.outboundEmail.findUniqueOrThrow({
+        where: { id: outboundId },
+        select: { status: true, subjectId: true, sentAt: true },
+      })
+      const ev = await multi.onOutboundSettled(
+        tx,
+        { outboundId, status: row.status, subjectId: row.subjectId, sentAt: row.sentAt },
+        { id: o.actionId!, output: a.output as never }
+      )
+      if (ev) after.push(...ev)
+      return a.state
+    }
     if (!a || a.state !== 'queued') return a?.state ?? null
     // S12-T05: an action that queued several emails follows each row, and settles when none is pending.
-    const multi = actionDefinition(a.actionKey)
     if (multi?.onOutboundSettled) {
       const row = await tx.outboundEmail.findUniqueOrThrow({
         where: { id: outboundId },

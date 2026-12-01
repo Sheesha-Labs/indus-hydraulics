@@ -58,6 +58,41 @@ export const emailPreview = z
         textOff: z.string().max(50_000),
       })
       .optional(),
+    /**
+     * S14-T06 (board 108): a relay of supplier questions. The rewrite table (what each supplier asked, internal,
+     * and how the client sees it), the source emails (purchase@, internal) and the enquiry's open questions. The
+     * internal columns are shown in Review only and never sent.
+     */
+    relay: z
+      .object({
+        rows: z
+          .array(
+            z.object({
+              n: z.number().int(),
+              supplier: z.string().max(200),
+              lineNo: z.number().int().nullable(),
+              rfqRef: z.string().max(40),
+              asked: z.string().max(400),
+              client: z.string().max(400),
+            })
+          )
+          .max(20),
+        sources: z
+          .array(
+            z.object({
+              who: z.string().max(200),
+              at: z.string().max(40),
+              subject: z.string().max(300),
+              text: z.string().max(1_200),
+              highlight: z.string().max(400),
+              threadId: z.string().nullable(),
+            })
+          )
+          .max(10),
+        open: z.array(z.object({ label: z.string().max(200), state: z.string().max(60) })).max(12),
+        removed: z.array(z.string().max(120)).max(20),
+      })
+      .optional(),
   })
   .refine((p) => p.html !== undefined || p.text !== undefined, { message: 'An email needs a body' })
 export type EmailPreview = z.infer<typeof emailPreview>

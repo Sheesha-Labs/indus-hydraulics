@@ -161,8 +161,20 @@ export function nextSendSlot(input: SlotInput): Slot {
   return supplierSlot(input, input.kind === 'supplier_chaser')
 }
 
+/**
+ * Kinds whose name does not say who reads them (S14): the supplier questions relayed to the CLIENT (sales@, the
+ * client's thread, board 108) and the client's answer shared with SUPPLIERS (purchase@, each RFQ thread). The
+ * prefix rule below would read both the wrong way round, and the identifier gate and send slot follow it.
+ */
+const AUDIENCE_EXCEPTIONS: Readonly<Record<string, Audience>> = {
+  supplier_question_relay: 'client',
+  client_answer_share: 'supplier',
+}
+
 /** Which audience an outbound kind writes to (the sending rule's mailbox role decides client vs supplier). */
 export function audienceForKind(kind: string): Audience {
+  const exception = AUDIENCE_EXCEPTIONS[kind]
+  if (exception) return exception
   if (kind.startsWith('forwarder_')) return 'forwarder'
   if (kind.startsWith('supplier_')) return 'supplier'
   if (

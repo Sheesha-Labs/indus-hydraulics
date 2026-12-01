@@ -15,7 +15,14 @@ import { contentHash, runFor } from './check'
  *                        its kind here when its drafts store runs (chasers S14, quotations S17 …).
  *   other supplier-bound kinds keep the S10 rule until then: the row's stored deterministic check must have passed.
  */
-export const RUN_REQUIRED_KINDS: ReadonlySet<string> = new Set(['supplier_rfq'])
+export const RUN_REQUIRED_KINDS: ReadonlySet<string> = new Set([
+  'supplier_rfq',
+  // S14: follow-ups in the supplier's RFQ thread store a run for their exact bytes (server/sourcing/followups.ts).
+  'supplier_chaser',
+  'supplier_rfq_change',
+  'supplier_rfq_withdrawal',
+  'client_answer_share',
+])
 
 export const IDENTIFIER_STOP_REASON = 'identifier_check_missing_or_failed'
 

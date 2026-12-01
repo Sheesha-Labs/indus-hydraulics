@@ -321,6 +321,8 @@ const mailLabelNames = z
     // S12-T05: sent supplier RFQs. Defaulted, so the seeded value (which predates it) still parses; created in
     // the mailbox on first use. Applied by ops.rfq.sent only: the S05 labeler does not manage it.
     rfq: indusLabel.default('Indus/RFQ'),
+    // S14-T04: an RFQ closed quietly (board 140). Defaulted like rfq; applied by ops.rfq.sent only.
+    withdrawn: indusLabel.default('Indus/Withdrawn'),
   })
   .refine((v) => unique(Object.values(v)), 'Each label name once.')
 
@@ -400,6 +402,8 @@ const rfqReplyBy = z.strictObject({
 const rfqValidity = z.strictObject({ minDays: wholeNumber(1, 365, 'days') })
 const rfqShortlist = z.strictObject({ maxPerGroup: wholeNumber(1, 20, 'suppliers') })
 const rfqOpenedTracking = z.strictObject({ enabled: z.boolean() })
+/** S14-T05: after a question is answered, reply-by resumes no sooner than this many working days later. */
+const rfqReplyByResume = z.strictObject({ minWorkingDays: wholeNumber(0, 10, 'working days') })
 
 // ── Supplier research (S13, P08) ──────────────────────────────────────────────────────────────
 
@@ -593,6 +597,13 @@ export const SETTINGS = {
     ownerOnly: true,
     signoff: true,
     label: 'Opened tracking on supplier RFQs',
+    section: 'sending',
+  }),
+  'rfq.reply_by_resume': def({
+    schema: rfqReplyByResume,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reply-by after a supplier question is answered',
     section: 'sending',
   }),
   'research.cap': def({

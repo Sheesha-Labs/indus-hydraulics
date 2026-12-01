@@ -111,5 +111,140 @@ if (step === 'map-sheet') {
   console.log(
     JSON.stringify({ actionId: decided.actionId, ref: decided.ref, state: decided.state })
   )
+} else if (step === 'chase-plan') {
+  // ops.chase.schedule's work for one RFQ (S14): plan, draft and check each due chaser (the identifier check's
+  // model answers "clear" from here: no network), then request each card down the runner's own path.
+  await import('../../src/server/assistant/actions')
+  const { planChasers, draftChasers } = await import('../../src/server/sourcing/chasers')
+  const { runActionForTest } = await import('../../src/server/assistant/testing/run-action')
+  const { opsDb } = await import('@indus/ops-db')
+  const clear = async () =>
+    ({
+      ok: true,
+      value: { findings: [] },
+      usage: {},
+      costUsd: '0',
+      stopReason: 'end_turn',
+      model: 'fixture',
+      attempts: 1,
+      callIds: [],
+    }) as never
+  const rfq = await opsDb.supplierRfq.findUniqueOrThrow({
+    where: { id: arg },
+    select: { enquiryId: true },
+  })
+  const mailbox = await opsDb.mailbox.findFirst({
+    where: { role: 'supplier', status: 'live', canSend: true },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  })
+  const plan = await planChasers(new Date(), { rfqId: arg })
+  const cards: unknown[] = []
+  for (const g of plan.groups) {
+    await draftChasers(g.rfqId, g.n, g.recipientIds, { model: clear })
+    cards.push(
+      await runActionForTest({
+        actionKey: 'chase_suppliers',
+        subjectType: 'supplier_rfq',
+        subjectId: g.rfqId,
+        enquiryId: rfq.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: `n${g.n}`,
+        mailboxId: mailbox?.id ?? null,
+      })
+    )
+  }
+  for (const id of plan.escalations)
+    cards.push(
+      await runActionForTest({
+        actionKey: 'chase_suppliers',
+        subjectType: 'supplier_rfq_recipient',
+        subjectId: id,
+        enquiryId: rfq.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: 'escalate',
+        mailboxId: mailbox?.id ?? null,
+      })
+    )
+  console.log(JSON.stringify({ cards }))
+} else if (step === 'lines-change') {
+  // S14-T03: a person's line change and ops.rfq.change's work (record, draft and check, request the cards), with
+  // the identifier check's model answering "clear" from here (no network).
+  await import('../../src/server/assistant/actions')
+  const { changeEnquiryLines } = await import('../../src/server/enquiry/lines')
+  const { recordRfqChanges, draftRfqChange } = await import('../../src/server/sourcing/rfq-change')
+  const { runActionForTest } = await import('../../src/server/assistant/testing/run-action')
+  const input = JSON.parse(readFileSync(arg, 'utf8')) as {
+    enquiryId: string
+    userId: string
+    mailboxId: string | null
+    edits: Parameters<typeof changeEnquiryLines>[0]['edits']
+  }
+  const clear = async () =>
+    ({
+      ok: true,
+      value: { findings: [] },
+      usage: {},
+      costUsd: '0',
+      stopReason: 'end_turn',
+      model: 'fixture',
+      attempts: 1,
+      callIds: [],
+    }) as never
+  const out = await changeEnquiryLines({
+    enquiryId: input.enquiryId,
+    edits: input.edits,
+    actor: { kind: 'user', id: input.userId },
+  })
+  const rec = await recordRfqChanges({ enquiryId: input.enquiryId, changes: out.changes })
+  const cards: unknown[] = []
+  for (const c of rec.changes) {
+    await draftRfqChange(c.changeId, { model: clear })
+    cards.push(
+      await runActionForTest({
+        actionKey: 'rfq_change_followup',
+        subjectType: 'supplier_rfq',
+        subjectId: c.rfqId,
+        enquiryId: input.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: `change:${c.changeId}`,
+        mailboxId: input.mailboxId,
+      })
+    )
+  }
+  const { prepareWithdrawal } = await import('../../src/server/sourcing/withdraw')
+  for (const rfqId of rec.withdraw) {
+    await prepareWithdrawal({
+      scope: { rfqId },
+      version: out.version,
+      reasonSentence: 'Our client no longer needs these items.',
+      deps: { model: clear },
+    })
+    cards.push(
+      await runActionForTest({
+        actionKey: 'withdraw_rfq',
+        subjectType: 'supplier_rfq',
+        subjectId: rfqId,
+        enquiryId: input.enquiryId,
+        trigger: 'test',
+        origin: 'live',
+        sourceVersion: `dropped:${out.version}`,
+        mailboxId: input.mailboxId,
+      })
+    )
+  }
+  console.log(JSON.stringify({ cards, untouched: rec.untouched }))
+} else if (step === 'question-world' || step === 'relay-card') {
+  // S14-T06: boards 64 and 108 built down the real path with fixture model answers (tests/support/question-world.ts).
+  const { buildQuestionWorld } = await import('./question-world')
+  const input = JSON.parse(readFileSync(arg, 'utf8'))
+  console.log(
+    JSON.stringify(
+      await buildQuestionWorld({ ...input, stopAtRelay: step === 'relay-card' }, input.tag)
+    )
+  )
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

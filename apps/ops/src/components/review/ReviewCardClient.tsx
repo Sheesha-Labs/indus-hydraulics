@@ -13,6 +13,8 @@ import { useServerUndo } from '../undo/UndoToast'
 import type { ReviewCard } from '../../data/review'
 import EmailEditor from './EmailEditor'
 import SendPlan from '../sourcing/SendPlan'
+import FollowUpRecipients from '../sourcing/FollowUpRecipients'
+import RelayTable from './variants/RelayTable'
 import StaleBanner from './StaleBanner'
 
 /**
@@ -61,20 +63,38 @@ export default function ReviewCardClient({
 
   if (card.stale) return <StaleBanner card={card} />
 
-  const preview = card.email
+  // S14: a follow-up to suppliers shows one email as it goes (the others differ only in the salutation).
+  const sample = !card.email && card.messages?.sample ? card.messages.sample : null
+  const preview = sample
     ? {
-        title: `Preview · email`,
+        title:
+          card.messages!.rows.length > 1
+            ? `Preview · 1 of ${card.messages!.rows.length} emails`
+            : 'Preview · email',
         lines: [
           {
             key: 'to',
-            text: `To ${card.email.to.join(', ')}${card.email.cc.length ? ` · Cc ${card.email.cc.join(', ')}` : ''}`,
+            text: `From ${sample.from} · To ${sample.to}${sample.cc ? ` · Cc ${sample.cc}` : ''}`,
             kind: 'muted' as const,
           },
-          { key: 'subject', text: card.email.subject, kind: 'bold' as const },
-          { key: 'body', text: card.email.body },
+          { key: 'subject', text: sample.subject, kind: 'bold' as const },
+          { key: 'body', text: sample.body },
         ],
       }
-    : undefined
+    : card.email
+      ? {
+          title: `Preview · email`,
+          lines: [
+            {
+              key: 'to',
+              text: `To ${card.email.to.join(', ')}${card.email.cc.length ? ` · Cc ${card.email.cc.join(', ')}` : ''}`,
+              kind: 'muted' as const,
+            },
+            { key: 'subject', text: card.email.subject, kind: 'bold' as const },
+            { key: 'body', text: card.email.body },
+          ],
+        }
+      : undefined
 
   if (editing && card.email) {
     return <EmailEditor card={card} email={card.email} cancelHref={closeEditHref} />
@@ -124,15 +144,21 @@ export default function ReviewCardClient({
         : {})}
       {...(aside
         ? { aside }
-        : card.rfqPlan
-          ? { aside: <SendPlan plan={card.rfqPlan} /> }
-          : card.email?.whyDate
-            ? {
-                aside: (
-                  <WhyDate title={card.email.whyDate.title} steps={card.email.whyDate.steps} />
-                ),
-              }
-            : {})}
+        : card.email?.relay && card.email.relay.rows.length
+          ? { aside: <RelayTable relay={card.email.relay} /> }
+          : card.rfqPlan
+            ? { aside: <SendPlan plan={card.rfqPlan} /> }
+            : card.messages &&
+                card.messages.rows.length &&
+                ['chase', 'share'].includes(card.messages.variant)
+              ? { aside: <FollowUpRecipients messages={card.messages} /> }
+              : card.email?.whyDate
+                ? {
+                    aside: (
+                      <WhyDate title={card.email.whyDate.title} steps={card.email.whyDate.steps} />
+                    ),
+                  }
+                : {})}
       {...(card.edited
         ? { note: `Edited by ${card.edited.by ?? 'you'} · ${card.edited.fields.join(', ')}` }
         : {})}

@@ -92,6 +92,7 @@ const AWAITING = [
   'research.priority_rules', // S13
   'research.risk_wording', // S13
   'research.grey_market', // S13
+  'rfq.reply_by_resume', // S14
 ]
 
 const USER_SELECT = {

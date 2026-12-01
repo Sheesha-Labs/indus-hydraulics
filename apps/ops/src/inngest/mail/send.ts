@@ -6,6 +6,7 @@ import { settleActionForOutbound } from '../../server/assistant/decisions'
 import { registerStalenessGate } from '../../server/assistant/staleness'
 import { registerClientIdentityGate } from '../../server/identity/client-bound'
 import { registerIdentifierGate } from '../../server/identity/gate'
+import { registerRecipientOpenGate } from '../../server/sourcing/chasers'
 import { defineOpsFunction } from '../define'
 
 // S06-T01: a queued send whose proposal went stale stops in the gate ('stale'). The definitions say how each
@@ -14,6 +15,7 @@ import '../../server/assistant/actions'
 registerStalenessGate()
 registerClientIdentityGate()
 registerIdentifierGate()
+registerRecipientOpenGate()
 import { emitEvent } from '../emit'
 
 /**

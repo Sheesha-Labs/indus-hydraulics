@@ -138,7 +138,11 @@ export function reviewCardOf(
     ...card,
     family,
     familyLabel: FAMILY_LABEL[family],
-    batchable: !!def?.batchable && isBatchableFamily(family) && !card.level.locked,
+    batchable:
+      !!def?.batchable &&
+      isBatchableFamily(family) &&
+      !card.level.locked &&
+      !((card.options?.length ?? 0) > 1),
     groupKey: r.enquiry ? `enquiry:${r.enquiry.id}` : 'other',
     sub: firstLine(card.why[0]?.text ?? card.onApproveText ?? undefined),
     age: ageText(r.createdAt.getTime(), now.getTime()),
@@ -286,7 +290,11 @@ export async function listReviewQueue(
       ...card,
       family,
       familyLabel: FAMILY_LABEL[family],
-      batchable: !!def?.batchable && isBatchableFamily(family) && !card.level.locked,
+      batchable:
+      !!def?.batchable &&
+      isBatchableFamily(family) &&
+      !card.level.locked &&
+      !((card.options?.length ?? 0) > 1),
       groupKey: g.key,
       sub: firstLine(card.why[0]?.text ?? card.onApproveText ?? undefined),
       age: ageText(r.createdAt.getTime(), now.getTime()),

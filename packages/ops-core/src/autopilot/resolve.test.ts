@@ -160,6 +160,14 @@ describe('resolveLevel · action rules', () => {
     )
     expect(r.blocked).toBe('escalate')
   })
+  it('#13 escalation (S14) always asks, is never blocked, and does not cite the first-chaser rule', () => {
+    const r = resolveLevel(
+      input('chase_suppliers', { configuredLevel: 'do_quietly' }, { chaseEscalation: true })
+    )
+    expect(r.level).toBe('draft_and_ask')
+    expect(r.blocked).toBeUndefined()
+    expect(r.hits.map((h) => h.key)).toEqual(['rule:chaser_escalation'])
+  })
   it('#11 asks before a new supplier gets its first email', () => {
     const r = resolveLevel(
       input('research_suppliers', { configuredLevel: 'do_and_tell' }, { counterpartyIsNew: true })

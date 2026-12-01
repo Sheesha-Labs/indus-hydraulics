@@ -88,6 +88,7 @@ interface RowA {
   openQuestions: number
   questionLines: number
   groupsNoSupplier: number
+  supplierQuestionsOpen: number
   holidays: HolidayRow[] | null
 }
 
@@ -120,6 +121,10 @@ async function readA(ref: string): Promise<RowA | null> {
                  SELECT 1 FROM ops.supplier_rfq_recipient rr JOIN ops.supplier_rfq sr ON sr.id = rr."rfqId"
                   WHERE sr."tradeGroupId" = g.id AND sr.status NOT IN ('released', 'withdrawn')
                     AND rr."removedAt" IS NULL AND rr.status <> 'withdrawn')) AS "groupsNoSupplier",
+           (SELECT count(*)::int FROM ops.supplier_question sq
+              JOIN ops.supplier_rfq_recipient sqr ON sqr.id = sq."recipientId"
+              JOIN ops.supplier_rfq sqf ON sqf.id = sqr."rfqId"
+             WHERE sqf."enquiryId" = e.id AND sq.status IN ('received', 'bundled', 'relayed')) AS "supplierQuestionsOpen",
            (SELECT json_agg(json_build_object('country', h.country, 'date', to_char(h.date, 'YYYY-MM-DD'),
                                               'kind', h.kind, 'hoursStart', h."hoursStart", 'hoursEnd', h."hoursEnd"))
               FROM ops.holiday h
@@ -186,6 +191,7 @@ async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boo
     openQuestions: a.openQuestions,
     questionLines: a.questionLines,
     groupsNoSupplier: a.groupsNoSupplier,
+    supplierQuestionsOpen: a.supplierQuestionsOpen,
   }
   const meta: readonly [HeaderMeta, HeaderMeta, HeaderMeta, HeaderMeta] = [
     { label: 'Client', value: a.clientName ?? 'Not set' },

@@ -260,6 +260,11 @@ export interface ActionDefinition<In = Json, Out = Json> {
       now: Date
     }
   ): Promise<{ outboundIds: string[]; undoUntil: string }>
+  /**
+   * S14: whether this card's approval goes through scheduleMany (absent: always). An action with several proposal
+   * variants (#13: chasers, and the escalation that sends nothing) answers per card; false runs the effect.
+   */
+  sendsMany?(verified: Verified<Out>): boolean
   /** S12-T05: undo of a scheduleMany approval inside its window: cancel the rows and put the drafts back. */
   unscheduleMany?(action: { id: string; output: Out }, now: Date): Promise<void>
   /**

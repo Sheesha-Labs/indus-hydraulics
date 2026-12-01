@@ -5,14 +5,16 @@ import { defineOpsFunction } from '../define'
 
 /**
  * ops.rfq.sent (S12-T05): after a supplier RFQ has left (the action settled the row: recipient sent, RFQ sent), its
- * Gmail message gets the Indus/RFQ label, created in the mailbox on first use. House lane, two at a time; exempt
- * from pause (it only files a message that already left). A Gmail failure is retried; the send itself never is.
+ * Gmail message gets the Indus/RFQ label, created in the mailbox on first use. S14-T04: `ops/rfq.withdrawn` files the
+ * RFQ message of a supplier closed quietly under Indus/Withdrawn the same way (board 140). House lane; exempt from
+ * pause (it only files a message that already left). A Gmail failure is retried; the send itself never is.
  */
 export const rfqSent = defineOpsFunction(
   { id: 'ops.rfq.sent', lane: 'house', retries: 3, pause: 'exempt' },
-  { event: 'ops/rfq.sent' },
+  [{ event: 'ops/rfq.sent' }, { event: 'ops/rfq.withdrawn' }],
   async ({ event, step }) => {
     const outboundId = String(event.data.outboundId)
+    const kind = event.name === 'ops/rfq.withdrawn' ? ('withdrawn' as const) : ('rfq' as const)
     const row = await step.run('load', () =>
       opsDb.outboundEmail.findUnique({
         where: { id: outboundId },
@@ -25,10 +27,10 @@ export const rfqSent = defineOpsFunction(
     const messageId = row.gmailMessageId
     const labelled = await step.run('label', async () => {
       const gmail = gmailFor(mailboxId, 'live')
-      let id = await labelIdFor(mailboxId, 'rfq')
+      let id = await labelIdFor(mailboxId, kind)
       if (!id) {
         await ensureIndusLabels(mailboxId, gmail)
-        id = await labelIdFor(mailboxId, 'rfq')
+        id = await labelIdFor(mailboxId, kind)
       }
       if (!id) return false
       await gmail.messages.modify({ id: messageId, addLabelIds: [id] })

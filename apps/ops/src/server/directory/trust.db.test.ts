@@ -250,10 +250,12 @@ describe.skipIf(!DB_URL)('trust · local database', () => {
 
   it('block: the effects listed are the effects applied; unblock is the Owner’s and restores the tier', async () => {
     const preview = await block.previewBlockEffects(supplierId)
-    const applied = await opsDb.$transaction((tx) =>
+    const { labelEvents, ...applied } = await opsDb.$transaction((tx) =>
       block.blockSupplier(tx, supplierId, { reason: 'counterfeit', evidence: ['msg'] }, helper)
     )
     expect(applied).toEqual(preview)
+    // S14-T04: one Indus/Withdrawn label event per sent RFQ the block closed quietly.
+    expect(labelEvents).toHaveLength(preview.sentRfqs.length)
     const p = await opsDb.supplierProfile.findUniqueOrThrow({ where: { companyId: supplierId } })
     expect(p).toMatchObject({ tier: 'blocked', blockReason: 'counterfeit' })
     expect((await trust.supplierPaymentGate(supplierId)).allowed).toBe(false)

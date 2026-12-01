@@ -28,7 +28,11 @@ let rfqId = ''
 let extraId = ''
 
 test.beforeAll(async () => {
-  const seed = await seedSourcing(db, { tag, ref: `ENQ-2088-${String(Date.now()).slice(-6)}` })
+  const seed = await seedSourcing(db, {
+    tag,
+    isolateTrades: true,
+    ref: `ENQ-2088-${String(Date.now()).slice(-6)}`,
+  })
   enquiryId = seed.enquiryId
   const groups = await seedGroups(db, seed)
   rfqId = groups.find((g) => g.name === 'Bearings')!.rfqId

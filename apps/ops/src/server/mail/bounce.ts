@@ -5,6 +5,7 @@ import { emitEventOrThrow } from '../../inngest/emit'
 import { requestAction } from '../assistant/request'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import { findOurOutbound } from './our-outbound'
+import { transitionRecipient } from '../sourcing/recipient-transition'
 
 /**
  * Bounces (S05-T07, board 96 middle column). A delivery failure is matched to our sent email by the
@@ -138,6 +139,20 @@ export async function handleBounce(
             data: { status: 'bouncing', bouncedAt: now },
           })
       )
+    }
+    // S14-T04 (board 141 "Bounced"): an RFQ to a supplier that bounced marks that supplier Bounced on the tracker
+    // (from Scheduled or Sent; a bounced chaser leaves an already chased supplier as it is).
+    if (outbound.subjectType === 'supplier_rfq_recipient' && outbound.subjectId) {
+      const r = await tx.supplierRfqRecipient.findUnique({
+        where: { id: outbound.subjectId },
+        select: { status: true },
+      })
+      if (r && (r.status === 'sent' || r.status === 'scheduled'))
+        await transitionRecipient(tx, outbound.subjectId, 'bounced', {
+          actor: { kind: 'assistant' },
+          actionId,
+          data: { bounceReason: reason },
+        })
     }
     return contact?.id ?? null
   })

@@ -47,7 +47,7 @@ describe.skipIf(!DB_URL)('instruction · local database', () => {
 
   // A requestable action on enquiries (the real ones arrive in later sprints).
   const fakeRequestable: ActionDefinition<Record<string, never>, Record<string, never>> = {
-    key: 'chase_suppliers',
+    key: 'production_chasing',
     group: 'sourcing',
     aiPurpose: 'other',
     external: false,
@@ -162,7 +162,7 @@ describe.skipIf(!DB_URL)('instruction · local database', () => {
       where: { enquiryId, state: { in: ['proposed', 'later'] } },
       data: { state: 'cancelled' },
     })
-    registry.unregisterAction('chase_suppliers')
+    registry.unregisterAction('production_chasing')
     await db.$disconnect()
   })
 
@@ -236,15 +236,15 @@ describe.skipIf(!DB_URL)('instruction · local database', () => {
 
   it('request_action asks for the target only after approve, as its own request', async () => {
     h.emitted.length = 0
-    const a = await propose('chase the suppliers', {
-      params: { intent: 'request_action', targetKey: 'chase_suppliers' },
+    const a = await propose('chase production', {
+      params: { intent: 'request_action', targetKey: 'production_chasing' },
       reasons: [],
     })
     expect(a.headline).toMatch(/^Ask the Assistant to /)
-    expect(h.emitted.filter((e) => e.data.actionKey === 'chase_suppliers')).toEqual([])
+    expect(h.emitted.filter((e) => e.data.actionKey === 'production_chasing')).toEqual([])
     const out = await d.approve({ actionId: a.id, version: a.version }, owner)
     expect(out.state).toBe('done')
-    const asked = h.emitted.filter((e) => e.data.actionKey === 'chase_suppliers')
+    const asked = h.emitted.filter((e) => e.data.actionKey === 'production_chasing')
     expect(asked).toHaveLength(1)
     expect(asked[0]!.data).toMatchObject({
       subjectType: 'enquiry',

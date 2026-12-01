@@ -52,7 +52,10 @@ export async function refreshSupplierStatsPage(
            json_build_object('replyRatePct', sp."replyRatePct", 'medianReplyHours', sp."medianReplyHours",
                              'posCount', sp."posCount", 'repliesCount', sp."repliesCount") AS before,
            (SELECT json_agg(json_build_object('sentAt', r."sentAt", 'repliedAt', r."repliedAt", 'status', r.status))
-              FROM ops.supplier_rfq_recipient r WHERE r."supplierId" = c.id) AS recipients,
+              FROM ops.supplier_rfq_recipient r
+             -- S14-T04: a withdrawn RFQ (polite note, quiet close, supplier blocked) is not this supplier's reply
+             -- to count; a supplier dropped after three chasers with no reply still is (excludedFromStats false).
+             WHERE r."supplierId" = c.id AND NOT r."excludedFromStats") AS recipients,
            (SELECT json_agg(json_build_object(
                      'receivedAt', q."receivedAt",
                      'linesQuoted', (SELECT count(*) FROM ops.supplier_quote_line l WHERE l."quoteId" = q.id),

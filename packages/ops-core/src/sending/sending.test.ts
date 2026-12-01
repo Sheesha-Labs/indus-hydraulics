@@ -696,6 +696,12 @@ describe('board 87 rows and the send window choice', () => {
     expect(rowForKind('quotation_correction')?.label).toBe('Quotation and revisions')
     expect(rowForKind('payment_reminder')?.key).toBe('invoice')
     expect(rowForKind('other')).toBeUndefined()
+    // S14: the relay goes to the client; the answer share goes to suppliers.
+    expect(rowForKind('supplier_question_relay')?.key).toBe('client_questions')
+    expect(rowForKind('client_answer_share')?.label).toBe('Question relay to supplier')
+    expect(audienceForKind('supplier_question_relay')).toBe('client')
+    expect(audienceForKind('client_answer_share')).toBe('supplier')
+    expect(audienceForKind('supplier_chaser')).toBe('supplier')
     expect([
       mayRoleSend('client'),
       mayRoleSend('supplier'),

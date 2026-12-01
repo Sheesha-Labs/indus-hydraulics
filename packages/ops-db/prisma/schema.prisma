@@ -3815,6 +3815,8 @@ model Enquiry {
   splitInto             Enquiry[]                @relation("EnquirySplit")
   origin                RecordOrigin             @default(ops)
   version               Int                      @default(0)
+  /// S14-T00 (board 64): supplier question routing toggles.
+  questionRouting       Json                     @default("{\"answerFromEnquiry\":true,\"waitForClient\":true,\"shareWithAllOnLine\":true}")
   createdAt             DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt             DateTime                 @updatedAt @db.Timestamptz(3)
   searchTsv             Unsupported("tsvector")?
@@ -3980,6 +3982,8 @@ model ClientQuestion {
   /// assume · leave_out · wait (CHECK in SQL).
   fallbackChoice     String?
   reminderActionId   String?              @db.Uuid
+  /// S14-T00: printed under the line on the client quotation once answered (board 64).
+  printOnQuotation   Boolean              @default(false)
   /// Questions relayed from suppliers land here, names removed (108).
   relayedFrom        SupplierQuestion[]
   createdAt          DateTime             @default(now()) @db.Timestamptz(3)
@@ -4032,6 +4036,8 @@ model SupplierRfq {
   identifierCheck        Json?
   withdrawnReason        String?
   withdrawnAt            DateTime?   @db.Timestamptz(3)
+  /// S14-T00: note (a polite email per supplier) or quiet (Indus/Withdrawn label only). CHECK in SQL.
+  withdrawMode           String?
   /// S12-T00: 1 = the first ask. A target price is never shown on round 1 (CHECK).
   round                  Int         @default(1)
   askValidityDays        Int         @default(45)
@@ -4051,6 +4057,7 @@ model SupplierRfq {
   recipients SupplierRfqRecipient[]
   changes    RfqChange[]
   quotes     SupplierQuote[]
+  chasers    RfqChaser[]
 
   @@index([enquiryId])
   @@index([status])
@@ -4117,11 +4124,19 @@ model SupplierRfqRecipient {
   /// "Mon 09:00 Osaka = 04:00 Dubai", fixed when the send is scheduled.
   localSendLabel      String?
   removedAt           DateTime?   @db.Timestamptz(3)
+  /// S14-T00: reply-by paused while a question is open; the date it paused from (both or neither).
+  replyByPausedAt     DateTime?   @db.Timestamptz(3)
+  replyByBeforePause  DateTime?   @db.Date
+  /// ops.task(id): the Owner's task after the last chaser (SQL foreign key).
+  escalationTaskId    String?     @db.Uuid
+  /// ops.contact(id): an out-of-office stand-in proposed as a CC on the next message (SQL foreign key).
+  proposedCcContactId String?     @db.Uuid
   createdAt         DateTime        @default(now()) @db.Timestamptz(3)
   updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
 
   quotes    SupplierQuote[]
   questions SupplierQuestion[]
+  chasers   RfqChaser[]
 
   @@unique([rfqId, supplierId])
   @@index([rfqId, status], map: "supplier_rfq_recipient_rfq_status_idx")
@@ -4142,10 +4157,40 @@ model RfqChange {
   causeId      String?       @db.Uuid
   recipientIds String[]      @db.Uuid
   actionId     String?       @db.Uuid
+  /// S14-T00: draft · proposed · sent · partially_sent · cancelled (CHECK in SQL).
+  status               String   @default("draft")
+  /// Recipients away until a date: their message waits for the return.
+  deferredRecipientIds String[] @default([]) @db.Uuid
+  outboundIds          String[] @default([]) @db.Uuid
   createdAt    DateTime      @default(now()) @db.Timestamptz(3)
 
   @@index([rfqId])
   @@map("rfq_change")
+  @@schema("ops")
+}
+
+/// S14-T00 · one chaser per (recipient, n), n 1–3 (board 138 timeline; one proposal per (rfq, n)).
+model RfqChaser {
+  id          String               @id @default(uuid(7)) @db.Uuid
+  rfqId       String               @db.Uuid
+  rfq         SupplierRfq          @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  recipientId String               @db.Uuid
+  recipient   SupplierRfqRecipient @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+  /// 1..3 (CHECK in SQL).
+  n           Int                  @db.SmallInt
+  dueAt       DateTime             @db.Timestamptz(3)
+  /// planned · proposed · scheduled · sent · skipped · cancelled (CHECK in SQL).
+  status      String               @default("planned")
+  /// ops.assistant_action(id) and ops.outbound_email(id), SQL foreign keys.
+  actionId    String?              @db.Uuid
+  outboundId  String?              @db.Uuid
+  skipReason  String?
+  createdAt   DateTime             @default(now()) @db.Timestamptz(3)
+
+  @@unique([recipientId, n], map: "rfq_chaser_recipient_n_key")
+  @@index([status, dueAt], map: "rfq_chaser_status_due_idx")
+  @@index([rfqId, n], map: "rfq_chaser_rfq_idx")
+  @@map("rfq_chaser")
   @@schema("ops")
 }
 
@@ -4163,9 +4208,19 @@ model SupplierQuestion {
   clientQuestionId String?                @db.Uuid
   clientQuestion   ClientQuestion?        @relation(fields: [clientQuestionId], references: [id])
   answerSharedAt   DateTime?              @db.Timestamptz(3)
+  /// S14-T00: the answer and where it came from: client · enquiry · indus (CHECK in SQL).
+  answerText       String?
+  answerSource     String?
+  /// ops.assistant_action(id) of the relay (#14) and the share (#15), SQL foreign keys.
+  relayActionId    String?                @db.Uuid
+  shareActionId    String?                @db.Uuid
+  requoteRequested Boolean                @default(false)
+  /// { spanId, quote }: the verbatim question in the supplier's email.
+  quoteSpan        Json?
   createdAt        DateTime               @default(now()) @db.Timestamptz(3)
 
   @@index([status])
+  @@index([recipientId, status], map: "supplier_question_recipient_idx")
   @@map("supplier_question")
   @@schema("ops")
 }

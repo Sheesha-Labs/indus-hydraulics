@@ -8,6 +8,8 @@ import {
   type RfqSendProposal,
   type EquivalenceProposal,
   type EquivalencePreview,
+  type RfqMessagesPreview,
+  type RfqMessagesProposal,
 } from '@indus/ops-core'
 import type { $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
@@ -79,6 +81,8 @@ export interface CardEmail {
   } | null
   /** S09-T06: a switch on the body ("glad to quote on"); off sends `textOff`. */
   toggle?: { name: string; label: string; defaultOn: boolean } | null
+  /** S14-T06 (board 108): the relay's rewrite table, source emails and open questions. */
+  relay?: NonNullable<EmailPreview['relay']> | null
 }
 export interface ProposalCardData {
   id: string
@@ -100,6 +104,8 @@ export interface ProposalCardData {
   rfqPlan: RfqSendPlan | null
   /** S13-T06 (board 125): the equivalents question's line, variants and possible equivalents. */
   equivalence: EquivalencePreview | null
+  /** S14: follow-ups to an RFQ's suppliers (chasers, escalation, change, withdrawal, answer share). */
+  messages: RfqMessagesPreview | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -201,6 +207,7 @@ export function toProposalCardData(
       html: edit.body === undefined ? (e.html ?? null) : null,
       whyDate: e.whyDate ?? null,
       reasonChips: e.reasonChips ?? null,
+      relay: e.relay ?? null,
       // The switch is shown only while the body is the drafted one (an edit replaces both versions).
       toggle:
         e.toggle && edit.body === undefined
@@ -244,6 +251,7 @@ export function toProposalCardData(
     email,
     rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
     equivalence: p && p.kind === 'equivalence' ? (p as EquivalenceProposal).equivalence : null,
+    messages: p && p.kind === 'rfq_messages' ? (p as RfqMessagesProposal).messages : null,
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,
