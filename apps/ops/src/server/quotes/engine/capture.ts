@@ -7,6 +7,7 @@ import {
   type CaptureRfqLine,
 } from '../../assistant/prompts/capture-supplier-quote.v1'
 import { planChunks } from '../../intake/extract'
+import { readableText } from '../../intake/parse/email'
 import { spanSourceOf } from '../../intake/spans'
 import { buildCapture, type CapturedQuote } from './build'
 import { precheck, type CaptureSource, type Precheck } from './prechecks'
@@ -143,20 +144,24 @@ async function readAll(input: CaptureInput, readable: readonly CaptureSource[], 
   }
 }
 
+/** A body is worth reading when its own text (quoted history removed) holds a number. */
+function bodyWorthReading(s: CaptureSource): boolean {
+  if (s.doc.kind !== 'email') return false
+  return readableText(s.doc).some((p) => /\d/.test(p.text))
+}
+
 export async function captureSupplierQuote(input: CaptureInput): Promise<CaptureResult> {
   const pre = precheck(input.sources, input.freshBody)
-  const sources = pre.readable.map((s) => ({
+  const readable = pre.readable.filter((s) => s.kind === 'file' || bodyWorthReading(s))
+  const sources = readable.map((s) => ({
     sourceId: s.sourceId,
     kind: s.kind,
     filename: s.filename,
     sha256: s.sha256,
   }))
   const base = { prechecks: pre.blocked, sources }
-  // Nothing worth a model call: only a locked file, a portal link or an empty body.
-  const worth = pre.readable.filter(
-    (s) => s.kind === 'file' || /\d/.test(s.doc.kind === 'email' ? s.doc.text : '')
-  )
-  if (!worth.length || pre.blocked.some((b) => b.kind === 'portal_link'))
+  // Nothing worth a model call: only a locked file, a portal link or a body with no figures.
+  if (!readable.length || pre.blocked.some((b) => b.kind === 'portal_link'))
     return {
       ...base,
       quotes: [],
@@ -172,7 +177,7 @@ export async function captureSupplierQuote(input: CaptureInput): Promise<Capture
     (pre.pages > input.rules.escalatePages ? CAPTURE_ESCALATION_MODEL : CAPTURE_MODEL)
   let escalated: CaptureResult['escalated'] =
     !input.model && first === CAPTURE_ESCALATION_MODEL ? 'pages' : null
-  const run1 = await readAll(input, pre.readable, first)
+  const run1 = await readAll(input, readable, first)
   if (!run1.ok)
     return {
       ...base,
@@ -189,7 +194,7 @@ export async function captureSupplierQuote(input: CaptureInput): Promise<Capture
   if (!input.model && first === CAPTURE_MODEL) {
     const share = unsureShareOf(run1.quotes.flatMap((q) => q.lines.map((l) => l.confidence)))
     if (share * 100 > input.rules.escalateUnsurePct) {
-      const run2 = await readAll(input, pre.readable, CAPTURE_ESCALATION_MODEL)
+      const run2 = await readAll(input, readable, CAPTURE_ESCALATION_MODEL)
       cost = addUsd(cost, run2.cost)
       callIds.push(...run2.callIds)
       if (run2.ok) {

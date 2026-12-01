@@ -9,6 +9,7 @@
  *   bun run --filter @indus/ops eval -- --suite qualify                     (S09-T06, qualify_enquiry@1)
  *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
  *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
+ *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -59,6 +60,8 @@ import {
   runResearchBrief,
   type ResearchFixture,
 } from './research-suite'
+import { runCaptureSuite } from './capture/suite'
+import { PROMPT_VERSION as CAPTURE_PROMPT_VERSION } from '../src/server/assistant/prompts/capture-supplier-quote.v1'
 import { safePageFetcher } from '../src/server/sourcing/page-fetch'
 import { scoreClassify, type ClassifyCase } from './scorers/classify'
 import { scoreLink, type LinkCase } from './scorers/link'
@@ -87,7 +90,8 @@ import {
   SYSTEM_PARTS as LEARN_SYSTEM,
 } from '../src/server/assistant/prompts/learn-preferences.v1'
 
-type Suite = 'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier' | 'research'
+type Suite =
+  'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier' | 'research' | 'capture'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -623,6 +627,29 @@ async function main(): Promise<void> {
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${EXTRACT_PROMPT_VERSION}`
     )
     if (ai && !score.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'capture') {
+    const limit = arg('limit')
+    const only = arg('only')
+    console.log(
+      `suite capture · set ${set} · model ${model ?? 'route default (Sonnet 5.5, Opus 5.5 escalation)'}${ai ? '' : ' · NO KEY: skipped'}`
+    )
+    if (!ai) return
+    const { score, results } = await runCaptureSuite({
+      ai,
+      model,
+      set,
+      ...(limit ? { limit: Number(limit) } : {}),
+      ...(only ? { only } : {}),
+    })
+    const { failures, ...summary } = score
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `cases ${results.length} · calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${CAPTURE_PROMPT_VERSION}`
+    )
+    if (!score.passes) process.exitCode = 1
     return
   }
   if (suite === 'identifier') {
