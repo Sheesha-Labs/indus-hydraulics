@@ -11,6 +11,8 @@ const DB_URL = localDatabaseUrl()
 vi.mock('@sentry/nextjs', () => ({ captureException: () => undefined, withScope: () => undefined }))
 
 const TAG = `sdb${Date.now().toString(36)}`
+/** A part number only this run quotes (other suites' seeds quote the common ones). */
+const PART = `p${TAG}`
 
 describe.skipIf(!DB_URL)('suppliers · local database', () => {
   let stats: typeof import('./supplier-stats')
@@ -71,7 +73,7 @@ describe.skipIf(!DB_URL)('suppliers · local database', () => {
       data: { enquiryId, supplierId, receivedAt: new Date(), rfqId: rfq.id, status: 'confirmed' },
       select: { id: true },
     })
-    await opsDb.supplierQuoteLine.create({ data: { quoteId: q.id, offeredPartNo: '6316-C3' } })
+    await opsDb.supplierQuoteLine.create({ data: { quoteId: q.id, offeredPartNo: `${PART}-C3` } })
   })
 
   afterAll(async () => {
@@ -109,7 +111,9 @@ describe.skipIf(!DB_URL)('suppliers · local database', () => {
   })
 
   it('finds the suppliers who quoted a part number, whatever its spelling', async () => {
-    const list = await data.listSuppliers(data.suppliersSearchSchema.parse({ q: '6316 C3' }))
+    const list = await data.listSuppliers(
+      data.suppliersSearchSchema.parse({ q: `${PART.toUpperCase()} C3` })
+    )
     expect(list.rows.map((r) => r.id)).toContain(supplierId)
     expect(list.partNote).toMatch(/matches 1 supplier who quoted it/)
     const none = await data.listSuppliers(data.suppliersSearchSchema.parse({ q: 'ZZ-99999-Q' }))

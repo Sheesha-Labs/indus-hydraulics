@@ -14,7 +14,8 @@ export function runStep(
     | 'chase-plan'
     | 'lines-change'
     | 'question-world'
-    | 'relay-card',
+    | 'relay-card'
+    | 'quote-world',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {
