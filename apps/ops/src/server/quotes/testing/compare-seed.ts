@@ -6,7 +6,7 @@ import { computeLandedForQuote } from '../landed'
  * S16 DB tests, e2e and parity data: one bearings RFQ (four lines) sent to four suppliers (the S14 seed), each
  * answering with a confirmed quote in its own currency with the FX locked at capture, landed in AED. Shaped like
  * board 148: two EUR suppliers on the first three lines (one late, one with short validity), a GBP and a USD
- * supplier on the last line, the fourth supplier regretting the rest. Invented names and figures (CLAUDE.md §12).
+ * supplier on the last line, the fourth supplier offering an alternative make (board 150). Invented names and figures (CLAUDE.md §12).
  */
 const DAY = 86_400_000
 
@@ -21,6 +21,8 @@ const PLAN: ReadonlyArray<{
   place: string
   lines: ReadonlyArray<[number, string, number]>
   validDays?: number
+  /** An alternative make offered on every line of this quote (board 150's deviation). */
+  alternative?: string
 }> = [
   {
     s: 0,
@@ -46,7 +48,14 @@ const PLAN: ReadonlyArray<{
     ],
   },
   { s: 2, ccy: 'GBP', term: 'FCA', place: 'Leeds', lines: [[3, '65.50', 6]] },
-  { s: 3, ccy: 'USD', term: 'FCA', place: 'Houston', lines: [[3, '82.00', 5]] },
+  {
+    s: 3,
+    ccy: 'USD',
+    term: 'FCA',
+    place: 'Houston',
+    lines: [[3, '82.00', 5]],
+    alternative: 'Example Make AX-520',
+  },
 ]
 
 export interface CompareWorld {
@@ -130,7 +139,8 @@ export async function seedCompareWorld(
           printedUnitPrice: price,
           leadTimeDays: wk * 7,
           leadTimeText: `${wk} weeks`,
-          kind: 'exact',
+          kind: p.alternative ? 'alternative' : 'exact',
+          ...(p.alternative ? { offeredMake: p.alternative, isAlternativeMake: true } : {}),
           mappingMethod: 'part_no',
           mappingConfidence: 'sure',
         },

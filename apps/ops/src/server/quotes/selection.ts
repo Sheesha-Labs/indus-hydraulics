@@ -6,6 +6,7 @@ import { TX_OPTIONS } from '../../lib/tx-options'
 import { bumpCounters, recordCounterKey } from '../assistant/live-counter'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import { loadCompare } from './compare-load'
+import { ensureDeviationsForLine } from './deviations'
 
 /**
  * Picks on Compare (S16-T02, board 148). Every pick is a new line_selection row, the previous one kept and marked
@@ -112,6 +113,8 @@ async function selectIn(
       })
     }
   )
+  // Board 150: what the picked quote differs in is captured once, on the line.
+  await ensureDeviationsForLine(tx, input.enquiryLineId, input.supplierQuoteLineId)
   return true
 }
 

@@ -10,6 +10,7 @@
  *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
  *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
  *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
+ *   bun run --filter @indus/ops eval -- --suite recommend [--dry-run]       (S16-T04, recommend_sources@1; dry run = no model)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -61,6 +62,8 @@ import {
   type ResearchFixture,
 } from './research-suite'
 import { runCaptureSuite } from './capture/suite'
+import { runRecommendSuite } from './recommend/suite'
+import { PROMPT_VERSION as RECOMMEND_PROMPT } from '../src/server/assistant/prompts/recommend-sources.v1'
 import { PROMPT_VERSION as CAPTURE_PROMPT_VERSION } from '../src/server/assistant/prompts/capture-supplier-quote.v1'
 import { safePageFetcher } from '../src/server/sourcing/page-fetch'
 import { scoreClassify, type ClassifyCase } from './scorers/classify'
@@ -91,7 +94,15 @@ import {
 } from '../src/server/assistant/prompts/learn-preferences.v1'
 
 type Suite =
-  'classify' | 'link' | 'learn' | 'extract' | 'qualify' | 'identifier' | 'research' | 'capture'
+  | 'classify'
+  | 'link'
+  | 'learn'
+  | 'extract'
+  | 'qualify'
+  | 'identifier'
+  | 'research'
+  | 'capture'
+  | 'recommend'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -627,6 +638,21 @@ async function main(): Promise<void> {
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${EXTRACT_PROMPT_VERSION}`
     )
     if (ai && !score.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'recommend') {
+    const dry = process.argv.includes('--dry-run')
+    console.log(
+      `suite recommend · set synthetic · ${dry ? 'dry run (code picks, no model)' : ai ? 'live' : 'NO KEY: skipped'}`
+    )
+    if (!dry && !ai) return
+    const { failures, ...summary } = await runRecommendSuite(dry ? null : ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${RECOMMEND_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
     return
   }
   if (suite === 'capture') {

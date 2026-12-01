@@ -141,3 +141,43 @@ test('@b151 coverage: counts per line, beside the grid', async ({ page, signedIn
   const axe = await new AxeBuilder({ page }).include('#content').analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
 })
+
+test('@b150 deviations: accept prints on the quotation; ask client waits on the client', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  // Pick the alternative make on line 4 (index 3) so its deviation is on the line.
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const grid = page.getByRole('table', { name: 'Compare quotes by line' })
+  await expect(grid).toBeVisible({ timeout: 90_000 })
+  const no = (await db.enquiryLine.findUniqueOrThrow({ where: { id: w.lineIds[3]! } })).no
+  await grid
+    .locator(`[data-line="${no}"]`)
+    .getByRole('button', { name: /Example Make|USD|pick .* for line/ })
+    .last()
+    .click()
+  const pop = page.getByRole('dialog', { name: 'Pick this source' })
+  await pop.getByLabel('Reason').fill('asked make not available')
+  await pop.getByRole('button', { name: 'Pick this source' }).click()
+  await expect(pop).toBeHidden()
+
+  await page.goto(`/enquiries/${w.ref}/deviations`)
+  const table = page.getByRole('table', { name: 'Deviations' })
+  await expect(table).toBeVisible({ timeout: 90_000 })
+  const row = table.getByRole('row', { name: new RegExp(`^#${no} Make`) })
+  await expect(row).toContainText('Example Make AX-520')
+  await row.getByRole('button', { name: /change the decision/ }).click()
+  await page.getByRole('menuitem', { name: 'Accepted' }).click()
+  await expect(row).toContainText(/Accepted by /)
+  await expect(page.getByRole('region', { name: 'Prints as' })).toContainText(
+    `Line ${no}: make Example Make AX-520`
+  )
+
+  await row.getByRole('button', { name: /change the decision/ }).click()
+  await page.getByRole('menuitem', { name: 'Ask client' }).click()
+  await expect(row).toContainText('Ask client')
+  await expect(page.getByRole('region', { name: /^Ask client · 1/ })).toBeVisible()
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})

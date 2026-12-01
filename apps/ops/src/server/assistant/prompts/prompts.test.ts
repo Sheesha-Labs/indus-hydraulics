@@ -12,6 +12,7 @@ import * as extract from './extract-lines.v1'
 import * as extract2 from './extract-lines.v2'
 import * as createEnquiry from './create-enquiry.v1'
 import * as qualify from './qualify-enquiry.v1'
+import * as recommendSources from './recommend-sources.v1'
 import * as supplierSummary from './supplier-reliability-summary.v1'
 import * as clientQuestions from './client-questions.v1'
 import * as matchAnswers from './match-client-answers.v1'
@@ -69,6 +70,8 @@ const RELEASED: Record<string, string> = {
   'relay_supplier_questions@1': '23e0a318f191df8526b824310135e590a31095e3735220161852f79bc2f7f6ec',
   // S15-T01a: #17, a supplier reply read into printed values with verbatim quotes; code parses every number.
   'capture_supplier_quote@1': '5fda928a2cc5457adef41e6b46c05fa24c8a2c3be07c2818367e3a623167ce0a',
+  // S16-T04: #18, a pick and a reason per line among code-ranked candidates; placeholders only.
+  'recommend_sources@1': 'c9ad2864dccdbc66c3e26124a45658da0f5d1a4cb46e51c5eba1206ce29b8bc4',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -97,6 +100,7 @@ describe('released prompts are byte-stable', () => {
     answerFromEnquiry,
     relayQuestions,
     captureQuote,
+    recommendSources,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

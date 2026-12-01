@@ -1,6 +1,8 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+// Registers every Assistant action, so a request from here (#18 after a confirm, #7 for a deviation) finds it.
+import '../../../../../../server/assistant/actions'
 import { z } from 'zod'
 import { defineAction } from '../../../../../../lib/define-action'
 import { computeLandedForEnquiry } from '../../../../../../server/quotes/landed'

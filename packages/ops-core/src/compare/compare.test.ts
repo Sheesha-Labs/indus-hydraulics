@@ -7,6 +7,7 @@ import {
   meetsDeadline,
   type CompareQuote,
 } from './matrix'
+import { allowedKeys, fillReason, rankCandidates, reasonProblem } from './recommend'
 import { scenarioChanges, scenarios } from './scenarios'
 
 /**
@@ -156,5 +157,41 @@ describe('enquiryCoverage', () => {
       sourcedOrDecided: 2,
       needsYou: 10,
     })
+  })
+})
+
+describe('recommend · candidates, figures and placeholder reasons', () => {
+  const keys = new Map(S.map((s, i) => [s, `S${i + 1}`]))
+  const names = new Map(S.map((s, i) => [`S${i + 1}`, `Supplier ${s}`]))
+  const r = (no: number) => rankCandidates(matrix.rows[no - 1]!, keys, { deadlineLabel: '23 Nov' })!
+
+  it('orders candidates: meets the deadline first, cheapest first; computes every figure', () => {
+    expect(r(3).candidates.map((c) => c.key)).toEqual(['S2', 'S1'])
+    expect(r(3).figures).toMatchObject({
+      'landed:3:S1': 'AED 6,390',
+      'lead:3:S1': '12 wk',
+      'dearer_pct:3:S2': '5%',
+      deadline: '23 Nov',
+    })
+  })
+
+  it('board 148 reason shapes, built from placeholders and filled by code', () => {
+    expect(fillReason(r(1).deterministic.reason, r(1).figures, names)).toBe(
+      'lowest landed, 8 wk meets 23 Nov · Supplier B 6% dearer'
+    )
+    expect(fillReason(r(3).deterministic.reason, r(3).figures, names)).toBe(
+      'Supplier A cheaper but 12 wk misses 23 Nov'
+    )
+    expect(r(4).deterministic).toMatchObject({ reason: 'only quote', flags: ['single_quote'] })
+    expect(r(5).deterministic.flags).toEqual([])
+  })
+
+  it('refuses a stray digit, an unknown key or a long reason', () => {
+    const ok = allowedKeys(r(1))
+    expect(reasonProblem('{{S1}} · lowest landed, {{lead:1:S1}} meets {{deadline}}', ok)).toBeNull()
+    expect(reasonProblem('{{S1}} is 6% cheaper', ok)).toBe('writes a number itself')
+    expect(reasonProblem('{{S9}} cheaper', ok)).toBe('uses an unknown placeholder {{S9}}')
+    expect(reasonProblem('x'.repeat(141), ok)).toMatch(/longer than/)
+    expect(reasonProblem('{{S1} broken', ok)).toBe('has a broken placeholder')
   })
 })

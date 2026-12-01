@@ -1,4 +1,5 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import {
   buildCompareMatrix,
   scenarios,
@@ -239,3 +240,11 @@ export async function loadCompare(ref: string, now = new Date()) {
 }
 
 export type CompareLoad = NonNullable<Awaited<ReturnType<typeof loadCompare>>>
+
+/** A short stable version of a set of strings (#18's source version: the landed figures or rows behind it). */
+export function versionOf(parts: readonly string[]): string {
+  return createHash('sha256')
+    .update([...parts].sort().join('|'))
+    .digest('hex')
+    .slice(0, 16)
+}

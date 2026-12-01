@@ -39,6 +39,13 @@ export async function buildCompareWorld(input: {
       },
       owner
     )
+    // Board 150: the alternative make on the last line, accepted.
+    const { setDeviationStatus } = await import('../../src/server/quotes/deviations')
+    const dev = await opsDb.deviation.findFirst({
+      where: { enquiryLineId: w.lineIds[3]! },
+      select: { id: true },
+    })
+    if (dev) await setDeviationStatus({ ref: input.ref, id: dev.id, status: 'accepted' }, owner)
   }
   return w
 }

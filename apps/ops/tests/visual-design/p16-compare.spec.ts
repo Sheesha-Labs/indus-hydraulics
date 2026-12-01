@@ -68,6 +68,13 @@ const FRAMES = [
     note: 'Neutral compare world: every quoted line has two quotes and nothing is past reply-by or above a last won price, so only the coverage card shows (the board draws four cards); sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '150',
+    path: () => `/enquiries/${w.ref}/deviations`,
+    limit: 0.16,
+    note: 'Neutral compare world: the one alternative make in the world, accepted; no client RFQ clause stored yet, so the clause card is not drawn; Review draft secondary (one primary per view); sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

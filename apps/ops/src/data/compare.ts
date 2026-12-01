@@ -185,11 +185,20 @@ export async function getCompare(
   view: CompareViewKey,
   now = new Date()
 ): Promise<CompareView | null> {
-  const [c, level] = await Promise.all([
+  const [c, level, rec] = await Promise.all([
     loadCompare(ref, now),
     opsDb.autopilotSetting.findUnique({ where: { actionKey: 'recommend_sources' }, select: { level: true } }),
+    // #18's latest picks and reasons (S16-T04); the code's own stand in until it has run.
+    opsDb.assistantAction.findFirst({
+      where: { actionKey: 'recommend_sources', enquiry: { ref }, state: { in: ['proposed', 'done'] } },
+      orderBy: { createdAt: 'desc' },
+      select: { output: true },
+    }),
   ])
   if (!c) return null
+  const recLines = new Map(
+    (((rec?.output as { lines?: { lineId: string; supplierId: string; quoteLineId: string; reason: string }[] } | null)?.lines) ?? []).map((l) => [l.lineId, l])
+  )
   void viewer
   const names = new Map(c.matrix.suppliers.map((s) => [s.id, s.name]))
   const dl = c.deadline ? day(c.deadline) : null
@@ -198,7 +207,9 @@ export async function getCompare(
 
   const rows: CompareRowView[] = c.matrix.rows.map((row) => {
     const cur = c.current.get(row.line.id)
-    const suggested = assistant.picks[row.line.id] ?? null
+    const r18 = recLines.get(row.line.id)
+    const r18Live = r18 && isQuoteCell(row.cells[r18.supplierId]) && (row.cells[r18.supplierId] as QuoteCell).quoteLineId === r18.quoteLineId
+    const suggested = r18Live ? r18.supplierId : (assistant.picks[row.line.id] ?? null)
     const cells: CellView[] = c.matrix.suppliers.map((s) => {
       const cell = row.cells[s.id]!
       if (!isQuoteCell(cell)) return { kind: 'word', supplierId: s.id, text: WORD[cell.word] }
@@ -238,7 +249,9 @@ export async function getCompare(
         reason: pickSupplier
           ? cur && cur.scenario !== 'custom' && cur.scenario !== 'assistant_pick' && cur.reason
             ? cur.reason
-            : reasonFor(row, pickSupplier, names, dl)
+            : r18Live && pickSupplier === r18.supplierId
+              ? r18.reason
+              : reasonFor(row, pickSupplier, names, dl)
           : row.quoteCount
             ? ''
             : 'no quote yet',
