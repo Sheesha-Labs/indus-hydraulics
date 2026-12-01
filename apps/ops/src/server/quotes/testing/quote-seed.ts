@@ -254,7 +254,7 @@ export async function attachPdf(
   page: { head: readonly string[]; table: readonly (readonly string[])[]; foot: readonly string[] },
   filename: string
 ): Promise<string> {
-  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
+  const { PDFDocument, StandardFonts, grayscale } = await import('pdf-lib')
   const { getStorage } = await import('../../storage/storage')
   const { OPS_BUCKETS } = await import('../../storage/buckets')
   const doc = await PDFDocument.create()
@@ -279,7 +279,7 @@ export async function attachPdf(
         y: y - 6,
         width: w,
         height: 20,
-        borderColor: rgb(0.2, 0.2, 0.2),
+        borderColor: grayscale(0.2),
         borderWidth: 0.5,
       })
       p.drawText(cell, { x: x + 4, y, size: 10, font: r === 0 ? bold : font })
