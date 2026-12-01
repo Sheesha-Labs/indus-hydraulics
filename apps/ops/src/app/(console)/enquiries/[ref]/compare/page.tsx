@@ -4,12 +4,22 @@ import { notFound, redirect } from 'next/navigation'
 import { LinkTabs } from '@indus/ops-ui/controls'
 import { Banner, Chip, Tag } from '@indus/ops-ui/status'
 import { DataTable, type Column } from '@indus/ops-ui/table'
+import { cn } from '@indus/ops-ui/lib/cn'
 import { T6Compare } from '@indus/ops-ui/templates'
 import CompareGrid from '../../../../../components/compare/CompareGrid'
+import CoveragePanel from '../../../../../components/compare/CoveragePanel'
+import LandedBreakdown from '../../../../../components/compare/LandedBreakdown'
+import LandedDrawer from '../../../../../components/compare/LandedDrawer'
 import RecomputeLanded from '../../../../../components/compare/RecomputeLanded'
 import ScenarioCards from '../../../../../components/compare/ScenarioCards'
 import ManualDrop from '../../../../../components/quotes/ManualDrop'
-import { COMPARE_VIEWS, getCompare, type CompareViewKey } from '../../../../../data/compare'
+import {
+  COMPARE_VIEWS,
+  getCompare,
+  getCoverage,
+  getLandedBreakdown,
+  type CompareViewKey,
+} from '../../../../../data/compare'
 import { listCapturedQuotes, type CapturedQuoteRow } from '../../../../../data/quotes'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -97,6 +107,9 @@ export default async function EnquiriesRefComparePage({
     const s = q.toString()
     return s ? `${base}?${s}` : base
   }
+  const landed =
+    sp.landed && /^[0-9a-f-]{36}$/.test(sp.landed) ? await getLandedBreakdown(ref, sp.landed) : null
+  const coverage = view === 'coverage' && !landed ? await getCoverage(c, ref) : null
   const labels = VIEW_LABEL(c.quotationCurrency)
   const canPick = user.role === 'owner' || user.role === 'helper'
   const cols = columns.map((col) =>
@@ -136,10 +149,12 @@ export default async function EnquiriesRefComparePage({
               The grid shows who was asked and where each RFQ stands; prices appear as quotes are
               confirmed.
             </Banner>
-          ) : (
+          ) : landed ? null : (
             <ScenarioCards enquiryRef={ref} cards={c.scenarios} canPick={canPick} />
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div
+            className={cn('flex flex-wrap items-center justify-between gap-2', landed && 'hidden')}
+          >
             <LinkTabs
               aria-label="Compare view"
               tabsStyle="pane"
@@ -152,7 +167,30 @@ export default async function EnquiriesRefComparePage({
             />
             <span className="text-io-ink-3 text-[12px] leading-[1.45]">{c.summary}</span>
           </div>
-          <CompareGrid c={c} canPick={canPick} href={(k, v) => keep({ [k]: v })} />
+          <div
+            className={cn(
+              'grid items-start gap-4',
+              landed
+                ? 'grid-cols-[minmax(0,1fr)_480px]'
+                : coverage
+                  ? 'grid-cols-[minmax(0,1fr)_440px]'
+                  : 'grid-cols-1'
+            )}
+          >
+            <CompareGrid c={c} canPick={canPick} href={(k, v) => keep({ [k]: v })} />
+            {landed ? (
+              <LandedDrawer closeHref={keep({})} eyebrow={landed.eyebrow} title={landed.title}>
+                <LandedBreakdown
+                  b={landed}
+                  enquiryRef={ref}
+                  enquiryId={c.enquiryId}
+                  canEdit={canPick}
+                />
+              </LandedDrawer>
+            ) : coverage ? (
+              <CoveragePanel c={coverage} enquiryRef={ref} canAct={canPick} />
+            ) : null}
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-io-ink-3 text-[12px]">{c.footnote}</span>
             {c.fx ? <Tag kind="level">{c.fx.tag}</Tag> : null}

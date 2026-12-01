@@ -54,6 +54,20 @@ const FRAMES = [
     note: 'Neutral compare world: four suppliers (two EUR, GBP, USD), four quoted lines of eleven, Assistant’s pick accepted and one override on #3; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '149',
+    path: () => `/enquiries/${w.ref}/compare?landed=${w.cell['1:1']}`,
+    limit: 0.16,
+    note: 'Neutral compare world: no rate card, HS code or TT history on file, so freight, insurance, duty and bank are the labelled defaults (the board draws data for each); the drawer docks beside the grid; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '151',
+    path: () => `/enquiries/${w.ref}/compare?view=coverage`,
+    limit: 0.16,
+    note: 'Neutral compare world: every quoted line has two quotes and nothing is past reply-by or above a last won price, so only the coverage card shows (the board draws four cards); sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

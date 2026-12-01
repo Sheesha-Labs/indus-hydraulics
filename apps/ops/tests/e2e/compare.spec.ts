@@ -92,3 +92,52 @@ test('@b148 accept: the Assistant’s pick becomes the person’s', async ({ pag
   })
   expect([cur.selectedBy, cur.scenario]).toEqual(['user', 'assistant_pick'])
 })
+
+test('@b149 landed drawer: every row has a basis; override with a reason; clear restores', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare?landed=${w.cell['0:0']}`)
+  const drawer = page.getByRole('complementary', { name: /^Landed AED/ })
+  await expect(drawer).toBeVisible({ timeout: 90_000 })
+  const table = drawer.getByRole('table', { name: 'Landed cost per unit' })
+  await expect(table.getByRole('row', { name: /^Supplier price/ })).toContainText('EUR 10.40')
+  await expect(table.getByRole('row', { name: /^Freight/ })).toContainText('Default %')
+  await expect(drawer.getByRole('region', { name: 'Fallback when no data' })).toContainText(
+    'Freight 4%, insurance 0.5%, duty 5%, bank 1%'
+  )
+  const title = drawer.getByRole('heading', { name: /^Landed AED/ })
+  const before = (await title.textContent()) ?? ''
+
+  await drawer.getByRole('button', { name: /^Override Freight/ }).click()
+  await drawer.getByLabel('AED per unit').fill('9.50')
+  await drawer.getByLabel('Why').fill('forwarder quote by phone')
+  await drawer.getByRole('button', { name: 'Save' }).click()
+  await expect(table.getByRole('row', { name: /^Freight/ })).toContainText('Override ·')
+  await expect(table.getByRole('row', { name: /^Freight/ })).toContainText(
+    'forwarder quote by phone'
+  )
+  await expect(drawer.getByRole('heading', { name: /^Landed AED/ })).not.toHaveText(before)
+
+  await drawer.getByRole('button', { name: /^Clear the Freight/ }).click()
+  await expect(table.getByRole('row', { name: /^Freight/ })).toContainText('Default %')
+  await expect(drawer.getByRole('heading', { name: /^Landed AED/ })).toHaveText(before)
+
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+  await drawer.getByRole('button', { name: 'Close' }).click()
+  await expect(page).toHaveURL(new RegExp(`/enquiries/${w.ref}/compare$`))
+})
+
+test('@b151 coverage: counts per line, beside the grid', async ({ page, signedInAs }) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare?view=coverage`)
+  const cov = page.getByRole('region', { name: 'Coverage' })
+  await expect(cov).toBeVisible({ timeout: 90_000 })
+  await expect(cov).toContainText('Coverage · 11 lines')
+  await expect(cov).toContainText('2+ quotes 4 · 1 quote 0 · none 7')
+  await expect(page.getByRole('table', { name: 'Compare quotes by line' })).toBeVisible()
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})

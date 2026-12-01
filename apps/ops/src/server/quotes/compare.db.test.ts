@@ -159,4 +159,19 @@ describe.skipIf(!DB_URL)('Compare · local database', () => {
     })
     expect(ev?.note).toMatch(/accepted Assistant's pick/)
   })
+
+  it('coverage counts the lines; Accept (market moved) records who, when and why on the line', async () => {
+    const c = (await view())!
+    const cov = await data.getCoverage(c, w.ref)
+    expect([cov.lines, cov.twoPlus, cov.one, cov.none]).toEqual([11, 4, 0, 7])
+    expect(cov.bar.ok + cov.bar.warn + cov.bar.bad).toBe(100)
+    const { acceptMarketLevel } = await import('./coverage')
+    await acceptMarketLevel({ enquiryLineId: w.lineIds[0]!, reason: 'steel prices rose' }, owner)
+    const l = await opsDb.enquiryLine.findUniqueOrThrow({ where: { id: w.lineIds[0]! } })
+    expect([l.marketAcceptedById, l.marketAcceptedReason]).toEqual([owner.id, 'steel prices rose'])
+    expect(l.marketAcceptedAt).not.toBeNull()
+    await expect(
+      acceptMarketLevel({ enquiryLineId: w.lineIds[0]!, reason: ' ' }, owner)
+    ).rejects.toThrow('Say why')
+  })
 })

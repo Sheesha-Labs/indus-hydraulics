@@ -1,6 +1,7 @@
 import 'server-only'
 import {
   AUTOPILOT_LEVEL_WORD,
+  compare,
   dearerPct,
   enquiryCoverage,
   formatDecimal,
@@ -79,7 +80,7 @@ export interface CompareView {
   ref: string
   view: CompareViewKey
   quotationCurrency: string
-  suppliers: { id: string; header: string }[]
+  suppliers: { id: string; header: string; tip: string }[]
   rows: CompareRowView[]
   scenarios: ScenarioCardView[]
   summary: string
@@ -143,16 +144,16 @@ function reasonFor(row: CompareRow, sid: string, names: Map<string, string>, dl:
   const others = Object.entries(row.cells)
     .filter(([s, x]) => s !== sid && isQuoteCell(x) && x.landedUnitAed)
     .map(([s, x]) => ({ s, c: x as QuoteCell }))
-    .sort((a, b) => Number(a.c.landedUnitAed) - Number(b.c.landedUnitAed))
+    .sort((a, b) => compare(a.c.landedUnitAed!, b.c.landedUnitAed!))
   if (!others.length) return 'only quote'
-  const cheaper = others.find((o) => c.landedUnitAed && Number(o.c.landedUnitAed) < Number(c.landedUnitAed))
+  const cheaper = others.find((o) => c.landedUnitAed && compare(o.c.landedUnitAed!, c.landedUnitAed) < 0)
   if (cheaper && !cheaper.c.meetsDeadline && dl)
     return `${names.get(cheaper.s)} cheaper but ${cheaper.c.leadWeeks} wk misses ${dl}`
   const parts: string[] = []
   if (!cheaper) parts.push(c.meetsDeadline && dl && c.leadWeeks != null ? `lowest landed, ${c.leadWeeks} wk meets ${dl}` : 'lowest landed')
   else parts.push(c.meetsDeadline && dl ? `meets ${dl}` : 'your choice')
   const next = others.find((o) => !cheaper || o.s !== cheaper.s)
-  if (next && c.landedUnitAed && Number(next.c.landedUnitAed) >= Number(c.landedUnitAed))
+  if (next && c.landedUnitAed && compare(next.c.landedUnitAed!, c.landedUnitAed) >= 0)
     parts.push(`${names.get(next.s)} ${dearerPct(next.c.landedUnitAed!, c.landedUnitAed)}% dearer`)
   return parts.join(' · ')
 }
@@ -293,7 +294,17 @@ export async function getCompare(
     ref: c.e.ref,
     view,
     quotationCurrency: quoting,
-    suppliers: c.matrix.suppliers.map((s) => ({ id: s.id, header: `${s.name}${s.currency ? ` · ${s.currency}` : ''}` })),
+    suppliers: c.matrix.suppliers.map((s) => {
+      const asked = c.matrix.rows.filter((r) => { const x = r.cells[s.id]; return x && !(x.kind === 'word' && x.word === 'not_asked') }).length
+      const quoted = c.matrix.rows.filter((r) => isQuoteCell(r.cells[s.id])).length
+      const rec = c.e.rfqs.flatMap((r) => r.recipients).find((x) => x.supplierId === s.id && x.sentAt && x.repliedAt)
+      const days = rec ? Math.max(0, Math.round((rec.repliedAt!.getTime() - rec.sentAt!.getTime()) / 86_400_000)) : null
+      return {
+        id: s.id,
+        header: `${s.name}${s.currency ? ` · ${s.currency}` : ''}`,
+        tip: `${quoted} of ${asked} lines quoted${days != null ? ` · responded in ${days} day${days === 1 ? '' : 's'}` : ''}`,
+      }
+    }),
     rows,
     scenarios,
     summary,
@@ -302,5 +313,267 @@ export async function getCompare(
     noQuotes: !anyQuote,
     notLanded,
     coverage: enquiryCoverage(c.matrix, new Set(c.current.keys())),
+  }
+}
+
+// ── Board 149 · landed cost breakdown (S16-T03) ─────────────────────────────────────────────────────────────────
+
+export interface LandedRowView {
+  kind: string
+  label: string
+  amount: string
+  source: string
+  basis: 'data' | 'default_pct' | 'override' | 'price'
+  tag: string | null
+  /** The component's kind for the override form; null for the price rows. */
+  editable: string | null
+}
+
+export interface LandedBreakdownView {
+  landedCostId: string
+  enquiryLineId: string
+  eyebrow: string
+  title: string
+  rows: LandedRowView[]
+  total: string
+  fallbackText: string
+  example: { label: string; value: string; note: string } | null
+  needsRateCard: boolean
+  needsHsCode: boolean
+  hsCode: string | null
+  deliveryPoint: string | null
+  forwarders: { id: string; name: string }[]
+  warnings: string[]
+}
+
+const KIND_LABEL: Record<string, string> = {
+  freight: 'Freight',
+  insurance: 'Insurance',
+  duty: 'Duty',
+  bank_charges: 'Bank charges',
+  inspection: 'Inspection',
+  packing: 'Packing',
+  other: 'Other',
+}
+
+const trimNum = (v: string) => (v.includes('.') ? v.replace(/0+$/, '').replace(/\.$/, '') : v)
+
+export async function getLandedBreakdown(ref: string, quoteLineId: string): Promise<LandedBreakdownView | null> {
+  const [row, defaults] = await Promise.all([
+    opsDb.landedCost.findFirst({
+      where: { supplierQuoteLineId: quoteLineId, isCurrent: true, enquiryLine: { enquiry: { ref } } },
+      select: {
+        id: true,
+        enquiryLineId: true,
+        supplierUnitPrice: true,
+        supplierCurrency: true,
+        fxRateToAed: true,
+        fxRateDate: true,
+        convertedUnitAed: true,
+        landedUnitAed: true,
+        hsCode: true,
+        deliveryPoint: true,
+        warnings: true,
+        enquiryLine: { select: { no: true, description: true } },
+        supplierQuoteLine: {
+          select: {
+            quote: {
+              select: {
+                supplierRef: true,
+                incoterm: true,
+                incotermPlace: true,
+                supplier: { select: { name: true } },
+              },
+            },
+          },
+        },
+        components: {
+          orderBy: { id: 'asc' },
+          select: { kind: true, basis: true, amountAed: true, sourceText: true, overrideReason: true },
+        },
+      },
+    }),
+    opsDb.settingsEntry.findUnique({ where: { key: 'landed.defaults' }, select: { value: true } }),
+  ])
+  if (!row) return null
+  const q = row.supplierQuoteLine.quote
+  const needsRateCard = row.components.some((c) => c.kind === 'freight' && c.basis === 'default_pct')
+  const forwarders = needsRateCard
+    ? await opsDb.company.findMany({
+        where: { isSupplier: true, archivedAt: null },
+        orderBy: { name: 'asc' },
+        take: 200,
+        select: { id: true, name: true },
+      })
+    : []
+  const d = (defaults?.value ?? {}) as Record<string, number>
+  const pct = (k: string, fb: string) => trimNum(String(d[k] ?? fb))
+  const fx = trimNum(row.fxRateToAed.toFixed(4))
+  const fxDay = row.fxRateDate ? DAY.format(row.fxRateDate) : null
+  const rows: LandedRowView[] = [
+    {
+      kind: 'price',
+      label: 'Supplier price',
+      amount: money(row.supplierCurrency, row.supplierUnitPrice.toFixed(2)),
+      source: [q.supplierRef, [q.incoterm, q.incotermPlace].filter(Boolean).join(' ')].filter(Boolean).join(' · '),
+      basis: 'price',
+      tag: null,
+      editable: null,
+    },
+    {
+      kind: 'converted',
+      label: 'Converted',
+      amount: aed(row.convertedUnitAed.toFixed(2)),
+      source:
+        row.supplierCurrency === 'AED'
+          ? 'No conversion'
+          : `${row.supplierCurrency} ${fx}${fxDay ? `, locked ${fxDay}` : ''} · CBUAE`,
+      basis: 'price',
+      tag: null,
+      editable: null,
+    },
+    ...row.components.map((c): LandedRowView => {
+      const label =
+        c.kind === 'freight' && row.deliveryPoint && q.incotermPlace
+          ? `Freight ${q.incotermPlace} → ${row.deliveryPoint}`
+          : (KIND_LABEL[c.kind] ?? c.kind)
+      return {
+        kind: c.kind,
+        label,
+        amount: aed(c.amountAed.toFixed(2)),
+        source: c.basis === 'override' ? (c.overrideReason ?? '') : (c.sourceText ?? ''),
+        basis: c.basis,
+        tag:
+          c.basis === 'default_pct'
+            ? 'Default %'
+            : c.basis === 'override'
+              ? (c.sourceText ?? 'Override').replace(/ · [^·]*$/, '')
+              : null,
+        editable: c.kind,
+      }
+    }),
+  ]
+  const fb = row.components.find((c) => c.basis === 'default_pct')
+  return {
+    landedCostId: row.id,
+    enquiryLineId: row.enquiryLineId,
+    eyebrow: `#${row.enquiryLine.no} ${row.enquiryLine.description} · ${q.supplier.name} · per unit`,
+    title: `Landed ${aed(row.landedUnitAed.toFixed(2))}`,
+    rows,
+    total: aed(row.landedUnitAed.toFixed(2)),
+    fallbackText: `Freight ${pct('freightPct', '4')}%, insurance ${pct('insurancePct', '0.5')}%, duty ${pct('dutyPct', '5')}%, bank ${pct('bankPct', '1')}% of converted price, each labelled “Default %” in this list.`,
+    example: fb
+      ? {
+          label: `Example · ${(KIND_LABEL[fb.kind] ?? fb.kind).toLowerCase()}`,
+          value: fb.sourceText ?? 'Default',
+          note:
+            fb.kind === 'freight'
+              ? `Used here: no rate card${row.deliveryPoint ? ` to ${row.deliveryPoint}` : ''} on file`
+              : fb.kind === 'duty'
+                ? 'Used here: no HS code on the line'
+                : 'Used here: no data on file',
+        }
+      : null,
+    needsRateCard,
+    needsHsCode: row.components.some((c) => c.kind === 'duty' && c.basis === 'default_pct'),
+    hsCode: row.hsCode,
+    deliveryPoint: row.deliveryPoint,
+    forwarders,
+    warnings: row.warnings,
+  }
+}
+
+// ── Board 151 · coverage and confidence (S16-T03) ───────────────────────────────────────────────────────────────
+
+export interface CoverageView {
+  lines: number
+  twoPlus: number
+  one: number
+  none: number
+  /** Whole percents for the bar: 2+ · 1 · none. */
+  bar: { ok: number; warn: number; bad: number }
+  lowConfidence: { lineId: string; text: string; sub: string }[]
+  pastReplyBy: { lineId: string; text: string; sub: string }[]
+  marketMoved: { lineId: string; text: string; sub: string; accepted: boolean }[]
+}
+
+export async function getCoverage(c: CompareView, ref: string): Promise<CoverageView> {
+  const load = await loadCompare(ref)
+  if (!load) throw new Error('enquiry vanished')
+  const names = new Map(load.matrix.suppliers.map((s) => [s.id, s.name]))
+  const cov = c.coverage
+  const pct = (n: number) => (cov.lines ? Math.round((n / cov.lines) * 100) : 0)
+  const lowConfidence = load.matrix.rows
+    .filter((r) => r.quoteCount === 1)
+    .map((r) => {
+      const s = Object.entries(r.cells).find(([, x]) => isQuoteCell(x))?.[0]
+      return { lineId: r.line.id, text: `#${r.line.no} ${r.line.description} · ${s ? names.get(s) : ''} only`, sub: 'Ask more suppliers?' }
+    })
+  const silent = new Map<string, string[]>()
+  for (const r of load.matrix.rows) {
+    if (r.quoteCount) continue
+    const who = Object.entries(r.cells)
+      .filter(([, x]) => x.kind === 'word' && x.word === 'no_reply')
+      .map(([s]) => names.get(s) ?? '')
+    if (who.length) silent.set(r.line.id, who)
+  }
+  const rb = load.e.rfqs.map((x) => x.replyBy).filter((d): d is Date => !!d).sort((a, b) => a.getTime() - b.getTime())[0]
+  const replyBy = rb ? DAY.format(rb) : null
+  const pastReplyBy = [...silent.entries()].map(([lineId, who]) => {
+    const r = load.matrix.rows.find((x) => x.line.id === lineId)!
+    const list = who.length > 1 ? `${who.slice(0, -1).join(', ')} and ${who.at(-1)}` : who[0]
+    return { lineId, text: `#${r.line.no} ${r.line.description}`, sub: `${replyBy ? `Reply-by ${replyBy} · ` : ''}${list} silent` }
+  })
+  // Market moved: today's lowest landed against the landed cost when we last won the same part.
+  const lowest = new Map(
+    load.matrix.rows.flatMap((r) => {
+      const best = r.cheapest ? r.cells[r.cheapest] : undefined
+      return isQuoteCell(best) && best.landedUnitAed ? [[r.line.id, best.landedUnitAed] as const] : []
+    })
+  )
+  const lines = await opsDb.enquiryLine.findMany({
+    where: { id: { in: [...lowest.keys()] }, partId: { not: null } },
+    select: { id: true, no: true, description: true, partId: true, marketAcceptedAt: true },
+  })
+  const won = lines.length
+    ? await opsDb.quotationLine.findMany({
+        where: {
+          enquiryLine: { partId: { in: lines.map((l) => l.partId!) }, enquiryId: { not: load.e.id } },
+          quotation: { status: 'won' },
+          costUnitAed: { not: null },
+        },
+        orderBy: { quotation: { wonAt: 'desc' } },
+        select: {
+          costUnitAed: true,
+          enquiryLine: { select: { partId: true } },
+          quotation: { select: { wonAt: true, enquiry: { select: { ref: true } } } },
+        },
+      })
+    : []
+  const MON = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' })
+  const marketMoved = lines.flatMap((l) => {
+    const last = won.find((w) => w.enquiryLine?.partId === l.partId)
+    const now = lowest.get(l.id)
+    const was = last?.costUnitAed?.toFixed(4)
+    if (!last || !was || !now || compare(now, was) <= 0) return []
+    const up = dearerPct(now, was)
+    return [
+      {
+        lineId: l.id,
+        text: `#${l.no} ${l.description}`,
+        sub: `Last won at ${aed(was)} (${last.quotation.wonAt ? MON.format(last.quotation.wonAt) : ''}${last.quotation.enquiry ? `, ${last.quotation.enquiry.ref}` : ''}); now lowest ${aed(now)} · +${up}%`,
+        accepted: !!l.marketAcceptedAt,
+      },
+    ]
+  })
+  return {
+    lines: cov.lines,
+    twoPlus: cov.twoPlus,
+    one: cov.one,
+    none: cov.none,
+    bar: { ok: pct(cov.twoPlus), warn: pct(cov.one), bad: Math.max(0, 100 - pct(cov.twoPlus) - pct(cov.one)) },
+    lowConfidence,
+    pastReplyBy,
+    marketMoved,
   }
 }

@@ -1,6 +1,7 @@
 import type { Route } from 'next'
 import Link from 'next/link'
 import { cn } from '@indus/ops-ui/lib/cn'
+import { Tooltip } from '@indus/ops-ui/overlay'
 import { Chip } from '@indus/ops-ui/status'
 import type { CompareView } from '../../data/compare'
 import AcceptPick from './AcceptPick'
@@ -53,7 +54,11 @@ export default function CompareGrid({
           </div>
           {c.suppliers.slice(0, 8).map((s) => (
             <div key={s.id} role="columnheader" className={HEAD}>
-              {s.header}
+              <Tooltip content={s.tip}>
+                <button type="button" className="io-focus text-left uppercase">
+                  {s.header}
+                </button>
+              </Tooltip>
             </div>
           ))}
           <div role="columnheader" className={HEAD}>
