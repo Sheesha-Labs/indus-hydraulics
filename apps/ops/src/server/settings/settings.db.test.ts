@@ -93,6 +93,9 @@ const AWAITING = [
   'research.risk_wording', // S13
   'research.grey_market', // S13
   'rfq.reply_by_resume', // S14
+  'fx.cbuae', // S15
+  'fx.sanity', // S15
+  'capture.rules', // S15
 ]
 
 const USER_SELECT = {

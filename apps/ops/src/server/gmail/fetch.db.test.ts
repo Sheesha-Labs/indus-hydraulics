@@ -248,7 +248,11 @@ describe.skipIf(!DB_URL)('gmail fetch and backfill · local database', () => {
 
   it('backfill: counts per month, drops lists, bulk and excluded senders on metadata, queues the rest, shows an ETA', async () => {
     const now = new Date()
-    const recent = new Date(now.getTime() - 2 * 86_400_000)
+    // Inside the current calendar month (the 1-month window): two days back, or halfway to the 1st early on.
+    const monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)
+    const recent = new Date(
+      now.getTime() - Math.min(2 * 86_400_000, Math.floor((now.getTime() - monthStart) / 2))
+    )
     gmail.deliver({
       from: 'Buyer <buyer@example.test>',
       to: [ADDRESS],
