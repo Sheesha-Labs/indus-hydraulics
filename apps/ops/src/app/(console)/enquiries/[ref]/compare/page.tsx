@@ -95,14 +95,14 @@ export default async function EnquiriesRefComparePage({
             The side-by-side grid on landed cost arrives with Compare (S16).{' '}
             <Link
               href={`/enquiries/${ref}/compare/validity` as Route}
-              className="text-io-accent hover:text-io-accent-hover io-focus"
+              className="text-io-accent hover:text-io-accent-hover io-focus underline underline-offset-2"
             >
               Validity and FX
             </Link>
             {' · '}
             <Link
               href={`/enquiries/${ref}/compare/states` as Route}
-              className="text-io-accent hover:text-io-accent-hover io-focus"
+              className="text-io-accent hover:text-io-accent-hover io-focus underline underline-offset-2"
             >
               Partial, regret and alternative lines
             </Link>

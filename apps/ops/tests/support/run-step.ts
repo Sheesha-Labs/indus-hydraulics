@@ -249,6 +249,11 @@ if (step === 'map-sheet') {
 } else if (step === 'quote-world') {
   // S15: boards 142–146 built down the real capture path with recorded model answers (tests/support/quote-world.ts).
   const { buildQuoteWorld } = await import('./quote-world')
-  console.log(JSON.stringify(await buildQuoteWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+  const world = await buildQuoteWorld(JSON.parse(readFileSync(arg, 'utf8')))
+  // A client mailbox the seed had to create would outlive this process and take board 85's Cc: hand it back.
+  const { releaseSeedMailboxes } = await import('../../src/server/sourcing/testing/chasing-seed')
+  const { opsDb } = await import('@indus/ops-db')
+  await releaseSeedMailboxes(opsDb)
+  console.log(JSON.stringify(world))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)
