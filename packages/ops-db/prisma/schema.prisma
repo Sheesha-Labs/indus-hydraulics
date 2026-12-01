@@ -3970,6 +3970,12 @@ model EnquiryLine {
   extractedByActionId    String?            @db.Uuid
   qtyChangedAt           DateTime?          @db.Timestamptz(3)
   cancelledAt            DateTime?          @db.Timestamptz(3)
+  /// S16: the line's HS code (duty data, board 149) and "Accept (market moved)" (board 151).
+  hsCode                 String?
+  marketAcceptedAt       DateTime?          @db.Timestamptz(3)
+  /// ops.user(id) through a SQL foreign key (actor-column convention, not a Prisma relation).
+  marketAcceptedById     String?            @db.Uuid
+  marketAcceptedReason   String?
   version                Int                @default(0)
   createdAt              DateTime           @default(now()) @db.Timestamptz(3)
   updatedAt              DateTime           @updatedAt @db.Timestamptz(3)
@@ -4716,6 +4722,9 @@ model SupplierQuote {
   captureActionId  String?               @db.Uuid
   confirmedById    String?               @db.Uuid
   confirmedAt      DateTime?             @db.Timestamptz(3)
+  /// S16-T06: "Ask for better price": when, and pending / revised / no_change (CHECK in SQL).
+  priceAskedAt     DateTime?             @db.Timestamptz(3)
+  priceAskOutcome  String?
   recordOrigin     RecordOrigin          @default(ops)
   createdAt        DateTime              @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime              @updatedAt @db.Timestamptz(3)
@@ -4860,6 +4869,17 @@ model LandedCost {
   hsCode              String?
   isCurrent           Boolean           @default(true)
   computedAt          DateTime          @default(now()) @db.Timestamptz(3)
+  /// S16-T01: inputs next to the result (board 149), and the hash that skips unchanged recomputes.
+  qty                 Decimal?          @db.Decimal(18, 4)
+  volumeCbmPerUnit    Decimal?          @db.Decimal(18, 6)
+  moqWasteAed         Decimal           @default(0) @db.Decimal(18, 4)
+  fxRateId            String?           @db.Uuid
+  fxRateDate          DateTime?         @db.Date
+  quotationCurrency   String?           @db.Char(3)
+  landedUnitQuote     Decimal?          @db.Decimal(18, 4)
+  freightMode         FreightMode?
+  warnings            String[]          @default([])
+  inputsHash          String            @default("") @db.Char(64)
 
   components LandedCostComponent[]
 
@@ -4881,6 +4901,9 @@ model LandedCostComponent {
   rateCardId     String?             @db.Uuid
   overriddenById String?             @db.Uuid
   overrideReason String?
+  overriddenAt   DateTime?           @db.Timestamptz(3)
+  /// S16-T05: the lesson that changed this assumption (board 152).
+  lessonId       String?             @db.Uuid
 
   @@index([landedCostId])
   @@map("landed_cost_component")

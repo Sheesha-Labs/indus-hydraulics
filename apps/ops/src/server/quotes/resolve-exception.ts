@@ -16,6 +16,7 @@ import { setActor, writeTracked } from '../assistant/write-tracked'
 import { fxLockFor, fxLockSettings } from '../fx/lock-quote'
 import { rfqsLiveKey } from '../sourcing/recipient-transition'
 import { recomputeRecipient, type Person } from './manage'
+import { afterQuoteConfirmed } from './after-confirm'
 
 /**
  * Board 143 · apply one option to one exception (S15-T05), in one transaction: the values the option derives are
@@ -367,6 +368,9 @@ export async function applyOption(
     await bumpCounters([rfqsLiveKey(q.enquiry.ref)], 1, tx)
     return { confirmed, asks, quoteId: q.id, enquiryId: q.enquiryId }
   }, TX_OPTIONS)
+
+  // S16: a quote confirmed by its last exception is landed after the commit.
+  if (out.confirmed) await afterQuoteConfirmed(out.quoteId)
 
   // The question goes as a draft for approval (ask_open_copy), after the decision has committed.
   let asked: string | null = null

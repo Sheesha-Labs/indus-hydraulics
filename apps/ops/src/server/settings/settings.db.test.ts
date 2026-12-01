@@ -96,6 +96,7 @@ const AWAITING = [
   'fx.cbuae', // S15
   'fx.sanity', // S15
   'capture.rules', // S15
+  'compare.staleness', // S16
 ]
 
 const USER_SELECT = {

@@ -213,7 +213,17 @@ const definition: ActionDefinition<CaptureCardInput, CaptureCardInput> = {
         })
     )
     await bumpCounters([rfqsLiveKey(v.out.enquiryRef)], 1, tx)
-    return { note: person ? 'Confirmed' : 'Captured and confirmed by the Assistant' }
+    return {
+      note: person ? 'Confirmed' : 'Captured and confirmed by the Assistant',
+      // S16: landed after the commit (ops.landed.compute).
+      emit: [
+        {
+          name: 'ops/quote.confirmed',
+          id: `quote-confirmed:${v.out.quoteId}`,
+          data: { quoteId: v.out.quoteId, enquiryId: v.out.enquiryId },
+        },
+      ],
+    }
   },
 
   async undo(tx, action) {

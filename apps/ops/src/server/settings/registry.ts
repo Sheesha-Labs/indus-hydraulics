@@ -424,6 +424,12 @@ const captureRules = z.strictObject({
   escalateUnsurePct: pct,
 })
 
+/** S16 (boards 148, 153): locked FX older than this warns on Compare; quotes older than this are stale. */
+const compareStaleness = z.strictObject({
+  fxStaleHours: wholeNumber(1, 720, 'hours'),
+  staleQuoteDays: wholeNumber(1, 365, 'days'),
+})
+
 // ── Supplier research (S13, P08) ──────────────────────────────────────────────────────────────
 
 export const RESEARCH_REGIONS = ['uae', 'gcc', 'india', 'oem_authorised', 'china'] as const
@@ -645,6 +651,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'Supplier quote capture',
     section: 'assistant',
+  }),
+  'compare.staleness': def({
+    schema: compareStaleness,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Compare: stale rates and quotes',
+    section: 'money',
   }),
   'research.cap': def({
     schema: researchCap,
