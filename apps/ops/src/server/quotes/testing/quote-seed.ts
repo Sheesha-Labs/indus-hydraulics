@@ -26,11 +26,12 @@ export interface QuoteRfqSeed extends SentRfqSeed {
 
 export async function seedQuoteRfq(
   db: typeof OpsDb,
-  opts: { tag: string; ref: string; recipients?: number }
+  opts: { tag: string; ref: string; recipients?: number; group?: string }
 ): Promise<QuoteRfqSeed> {
   const s = await seedSentRfq(db, {
     tag: opts.tag,
     ref: opts.ref,
+    ...(opts.group ? { group: opts.group } : {}),
     recipients: Array.from({ length: opts.recipients ?? 1 }, (_, i) => ({
       supplier: i,
       replyByDays: 2,
@@ -240,4 +241,95 @@ export async function captureReply(
   const step = await runCaptureStep(ctx, { ai: recordedAi(answer) })
   const persisted = await persistCapture(ctx, step, now)
   return { step, persisted }
+}
+
+/**
+ * A PDF quotation attached to a reply (board 142 shows the original): the reply's lines drawn on one A4 page with a
+ * text layer, stored like a Gmail attachment, and the model's evidence pointed at page 1. The body then holds no
+ * figures, so only the PDF is read.
+ */
+export async function attachPdf(
+  db: typeof OpsDb,
+  messageId: string,
+  page: { head: readonly string[]; table: readonly (readonly string[])[]; foot: readonly string[] },
+  filename: string
+): Promise<string> {
+  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
+  const { getStorage } = await import('../../storage/storage')
+  const { OPS_BUCKETS } = await import('../../storage/buckets')
+  const doc = await PDFDocument.create()
+  const font = await doc.embedFont(StandardFonts.TimesRoman)
+  const bold = await doc.embedFont(StandardFonts.TimesRomanBold)
+  const p = doc.addPage([595, 842])
+  let y = 790
+  page.head.forEach((t, i) => {
+    p.drawText(t, { x: 48, y, size: i === 0 ? 13 : 10.5, font: i === 0 ? bold : font })
+    y -= i === 0 ? 26 : 18
+  })
+  // A ruled table: one text run per cell, so a value's box is its cell.
+  const widths = [36, 150, 70, 46, 80, 80, 70]
+  const x0 = 48
+  y -= 6
+  for (const [r, row] of page.table.entries()) {
+    let x = x0
+    for (const [c, cell] of row.entries()) {
+      const w = widths[c] ?? 70
+      p.drawRectangle({
+        x,
+        y: y - 6,
+        width: w,
+        height: 20,
+        borderColor: rgb(0.2, 0.2, 0.2),
+        borderWidth: 0.5,
+      })
+      p.drawText(cell, { x: x + 4, y, size: 10, font: r === 0 ? bold : font })
+      x += w
+    }
+    y -= 20
+  }
+  y -= 14
+  for (const t of page.foot) {
+    p.drawText(t, { x: 48, y, size: 10.5, font })
+    y -= 18
+  }
+  const bytes = await doc.save()
+  const sha = createHash('sha256').update(bytes).digest('hex')
+  const key = `test/s15/${sha.slice(0, 16)}/${filename}`
+  await getStorage().upload(OPS_BUCKETS.mail, key, bytes, 'application/pdf')
+  const f = await db.storedFile.create({
+    data: {
+      bucket: OPS_BUCKETS.mail,
+      path: key,
+      filename,
+      mimeType: 'application/pdf',
+      sizeBytes: bytes.length,
+      sha256: sha,
+      source: 'gmail_attachment',
+    },
+    select: { id: true },
+  })
+  await db.mailAttachment.create({
+    data: {
+      messageId,
+      gmailAttachmentId: `s15-${sha.slice(0, 12)}`,
+      filename,
+      mimeType: 'application/pdf',
+      sizeBytes: bytes.length,
+      sha256: sha,
+      fileId: f.id,
+    },
+  })
+  return f.id
+}
+
+/** Point every evidence of an answer at a page (a PDF answer). */
+export function onPage(answer: CaptureOutput, page = 1): CaptureOutput {
+  return {
+    ...answer,
+    quotes: answer.quotes.map((q) => ({
+      ...q,
+      evidence: q.evidence.map((e) => ({ ...e, page })),
+      lines: q.lines.map((l) => ({ ...l, evidence: l.evidence.map((e) => ({ ...e, page })) })),
+    })),
+  }
 }

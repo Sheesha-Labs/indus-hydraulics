@@ -159,12 +159,32 @@ export function mapQuoteLine(
   let confidence: QuoteConfidence = 'unsure'
   let comparison: PartComparison | null = best?.cmp ?? null
 
-  if (echo) {
+  const echoOwn = echo ? parts.find((p) => p.r === echo) : undefined
+  if (echo && echoOwn?.cmp === 'lookalike_digit') {
+    // The supplier names our line, but the part is one character off (30222 for 32222): a person decides.
+    comparison = 'lookalike_digit'
+    hints.push({
+      kind: 'unmatched_line',
+      details: {
+        offered: line.offeredPartNo,
+        asked: echo.partNo,
+        enquiryLineId: echo.enquiryLineId,
+        position: echo.position,
+      },
+    })
+  } else if (echo) {
     target = echo
     method = 'internal_ref'
-    const own = parts.find((p) => p.r === echo)
+    const own = echoOwn
     comparison = own?.cmp ?? (line.offeredPartNo && echo.partNo ? 'different' : null)
     confidence = own?.cmp === 'same' || !line.offeredPartNo || !echo.partNo ? 'sure' : 'likely'
+    if (comparison === 'different') {
+      hints.push({
+        kind: 'mapping_unsure',
+        details: { candidates: [echo.enquiryLineId], reason: 'reference_but_other_part' },
+      })
+      confidence = 'unsure'
+    }
     if (best && best.cmp === 'same' && best.r !== echo) {
       hints.push({
         kind: 'mapping_unsure',

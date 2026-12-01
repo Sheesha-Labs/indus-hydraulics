@@ -20,6 +20,11 @@ export function parsePrintedDecimal(
   if (!cleaned || !/^[-+]?[\d.,]+$/.test(cleaned) || !/\d/.test(cleaned)) return null
   const negative = cleaned.startsWith('-')
   const body = cleaned.replace(/^[-+]/, '')
+  // Digits alone need no convention ("41200", "7").
+  if (/^\d+$/.test(body)) {
+    const w = body.replace(/^0+(?=\d)/, '')
+    return negative && w !== '0' ? `-${w}` : w
+  }
   const own = classifyNumber(body)
   const effective = own !== 'ambiguous' ? own : convention
   if (effective === 'ambiguous') return null

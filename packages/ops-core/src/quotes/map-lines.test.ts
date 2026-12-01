@@ -195,6 +195,24 @@ describe('mapQuoteLine', () => {
     expect(m.hints[0]).toMatchObject({ kind: 'make_differs', details: { deviation: 'suffix' } })
   })
 
+  it('(1) an echoed reference with a one-digit look-alike part still asks', () => {
+    const m = mapQuoteLine(
+      L({ offeredPartNo: '30222', qty: '6', mapsTo: { kind: 'internal_ref', value: '0444-03' } }),
+      { rfqLines: RFQ }
+    )
+    expect(m.enquiryLineId).toBeNull()
+    expect(m.hints[0]).toMatchObject({ kind: 'unmatched_line', details: { position: 3 } })
+  })
+
+  it('(1) an echoed reference with another part is mapping_unsure', () => {
+    const m = mapQuoteLine(
+      L({ offeredPartNo: 'ZZZ-999', mapsTo: { kind: 'internal_ref', value: '0444-02' } }),
+      { rfqLines: RFQ }
+    )
+    expect(m).toMatchObject({ enquiryLineId: 'L2', confidence: 'unsure' })
+    expect(m.hints[0]).toMatchObject({ kind: 'mapping_unsure' })
+  })
+
   it('(2) a one-digit look-alike maps to nothing and asks', () => {
     const m = mapQuoteLine(L({ offeredPartNo: '30222', qty: '6' }), { rfqLines: RFQ })
     expect(m.enquiryLineId).toBeNull()

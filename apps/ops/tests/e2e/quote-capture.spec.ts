@@ -1,0 +1,82 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import AxeBuilder from '@axe-core/playwright'
+import { opsDb as db } from '@indus/ops-db'
+import { releaseSeedMailboxes } from '../../src/server/sourcing/testing/chasing-seed'
+import { expect, test } from '../signed-in'
+import { runStep } from '../support/steps'
+import type { QuoteWorld } from '../support/quote-world'
+
+/**
+ * S15 · boards 142 and 146 on the quote world (tests/support/quote-world.ts). The Compare tab lists the captured
+ * quotes; a quote opens the capture view with the original on the left; clicking a captured value marks where it
+ * was read; there is no input for a price; Confirm is a person's; the validity page shows each FX lock and the
+ * coverage against the decision date.
+ */
+test.describe.configure({ mode: 'serial' })
+test.setTimeout(150_000)
+
+const tag = `s15e${Date.now().toString(36)}`
+let w: QuoteWorld
+
+test.beforeAll(async () => {
+  const dir = join(process.cwd(), 'test-results', 'e2e-s15')
+  mkdirSync(dir, { recursive: true })
+  const file = join(dir, `${tag}.json`)
+  writeFileSync(file, JSON.stringify({ tag, ref: `ENQ-2093-${String(Date.now()).slice(-6)}` }))
+  w = runStep('quote-world', file) as unknown as QuoteWorld
+})
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
+})
+
+test('board 142: from the Compare tab to the captured quote, values traced to the source', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.enquiryRef}/compare`)
+  const main = page.locator('#content')
+  await expect(main.getByRole('table', { name: 'Captured supplier quotes' })).toBeVisible()
+  await main.getByRole('link', { name: /EBC-Q-/ }).click()
+  await expect(page).toHaveURL(new RegExp(`/compare/quotes/${w.pdfQuoteId}$`))
+  await expect(main.getByRole('heading', { name: /^Quote EBC-Q-/, level: 1 })).toBeVisible()
+  await expect(main.getByRole('region', { name: 'Source' })).toContainText('Source · ebc-q-')
+  await expect(main.getByRole('region', { name: 'Quote' })).toContainText('Currency · Incoterm')
+  await expect(main.getByRole('region', { name: 'Quote' })).toContainText('AED · none needed')
+  // Every captured value is a button that marks its span; nothing on the page takes a typed price.
+  const price = main
+    .getByRole('region', { name: 'Captured lines' })
+    .getByRole('button', { name: /AED 412\.00/ })
+  await price.click()
+  await expect(price).toHaveAttribute('aria-pressed', 'true')
+  await expect(main.locator('input[name*="price" i], input[name*="qty" i]')).toHaveCount(0)
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+  await main.getByRole('button', { name: 'Confirm' }).click()
+  await expect(main.getByText(/Confirmed · (KB|[A-Z]{1,3})/).first()).toBeVisible()
+  expect((await db.supplierQuote.findUniqueOrThrow({ where: { id: w.pdfQuoteId } })).status).toBe(
+    'confirmed'
+  )
+})
+
+test('board 142: a quote with exceptions cannot be confirmed yet', async ({ page, signedInAs }) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.enquiryRef}/compare/quotes/${w.exceptionsQuoteId}`)
+  const main = page.locator('#content')
+  await expect(main.getByRole('button', { name: 'Confirm' })).toBeDisabled()
+  await expect(main.getByText(/exceptions? open: resolve them in Review first/)).toBeVisible()
+})
+
+test('board 146: validity and FX against the decision date', async ({ page, signedInAs }) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.enquiryRef}/compare/validity`)
+  const main = page.locator('#content')
+  await expect(main.getByRole('heading', { name: 'Validity and FX', level: 1 })).toBeVisible()
+  const table = main.getByRole('table', { name: 'Captured quotes' })
+  await expect(table).toContainText('3.6725')
+  await expect(table).toContainText('0.02412')
+  await expect(table).toContainText('Covers')
+  await expect(main.getByText(/Source: Central Bank of the UAE daily rate/)).toBeVisible()
+})

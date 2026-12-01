@@ -13,6 +13,8 @@ describe('parsePrintedDecimal (S15-T01a)', () => {
     ['1 234,56', 'comma', '1234.56'],
     ['-12.50', 'dot', '-12.5'],
     ['007', 'dot', '7'],
+    ['41200', 'ambiguous', '41200'],
+    ['JPY 12800', 'ambiguous', '12800'],
   ] as const)('%s under %s → %s', (raw, conv, out) => {
     expect(parsePrintedDecimal(raw, conv)).toBe(out)
   })

@@ -139,7 +139,18 @@ function numbersOf(q: CapturedQuoteRaw): string[] {
   ].filter((v): v is string => !!v && /\d/.test(v))
 }
 
+/** "Ex-works", "ex works" are EXW as printed in words. */
+const EX_WORKS = /\bex[\s-]?works\b/i
+
 function incotermOf(q: CapturedQuoteRaw): { term: string | null; place: string | null } {
+  const words = EX_WORKS.exec(q.incoterm ?? '')
+  if (words) {
+    const rest = (q.incoterm ?? '')
+      .slice(words.index + words[0].length)
+      .replace(/^[\s,:-]+/, '')
+      .trim()
+    return { term: 'EXW', place: q.place ?? (rest || null) }
+  }
   const m = INCOTERM.exec(q.incoterm ?? '')
   if (!m) return { term: null, place: q.place }
   const term = m[1]!.toUpperCase() === 'CNF' ? 'CFR' : m[1]!.toUpperCase()
