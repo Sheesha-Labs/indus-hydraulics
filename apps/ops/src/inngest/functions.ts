@@ -16,6 +16,7 @@ import { rfqDraft } from './sourcing/rfq-draft'
 import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
+import { fxFetch } from './fx/fx-fetch'
 import { rfqChange } from './sourcing/rfq-change'
 import { rfqQuestion } from './sourcing/rfq-question'
 import { supplierStats } from './directory/supplier-stats'
@@ -72,4 +73,5 @@ export const opsFunctions = [
   chaseSchedule,
   rfqChange,
   rfqQuestion,
+  fxFetch,
 ]
