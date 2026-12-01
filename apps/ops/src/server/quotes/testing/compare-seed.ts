@@ -1,4 +1,6 @@
 import type { opsDb as OpsDb } from '@indus/ops-db'
+import { setActor } from '../../assistant/write-tracked'
+import { changeLineStatus } from '../../enquiry/transition'
 import { seedSentRfq } from '../../sourcing/testing/chasing-seed'
 import { computeLandedForQuote } from '../landed'
 
@@ -211,6 +213,14 @@ export async function seedNoSourceLine(
       candidatesFound: 0,
     },
   })
-  await db.enquiryLine.update({ where: { id: line.id }, data: { status: 'sourcing' } })
+  const cur = await db.enquiryLine.findUniqueOrThrow({
+    where: { id: line.id },
+    select: { status: true },
+  })
+  if (cur.status !== 'sourcing')
+    await db.$transaction(async (tx) => {
+      await setActor(tx, { kind: 'system' })
+      await changeLineStatus(tx, { lineId: line.id, to: 'sourcing', actor: { kind: 'system' } })
+    })
   return { lineId: line.id, no: line.no }
 }
