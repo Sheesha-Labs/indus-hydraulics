@@ -1,0 +1,94 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import AxeBuilder from '@axe-core/playwright'
+import { opsDb as db } from '@indus/ops-db'
+import { releaseSeedMailboxes } from '../../src/server/sourcing/testing/chasing-seed'
+import { expect, test } from '../signed-in'
+import type { CompareWorld } from '../support/compare-world'
+import { runStep } from '../support/steps'
+
+/**
+ * S16 · Compare (board 148) on the compare world (tests/support/compare-world.ts): four suppliers in three
+ * currencies, landed in AED. Scenario cards pick a starting source; a cell is picked with a reason and stays an
+ * override across reloads; Accept turns the Assistant's pick into the person's; the views switch the figure.
+ */
+test.describe.configure({ mode: 'serial' })
+test.setTimeout(150_000)
+
+const tag = `s16e${Date.now().toString(36)}`
+let w: CompareWorld
+
+test.beforeAll(async () => {
+  const dir = join(process.cwd(), 'test-results', 'e2e-s16')
+  mkdirSync(dir, { recursive: true })
+  const file = join(dir, `${tag}.json`)
+  writeFileSync(file, JSON.stringify({ tag, ref: `ENQ-2094-${String(Date.now()).slice(-6)}` }))
+  w = runStep('compare-world', file) as unknown as CompareWorld
+})
+
+test.afterAll(async () => {
+  await releaseSeedMailboxes(db)
+})
+
+test('@b148 compare: scenario, override with a reason, accept, views', async ({
+  page,
+  signedInAs,
+}) => {
+  await signedInAs('owner')
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const main = page.locator('#content')
+  const grid = main.getByRole('table', { name: 'Compare quotes by line' })
+  await expect(grid).toBeVisible({ timeout: 90_000 })
+  await expect(main.locator('[data-part="scenarios"] button')).toHaveCount(4)
+  await expect(main.getByText('Nothing picked yet · Recommend sources: Suggest')).toBeVisible()
+
+  // A scenario picks every quoted line.
+  await main.getByRole('button', { name: /^Lowest landed/ }).click()
+  await expect(main.getByRole('button', { name: /^Lowest landed/ })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  )
+  await expect(main.getByText(/^Picked: Lowest landed · Recommend sources: Suggest$/)).toBeVisible()
+
+  // Override line 3 with the cheaper, late supplier (the Assistant picks the one that meets the date).
+  const row3 = grid.locator('[data-line="3"]')
+  const cell = row3.getByRole('button', { name: /pick .* for line 3$/ }).nth(0)
+  await cell.click()
+  const pop = page.getByRole('dialog', { name: 'Pick this source' })
+  await pop.getByRole('button', { name: 'Client prefers this make' }).click()
+  await pop.getByRole('button', { name: 'Pick this source' }).click()
+  await expect(pop).toBeHidden()
+  await page.reload()
+  await expect(row3.locator('[data-cell="override"]')).toContainText('Your pick')
+  await expect(main.getByText(/^Picked: Lowest landed \+ 1 override \(#3\)/)).toBeVisible()
+  const ev = await db.activityEvent.findFirst({
+    where: { subjectId: w.lineIds[2]!, note: { contains: 'override' } },
+    orderBy: { at: 'desc' },
+  })
+  expect(ev?.note).toMatch(/override · Client prefers this make$/)
+
+  // The views change the figure and live in the URL.
+  await main.getByRole('link', { name: 'As quoted' }).click()
+  await expect(page).toHaveURL(/\?view=quoted$/)
+  await expect(grid.locator('[data-line="1"]')).toContainText('EUR 10.40')
+
+  const axe = await new AxeBuilder({ page }).include('#content').analyze()
+  expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
+})
+
+test('@b148 accept: the Assistant’s pick becomes the person’s', async ({ page, signedInAs }) => {
+  await signedInAs('owner')
+  // A fresh line state: clear line 1's picks so the suggestion shows Accept.
+  await db.lineSelection.deleteMany({ where: { enquiryLineId: w.lineIds[0]! } })
+  await db.enquiryLine.update({ where: { id: w.lineIds[0]! }, data: { selectedQuoteLineId: null } })
+  await page.goto(`/enquiries/${w.ref}/compare`)
+  const main = page.locator('#content')
+  await main.getByRole('button', { name: "Accept the Assistant's pick for line 1" }).click()
+  await expect(
+    main.getByRole('button', { name: "Accept the Assistant's pick for line 1" })
+  ).toBeHidden()
+  const cur = await db.lineSelection.findFirstOrThrow({
+    where: { enquiryLineId: w.lineIds[0]!, isCurrent: true },
+  })
+  expect([cur.selectedBy, cur.scenario]).toEqual(['user', 'assistant_pick'])
+})

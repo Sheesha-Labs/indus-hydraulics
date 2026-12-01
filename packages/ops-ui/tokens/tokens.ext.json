@@ -629,5 +629,23 @@
     "kind": "color",
     "signoff": "awaiting",
     "source": "Sign-in (board 77): the four colours of the Google mark on Continue with Google, as the board draws it"
+  },
+  "io-pick-line": {
+    "value": "oklch(0.6 0.1 150)",
+    "kind": "color",
+    "signoff": "awaiting",
+    "source": "Compare (board 148): the current pick's inset ring on its ok-tint cell"
+  },
+  "io-cell-muted": {
+    "value": "oklch(0.985 0.002 250)",
+    "kind": "color",
+    "signoff": "awaiting",
+    "source": "Compare (board 148): a cell with no quote (Not asked, Regretted, —)"
+  },
+  "io-override-wash": {
+    "value": "oklch(0.975 0.012 248)",
+    "kind": "color",
+    "signoff": "awaiting",
+    "source": "Compare (board 148): a person's override cell under its accent ring"
   }
 }

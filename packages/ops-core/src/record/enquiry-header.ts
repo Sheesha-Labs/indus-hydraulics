@@ -200,6 +200,12 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
         : { label: 'Draft RFQs', href: `${base(i.ref)}/suppliers#draft-rfqs` }
   if (i.tab === 'rfqs' && ['sourcing', 'quotes_in'].includes(i.stage))
     cta = { label: 'Compare quotes', href: `${base(i.ref)}/compare` }
+  // S16 (boards 148, 150): Compare and Deviations lead to pricing.
+  if (
+    (i.tab === 'compare' || i.tab === 'deviations') &&
+    ['sourcing', 'quotes_in'].includes(i.stage)
+  )
+    cta = { label: 'Build quotation', href: `${base(i.ref)}/pricing` }
   const c = chip(i.counts, i.tab)
   return {
     stageLabel: ENQUIRY_STAGE_WORD[i.stage],

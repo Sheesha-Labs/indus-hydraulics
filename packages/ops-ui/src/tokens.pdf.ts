@@ -84,6 +84,9 @@ export const IO_PDF_COLORS = {
   'io-google-green': '#34A853',
   'io-google-yellow': '#FBBC05',
   'io-google-red': '#EA4335',
+  'io-pick-line': '#519160',
+  'io-cell-muted': '#F9FAFB',
+  'io-override-wash': '#F1F8FF',
 } as const
 
 export const IO_PDF_RADII = {

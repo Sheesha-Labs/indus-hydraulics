@@ -1,0 +1,44 @@
+import { opsDb } from '@indus/ops-db'
+import { seedCompareWorld, type CompareWorld } from '../../src/server/quotes/testing/compare-seed'
+
+/**
+ * S16 e2e and parity world (run in its own process by run-step): four suppliers, three currencies, landed; with
+ * `picks`, the Assistant's pick accepted on every quoted line and one person's override, like board 148.
+ */
+export type { CompareWorld }
+
+export async function buildCompareWorld(input: {
+  tag: string
+  ref: string
+  picks?: boolean
+}): Promise<CompareWorld> {
+  const w = await seedCompareWorld(opsDb, { tag: input.tag, ref: input.ref })
+  if (input.picks) {
+    const { acceptPick, pickCell } = await import('../../src/server/quotes/selection')
+    const { getCompare } = await import('../../src/data/compare')
+    const owner = await opsDb.user.findFirstOrThrow({
+      where: { role: 'owner', status: 'active' },
+      select: { id: true, initials: true },
+    })
+    const c = (await getCompare(input.ref, { role: 'owner' }, 'landed_aed'))!
+    for (const r of c.rows)
+      if (r.pick.accept)
+        await acceptPick(
+          {
+            ref: input.ref,
+            enquiryLineId: r.lineId,
+            supplierQuoteLineId: r.pick.accept.quoteLineId,
+          },
+          owner
+        )
+    await pickCell(
+      {
+        enquiryLineId: w.lineIds[2]!,
+        supplierQuoteLineId: w.cell['2:0']!,
+        reason: 'Client prefers this make',
+      },
+      owner
+    )
+  }
+  return w
+}

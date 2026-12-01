@@ -3803,6 +3803,8 @@ model Enquiry {
   revertBy              DateTime?                @db.Timestamptz(3)
   /// Client decision date, compared with supplier validity (65, 146).
   decisionBy            DateTime?                @db.Date
+  /// S16: the date the goods must arrive; Compare compares lead times with it (board 148 "meets 30 Nov").
+  requiredBy            DateTime?                @db.Date
   stage                 EnquiryStage             @default(new)
   stageChangedAt        DateTime                 @default(now()) @db.Timestamptz(3)
   ownerId               String?                  @db.Uuid

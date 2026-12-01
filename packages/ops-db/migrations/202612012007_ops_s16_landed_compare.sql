@@ -4,6 +4,7 @@
 --                        date it used, the quotation currency and the landed unit in it, warnings, and inputsHash (the
 --                        sha256 of the canonical inputs: an unchanged recompute inserts nothing).
 -- landed_cost_component  when an override was made, and the lesson that changed an assumption (board 152).
+-- enquiry                requiredBy: the date the goods must arrive, which lead times are compared with (board 148).
 -- enquiry_line           the line's HS code (duty data, board 149 "Set HS code"), and "Accept (market moved)" (board
 --                        151): who, when and why, so the S17 price guard does not flag the jump again.
 -- supplier_quote         "Ask for better price" (S16-T06): when it was asked and what came of it (revised / no change).
@@ -11,7 +12,7 @@
 -- No enum value: the price ask is OutboundKind supplier_query with S15's sending rule (purchase@, RFQ thread, Cc
 -- sales@). The partial unique indexes "one current landed row per quote line" and "one current selection per line"
 -- already exist (202611220000). The setting and the template are in 202612012012_ops_s16_settings_templates_seed.
-Idempotent.
+-- Idempotent.
 
 BEGIN;
 
@@ -30,6 +31,9 @@ ALTER TABLE ops.landed_cost
 ALTER TABLE ops.landed_cost_component
   ADD COLUMN IF NOT EXISTS "overriddenAt" timestamptz(3),
   ADD COLUMN IF NOT EXISTS "lessonId"     uuid REFERENCES ops.lesson(id) ON DELETE SET NULL;
+
+-- The date the goods must arrive (board 148 "8 wk meets 30 Nov"); `deadline` is the client's closing date.
+ALTER TABLE ops.enquiry ADD COLUMN IF NOT EXISTS "requiredBy" date;
 
 ALTER TABLE ops.enquiry_line
   ADD COLUMN IF NOT EXISTS "hsCode"               text,
