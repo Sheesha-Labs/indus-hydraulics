@@ -1,12 +1,19 @@
 import 'server-only'
 import {
+  buildClientDocumentView,
   buildClientQuotationView,
   isEstimateSnapshot,
+  isHouseSnapshot,
+  orderStatusSteps,
+  type ClientDocKind,
+  type ClientDocumentView,
   type ClientQuotationView,
   type LinkPrefix,
   type LinkState,
+  type OrderStatusStep,
 } from '@indus/ops-core'
 import { opsDb } from '@indus/ops-db'
+import { bankLines } from '../server/documents/assets'
 import { signFileToken } from '../server/documents/file-token'
 import { linkUrl, resolveToken, type Resolved } from '../server/documents/links'
 import { getSetting, getSettings } from '../server/settings/get'
@@ -159,5 +166,127 @@ export async function getQuotationForm(token: string): Promise<
     maxMb: intake.maxUploadMb,
     lines,
     deliveryPrefill: /^DAP\s+/i.test(inc) ? inc.replace(/^DAP\s+/i, '') : '',
+  }
+}
+
+// ── Order documents (/d) and the order status page (/s), S18-T04 ────────────────────────────
+
+const DOC_KINDS = ['order_acknowledgement', 'proforma_invoice', 'tax_invoice', 'delivery_note'] as const
+
+export interface PublicDocument {
+  state: ClientLinkState
+  view: ClientDocumentView | null
+  /** Proforma only: the confirmed bank block printed for the document's currency. */
+  bank: string[]
+  /** Tax invoice only: what the client_invoice mirror says (Zoho is the truth). */
+  status: 'Paid' | 'Part-paid' | 'Due' | null
+  /** The upload cap for a payment advice (`intake.maxUploadMb`). */
+  maxMb: number
+  contact: ClientContact
+  replacedBy: { number: string; url: string | null } | null
+  record: PublicQuotation['record']
+}
+
+const STATUS_WORD: Record<string, PublicDocument['status']> = {
+  paid: 'Paid',
+  part_paid: 'Part-paid',
+  short_paid: 'Part-paid',
+  sent: 'Due',
+  overdue: 'Due',
+}
+
+export async function getPublicDocument(token: string): Promise<PublicDocument> {
+  const r = await resolveToken(token, '/d')
+  const empty = { view: null, bank: [], status: null, replacedBy: null, maxMb: 20 }
+  if (r.state === 'invalid') return { state: 'invalid', ...empty, contact: await clientContact(), record: null }
+  const kind = r.document?.kind
+  const snapshot = r.version?.dataSnapshot
+  const readable = r.state === 'active' || r.state === 'generating' || r.state === 'replaced'
+  const view =
+    readable && kind && (DOC_KINDS as readonly string[]).includes(kind) && isHouseSnapshot(snapshot)
+      ? buildClientDocumentView(snapshot, kind as ClientDocKind)
+      : null
+  const [bank, invoice, intake] = await Promise.all([
+    view?.bankCurrency ? bankLines(view.bankCurrency) : Promise.resolve([] as string[]),
+    view?.kind === 'tax_invoice' && r.document
+      ? opsDb.clientInvoice.findUnique({ where: { documentId: r.document.id }, select: { status: true } })
+      : Promise.resolve(null),
+    getSetting('intake'),
+  ])
+  return {
+    state: readable && !view ? 'withdrawn' : r.state,
+    view,
+    bank,
+    status: invoice ? (STATUS_WORD[invoice.status] ?? null) : null,
+    maxMb: intake.maxUploadMb,
+    contact: await clientContact(),
+    replacedBy: r.state === 'replaced' ? await replacement(r.link.replacedByDocumentId) : null,
+    record: recordOf(r),
+  }
+}
+
+export interface PublicOrderStatus {
+  state: ClientLinkState
+  ref: string | null
+  steps: OrderStatusStep[]
+  latest: { at: string; text: string } | null
+  documents: { label: string; url: string }[]
+  contact: ClientContact
+  record: PublicQuotation['record']
+}
+
+const SHORT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Dubai' })
+const short = (d: Date | null | undefined) => (d ? SHORT.format(d).replace('Sept', 'Sep') : null)
+
+/**
+ * /s/<token>: where the order stands, from its stage, with the latest update KB wrote for the client and links to
+ * the order's own shared documents. Never a supplier, factory or forwarder: the order row's client-facing fields
+ * only. Off by default (`links.share_defaults.order_status`): without a live link the page is "No longer available".
+ */
+export async function getPublicOrderStatus(token: string): Promise<PublicOrderStatus> {
+  const r = await resolveToken(token, '/s')
+  const base = { ref: null, steps: [], latest: null, documents: [] }
+  if (r.state === 'invalid') return { state: 'invalid', ...base, contact: await clientContact(), record: null }
+  if (r.state !== 'active' || !r.link.orderId)
+    return { state: r.state === 'generating' ? 'active' : r.state, ...base, contact: await clientContact(), record: null }
+  const o = await opsDb.order.findUnique({
+    where: { id: r.link.orderId },
+    select: {
+      ref: true,
+      stage: true,
+      stageChangedAt: true,
+      latestReadyDate: true,
+      requiredDeliveryDate: true,
+      clientStatusNote: true,
+      clientStatusNoteAt: true,
+    },
+  })
+  if (!o || o.stage === 'cancelled')
+    return { state: 'withdrawn', ...base, contact: await clientContact(), record: null }
+  return {
+    state: 'active',
+    ref: o.ref,
+    steps: orderStatusSteps(o.stage, {
+      stageDate: short(o.stageChangedAt),
+      estDelivery: short(o.requiredDeliveryDate ?? o.latestReadyDate),
+    }),
+    latest: o.clientStatusNote
+      ? { at: short(o.clientStatusNoteAt ?? o.stageChangedAt) ?? '', text: o.clientStatusNote }
+      : null,
+    documents: await Promise.all(
+      (
+        await opsDb.shareLink.findMany({
+          where: {
+            status: 'active',
+            expiresAt: { gt: new Date() },
+            document: { orderId: r.link.orderId, status: { notIn: ['void', 'cancelled'] } },
+          },
+          orderBy: { createdAt: 'asc' },
+          select: { lid: true, expiresAt: true, pathPrefix: true, document: { select: { number: true } } },
+        })
+      ).map(async (l) => ({ label: l.document?.number ?? 'Document', url: await linkUrl(l) }))
+    ),
+    contact: await clientContact(),
+    record: { link: { id: r.link.id, documentId: null, openCount: r.link.openCount }, doc: null },
   }
 }

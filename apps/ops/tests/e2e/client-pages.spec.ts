@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
 import { expect, test } from '../signed-in'
 import type { ClientLinkWorldOut } from '../support/client-link-world'
+import { domScan, PERSON_UA } from '../support/client-scan'
 import { runStep } from '../support/steps'
 
 /**
@@ -15,26 +15,11 @@ import { runStep } from '../support/steps'
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(180_000)
 
-export const PERSON_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const BOT_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 
 const tag = `s18e${Date.now().toString(36)}`
 const dir = join(process.cwd(), 'test-results', 'e2e-s18')
 let w: ClientLinkWorldOut
-
-/** Body text and every attribute value: none may hold a supplier name, their quote ref or a unit cost. */
-export async function domScan(page: Page, forbidden: readonly string[]): Promise<string[]> {
-  const text = await page.evaluate(() => {
-    const parts = [document.body.innerText]
-    for (const el of Array.from(document.querySelectorAll('*')))
-      for (const a of Array.from(el.attributes)) parts.push(a.value)
-    return parts.join('\n')
-  })
-  return forbidden.filter((f) =>
-    new RegExp(`(?<![\\d,.])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d])`).test(text)
-  )
-}
 
 async function opens(): Promise<number> {
   return db.shareLinkEvent.count({ where: { linkId: w.linkId, kind: 'opened' } })

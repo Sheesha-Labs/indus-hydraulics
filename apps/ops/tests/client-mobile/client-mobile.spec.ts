@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
 import { opsDb as db } from '@indus/ops-db'
 import { expect, test } from '../signed-in'
 import type { ClientLinkWorldOut } from '../support/client-link-world'
+import { domScan } from '../support/client-scan'
 import { runStep } from '../support/steps'
 
 /**
@@ -21,18 +21,6 @@ const tag = `s18m${Date.now().toString(36)}`
 const dir = join(process.cwd(), 'test-results', 'e2e-s18')
 let w: ClientLinkWorldOut
 
-async function domScan(page: Page, forbidden: readonly string[]): Promise<string[]> {
-  const text = await page.evaluate(() => {
-    const parts = [document.body.innerText]
-    for (const el of Array.from(document.querySelectorAll('*')))
-      for (const a of Array.from(el.attributes)) parts.push(a.value)
-    return parts.join('\n')
-  })
-  return forbidden.filter((f) =>
-    new RegExp(`(?<![\\d,.])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d])`).test(text)
-  )
-}
-
 async function phone(browser: import('@playwright/test').Browser) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -46,7 +34,10 @@ async function phone(browser: import('@playwright/test').Browser) {
 test.beforeAll(async () => {
   mkdirSync(dir, { recursive: true })
   const file = join(dir, `${tag}-world.json`)
-  writeFileSync(file, JSON.stringify({ tag, ref: `ENQ-2099-${String(Date.now()).slice(-6)}` }))
+  writeFileSync(
+    file,
+    JSON.stringify({ tag, ref: `ENQ-2099-${String(Date.now()).slice(-6)}`, documents: true })
+  )
   w = runStep('client-link-world', file) as unknown as ClientLinkWorldOut
 })
 
@@ -109,6 +100,20 @@ test('@b229-phone accept and ask for changes fit the phone with 44 px controls',
     expect(a11y.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual(
       []
     )
+  }
+  await ctx.close()
+})
+
+test('@b230-phone order documents and the order status page fit the phone', async ({ browser }) => {
+  const { ctx, page } = await phone(browser)
+  for (const path of [...Object.values(w.order!.docs).map((d) => d.path), w.order!.status.path]) {
+    const res = await page.goto(path)
+    expect(res?.status()).toBe(200)
+    await expect(page.locator('#content h1')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    expect(await domScan(page, w.forbidden)).toEqual([])
+    for (const b of await page.getByRole('link', { name: 'Download PDF' }).all())
+      expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   }
   await ctx.close()
 })

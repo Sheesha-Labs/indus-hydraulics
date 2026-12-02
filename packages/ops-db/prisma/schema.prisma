@@ -5274,6 +5274,9 @@ model Order {
   /// Release when this share of the advance is received (95% default).
   releaseThresholdPct         Decimal                  @default(95) @db.Decimal(9, 4)
   advanceReceivedAt           DateTime?                @db.Timestamptz(3)
+  /// S18: the order status page's "Latest" line, words KB writes for the client (never an internal note).
+  clientStatusNote            String?
+  clientStatusNoteAt          DateTime?                @db.Timestamptz(3)
   /// Estimate snapshot at quotation, in AED: { revenue, supplier, freight, duty, inspection, bank, grossProfit, marginPct }.
   estimateAed                 Json?
   profitFinalAt               DateTime?                @db.Timestamptz(3)

@@ -9,6 +9,7 @@
 --                            append-only stays enforced (ops_app has no UPDATE or DELETE on it)
 -- client_portal_submission   contactRole, poFileId, documentId (the client PO or payment advice document it made),
 --                            ipHash (the daily keyed hash), poToFollow
+-- order                      clientStatusNote and its time: the order status page's "Latest" line, written by KB
 --
 -- share_link has no rows in production before this sprint (nothing created links), so lid can be NOT NULL at once;
 -- the guard below refuses to run if that is ever untrue. Idempotent.
@@ -96,5 +97,10 @@ ALTER TABLE ops.client_portal_submission
 
 CREATE INDEX IF NOT EXISTS "client_portal_submission_shareLinkId_createdAt_idx"
   ON ops.client_portal_submission ("shareLinkId", "createdAt");
+
+-- The order status page's "Latest" line (board 230 /s): words KB writes for the client, never an internal note.
+ALTER TABLE ops."order"
+  ADD COLUMN IF NOT EXISTS "clientStatusNote" text,
+  ADD COLUMN IF NOT EXISTS "clientStatusNoteAt" timestamptz(3);
 
 COMMIT;

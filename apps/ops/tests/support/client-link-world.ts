@@ -18,6 +18,98 @@ export type ClientLinkWorldOut = QuotationWorldOut & {
   path: string
   linkId: string
   forbidden: string[]
+  /** With `documents`: the order and one shared link per order document kind, and the order status link. */
+  order?: {
+    id: string
+    ref: string
+    docs: Record<
+      'oa' | 'pi' | 'invoice' | 'dn',
+      { documentId: string; number: string; path: string; linkId: string }
+    >
+    status: { path: string; linkId: string }
+  }
+}
+
+/** Order documents from the neutral S11 fixtures, issued under this world's order with their own numbers. */
+async function buildOrderDocs(w: QuotationWorldOut & { tag: string }, ownerId: string) {
+  const { renderFixtures } = await import('@indus/ops-core/src/document/__fixtures__/kinds')
+  const { issueDocument } = await import('../../src/server/documents/issue')
+  const { createShareLink } = await import('../../src/server/documents/links')
+  const q = await opsDb.quotation.findUniqueOrThrow({
+    where: { id: w.quotationId! },
+    select: { clientId: true, currency: true },
+  })
+  const order = await opsDb.order.create({
+    data: {
+      ref: `SO-${w.tag}`,
+      enquiryId: w.enquiryId,
+      quotationId: w.quotationId,
+      clientId: q.clientId!,
+      clientPoNumber: `PO-${w.tag}`,
+      currency: q.currency,
+      orderValue: 1000,
+      total: 1050,
+      stage: 'shipped',
+      stageChangedAt: new Date(),
+      requiredDeliveryDate: new Date(Date.now() + 7 * 86_400_000),
+      clientStatusNote:
+        'Your order has left the port of origin and is on its way. Expected next week.',
+      clientStatusNoteAt: new Date(),
+    },
+    select: { id: true, ref: true },
+  })
+  const fx = Object.fromEntries(renderFixtures().map((f) => [f.name, f.data]))
+  const kinds = [
+    ['oa', 'oa', 'order_acknowledgement', `INDUS/OA-${w.tag}`],
+    ['pi', 'pi', 'proforma_invoice', `INDUS/PI-${w.tag}`],
+    ['invoice', 'invoice', 'tax_invoice', `INDUS/INV-${w.tag}`],
+    ['dn', 'delivery-note', 'delivery_note', `INDUS/DN-${w.tag}`],
+  ] as const
+  const docs = {} as Record<
+    'oa' | 'pi' | 'invoice' | 'dn',
+    { documentId: string; number: string; path: string; linkId: string }
+  >
+  for (const [key, fixture, shareKind, number] of kinds) {
+    const docKind = key === 'dn' ? 'dn' : key
+    const issued = await issueDocument({
+      kind: docKind as 'oa' | 'pi' | 'invoice' | 'dn',
+      data: { ...(fx[fixture] as object), no: number } as never,
+      number,
+      subjectType: 'order',
+      subjectId: order.id,
+      orderId: order.id,
+      enquiryId: w.enquiryId,
+      companyId: q.clientId,
+      currency: q.currency,
+      signerId: ownerId,
+      actor: { kind: 'user', id: ownerId },
+    })
+    await opsDb.document.update({ where: { id: issued.documentId }, data: { orderId: order.id } })
+    const link = await createShareLink({
+      kind: shareKind,
+      documentId: issued.documentId,
+      by: { kind: 'user', id: ownerId },
+      enquiryId: w.enquiryId,
+    })
+    docs[key] = {
+      documentId: issued.documentId,
+      number,
+      path: new URL(link.url).pathname,
+      linkId: link.id,
+    }
+  }
+  const status = await createShareLink({
+    kind: 'order_status',
+    orderId: order.id,
+    by: { kind: 'user', id: ownerId },
+    enquiryId: w.enquiryId,
+  })
+  return {
+    id: order.id,
+    ref: order.ref,
+    docs,
+    status: { path: new URL(status.url).pathname, linkId: status.id },
+  }
 }
 
 export async function issueForTests(quotationId: string, ownerId: string) {
@@ -115,5 +207,8 @@ export async function buildClientLinkWorld(input: {
     path: new URL(link.url).pathname,
     linkId: link.id,
     forbidden: [...new Set(forbidden)],
+    ...(input.documents
+      ? { order: await buildOrderDocs({ ...w, tag: input.tag }, w.ownerId) }
+      : {}),
   }
 }

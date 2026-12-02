@@ -330,3 +330,91 @@ export async function submitChangeRequest(
   )
   return { submissionId: sub.id }
 }
+
+// ── Payment advice (S18-T04, proforma pages only) ────────────────────────────────────────────
+
+/**
+ * A client's payment advice from a proforma page: an UNVERIFIED received document and a task for the Owner to check
+ * it against Zoho (ADR-17: payments are recorded from Zoho, never from an upload). It never creates or changes a
+ * payment, an invoice or an order's advance.
+ */
+export async function uploadPaymentAdvice(
+  input: { key: string; filename: string },
+  ctx: ClientCallContext,
+  now = new Date()
+): Promise<{ submissionId: string }> {
+  const d = ctx.link.document
+  if (!d || d.kind !== 'proforma_invoice')
+    throw new SafeError('A payment advice goes with a proforma invoice.')
+  const [file] = await verified(ctx, [input])
+  const owner = await opsDb.user.findFirst({
+    where: { role: 'owner', status: 'active' },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  })
+  const sub = await opsDb.$transaction(async (tx) => {
+    const fileId = await recordSupplierFile(tx, file!.v, file!.filename, 'client_portal', null)
+    const doc = await tx.document.create({
+      data: {
+        kind: 'payment_advice',
+        direction: 'received',
+        status: 'received',
+        enquiryId: d.enquiryId,
+        orderId: d.orderId,
+        companyId: d.companyId,
+        subjectType: 'document',
+        subjectId: d.id,
+        currentVersion: 1,
+        extractedFields: {
+          unverified: true,
+          proforma: d.number,
+          source: 'client_portal',
+        } as Prisma.InputJsonValue,
+        versions: { create: { version: 1, fileId, createdByKind: 'system' } },
+      },
+      select: { id: true },
+    })
+    const s = await tx.clientPortalSubmission.create({
+      data: {
+        shareLinkId: ctx.link.link.id,
+        kind: 'upload_payment_advice',
+        fileIds: [fileId],
+        documentId: doc.id,
+        ipHash: ctx.ipHash,
+        enquiryId: d.enquiryId,
+        createdAt: now,
+      },
+      select: { id: true },
+    })
+    await tx.shareLinkEvent.create({
+      data: { linkId: ctx.link.link.id, kind: 'payment_advice_uploaded', at: now },
+    })
+    await tx.task.create({
+      data: {
+        title: `Check the payment advice for ${d.number ?? 'the proforma'} against Zoho`,
+        kind: 'confirm_with_bank',
+        source: 'system',
+        status: 'open',
+        assigneeId: owner?.id ?? null,
+        enquiryId: d.enquiryId,
+        subjectType: 'document',
+        subjectId: doc.id,
+        notes:
+          'Uploaded by the client on the online proforma. Unverified: record the payment from Zoho once it shows there.',
+      },
+    })
+    return s
+  }, TX_OPTIONS)
+  await raiseNotification({
+    event: 'payment_advice_uploaded',
+    severity: 'info',
+    title: `Payment advice uploaded for ${d.number ?? 'a proforma'}`,
+    body: 'Unverified: check it against Zoho.',
+    dedupeKey: `payment-advice:${sub.id}`,
+    actionUrl: '/today',
+    subjectType: 'document',
+    subjectId: d.id,
+    ...(d.enquiryId ? { enquiryId: d.enquiryId } : {}),
+  })
+  return { submissionId: sub.id }
+}
