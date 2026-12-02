@@ -11,13 +11,17 @@ import {
   type PricingChange,
 } from '../../../../../../server/pricing/price-quotation'
 import {
+  ackCreditHold,
+  ackValidityRisk,
   overrideTerm,
   setStampMode,
+  shortenQuotationValidity,
   setTermsPreset,
   setVatNoteLine,
   updateQuotationHeader,
 } from '../../../../../../server/quotation/edit'
 import { requestQuotationSend } from '../../../../../../server/quotation/request-send'
+import { resendFailedQuotation } from '../../../../../../server/quotation/send'
 
 /**
  * Board 156 (S17-T03). The quotation is the Owner's: every action here is Owner-only (a Helper sees the A4 only).
@@ -182,5 +186,31 @@ export const requestSendAction = defineAction({
     const r = await requestQuotationSend(await enquiryIdOf(i.enquiryRef), ctx.user)
     refresh(i.enquiryRef)
     return r
+  },
+})
+
+export const quotationStateAction = defineAction({
+  name: 'quotation.state_recovery',
+  schema: z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('validity'),
+      enquiryRef: ref,
+      quotationId: z.uuid(),
+      version,
+      shortenTo: z.iso.date(),
+    }),
+    z.object({ kind: z.literal('risk_noted'), enquiryRef: ref, quotationId: z.uuid(), version }),
+    z.object({ kind: z.literal('ack_credit'), enquiryRef: ref, quotationId: z.uuid(), version }),
+    z.object({ kind: z.literal('resend'), enquiryRef: ref, outboundId: z.uuid() }),
+  ]),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    if (i.kind === 'validity')
+      await shortenQuotationValidity(i.quotationId, i.version, ctx.user, i.shortenTo)
+    else if (i.kind === 'risk_noted') await ackValidityRisk(i.quotationId, i.version, ctx.user)
+    else if (i.kind === 'ack_credit') await ackCreditHold(i.quotationId, i.version, ctx.user)
+    else await resendFailedQuotation(i.outboundId, ctx.user)
+    refresh(i.enquiryRef)
+    return null
   },
 })

@@ -30,7 +30,7 @@ import {
   type JudgementIn,
   type JudgementOut,
 } from './price-quotation-judgement'
-import { fxGather, fxOptions, fxEffect, type FxIn } from './price-quotation-fx'
+import { fxEffect, fxGather, fxOptions, fxOut, type FxIn, type FxOut } from './price-quotation-fx'
 
 /**
  * `price_quotation` (#19, S17-T02/T06/T07; boards 154, 155, 107, 161; Draft and ask, below the floor always asks,
@@ -94,7 +94,7 @@ export type PriceActionOut =
       fallback: number
     }
   | { mode: 'guard' }
-  | { mode: 'fx' }
+  | FxOut
   | JudgementOut
 
 export const FLOOR_REASONS: readonly ProposalOption[] = [
@@ -345,6 +345,7 @@ const definition: ActionDefinition<PriceActionIn, PriceActionOut> = {
       callIds: ids,
     })
     if (input.mode === 'judge') return done(judgementOut(input))
+    if (input.mode === 'fx') return done(fxOut(input))
     if (input.mode !== 'price') return done({ mode: input.mode })
     const belowFloor = input.lines
       .filter((l) => l.belowFloor)

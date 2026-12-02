@@ -604,3 +604,101 @@ export async function emitQuotationSent(outboundId: string): Promise<void> {
     data: { outboundId },
   })
 }
+
+/**
+ * Board 161 "Send failed": only on the Owner's click, a NEW email with a new idempotency key (the failed one is never
+ * retried automatically), the same body and the same PDF, after the undo window again.
+ */
+export async function resendFailedQuotation(
+  outboundId: string,
+  by: { id: string },
+  now = new Date()
+): Promise<{ outboundId: string; undoRemainingMs: number }> {
+  const o = await opsDb.outboundEmail.findUniqueOrThrow({
+    where: { id: outboundId },
+    select: {
+      status: true,
+      kind: true,
+      mailboxId: true,
+      threadId: true,
+      inReplyToRfcId: true,
+      referencesRfcIds: true,
+      toAddresses: true,
+      ccAddresses: true,
+      subject: true,
+      bodyHtml: true,
+      bodyText: true,
+      fromAlias: true,
+      actionId: true,
+      enquiryId: true,
+      companyId: true,
+      contactId: true,
+      subjectType: true,
+      subjectId: true,
+      basisHash: true,
+      attachments: {
+        orderBy: { position: 'asc' },
+        select: { fileId: true, filename: true, documentId: true, position: true },
+      },
+    },
+  })
+  if (o.kind !== 'quotation' || o.status !== 'failed')
+    throw new SafeError('Only a failed quotation email is sent again.')
+  if (!o.mailboxId) throw new SafeError('Waiting for sales@: connect the mailbox first.')
+  const { sendWindowMinutes } = await getSetting('undo')
+  const undoUntil = new Date(now.getTime() + sendWindowMinutes * 60_000)
+  const id = await opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: by.id })
+    const row = await tx.outboundEmail.create({
+      data: {
+        channel: 'gmail',
+        kind: 'quotation',
+        mailboxId: o.mailboxId,
+        threadId: o.threadId,
+        inReplyToRfcId: o.inReplyToRfcId,
+        referencesRfcIds: o.referencesRfcIds,
+        toAddresses: o.toAddresses,
+        ccAddresses: o.ccAddresses,
+        bccAddresses: [],
+        subject: o.subject,
+        bodyHtml: o.bodyHtml,
+        bodyText: o.bodyText,
+        fromAlias: o.fromAlias,
+        status: 'scheduled',
+        undoUntil,
+        idempotencyKey: `resend:${outboundId}`,
+        approvedById: by.id,
+        approvedAt: now,
+        basisHash: o.basisHash,
+        actionId: o.actionId,
+        enquiryId: o.enquiryId,
+        companyId: o.companyId,
+        contactId: o.contactId,
+        subjectType: o.subjectType,
+        subjectId: o.subjectId,
+        retryOfId: outboundId,
+        createdById: by.id,
+        attachments: {
+          create: o.attachments.map((a) => ({
+            fileId: a.fileId,
+            filename: a.filename,
+            documentId: a.documentId,
+            position: a.position,
+          })),
+        },
+      },
+      select: { id: true },
+    })
+    await tx.outboundEmail.update({
+      where: { id: row.id },
+      data: { proposedRfcMessageId: proposedMessageId(row.id) },
+    })
+    return row.id
+  }, TX_OPTIONS)
+  await emitEventOrThrow({
+    name: 'ops/mail.send.requested',
+    id: `send:${id}`,
+    data: { outboundId: id, mailboxId: o.mailboxId, undoUntil: undoUntil.toISOString() },
+  })
+  return { outboundId: id, undoRemainingMs: undoUntil.getTime() - now.getTime() }
+}

@@ -388,6 +388,7 @@ function ships.
 | `ops.fx.fetch` | cron `TZ=Asia/Dubai 0 6,8,10 * * 1-5` (the Central Bank daily rates: 06:00, retried at 08:00 and 10:00 only while today is not stored; UAE holidays skipped; sanity-checked, a failing row keeps yesterday's marked stale; a stored day logs update_fx_rates and emits `ops/fx.rates.stored`) | house | 2 | exempt | S15 |
 | `ops.quote.capture` | `ops/quote.capture.requested` (a reply classified supplier_quote, or a manual drop: load → capture with no connection held (capture_supplier_quote@1, spans, code-parsed money, mapping) → persist per message (duplicate / fragment / v2 / new, exceptions, FX lock, recipient outcome) → #17 card or automatic confirm, ask_open_copy for an unclear currency or unreadable copy, a portal task; labels re-planned) | live + messageId · 1 | 2 | wait | S15 |
 | `ops.landed.compute` | `ops/quote.confirmed` (a quote the Assistant confirmed on its own; a person's confirm lands in the request after its commit): every mapped line landed in AED from the FX locked at capture, rate cards, HS duty, lessons and people's overrides; an unchanged inputs hash writes nothing | house + enquiryId · 1 | 2 | exempt | S16 |
+| `ops.fx.reprice.check` | `ops/fx.rates.stored` (every open quotation, at most 500, compared with the FX snapshot it was priced on; a cost currency moved past `fx.repriceThresholdPct` raises one #19 "FX moved" card per quotation and rate date, and an in-app fx_moved notification) | house | 2 | skip | S17 |
 
 ## 17. Assistant actions
 

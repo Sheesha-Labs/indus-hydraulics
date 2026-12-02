@@ -5,6 +5,7 @@ import { ButtonLink } from '@indus/ops-ui/controls'
 import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
 import { T5Document } from '@indus/ops-ui/templates'
 import QuotationSide from '../../../../../components/quotation/QuotationSide'
+import QuotationStateBanner from '../../../../../components/quotation/QuotationStateBanner'
 import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
 import { requireOpsUser } from '../../../../../lib/access'
@@ -58,6 +59,12 @@ export default async function EnquiriesRefQuotationPage({
       side={
         v.side ? (
           <div className="flex flex-col gap-3.5">
+            <QuotationStateBanner
+              states={v.states}
+              enquiryRef={v.enquiryRef}
+              quotationId={v.quotationId}
+              version={v.version}
+            />
             <SendPanel enquiryRef={v.enquiryRef} sendCard={v.sendCard} />
             <QuotationSide v={v} side={v.side} />
           </div>

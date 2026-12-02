@@ -40,6 +40,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.fx.fetch': 'exempt',
   'ops.quote.capture': 'wait',
   'ops.landed.compute': 'exempt',
+  'ops.fx.reprice.check': 'skip',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

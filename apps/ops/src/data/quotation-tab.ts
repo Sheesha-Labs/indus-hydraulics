@@ -4,6 +4,7 @@ import { opsDb } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
 import { quotationDocument } from '../server/quotation/document'
 import { openSendCard } from '../server/quotation/request-send'
+import { quotationStates, type QuotationState } from '../server/quotation/states'
 
 /**
  * Board 156 · Quotation tab (S17-T03, T5): the A4 in the Estimate layout on the well, and beside it what the Owner
@@ -22,6 +23,8 @@ export interface QuotationTabView {
   pageCount: number
   letterhead: Letterhead
   fileName: string
+  /** S17-T07: the states that stop or change this quotation, most severe first (Owner only). */
+  states: QuotationState[]
   /** The open #20 card, if any (S17-T04). */
   sendCard: { state: string; stale: boolean } | null
   side: {
@@ -115,7 +118,7 @@ export async function getQuotationTab(
       c ? { state: c.state, stale: !!c.staleAt } : null
     ),
   }
-  if (user.role !== 'owner') return { ...base, side: null }
+  if (user.role !== 'owner') return { ...base, states: [], side: null }
   const [presets, deviations, vat] = [
     await opsDb.termsPreset.findMany({
       where: { archivedAt: null },
@@ -125,8 +128,10 @@ export async function getQuotationTab(
     await opsDb.deviation.count({ where: { enquiryLine: { enquiryId: e.id }, status: 'accepted' } }),
     await opsDb.settingsEntry.findUnique({ where: { key: 'vat' }, select: { value: true } }),
   ]
+  const states = await quotationStates(q.id, doc)
   return {
     ...base,
+    states,
     side: {
       vat: q.vatTreatment,
       vatNoteLine: q.vatNoteLine,

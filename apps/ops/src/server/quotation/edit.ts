@@ -169,3 +169,52 @@ export function setStampMode(
     mode
   )
 }
+
+/** Board 161 "Shorten our validity to <date>": the quotation is valid until the first supplier price lapses. */
+export function shortenQuotationValidity(
+  quotationId: string,
+  version: number,
+  by: { id: string },
+  until: string,
+  now = new Date()
+) {
+  const days = Math.max(
+    1,
+    Math.ceil((Date.parse(`${until}T00:00:00Z`) - now.getTime()) / 86_400_000)
+  )
+  return editQuotation(
+    quotationId,
+    version,
+    by,
+    'validity',
+    () => ({ validityDays: days }),
+    (q) => q.validityDays,
+    days
+  )
+}
+
+/** Board 161 "Send as is · Risk noted": supplier prices lapse before ours and the Owner accepts it. */
+export function ackValidityRisk(quotationId: string, version: number, by: { id: string }) {
+  return editQuotation(
+    quotationId,
+    version,
+    by,
+    'validityRiskAck',
+    () => ({ validityRiskAckAt: new Date(), validityRiskAckById: by.id }),
+    () => null,
+    'risk noted'
+  )
+}
+
+/** "Send although the client is on credit hold" (Owner). */
+export function ackCreditHold(quotationId: string, version: number, by: { id: string }) {
+  return editQuotation(
+    quotationId,
+    version,
+    by,
+    'creditHoldAck',
+    () => ({ creditHoldAckAt: new Date(), creditHoldAckById: by.id }),
+    () => null,
+    'acknowledged'
+  )
+}
