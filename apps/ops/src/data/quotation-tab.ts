@@ -3,6 +3,7 @@ import { paginate, type DocumentData, type Letterhead } from '@indus/ops-core'
 import { opsDb } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
 import { quotationDocument } from '../server/quotation/document'
+import { openSendCard } from '../server/quotation/request-send'
 
 /**
  * Board 156 · Quotation tab (S17-T03, T5): the A4 in the Estimate layout on the well, and beside it what the Owner
@@ -21,6 +22,8 @@ export interface QuotationTabView {
   pageCount: number
   letterhead: Letterhead
   fileName: string
+  /** The open #20 card, if any (S17-T04). */
+  sendCard: { state: string; stale: boolean } | null
   side: {
     vat: 'export_zero_rated' | 'local_standard' | 'mixed'
     vatNoteLine: boolean
@@ -108,6 +111,9 @@ export async function getQuotationTab(
     pageCount: paginate(doc.data).length,
     letterhead: doc.letterhead,
     fileName,
+    sendCard: await openSendCard(e.id).then((c) =>
+      c ? { state: c.state, stale: !!c.staleAt } : null
+    ),
   }
   if (user.role !== 'owner') return { ...base, side: null }
   const [presets, deviations, vat] = [

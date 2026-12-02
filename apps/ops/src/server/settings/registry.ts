@@ -323,6 +323,8 @@ const mailLabelNames = z
     rfq: indusLabel.default('Indus/RFQ'),
     // S14-T04: an RFQ closed quietly (board 140). Defaulted like rfq; applied by ops.rfq.sent only.
     withdrawn: indusLabel.default('Indus/Withdrawn'),
+    // S17-T04: a sent client quotation (board 157). Defaulted like rfq; applied by ops.rfq.sent only.
+    quotation: indusLabel.default('Indus/Quotation'),
   })
   .refine((v) => unique(Object.values(v)), 'Each label name once.')
 

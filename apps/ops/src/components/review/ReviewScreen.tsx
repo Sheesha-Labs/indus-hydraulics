@@ -175,6 +175,15 @@ export default function ReviewScreen({
           {conflict ? (
             <ConflictPanel conflict={conflict} reviewHref={href({ card: card.ref })} />
           ) : null}
+          {card.fullHref ? (
+            <Link
+              href={card.fullHref as Route}
+              className="io-focus text-io-accent self-start text-[12.5px]"
+              data-part="full-card"
+            >
+              Open the quotation and the cover email →
+            </Link>
+          ) : null}
           <ReviewCardClient
             card={card}
             editing={search.edit && !conflict}

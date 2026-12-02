@@ -194,3 +194,25 @@ export async function changeLeadStage(tx: Tx, c: LeadChange): Promise<LeadStage>
   )
   return from
 }
+
+/**
+ * S17: walk an enquiry forward along sourcing → quotes_in → pricing → quoted to `to`, one recorded step at a time
+ * (a quotation built or sent while some lines are still being sourced). A stage at or past `to` is left alone.
+ */
+const FORWARD = ['sourcing', 'quotes_in', 'pricing', 'quoted'] as const
+export async function walkEnquiryTo(
+  tx: Tx,
+  c: Omit<StageChange, 'to' | 'expectedVersion' | 'data'> & { to: 'pricing' | 'quoted' }
+): Promise<void> {
+  const e = await tx.enquiry.findUniqueOrThrow({
+    where: { id: c.enquiryId },
+    select: { stage: true },
+  })
+  let at = FORWARD.indexOf(e.stage as (typeof FORWARD)[number])
+  const target = FORWARD.indexOf(c.to)
+  if (at < 0 || at >= target) return
+  while (at < target) {
+    at += 1
+    await changeEnquiryStage(tx, { ...c, to: FORWARD[at]! })
+  }
+}

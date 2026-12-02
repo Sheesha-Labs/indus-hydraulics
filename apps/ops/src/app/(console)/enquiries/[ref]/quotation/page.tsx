@@ -5,6 +5,7 @@ import { ButtonLink } from '@indus/ops-ui/controls'
 import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
 import { T5Document } from '@indus/ops-ui/templates'
 import QuotationSide from '../../../../../components/quotation/QuotationSide'
+import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -56,7 +57,10 @@ export default async function EnquiriesRefQuotationPage({
       sideLabel="VAT, header, lines and terms"
       side={
         v.side ? (
-          <QuotationSide v={v} side={v.side} />
+          <div className="flex flex-col gap-3.5">
+            <SendPanel enquiryRef={v.enquiryRef} sendCard={v.sendCard} />
+            <QuotationSide v={v} side={v.side} />
+          </div>
         ) : (
           <Card
             eyebrow="Quotation"

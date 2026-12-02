@@ -37,6 +37,15 @@ export interface ReviewCard extends ProposalCardData {
   supersedes: { ref: string; headline: string; reason: string; at: string; why: string[] } | null
   /** Board 110: the card came back from Later. */
   backFromLater: string | null
+  /** S17-T05: a card with its own full page (the client quotation, board 106). */
+  fullHref?: string
+}
+
+/** S17-T05: the #20 card opens on its own page with the A4 and the cover email. */
+function fullHrefOf(r: { actionKey: string; enquiry: { ref: string } | null }): { fullHref?: string } {
+  return r.actionKey === 'send_quotation' && r.enquiry
+    ? { fullHref: `/review/quotation/${r.enquiry.ref}` }
+    : {}
 }
 
 /** Board 110: an approved send that needs a person, or an outbound_attention card. */
@@ -148,6 +157,7 @@ export function reviewCardOf(
     age: ageText(r.createdAt.getTime(), now.getTime()),
     supersedes: null,
     backFromLater: null,
+    ...fullHrefOf(r),
   }
 }
 
@@ -303,6 +313,7 @@ export async function listReviewQueue(
       age: ageText(r.createdAt.getTime(), now.getTime()),
       supersedes: r.redraftOfId ? (older.get(r.redraftOfId) ?? null) : null,
       backFromLater: r.laterUntil && r.laterUntil.getTime() <= now.getTime() ? clock(r.laterUntil) : null,
+      ...fullHrefOf(r),
     }
   })
 

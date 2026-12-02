@@ -29,6 +29,7 @@ import { opsDb, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor, writeTracked } from '../assistant/write-tracked'
+import { walkEnquiryTo } from '../enquiry/transition'
 import { lastPrices, marginHistory, priceHistory } from './history'
 import { latestSnapshot, pricingSettings, type PricingSettings } from './inputs'
 
@@ -601,6 +602,12 @@ export async function priceQuotation(
       id = q.id
       version = q.version
       created = true
+      // The first draft moves the enquiry on to "Pricing" (S09 state machine; quotes are in once one is priced).
+      await walkEnquiryTo(tx, {
+        enquiryId,
+        to: 'pricing',
+        actor: by ? { kind: 'user', id: by.id } : { kind: 'system' },
+      })
     }
     await tx.quotationLine.deleteMany({ where: { quotationId: id } })
     await tx.quotationLine.createMany({

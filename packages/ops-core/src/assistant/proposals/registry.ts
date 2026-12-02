@@ -89,6 +89,8 @@ const ACTION_KIND = new Map<string, ProposalKind | string>([
   ['remind_client_questions', 'email'],
   // S14-T06: supplier questions relayed to the client (board 108) are one email from sales@.
   ['relay_supplier_questions', 'email'],
+  // S17-T04: the client quotation's cover email (#20, board 157); the A4 and the checks are on its Review page.
+  ['send_quotation', 'email'],
   ['outbound_attention', 'outbound_attention'],
 ])
 

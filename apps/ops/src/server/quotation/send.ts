@@ -1,0 +1,606 @@
+import 'server-only'
+import * as Sentry from '@sentry/nextjs'
+import { fillTemplate, formatDecimal, proposedMessageId, replyReferences } from '@indus/ops-core'
+import { opsDb, type Prisma } from '@indus/ops-db'
+import { emitEvent, emitEventOrThrow } from '../../inngest/emit'
+import { SafeError } from '../../lib/safe-message'
+import { TX_OPTIONS } from '../../lib/tx-options'
+import { setActor, writeTracked } from '../assistant/write-tracked'
+import { issueDocument, issueVersion } from '../documents/issue'
+import { enquiryDenyList, scanClientBound } from '../identity/client-bound'
+import { clientThread } from '../enquiry/client-thread'
+import { walkEnquiryTo } from '../enquiry/transition'
+import { replySubject } from '../mail/reply'
+import { undoSend } from '../mail-send/undo'
+import { allocate, release } from '../numbering/allocate'
+import { getSetting } from '../settings/get'
+import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
+import { quotationDocument } from './document'
+
+/**
+ * #20 Send quotation (S17-T04, board 157; ADR-07, ADR-11, ADR-15). Locked Draft and ask: only the Owner approves,
+ * never batched, from sales@ in the client's thread after the undo window.
+ *
+ *   sendInputs        the cover email from the `quotation_cover` template filled by code (no model), the thread,
+ *                     the next free number, the checks and their hard blocks
+ *   scheduleSend…     on approval: Tx1 allocates INDUS/Q in the transaction that approves the quotation, snapshots
+ *                     its deviations and terms and schedules the email; then the PDF is rendered and issued outside
+ *                     any transaction (its SHA-256 stored) and attached in issueDocument's own transaction; only then
+ *                     is the send requested. A render failure holds the email (never sent without its PDF); the
+ *                     number stays allocated until Undo
+ *   undo…             inside the window: the email is cancelled, the quotation returns to draft with every edit kept,
+ *                     the number is released and the issued file is voided (kept for audit, never served)
+ *   onSent…           once it has left: quotation sent, document sent, enquiry Quoted, follow-up date, label
+ */
+export interface SendInputs {
+  quotationId: string
+  version: number
+  enquiryId: string
+  enquiryRef: string
+  clientName: string
+  clientId: string | null
+  contactId: string | null
+  number: string | null
+  /** The next free number (shown in the email until approval), or null while unseeded. */
+  nextNumber: string | null
+  mailbox: { id: string; address: string } | null
+  to: string | null
+  inThread: boolean
+  threadId: string | null
+  rfcMessageId: string | null
+  referencesRfcIds: string[]
+  subject: string
+  body: string
+  missing: string[]
+  fileName: string
+  currency: string
+  total: string
+  vat: string
+  linesPriced: number
+  linesTotal: number
+  toFollow: number[]
+  deadline: string | null
+  checks: QuotationChecks
+}
+
+const DAY = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const fmtDay = (d: Date) => DAY.format(d).replace('Sept', 'Sep')
+const PREVIEW = 'INDUS/Q · next free'
+
+export function fileNameFor(number: string | null): string {
+  return `${(number ?? 'INDUS-Q-draft').replace(/\//g, '-')}.pdf`
+}
+
+export async function sendInputs(quotationId: string, now = new Date()): Promise<SendInputs> {
+  const q = await opsDb.quotation.findUniqueOrThrow({
+    where: { id: quotationId },
+    select: {
+      id: true,
+      version: true,
+      number: true,
+      currency: true,
+      total: true,
+      vatAmount: true,
+      validityDays: true,
+      validUntil: true,
+      clientId: true,
+      client: { select: { name: true } },
+      enquiry: { select: { id: true, ref: true, deadline: true, title: true } },
+      lines: { orderBy: { position: 'asc' }, select: { lineNo: true, status: true } },
+    },
+  })
+  const [thread, template, owner] = [
+    await clientThread(q.enquiry.id),
+    await opsDb.emailTemplate.findUnique({
+      where: { key: 'quotation_cover' },
+      select: { subjectTemplate: true, bodyTemplate: true },
+    }),
+    await opsDb.user.findFirst({
+      where: { role: 'owner', status: 'active' },
+      orderBy: { createdAt: 'asc' },
+      select: { name: true },
+    }),
+  ]
+  const doc = await quotationDocument(quotationId)
+  const nextNumber = q.number ? null : (doc.numberShown?.replace(' · next free', '') ?? null)
+  const shown = q.number ?? nextNumber ?? PREVIEW
+  const priced = q.lines.filter((l) => l.status === 'priced').length
+  const toFollow = q.lines.filter((l) => l.status === 'price_to_follow').map((l) => l.lineNo)
+  const until = q.validUntil ?? new Date(now.getTime() + q.validityDays * 86_400_000)
+  const vars: Record<string, string | null> = {
+    contact_first_name: thread.contact?.firstName ?? null,
+    original_subject:
+      (thread.source?.subject || q.enquiry.title || '').replace(/^(re|aw|fw|fwd):\s*/i, '') || null,
+    quotation_number: shown,
+    line_summary:
+      priced === q.lines.length ? `all ${priced} lines` : `${priced} of ${q.lines.length} lines`,
+    to_follow_sentence: toFollow.length
+      ? ` Line${toFollow.length === 1 ? '' : 's'} ${toFollow.join(', ')} will follow as a separate quotation.`
+      : '',
+    valid_until: fmtDay(until),
+    owner_name: owner?.name ?? null,
+  }
+  // contact_first_name falls back to a polite salutation; the others are required.
+  const missing = Object.entries(vars)
+    .filter(([k, v]) => v === null && k !== 'contact_first_name')
+    .map(([k]) => k.replace(/_/g, ' '))
+  const filled = {
+    ...vars,
+    contact_first_name: vars.contact_first_name ?? 'Sir or Madam',
+  } as Record<string, string>
+  const filledBody = template ? fillTemplate(template.bodyTemplate, filled) : null
+  const body = filledBody?.text ?? ''
+  for (const m of filledBody?.missing ?? [])
+    if (!missing.includes(m)) missing.push(m.replace(/_/g, ' '))
+  const subject = thread.source
+    ? replySubject(thread.source.subject)
+    : `Quotation ${shown} · ${q.enquiry.title}`
+  if (!template) missing.push('the quotation_cover template')
+  const fileName = fileNameFor(q.number ?? nextNumber)
+  const to = thread.contact?.email ?? thread.source?.to ?? null
+  if (!to) missing.push('the client contact’s email')
+  const checks = await runQuotationChecks(quotationId, {
+    doc,
+    email: { subject, body, missing, inThread: !!thread.source?.inSales, to },
+    fileName,
+  })
+  return {
+    quotationId: q.id,
+    version: q.version,
+    enquiryId: q.enquiry.id,
+    enquiryRef: q.enquiry.ref,
+    clientName: q.client?.name ?? 'the client',
+    clientId: q.clientId,
+    contactId: thread.contact?.id ?? null,
+    number: q.number,
+    nextNumber,
+    mailbox: thread.mailbox,
+    to,
+    inThread: !!thread.source?.inSales,
+    threadId: thread.source?.inSales ? thread.source.threadId : null,
+    rfcMessageId: thread.source?.inSales ? thread.source.rfcMessageId : null,
+    referencesRfcIds: thread.source?.inSales ? thread.source.referencesRfcIds : [],
+    subject,
+    body,
+    missing,
+    fileName,
+    currency: q.currency,
+    total: formatDecimal(q.total.toString(), 2).digits,
+    vat: q.vatAmount.toString(),
+    linesPriced: priced,
+    linesTotal: q.lines.length,
+    toFollow,
+    deadline: q.enquiry.deadline ? fmtDay(q.enquiry.deadline) : null,
+    checks,
+  }
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const textToHtml = (t: string) =>
+  t
+    .split('\n\n')
+    .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
+    .join('')
+
+/** Approval of the #20 card: number, document, attachment, then the send request. */
+export async function scheduleQuotationSend(i: {
+  actionId: string
+  version: number
+  basisHash: string | null
+  decidedById: string
+  now: Date
+  quotationId: string
+}): Promise<{ outboundIds: string[]; undoUntil: string }> {
+  const action = await opsDb.assistantAction.findUniqueOrThrow({
+    where: { id: i.actionId },
+    select: { preview: true, effectivePayload: true },
+  })
+  const preview = (action.preview ?? {}) as {
+    to?: string[]
+    cc?: string[]
+    subject?: string
+    text?: string
+  }
+  const edit = (action.effectivePayload ?? {}) as {
+    to?: string[]
+    cc?: string[]
+    subject?: string
+    body?: string
+  }
+  const inputs = await sendInputs(i.quotationId, i.now)
+  if (inputs.checks.blocks.length) throw new SafeError(inputs.checks.blocks[0]!.text)
+  if (!inputs.mailbox) throw new SafeError('Waiting for sales@: connect the mailbox first.')
+  const { sendWindowMinutes } = await getSetting('undo')
+  const undoUntil = new Date(i.now.getTime() + sendWindowMinutes * 60_000)
+  const doc0 = await quotationDocument(i.quotationId)
+  const q0 = await opsDb.quotation.findUniqueOrThrow({
+    where: { id: i.quotationId },
+    select: { validityDays: true, revision: true, enquiryId: true },
+  })
+  const today = i.now.toISOString().slice(0, 10)
+  // The exact text this person approves (after edits): no supplier name, cost or margin (ADR-13).
+  {
+    const deny = await enquiryDenyList(q0.enquiryId)
+    const s = scanClientBound(
+      `${edit.subject ?? preview.subject ?? inputs.subject}\n${edit.body ?? preview.text ?? inputs.body}`,
+      deny
+    )
+    const hits = [...s.identity, ...s.money.filter((m) => m.kind === 'margin')]
+    if (hits.length)
+      throw new SafeError(
+        `The email names a supplier, a cost or a margin: ${[...new Set(hits.map((h) => `“${h.term}”`))].slice(0, 3).join(', ')}.`
+      )
+  }
+
+  // Tx1: the number, the approval, the snapshots and the scheduled email, together or not at all.
+  let tx1: { number: string; outboundId: string }
+  try {
+    tx1 = await opsDb.$transaction(async (tx) => {
+      await setActor(tx, { kind: 'user', id: i.decidedById })
+      const cur = await tx.quotation.findUniqueOrThrow({
+        where: { id: i.quotationId },
+        select: { status: true, version: true },
+      })
+      if (cur.status !== 'draft' && cur.status !== 'awaiting_approval')
+        throw new SafeError('This quotation is no longer a draft.')
+      if (cur.version !== inputs.version)
+        throw new SafeError('The quotation changed after this card was built; redraft it.')
+      const n = await allocate(tx, 'quotation', '', { type: 'quotation', id: i.quotationId })
+      // The card showed the next free number, or the placeholder while unseeded: the email takes the real one.
+      const swap = (s: string): string =>
+        [inputs.nextNumber, PREVIEW].reduce<string>(
+          (t, from) => (from ? t.split(from).join(n.formatted) : t),
+          s
+        )
+      const subject = swap(edit.subject ?? preview.subject ?? inputs.subject)
+      const body = swap(edit.body ?? preview.text ?? inputs.body)
+      const devs = await tx.deviation.findMany({
+        where: { enquiryLine: { enquiryId: q0.enquiryId }, status: 'accepted' },
+        orderBy: [{ enquiryLine: { no: 'asc' } }, { createdAt: 'asc' }],
+        select: {
+          id: true,
+          printText: true,
+          field: true,
+          asked: true,
+          offered: true,
+          enquiryLine: { select: { no: true } },
+        },
+      })
+      await writeTracked(
+        tx,
+        {
+          actor: { kind: 'user', id: i.decidedById },
+          actionId: i.actionId,
+          enquiryId: q0.enquiryId,
+          subjectType: 'quotation',
+          subjectId: i.quotationId,
+          changes: [
+            { field: 'status', before: cur.status, after: 'approved', kind: 'status' },
+            { field: 'number', before: null, after: n.formatted, kind: 'documents' },
+          ],
+          note: `Approved ${n.formatted}`,
+        },
+        async (t) => {
+          await t.quotation.update({
+            where: { id: i.quotationId },
+            data: {
+              status: 'approved',
+              baseNumber: Number(n.value),
+              number: n.formatted,
+              approvedById: i.decidedById,
+              approvedAt: i.now,
+              approvalActionId: i.actionId,
+              quotationDate: new Date(`${today}T00:00:00Z`),
+              validUntil: new Date(Date.parse(`${today}T00:00:00Z`) + q0.validityDays * 86_400_000),
+              basisHash: i.basisHash,
+            },
+          })
+          await t.quotationDeviation.deleteMany({ where: { quotationId: i.quotationId } })
+          await t.quotationTerm.deleteMany({ where: { quotationId: i.quotationId } })
+          if (devs.length)
+            await t.quotationDeviation.createMany({
+              data: devs.map((d, k) => ({
+                quotationId: i.quotationId,
+                deviationId: d.id,
+                text:
+                  d.printText ?? `Line ${d.enquiryLine.no}: ${d.field}: ${d.asked} → ${d.offered}`,
+                position: k + 1,
+              })),
+            })
+          const terms = doc0.terms.terms.filter((t0) => !t0.error)
+          if (terms.length)
+            await t.quotationTerm.createMany({
+              data: terms.map((t0, k) => ({
+                quotationId: i.quotationId,
+                category: t0.category,
+                text: t0.text,
+                differsFromClientRfq: t0.category === 'payment' && doc0.terms.differs.length > 0,
+                position: k + 1,
+              })),
+            })
+        }
+      )
+      const o = await tx.outboundEmail.create({
+        data: {
+          channel: 'gmail',
+          kind: 'quotation',
+          mailboxId: inputs.mailbox!.id,
+          threadId: inputs.threadId,
+          inReplyToRfcId: inputs.rfcMessageId,
+          referencesRfcIds: inputs.rfcMessageId
+            ? replyReferences(inputs.referencesRfcIds, inputs.rfcMessageId)
+            : [],
+          toAddresses: edit.to ?? preview.to ?? (inputs.to ? [inputs.to] : []),
+          ccAddresses: edit.cc ?? preview.cc ?? [],
+          bccAddresses: [],
+          subject,
+          bodyHtml: textToHtml(body),
+          bodyText: body,
+          status: 'scheduled',
+          undoUntil,
+          idempotencyKey: `${i.actionId}:${i.version}`,
+          approvedById: i.decidedById,
+          approvedAt: i.now,
+          basisHash: i.basisHash,
+          actionId: i.actionId,
+          enquiryId: q0.enquiryId,
+          companyId: inputs.clientId,
+          contactId: inputs.contactId,
+          subjectType: 'quotation',
+          subjectId: i.quotationId,
+          createdById: i.decidedById,
+        },
+        select: { id: true },
+      })
+      await tx.outboundEmail.update({
+        where: { id: o.id },
+        data: { proposedRfcMessageId: proposedMessageId(o.id) },
+      })
+      return { number: n.formatted, outboundId: o.id }
+    }, TX_OPTIONS)
+  } catch (e) {
+    if (e instanceof Error && /not seeded/.test(e.message)) throw new SafeError(NUMBERING_UNSEEDED)
+    throw e
+  }
+
+  // Outside any transaction: the PDF with its real number, stored with its SHA-256, attached in the same write.
+  const attach = async (tx: Prisma.TransactionClient, documentId: string) => {
+    const v = await tx.documentVersion.findFirstOrThrow({
+      where: { documentId, fileId: { not: null } },
+      orderBy: { version: 'desc' },
+      select: { id: true, fileId: true },
+    })
+    await tx.outboundAttachment.create({
+      data: {
+        outboundId: tx1.outboundId,
+        fileId: v.fileId!,
+        filename: fileNameFor(tx1.number),
+        documentId,
+        position: 0,
+      },
+    })
+    await tx.documentVersion.update({
+      where: { id: v.id },
+      data: { sentOutboundId: tx1.outboundId },
+    })
+    await tx.quotation.update({ where: { id: i.quotationId }, data: { documentId } })
+  }
+  try {
+    const doc = await quotationDocument(i.quotationId, { number: tx1.number, date: today })
+    const issue = {
+      kind: 'quotation' as const,
+      data: doc.data,
+      number: tx1.number,
+      revision: q0.revision,
+      enquiryId: q0.enquiryId,
+      companyId: inputs.clientId,
+      currency: inputs.currency,
+      signerId:
+        (
+          await opsDb.user.findFirst({
+            where: { role: 'owner', status: 'active' },
+            select: { id: true },
+          })
+        )?.id ?? null,
+      actor: { kind: 'user' as const, id: i.decidedById },
+      now: i.now,
+    }
+    // After an Undo the number comes back with its voided document: a new version of it, never a second document.
+    const voided = await opsDb.document.findFirst({
+      where: {
+        subjectType: 'quotation',
+        subjectId: i.quotationId,
+        number: tx1.number,
+        status: 'void',
+      },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true },
+    })
+    if (voided) await issueVersion(voided.id, issue, { inTransaction: attach })
+    else
+      await issueDocument(
+        { ...issue, subjectType: 'quotation', subjectId: i.quotationId },
+        { inTransaction: attach }
+      )
+  } catch (error) {
+    Sentry.withScope((scope) => {
+      scope.setTag('step', 'quotation-render')
+      Sentry.captureException(error)
+    })
+    await opsDb.outboundEmail.updateMany({
+      where: { id: tx1.outboundId, status: 'scheduled' },
+      data: { status: 'held', failureReason: 'render_failed' },
+    })
+    return { outboundIds: [tx1.outboundId], undoUntil: undoUntil.toISOString() }
+  }
+  await emitEventOrThrow({
+    name: 'ops/mail.send.requested',
+    id: `send:${tx1.outboundId}`,
+    data: {
+      outboundId: tx1.outboundId,
+      mailboxId: inputs.mailbox.id,
+      undoUntil: undoUntil.toISOString(),
+    },
+  })
+  return { outboundIds: [tx1.outboundId], undoUntil: undoUntil.toISOString() }
+}
+
+/**
+ * Undo inside the window: nothing left the building, so the number goes back. Edits on the quotation are kept and
+ * its version does not move, so the card that returns can be approved again and takes the same number.
+ */
+export async function undoQuotationSend(
+  actionId: string,
+  by: { id: string } | null,
+  now = new Date()
+) {
+  const rows = await opsDb.outboundEmail.findMany({
+    where: { actionId, kind: 'quotation' },
+    select: { id: true, status: true, subjectId: true },
+  })
+  for (const r of rows.filter((x) =>
+    ['scheduled', 'held', 'waiting_for_mailbox'].includes(x.status)
+  )) {
+    const res = await undoSend(r.id, { now: () => now })
+    if (!res.success) throw new SafeError(res.error)
+  }
+  const quotationId = rows[0]?.subjectId
+  if (!quotationId) return
+  await opsDb.$transaction(async (tx) => {
+    await setActor(tx, by ? { kind: 'user', id: by.id } : { kind: 'system' })
+    const q = await tx.quotation.findUniqueOrThrow({
+      where: { id: quotationId },
+      select: { number: true, status: true, enquiryId: true, documentId: true },
+    })
+    if (q.status !== 'approved' || !q.number) return
+    const outbound = await tx.outboundEmail.findFirst({
+      where: { actionId, kind: 'quotation' },
+      orderBy: { createdAt: 'desc' },
+      select: { status: true },
+    })
+    await release(tx, 'quotation', q.number, { outboundStatus: outbound?.status ?? null })
+    await writeTracked(
+      tx,
+      {
+        actor: by ? { kind: 'user', id: by.id } : { kind: 'system' },
+        actionId,
+        enquiryId: q.enquiryId,
+        subjectType: 'quotation',
+        subjectId: quotationId,
+        changes: [
+          { field: 'status', before: 'approved', after: 'draft', kind: 'status' },
+          { field: 'number', before: q.number, after: null, kind: 'documents' },
+        ],
+        note: `Undone · ${q.number} released`,
+      },
+      async (t) => {
+        await t.quotation.update({
+          where: { id: quotationId },
+          data: {
+            status: 'draft',
+            number: null,
+            baseNumber: null,
+            approvedById: null,
+            approvedAt: null,
+            approvalActionId: null,
+            quotationDate: null,
+            validUntil: null,
+            documentId: null,
+          },
+        })
+        await t.quotationDeviation.deleteMany({ where: { quotationId } })
+        await t.quotationTerm.deleteMany({ where: { quotationId } })
+        if (q.documentId)
+          await t.document.update({ where: { id: q.documentId }, data: { status: 'void' } })
+      }
+    )
+  }, TX_OPTIONS)
+}
+
+/** The email has left (or failed). Sent: quotation and document sent, enquiry Quoted, a follow-up date, the label. */
+export async function onQuotationOutboundSettled(
+  tx: Prisma.TransactionClient,
+  row: { outboundId: string; status: string; subjectId: string | null; sentAt: Date | null },
+  actionId: string
+): Promise<
+  { name: `ops/${string}`; id?: string; data: Record<string, string | number | boolean | null> }[]
+> {
+  if (row.status !== 'sent' || !row.subjectId) return []
+  const q = await tx.quotation.findUniqueOrThrow({
+    where: { id: row.subjectId },
+    select: {
+      id: true,
+      number: true,
+      enquiryId: true,
+      documentId: true,
+      approvedById: true,
+      client: {
+        select: { clientProfile: { select: { followUpCadence: { select: { steps: true } } } } },
+      },
+    },
+  })
+  const sentAt = row.sentAt ?? new Date()
+  const steps = q.client?.clientProfile?.followUpCadence?.steps as
+    { days?: number }[] | null | undefined
+  const firstDays =
+    Array.isArray(steps) && typeof steps[0]?.days === 'number' ? steps[0].days : null
+  const actor = q.approvedById
+    ? { kind: 'user' as const, id: q.approvedById }
+    : { kind: 'system' as const }
+  await writeTracked(
+    tx,
+    {
+      actor,
+      actionId,
+      enquiryId: q.enquiryId,
+      subjectType: 'quotation',
+      subjectId: q.id,
+      changes: [{ field: 'status', before: 'approved', after: 'sent', kind: 'status' }],
+      note: `${q.number} sent · Zoho estimate push pending until the Zoho link is enabled`,
+    },
+    async (t) => {
+      await t.quotation.update({
+        where: { id: q.id },
+        data: {
+          status: 'sent',
+          sentAt,
+          sentOutboundId: row.outboundId,
+          ...(firstDays !== null
+            ? { nextTouchAt: new Date(sentAt.getTime() + firstDays * 86_400_000) }
+            : {}),
+        },
+      })
+      if (q.documentId)
+        await t.document.update({ where: { id: q.documentId }, data: { status: 'sent' } })
+    }
+  )
+  await walkEnquiryTo(tx, {
+    enquiryId: q.enquiryId,
+    to: 'quoted',
+    ctx: { hasSentQuotation: true },
+    actor,
+    actionId,
+  })
+  return [
+    {
+      name: 'ops/quotation.sent',
+      id: `quotation-sent:${row.outboundId}`,
+      data: { outboundId: row.outboundId },
+    },
+  ]
+}
+
+/** Quietly asks the label job after a send outside the action's settle (tests, reconcile). */
+export async function emitQuotationSent(outboundId: string): Promise<void> {
+  await emitEvent({
+    name: 'ops/quotation.sent',
+    id: `quotation-sent:${outboundId}`,
+    data: { outboundId },
+  })
+}

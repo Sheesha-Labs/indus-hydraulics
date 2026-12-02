@@ -17,6 +17,7 @@ import {
   setVatNoteLine,
   updateQuotationHeader,
 } from '../../../../../../server/quotation/edit'
+import { requestQuotationSend } from '../../../../../../server/quotation/request-send'
 
 /**
  * Board 156 (S17-T03). The quotation is the Owner's: every action here is Owner-only (a Helper sees the A4 only).
@@ -168,6 +169,17 @@ export const setStampModeAction = defineAction({
   roles: ['owner'],
   handler: async (i, ctx) => {
     const r = await setStampMode(i.quotationId, i.version, ctx.user, i.mode)
+    refresh(i.enquiryRef)
+    return r
+  },
+})
+
+export const requestSendAction = defineAction({
+  name: 'quotation.request_send',
+  schema: z.object({ enquiryRef: ref }),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    const r = await requestQuotationSend(await enquiryIdOf(i.enquiryRef), ctx.user)
     refresh(i.enquiryRef)
     return r
   },

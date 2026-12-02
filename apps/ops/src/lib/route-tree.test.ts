@@ -246,10 +246,10 @@ describe('route tree', () => {
       'api/health',
       'api/health/live',
       'api/inngest',
-      // S17-T03: a draft quotation's preview PDF (session checked in the route; Draft stamp, never stored).
-      'api/quotations/[id]/preview',
       // S11-T03: a kit fixture's PDF (gated like /_kit: 404 in production or without OPS_KIT=1).
       'api/kit/documents/[kind]/pdf',
+      // S17-T03: a draft quotation's preview PDF (session checked in the route; Draft stamp, never stored).
+      'api/quotations/[id]/preview',
       // S06-T06: a record's history CSV (Owner only, session checked in the route; streams, never a page).
       'api/records/[type]/[id]/history/export',
     ])

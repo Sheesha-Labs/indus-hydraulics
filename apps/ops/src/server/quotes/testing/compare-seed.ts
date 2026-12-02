@@ -68,6 +68,8 @@ export interface CompareWorld {
   quoteIds: string[]
   /** `${line index}:${supplier index}` → supplier quote line id. */
   cell: Record<string, string>
+  /** The S14 seed underneath (mailboxes, client, contact) for tests that need the client's thread (S17). */
+  sent: Awaited<ReturnType<typeof seedSentRfq>>
 }
 
 export async function seedCompareWorld(
@@ -156,7 +158,7 @@ export async function seedCompareWorld(
     })
     await computeLandedForQuote(q.id)
   }
-  return { ref: opts.ref, enquiryId: s.enquiryId, lineIds, supplierIds, quoteIds, cell }
+  return { ref: opts.ref, enquiryId: s.enquiryId, lineIds, supplierIds, quoteIds, cell, sent: s }
 }
 
 /**
