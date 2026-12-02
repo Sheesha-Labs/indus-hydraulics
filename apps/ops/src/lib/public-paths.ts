@@ -19,7 +19,7 @@ export type PathEnv = { appEnv?: string | undefined; opsKit?: string | undefined
 const STATIC_PREFIXES = ['/_next/static', '/_next/image']
 const STATIC_EXACT = ['/favicon.ico', '/robots.txt']
 const PUBLIC_PAGE_PREFIXES = ['/sign-in', '/q', '/d', '/s', '/u']
-const PUBLIC_API_PREFIXES = ['/api/auth', '/api/files']
+const PUBLIC_API_PREFIXES = ['/api/auth', '/api/files', '/api/client']
 const PUBLIC_API_EXACT = [
   '/api/inngest',
   '/api/gmail/push',
@@ -86,8 +86,11 @@ export function classify(pathname: string, env: PathEnv = {}): PathKind {
 /** Client-facing document pages get their own, stricter header set (ADR-16). */
 export function isClientPage(pathname: string): boolean {
   const path = normalisePath(pathname)
-  return ['/q', '/d', '/s', '/u'].some((p) => matchesPrefix(path, p))
+  return CLIENT_PREFIXES.some((p) => matchesPrefix(path, p))
 }
+
+/** S18: the client pages and their PDF route (`/api/client/pdf/<token>`), which verifies its own token. */
+const CLIENT_PREFIXES = ['/q', '/d', '/s', '/u', '/api/client']
 
 /**
  * D14 (S18-T01): when client pages are served on a neutral host (OPS_DOCS_HOST, e.g. docs.indushydraulics.com),
@@ -107,5 +110,5 @@ export function docsHostRefuses(
   if (STATIC_EXACT.includes(path) || STATIC_PREFIXES.some((p) => matchesPrefix(path, p)))
     return false
   if (matchesPrefix(path, '/_next')) return false
-  return !['/q', '/d', '/s', '/u'].some((p) => matchesPrefix(path, p))
+  return !CLIENT_PREFIXES.some((p) => matchesPrefix(path, p))
 }

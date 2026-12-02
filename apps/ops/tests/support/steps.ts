@@ -18,15 +18,19 @@ export function runStep(
     | 'quote-world'
     | 'compare-world'
     | 'quotation-world'
-    | 'quotation-sequence',
+    | 'quotation-sequence'
+    | 'client-link-world',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {
+  // Steps that render a PDF run with React's client build (react-pdf needs its reconciler) and a server-only shim.
+  const pdf = step === 'client-link-world'
   const r = spawnSync(
     'bun',
     [
-      '--conditions',
-      'react-server',
+      ...(pdf
+        ? ['--preload', './tests/support/server-only-shim.ts']
+        : ['--conditions', 'react-server']),
       'tests/support/run-step.ts',
       step,
       id,

@@ -12,8 +12,13 @@ import type { ReactNode } from 'react'
  */
 export const dynamic = 'force-dynamic'
 
+/** Generic: no document number, client or figure ever reaches a title, a preview card or a search result. */
 export const metadata: Metadata = {
+  title: 'Indus Hydraulic Power Trading',
+  description: 'A document shared by Indus Hydraulic Power Trading.',
   robots: { index: false, follow: false },
+  openGraph: { title: 'Indus Hydraulic Power Trading', description: 'A document shared by Indus.' },
+  referrer: 'no-referrer',
 }
 
 export default function ClientLayout({ children }: { children: ReactNode }) {
