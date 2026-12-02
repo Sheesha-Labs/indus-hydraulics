@@ -97,6 +97,8 @@ const AWAITING = [
   'fx.sanity', // S15
   'capture.rules', // S15
   'compare.staleness', // S16
+  'quotation.defaults', // S17
+  'pricing.guard', // S17
 ]
 
 const USER_SELECT = {

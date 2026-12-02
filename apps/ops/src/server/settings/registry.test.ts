@@ -72,6 +72,8 @@ const AWAITING: readonly SettingKey[] = [
   'fx.sanity', // S15
   'capture.rules', // S15
   'compare.staleness', // S16
+  'quotation.defaults', // S17
+  'pricing.guard', // S17
 ]
 
 function seeded(key: SettingKey): unknown {
@@ -90,7 +92,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(48)
+    expect(SETTING_KEYS).toHaveLength(50)
   })
 
   it('every seeded value parses with its schema', () => {

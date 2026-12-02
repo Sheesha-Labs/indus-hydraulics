@@ -430,6 +430,16 @@ const compareStaleness = z.strictObject({
   staleQuoteDays: wholeNumber(1, 365, 'days'),
 })
 
+/** S17 (C37): validity of a new client quotation. */
+const quotationDefaults = z.strictObject({
+  validityDays: wholeNumber(1, 365, 'days'),
+})
+
+/** S17 (boards 106, 155): the band around the last price quoted to the same client before the guard warns. */
+const pricingGuard = z.strictObject({
+  lastPriceWarnPct: pct.refine((n) => n > 0, 'Use a band above zero.'),
+})
+
 // ── Supplier research (S13, P08) ──────────────────────────────────────────────────────────────
 
 export const RESEARCH_REGIONS = ['uae', 'gcc', 'india', 'oem_authorised', 'china'] as const
@@ -658,6 +668,21 @@ export const SETTINGS = {
     signoff: true,
     label: 'Compare: stale rates and quotes',
     section: 'money',
+  }),
+  'quotation.defaults': def({
+    schema: quotationDefaults,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Quotation validity',
+    section: 'money',
+  }),
+  'pricing.guard': def({
+    schema: pricingGuard,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Price guard: last price to the same client',
+    section: 'money',
+    sensitive: true,
   }),
   'research.cap': def({
     schema: researchCap,

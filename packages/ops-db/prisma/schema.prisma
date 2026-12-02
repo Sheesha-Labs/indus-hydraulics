@@ -1872,6 +1872,7 @@ enum NotificationEvent {
   budget_threshold
   action_failed
   other
+  fx_moved
 
   @@schema("ops")
 }
@@ -5073,6 +5074,22 @@ model Quotation {
   /// A supplier quote behind one of its lines was revised (board 145).
   supplierRevisedAt    DateTime?                @db.Timestamptz(3)
   searchTsv            Unsupported("tsvector")?
+  // S17 pricing (actor columns: ops.user(id) through SQL foreign keys, not Prisma relations)
+  /// {rates: {CCY: aedPerUnit}, rateDate, source} the quotation was priced on.
+  fxSnapshot               Json?
+  roundingRule             Json?
+  globalMarginPct          Decimal?  @db.Decimal(9, 4)
+  /// 'stamp' | 'no_stamp' (CHECK).
+  stampMode                String    @default("stamp")
+  creditHoldAckById        String?   @db.Uuid
+  creditHoldAckAt          DateTime? @db.Timestamptz(3)
+  validityRiskAckById      String?   @db.Uuid
+  validityRiskAckAt        DateTime? @db.Timestamptz(3)
+  approvedWithWarningsById String?   @db.Uuid
+  approvedWithWarningsAt   DateTime? @db.Timestamptz(3)
+  basisHash                String?
+  termsDiffer              Json?
+  priceGuardRunAt          DateTime? @db.Timestamptz(3)
 
   lines      QuotationLine[]
   deviations QuotationDeviation[]
@@ -5122,6 +5139,15 @@ model QuotationLine {
   sourceQuoteLine    SupplierQuoteLine?  @relation(fields: [sourceQuoteLineId], references: [id])
   /// The supplier quote this line was priced from was revised (v2, board 145); prices unchanged until rebuilt.
   sourceRevisedAt    DateTime?           @db.Timestamptz(3)
+  // S17 pricing (internal only)
+  floorException     Boolean             @default(false)
+  floorReason        String?
+  floorApprovedById  String?             @db.Uuid
+  marginManual       Boolean             @default(false)
+  costUnitQuote      Decimal?            @db.Decimal(18, 4)
+  roundedFrom        Decimal?            @db.Decimal(18, 4)
+  lastPriceToClient  Json?
+  suggestionEvidence Json?
 
   orderLines OrderLine[]
 
