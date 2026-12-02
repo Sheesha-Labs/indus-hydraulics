@@ -45,7 +45,7 @@ const WEB_ENV = resolve(__dirname, '../../../../apps/web/.env.local')
 /**
  * One row per published article, across the hero sprints — the 30 from
  * PR #271, the 63 commissioned on 2026-08-25, the 139 generated on 2026-10-08,
- * the 28 lifting posts on 2026-10-20, the 14 anchor chain posts on 2026-11-08 and the 6 below-the-hook posts on 2026-11-16, and the 12 drilling rig equipment posts on 2026-11-20, and the 13 search-gap articles on 2026-11-21. `alt` describes what is
+ * the 28 lifting posts on 2026-10-20, the 14 anchor chain posts on 2026-11-08 and the 6 below-the-hook posts on 2026-11-16, and the 12 drilling rig equipment posts on 2026-11-20, and the 13 search-gap articles on 2026-11-21, and the 12 Viega press-fitting articles on 2026-12-02. `alt` describes what is
  * actually in the frame: it is read aloud by a screen reader and indexed as
  * image text, so it is not the article title repeated.
  *
@@ -2053,6 +2053,78 @@ const HEROES: readonly { slug: string; alt: string; caption?: string }[] = [
     alt: 'Gate valves, a lug butterfly valve and a reset relief valve on a receiving-inspection bench with a clipboard and caliper',
     caption:
       'Check dimensions, end connections and markings against the data sheet at receiving, whichever maker built the valve.',
+  },
+  {
+    slug: 'lpg-gas-piping-press-fittings-uae',
+    alt: 'Carbon steel gas press elbows and a ball valve with yellow HNBR markings on yellow-painted gas pipe in a building plant room',
+    caption:
+      'Where a gas press system sits in a building: yellow-marked HNBR fittings and a lockable valve on the gas line in a plant room.',
+  },
+  {
+    slug: 'megapressg-installation-guide',
+    alt: 'Installer pressing a carbon steel gas press tee on steel pipe with a cordless press machine and press jaw',
+    caption:
+      'The insertion mark on the pipe is what lets you check, after pressing, that the pipe reached the stop.',
+  },
+  {
+    slug: 'megapressg-pipe-schedule-preparation',
+    alt: 'Black and galvanised steel pipe lengths in a site store with a gas press coupling fitted to one deburred pipe end',
+    caption:
+      'Pipe condition at the joint decides the seal: square, deburred, clean ends and no stamped markings under the press end.',
+  },
+  {
+    slug: 'ansi-lc4-csa-632-gas-press-fittings',
+    alt: "Gas press fittings beside a blank submittal binder and clipboard on an engineer's desk",
+    caption:
+      'Approval is a paperwork question as much as a fitting question: the certificate goes in the submittal with the parts it covers.',
+  },
+  {
+    slug: 'press-vs-weld-thread-groove-steel-pipe',
+    alt: 'Steel pipe riser with a carbon steel press tee and elbow in a services shaft, a cordless press machine resting on the ledge',
+    caption:
+      'A pressed riser has no weld spatter, hot work or threading oil \u2014 the joint is made cold with a battery tool.',
+  },
+  {
+    slug: 'viega-press-tools-jaws-rings-guide',
+    alt: 'Cordless press machine, charger, XL press booster, press ring and press jaw laid out on a workshop bench',
+    caption:
+      'The tool set follows the size band: jaws for the small sizes, rings and an actuator for the middle, the XL booster above 2 inch.',
+  },
+  {
+    slug: 'smart-connect-press-fitting-pressure-test',
+    alt: 'Pressure test on new press-fitted steel pipework with a test gauge connected and leak-detection fluid on a joint',
+    caption:
+      'A low-pressure test is when an unpressed Smart Connect joint shows itself, before the system is filled or gassed.',
+  },
+  {
+    slug: 'epdm-hnbr-fkm-press-fitting-seals',
+    alt: 'Close-up of the sealing elements inside three press fittings with yellow and black press-end markings and a copper fitting',
+    caption:
+      'The coloured mark on the press end tells you which seal is inside, and the seal decides which medium the fitting is for.',
+  },
+  {
+    slug: 'metric-vs-inch-viega-press-systems',
+    alt: 'Two carbon steel press elbows side by side with a tape measure and caliper on a workbench',
+    caption:
+      'Metric and inch carbon steel press fittings look alike, so measure the pipe and match the system before ordering.',
+  },
+  {
+    slug: 'press-fittings-chilled-water-fire-protection',
+    alt: 'Insulated chilled water pipes and red fire sprinkler mains joined with carbon steel press tees and elbows in a plant room',
+    caption:
+      'Chilled water and wet fire mains are the everyday work of carbon steel press systems in GCC buildings.',
+  },
+  {
+    slug: 'potable-water-press-systems-stainless-copper-multilayer',
+    alt: 'Stainless steel drinking-water riser with a stainless press tee, branch pipe and elbow in a riser cupboard',
+    caption:
+      'A stainless riser carries drinking water through the building; the press system and its seal must both be approved for potable water.',
+  },
+  {
+    slug: 'copper-nickel-press-fittings-seawater',
+    alt: "Copper-nickel seawater pipework joined with copper-nickel press elbows in a ship's engine room",
+    caption:
+      'On board, pressing copper-nickel removes the hot work that brazing seawater pipework would need.',
   },
 ] as const
 
