@@ -237,6 +237,49 @@ describe.skipIf(!DB_URL)('Pricing · local database', () => {
     expect((stored.priceGuard as { hash: string }).hash).toBe(g.hash)
   })
 
+  it('board 107: a judgement call on a line reprices it on approval, logs the exception and the habit', async () => {
+    const q = (await pq.openQuotationOf(w.enquiryId))!
+    const line = w.lineIds[1]!
+    const run = await (
+      await import('../assistant/testing/run-action')
+    ).runActionForTest({
+      actionKey: 'price_quotation',
+      subjectType: 'quotation',
+      subjectId: q.id,
+      enquiryId: w.enquiryId,
+      trigger: 'test',
+      origin: 'manual',
+      sourceVersion: `judge:below_floor_line:${line}@${Date.now()}`,
+      hint: JSON.stringify({ value: '9.8', note: 'The maker offered them directly' }),
+    })
+    expect(run.state).toBe('proposed')
+    const row = await opsDb.assistantAction.findUniqueOrThrow({
+      where: { id: run.actionId },
+      select: { version: true, headline: true, options: true, confidence: true, checks: true },
+    })
+    expect(row.headline).toMatch(/^Quote line \d+ at 9\.8% \(floor 12%\)$/)
+    expect((row.options as { key: string }[]).map((o) => o.key)).toEqual([
+      'approve_at',
+      'keep_floor',
+      'ask_supplier',
+    ])
+    expect(row.confidence).toBe('likely')
+    const decisions = await import('../assistant/decisions')
+    const who = { ...owner, role: 'owner' as const, canSeeMargins: true, canSendSupplierMail: true }
+    const signals = await opsDb.preferenceSignal.count({ where: { actionKey: 'price_quotation' } })
+    await decisions.approve(
+      { actionId: run.actionId, version: row.version, optionValue: 'approve_at' },
+      who
+    )
+    const l = (await lines(q.id)).find((x) => x.enquiryLineId === line)!
+    expect(l.floorException).toBe(true)
+    expect(l.floorReason).toMatch(/^Judgement call: Approve at 9\.8%/)
+    expect(Number(l.marginPct)).toBeLessThan(12)
+    expect(await opsDb.preferenceSignal.count({ where: { actionKey: 'price_quotation' } })).toBe(
+      signals + 1
+    )
+  })
+
   it('a Helper without margins gets the sell view: no cost or margin field anywhere', async () => {
     const v = await data.getPricing(w.ref, { role: 'helper', canSeeMargins: false })
     if (!v || v === 'none') throw new Error('no pricing')

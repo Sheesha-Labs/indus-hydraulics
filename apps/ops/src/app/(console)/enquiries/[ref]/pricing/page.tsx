@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { Card, Note } from '@indus/ops-ui/card'
 import { Tag } from '@indus/ops-ui/status'
 import BuildQuotationButton from '../../../../../components/pricing/BuildQuotationButton'
+import JudgementForm from '../../../../../components/pricing/JudgementForm'
 import PricingControls from '../../../../../components/pricing/PricingControls'
 import { PricingTableFull, PricingTableSell } from '../../../../../components/pricing/PricingTable'
 import ReviewCardClient from '../../../../../components/review/ReviewCardClient'
@@ -133,6 +134,19 @@ export default async function EnquiriesRefPricingPage({
             </p>
             <p className="text-io-ink-2 mt-2 text-[12.5px]">{view.internal.cashNeed.sentence}.</p>
           </Note>
+        ) : null}
+        {isOwner ? (
+          <JudgementForm
+            enquiryRef={r}
+            quotationId={view.quotationId}
+            lines={view.lines
+              .filter((l) => l.status === 'priced')
+              .map((l) => ({
+                enquiryLineId: l.enquiryLineId,
+                no: l.no,
+                description: l.description,
+              }))}
+          />
         ) : null}
         <Note tone="plain" title="Rounding">
           <p className="text-io-ink-2 text-[12.5px]">{view.rounding.note}</p>

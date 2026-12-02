@@ -9,6 +9,7 @@ import { defineAction } from '../../../../../../lib/define-action'
 import { SafeError } from '../../../../../../lib/safe-message'
 import { afterPricing } from '../../../../../../server/pricing/after'
 import { pricingSettings } from '../../../../../../server/pricing/inputs'
+import { requestJudgement } from '../../../../../../server/pricing/judgement'
 import {
   enquiryIdOf,
   priceQuotation,
@@ -138,4 +139,46 @@ export const setQuotationCurrencyAction = defineAction({
   roles: ['owner'],
   handler: async (i, ctx) =>
     apply(i.enquiryRef, ctx.user, { kind: 'currency', currency: i.currency }, i.version),
+})
+
+/** Board 107: ask for a judgement call on this quotation (a line below the floor, a discount, a target, credit, an alternative). */
+export const requestJudgementAction = defineAction({
+  name: 'pricing.request_judgement',
+  schema: z
+    .object({
+      enquiryRef: ref,
+      quotationId: z.uuid(),
+      kind: z.enum([
+        'below_floor_line',
+        'price_ambiguity',
+        'client_target_price',
+        'credit_terms',
+        'alternative_make',
+      ]),
+      enquiryLineId: z.uuid().nullable(),
+      value: z.string().trim().max(20).optional(),
+      note: z.string().trim().max(400).optional(),
+    })
+    .refine(
+      (v) =>
+        !['below_floor_line', 'client_target_price', 'alternative_make'].includes(v.kind) ||
+        v.enquiryLineId,
+      { message: 'Choose the line.', path: ['enquiryLineId'] }
+    ),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    await requestJudgement({
+      quotationId: i.quotationId,
+      enquiryId: await enquiryIdOf(i.enquiryRef),
+      kind: i.kind,
+      enquiryLineId: i.enquiryLineId,
+      hint: {
+        ...(i.value ? { value: i.value } : {}),
+        ...(i.note ? { note: i.note } : {}),
+      },
+      by: ctx.user,
+    })
+    revalidatePath(`/enquiries/${i.enquiryRef}/pricing`)
+    return null
+  },
 })

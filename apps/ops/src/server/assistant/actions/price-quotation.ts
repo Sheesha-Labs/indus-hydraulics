@@ -23,10 +23,12 @@ import { registerAction } from '../registry'
 import type { ActionDefinition, Check, ProposalDraft, ProposalOption } from '../types'
 import { writeTracked } from '../write-tracked'
 import {
+  judgementEffect,
   judgementGather,
   judgementOptions,
-  judgementEffect,
+  judgementOut,
   type JudgementIn,
+  type JudgementOut,
 } from './price-quotation-judgement'
 import { fxGather, fxOptions, fxEffect, type FxIn } from './price-quotation-fx'
 
@@ -93,7 +95,7 @@ export type PriceActionOut =
     }
   | { mode: 'guard' }
   | { mode: 'fx' }
-  | { mode: 'judge' }
+  | JudgementOut
 
 export const FLOOR_REASONS: readonly ProposalOption[] = [
   {
@@ -342,6 +344,7 @@ const definition: ActionDefinition<PriceActionIn, PriceActionOut> = {
       promptVersion: model ? PROMPT_VERSION : null,
       callIds: ids,
     })
+    if (input.mode === 'judge') return done(judgementOut(input))
     if (input.mode !== 'price') return done({ mode: input.mode })
     const belowFloor = input.lines
       .filter((l) => l.belowFloor)
@@ -670,7 +673,6 @@ const definition: ActionDefinition<PriceActionIn, PriceActionOut> = {
     if (!q) return { quotation: -1 }
     if (mode === 'guard')
       return { quotation: q.version, guard: (q.priceGuard as { hash?: string } | null)?.hash ?? '' }
-    if (mode === 'judge' || mode === 'fx') return {}
     return { quotation: q.version }
   },
 }
