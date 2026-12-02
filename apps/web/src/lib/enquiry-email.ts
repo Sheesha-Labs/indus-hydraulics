@@ -53,11 +53,30 @@ export type EnquiryEmailInput = Omit<
   rfqId?: string
   /** Uploaded files to attach (see ATTACHMENTS above). */
   files?: readonly EnquiryFile[]
+  /**
+   * The Operations outbox row written with this submission (S19), or null when the intake route is 'admin'.
+   * Sent as `X-Indus-Intake` so Operations recognises this mail when it reaches the shared mailbox and never
+   * records the same enquiry twice.
+   */
+  intakeEventId?: string | null
+  /** Route 'ops': Operations acknowledges the visitor itself, so this mail goes to the desk only. */
+  dropVisitorCc?: boolean
+}
+
+/** The header Operations reads to match a website mail to the outbox row it already has. */
+export const INTAKE_HEADER = 'X-Indus-Intake'
+
+/** The CC line: the visitor, unless Operations acknowledges them or the daily cap is reached. */
+export function enquiryCc(
+  senderEmail: string,
+  opts: { ccAllowed: boolean; dropVisitorCc?: boolean }
+): string[] {
+  return opts.ccAllowed && !opts.dropVisitorCc ? [senderEmail] : []
 }
 
 export async function sendEnquiryEmail(input: EnquiryEmailInput): Promise<boolean> {
   try {
-    const { rfqId, nextStep, files, ...props } = input
+    const { rfqId, nextStep, files, intakeEventId, dropVisitorCc, ...props } = input
     const [branding, ccAllowed, attached] = await Promise.all([
       loadEmailBranding(),
       ccUnderCap(props.senderEmail),
@@ -76,7 +95,7 @@ export async function sendEnquiryEmail(input: EnquiryEmailInput): Promise<boolea
     const result = await sendEmail({
       kind: 'enquiry_received',
       to: [...ENQUIRY_RECIPIENTS],
-      cc: ccAllowed ? [props.senderEmail] : [],
+      cc: enquiryCc(props.senderEmail, { ccAllowed, ...(dropVisitorCc ? { dropVisitorCc } : {}) }),
       subject: mail.subject,
       html: mail.html,
       text: mail.text,
@@ -87,6 +106,7 @@ export async function sendEnquiryEmail(input: EnquiryEmailInput): Promise<boolea
       replyTo: ENQUIRY_EMAIL_TO,
       ...(attached.files.length > 0 ? { attachments: attached.files } : {}),
       ...(rfqId ? { rfqId } : {}),
+      ...(intakeEventId ? { headers: { [INTAKE_HEADER]: intakeEventId } } : {}),
     })
     return result.ok
   } catch (err) {

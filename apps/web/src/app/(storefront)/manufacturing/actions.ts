@@ -11,6 +11,13 @@ import {
 } from '../../../lib/designed-enquiry'
 import { resolveOrCreateAnonymousContact } from '../../../lib/rfq-intake'
 import { sendEnquiryEmail } from '../../../lib/enquiry-email'
+import {
+  buildRfqSubmission,
+  dropsVisitorCc,
+  fireAfterResponse,
+  getIntakeRoute,
+  writeIntakeEvent,
+} from '../../../lib/ops-intake'
 import { urlFor } from '../../../lib/seo'
 import { STORAGE_BUCKETS } from '../../../lib/supabase-admin'
 
@@ -115,6 +122,8 @@ export async function submitManufacturingEnquiry(formData: FormData): Promise<Su
     'Source: manufacturing page enquiry form',
   ].join('\n')
 
+  const intakeRoute = await getIntakeRoute()
+  let intakeEventId: string | null = null
   const rfq = await db.$transaction(async (tx) => {
     const code = await nextRfqCode(tx)
     const created = await tx.rfq.create({
@@ -179,8 +188,26 @@ export async function submitManufacturingEnquiry(formData: FormData): Promise<Su
       },
     })
 
+    if (intakeRoute !== 'admin') {
+      intakeEventId = await writeIntakeEvent(
+        tx,
+        buildRfqSubmission({
+          form: 'manufacturing',
+          name: input.contactName,
+          company: input.company,
+          email: input.email,
+          phone: input.phone,
+          message: [applicationContext, input.description].filter(Boolean).join('\n\n'),
+          attachments: attachments.map((a) => ({ ...a, bucket: STORAGE_BUCKETS.documents })),
+          pageUrl: urlFor(enquiry.path),
+          rfq: { id: created.id, code: created.code },
+        })
+      )
+    }
+
     return created
   })
+  fireAfterResponse(intakeEventId)
 
   // The RFQ is committed. The email never throws, so it cannot undo it.
   await sendEnquiryEmail({
@@ -198,6 +225,8 @@ export async function submitManufacturingEnquiry(formData: FormData): Promise<Su
     attachmentCount: attachments.length,
     files: attachments,
     pageUrl: urlFor(enquiry.path),
+    intakeEventId,
+    dropVisitorCc: dropsVisitorCc(intakeRoute),
   })
 
   /*

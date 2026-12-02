@@ -15,6 +15,13 @@ import {
 } from '@indus/domain'
 import { resolveOrCreateAnonymousContact } from '../../../lib/rfq-intake'
 import { sendEnquiryEmail } from '../../../lib/enquiry-email'
+import {
+  buildRfqSubmission,
+  dropsVisitorCc,
+  fireAfterResponse,
+  getIntakeRoute,
+  writeIntakeEvent,
+} from '../../../lib/ops-intake'
 import { urlFor } from '../../../lib/seo'
 import { STORAGE_BUCKETS } from '../../../lib/supabase-admin'
 
@@ -218,6 +225,8 @@ export async function submitMarketEnquiry(formData: FormData): Promise<SubmitRes
     source: input.source,
   })
 
+  const route = await getIntakeRoute()
+  let intakeEventId: string | null = null
   const rfq = await db.$transaction(async (tx) => {
     const code = await nextRfqCode(tx)
     const created = await tx.rfq.create({
@@ -286,8 +295,28 @@ export async function submitMarketEnquiry(formData: FormData): Promise<SubmitRes
       },
     })
 
+    if (route !== 'admin') {
+      intakeEventId = await writeIntakeEvent(
+        tx,
+        buildRfqSubmission({
+          form: 'markets',
+          name: input.contactName,
+          company: input.company,
+          email: input.email,
+          phone: input.phone,
+          country: destinationName,
+          message: [applicationContext, input.partList].filter(Boolean).join('\n\n'),
+          attachments: attachments.map((a) => ({ ...a, bucket: STORAGE_BUCKETS.documents })),
+          pageUrl: urlFor(market ? `/markets/${market.slug}` : '/markets'),
+          market: market?.slug ?? null,
+          rfq: { id: created.id, code: created.code },
+        })
+      )
+    }
+
     return created
   })
+  fireAfterResponse(intakeEventId)
 
   // The RFQ is committed. The email never throws, so it cannot undo it.
   await sendEnquiryEmail({
@@ -309,6 +338,8 @@ export async function submitMarketEnquiry(formData: FormData): Promise<SubmitRes
     attachmentCount: attachments.length,
     files: attachments,
     pageUrl: urlFor(market ? `/markets/${market.slug}` : '/markets'),
+    intakeEventId,
+    dropVisitorCc: dropsVisitorCc(route),
   })
 
   /*
