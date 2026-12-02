@@ -419,16 +419,21 @@ export async function resolveToken(
   const version = document?.versions[0] ?? null
   // A voided document (an undone quotation) is never served; its link reads as withdrawn.
   const voided = document?.status === 'void' || document?.status === 'cancelled'
+  // Approved in this moment and not yet rendered (S18-T07: the row is made in the approving transaction).
   const state = voided
     ? 'withdrawn'
-    : linkState(
-        {
-          status: row.status,
-          expiresAt: row.expiresAt,
-          fileReady: row.orderId ? true : !!version?.fileId,
-        },
-        now
-      )
+    : document?.status === 'draft'
+      ? row.expiresAt.getTime() <= now.getTime() || row.status !== 'active'
+        ? linkState({ status: row.status, expiresAt: row.expiresAt, fileReady: false }, now)
+        : 'generating'
+      : linkState(
+          {
+            status: row.status,
+            expiresAt: row.expiresAt,
+            fileReady: row.orderId ? true : !!version?.fileId,
+          },
+          now
+        )
   return {
     state,
     link,
