@@ -29,7 +29,7 @@ export default function SendPanel({
             ? 'Sending after the undo window.'
             : 'The send card is waiting for you.'}
         </p>
-        <ButtonLink variant="primary" size="sm" href={href}>
+        <ButtonLink variant="secondary" size="sm" href={href}>
           Open the send card
         </ButtonLink>
       </div>
@@ -43,7 +43,7 @@ export default function SendPanel({
             : 'Ready to send?'}
         </p>
         <Button
-          variant="primary"
+          variant="secondary"
           size="sm"
           disabled={pending}
           onClick={() =>

@@ -29,31 +29,38 @@ export default async function EnquiriesRefQuotationPage({
   if (!v) notFound()
   if (v === 'none')
     return (
-      <div className="flex max-w-[640px] flex-col gap-4 p-6">
-        <Card
-          eyebrow="Quotation"
-          title="Not priced yet"
-          text="The quotation is built from Pricing: a margin per line from your history, then VAT, header and terms here."
-        >
-          <div>
-            <ButtonLink variant="primary" href={`/enquiries/${r}/pricing` as Route}>
-              Go to Pricing
-            </ButtonLink>
+      <T5Document
+        well={
+          <div data-built="quotation" className="flex w-full items-start justify-center p-6">
+            <Card
+              eyebrow="Quotation"
+              title="Not priced yet"
+              text="The quotation is built from Pricing: a margin per line from your history, then VAT, header and terms here."
+            >
+              <div>
+                <ButtonLink variant="secondary" href={`/enquiries/${r}/pricing` as Route}>
+                  Go to Pricing
+                </ButtonLink>
+              </div>
+            </Card>
           </div>
-        </Card>
-      </div>
+        }
+        side={<Card eyebrow="Checks and cover email" text="Price the quotation first." />}
+      />
     )
   return (
     <T5Document
       well={
-        <DocumentViewer
-          fileName={v.fileName}
-          pageCount={v.pageCount}
-          caption={v.status === 'draft' ? 'A4 · draft' : 'A4'}
-          className="h-full w-full"
-        >
-          <DocumentPages data={v.data} letterhead={v.letterhead} scale="m" />
-        </DocumentViewer>
+        <div data-built="quotation" className="contents">
+          <DocumentViewer
+            fileName={v.fileName}
+            pageCount={v.pageCount}
+            caption={v.status === 'draft' ? 'A4 · draft' : 'A4'}
+            className="h-full w-full"
+          >
+            <DocumentPages data={v.data} letterhead={v.letterhead} scale="m" />
+          </DocumentViewer>
+        </div>
       }
       sideLabel="VAT, header, lines and terms"
       side={

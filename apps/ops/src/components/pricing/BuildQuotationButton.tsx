@@ -13,7 +13,7 @@ export default function BuildQuotationButton({ enquiryRef }: { enquiryRef: strin
   return (
     <div className="flex flex-col items-start gap-2">
       <Button
-        variant="primary"
+        variant="secondary"
         disabled={pending}
         onClick={() =>
           start(async () => {

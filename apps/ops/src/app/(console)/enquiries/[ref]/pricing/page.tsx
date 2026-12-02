@@ -35,7 +35,7 @@ export default async function EnquiriesRefPricingPage({
 
   if (view === 'none')
     return (
-      <div className="flex max-w-[640px] flex-col gap-4 p-6">
+      <div data-built="pricing" className="flex max-w-[640px] flex-col gap-4 p-6">
         <Card
           eyebrow="Pricing"
           title="No quotation yet"
@@ -52,7 +52,7 @@ export default async function EnquiriesRefPricingPage({
 
   if (view.view === 'sell')
     return (
-      <div className="flex flex-col gap-4 p-6">
+      <div data-built="pricing" className="flex flex-col gap-4 p-6">
         <p className="text-io-ink-2 text-[12.5px]">
           Sell prices in {view.currency}. The Owner prices the quotation.
         </p>
@@ -71,7 +71,10 @@ export default async function EnquiriesRefPricingPage({
   const cards = await getPricingCards(view.quotationId, user)
   const reviewHref = (c: string, edit = false) => `/review?card=${c}${edit ? '&edit=1' : ''}`
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-5 p-6">
+    <div
+      data-built="pricing"
+      className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-5 p-6"
+    >
       <div className="flex min-w-0 flex-col gap-4">
         <PricingControls
           enquiryRef={r}

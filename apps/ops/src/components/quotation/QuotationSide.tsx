@@ -285,7 +285,7 @@ function HeaderSection({
         <Field label="Incoterm" name="incoterm" defaultValue={side.incoterm} />
         <Field label="Place" name="incotermPlace" defaultValue={side.incotermPlace} />
         <div className="col-span-2 flex gap-2">
-          <Button size="sm" variant="primary" type="submit">
+          <Button size="sm" variant="secondary" type="submit">
             Save header
           </Button>
           <Button size="sm" variant="ghost" type="button" onClick={() => setEditing(false)}>
