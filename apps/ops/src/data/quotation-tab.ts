@@ -2,7 +2,7 @@ import 'server-only'
 import { paginate, type DocumentData, type Letterhead } from '@indus/ops-core'
 import { opsDb } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
-import { quotationDocument } from '../server/quotation/document'
+import { quotationDocument, type TermsDiffer } from '../server/quotation/document'
 import { openSendCard } from '../server/quotation/request-send'
 import { quotationStates, type QuotationState } from '../server/quotation/states'
 
@@ -52,6 +52,14 @@ export interface QuotationTabView {
     terms: { code: string; label: string; text: string; overridden: boolean; locked: boolean }[]
     differs: string[]
     deviations: number
+    /** Board 161 card 3: the client's own price schedule to fill and attach. */
+    priceSchedule: {
+      fileName: string
+      sheet: string
+      rows: number
+      filledName: string | null
+      skipped: string[]
+    } | null
     bankConfirmed: boolean
     stampOnFile: boolean
     stampMode: 'stamp' | 'no_stamp'
@@ -84,6 +92,7 @@ export async function getQuotationTab(
           currency: true,
           termsPresetId: true,
           stampMode: true,
+          termsDiffer: true,
           lines: {
             orderBy: { position: 'asc' },
             select: {
@@ -175,6 +184,18 @@ export async function getQuotationTab(
       })),
       differs: doc.terms.differs,
       deviations,
+      priceSchedule: (() => {
+        const p = ((q.termsDiffer ?? {}) as TermsDiffer).priceSchedule
+        return p
+          ? {
+              fileName: p.fileName,
+              sheet: p.sheet,
+              rows: p.rows,
+              filledName: p.filledName ?? null,
+              skipped: (p.skipped ?? []).map((x) => `${x.cell} ${x.why}`),
+            }
+          : null
+      })(),
       bankConfirmed: doc.bankConfirmed,
       stampOnFile: doc.stampOnFile,
       stampMode: q.stampMode === 'no_stamp' ? 'no_stamp' : 'stamp',

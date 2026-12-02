@@ -15,7 +15,7 @@ import { undoSend } from '../mail-send/undo'
 import { allocate, release } from '../numbering/allocate'
 import { getSetting } from '../settings/get'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
-import { quotationDocument } from './document'
+import { quotationDocument, type TermsDiffer } from './document'
 
 /**
  * #20 Send quotation (S17-T04, board 157; ADR-07, ADR-11, ADR-15). Locked Draft and ask: only the Owner approves,
@@ -389,7 +389,22 @@ export async function scheduleQuotationSend(i: {
       where: { id: v.id },
       data: { sentOutboundId: tx1.outboundId },
     })
-    await tx.quotation.update({ where: { id: i.quotationId }, data: { documentId } })
+    const q = await tx.quotation.update({
+      where: { id: i.quotationId },
+      data: { documentId },
+      select: { termsDiffer: true },
+    })
+    // S17-T08: the client's own price schedule, filled from these prices, goes beside the PDF.
+    const schedule = ((q.termsDiffer ?? {}) as TermsDiffer).priceSchedule
+    if (schedule?.filledFileId)
+      await tx.outboundAttachment.create({
+        data: {
+          outboundId: tx1.outboundId,
+          fileId: schedule.filledFileId,
+          filename: schedule.filledName ?? 'Price schedule (Indus).xlsx',
+          position: 1,
+        },
+      })
   }
   try {
     const doc = await quotationDocument(i.quotationId, { number: tx1.number, date: today })

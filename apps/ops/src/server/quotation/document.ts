@@ -51,7 +51,16 @@ export interface QuotationDoc {
 
 export interface TermsDiffer {
   overrides?: Record<string, string>
-  priceSchedule?: { fileId: string; fileName: string; sheet: string; rows: number } | null
+  priceSchedule?: {
+    fileId: string
+    fileName: string
+    sheet: string
+    rows: number
+    /** The filled copy, attached beside the PDF on approval. */
+    filledFileId?: string
+    filledName?: string
+    skipped?: { cell: string; why: string }[]
+  } | null
 }
 
 const DAY = 86_400_000

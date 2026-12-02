@@ -22,6 +22,7 @@ import {
 } from '../../../../../../server/quotation/edit'
 import { requestQuotationSend } from '../../../../../../server/quotation/request-send'
 import { resendFailedQuotation } from '../../../../../../server/quotation/send'
+import { fillClientPriceSchedule } from '../../../../../../server/quotation/price-schedule'
 
 /**
  * Board 156 (S17-T03). The quotation is the Owner's: every action here is Owner-only (a Helper sees the A4 only).
@@ -212,5 +213,16 @@ export const quotationStateAction = defineAction({
     else await resendFailedQuotation(i.outboundId, ctx.user)
     refresh(i.enquiryRef)
     return null
+  },
+})
+
+export const fillPriceScheduleAction = defineAction({
+  name: 'quotation.fill_price_schedule',
+  schema: z.object({ enquiryRef: ref, quotationId: z.uuid() }),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    const r = await fillClientPriceSchedule(i.quotationId, ctx.user)
+    refresh(i.enquiryRef)
+    return { written: r.written, skipped: r.skipped.length }
   },
 })

@@ -2,6 +2,7 @@ import 'server-only'
 import * as Sentry from '@sentry/nextjs'
 import { opsDb } from '@indus/ops-db'
 import { requestActionQuietly } from '../assistant/request'
+import { rememberPriceSchedule } from '../quotation/price-schedule'
 import { runGuardFor } from './guard'
 import type { PricedResult } from './price-quotation'
 
@@ -14,6 +15,8 @@ import type { PricedResult } from './price-quotation'
 export async function afterPricing(enquiryId: string, r: PricedResult): Promise<void> {
   try {
     await runGuardFor(r.quotationId)
+    // S17-T08: the first build remembers whether the client sent their own price schedule to fill.
+    if (r.created) await rememberPriceSchedule(r.quotationId).catch(() => false)
     const open = await opsDb.assistantAction.findFirst({
       where: {
         actionKey: 'price_quotation',

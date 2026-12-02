@@ -7,6 +7,7 @@ import { useState, useTransition, type ReactNode } from 'react'
 import { KeyValue } from '@indus/ops-ui/card'
 import { Button, ButtonLink, Checkbox, RadioGroup, Select, Toggle } from '@indus/ops-ui/controls'
 import {
+  fillPriceScheduleAction,
   overrideTermAction,
   setLineNotQuotedAction,
   setLineVatAction,
@@ -168,6 +169,37 @@ export default function QuotationSide({
           ))}
         </ul>
       </Section>
+
+      {side.priceSchedule ? (
+        <Section title="Client's own price schedule">
+          <p className="text-io-ink-2 m-0 text-[12.5px]">
+            RFQ requires “{side.priceSchedule.fileName}” filled.
+            {side.priceSchedule.filledName
+              ? ` Filled as “${side.priceSchedule.filledName}”, attached beside the PDF.`
+              : ''}
+          </p>
+          {side.priceSchedule.skipped.length ? (
+            <p className="text-io-warn m-0 text-[12px]">
+              Left untouched: {side.priceSchedule.skipped.join(', ')}
+            </p>
+          ) : null}
+          <div>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                run(
+                  fillPriceScheduleAction({ enquiryRef: v.enquiryRef, quotationId: v.quotationId })
+                )
+              }
+            >
+              {side.priceSchedule.filledName
+                ? 'Fill it again from these prices'
+                : `Fill client’s form · ${side.priceSchedule.sheet} · ${side.priceSchedule.rows} rows mapped`}
+            </Button>
+          </div>
+        </Section>
+      ) : null}
 
       <Section title="Deviations">
         <p className="text-io-ink-2 text-[12.5px]">
