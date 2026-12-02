@@ -43,6 +43,11 @@ function secrets(): { current: string; previous: string | null } | null {
   return { current: e.OPS_DOC_TOKEN_SECRET, previous: e.OPS_DOC_TOKEN_SECRET_PREVIOUS ?? null }
 }
 
+/** Client links can be made: the signing secret is set (S18). Without it nothing offers or makes a link. */
+export function linksEnabled(): boolean {
+  return secrets() !== null
+}
+
 export const newLid = (): string => randomBytes(16).toString('base64url')
 export const tokenHashOf = (lid: string): string => sha256Hex(`ops-doc-lid:${lid}`)
 

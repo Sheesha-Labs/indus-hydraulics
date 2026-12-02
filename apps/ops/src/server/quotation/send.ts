@@ -10,6 +10,7 @@ import { issueVersion } from '../documents/issue'
 import {
   createShareLinkTx,
   linkExpiryDays,
+  linksEnabled,
   markReplaced,
   publicOrigin,
   signLink,
@@ -149,15 +150,20 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
       : '',
     valid_until: fmtDay(until),
     owner_name: owner?.name ?? null,
-    online_link_sentence: `\n\nYou can also view and accept it online: ${ONLINE_LINK_MARK}`,
+    online_link_sentence: '',
   }
   // contact_first_name falls back to a polite salutation; the optional sentences may be empty; the others are required.
   const missing = Object.entries(vars)
     .filter(([k, v]) => v === null && k !== 'contact_first_name')
     .map(([k]) => k.replace(/_/g, ' '))
+  // S18-T07: offered only when the template has the sentence and client links can be signed.
+  const hasOnline = !!template?.bodyTemplate.includes('{online_link_sentence}') && linksEnabled()
   const filled = {
     ...vars,
     contact_first_name: vars.contact_first_name ?? 'Sir or Madam',
+    online_link_sentence: hasOnline
+      ? `\n\nYou can also view and accept it online: ${ONLINE_LINK_MARK}`
+      : '',
   } as Record<string, string>
   // Optional sentences may be empty (every line priced; the online link off): an empty one is left out, never
   // reported missing (fillTemplate keeps a placeholder whose value is empty).
@@ -171,7 +177,6 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
     )
   const filledBody = template ? fill(filled) : null
   const body = filledBody?.text ?? ''
-  const hasOnline = !!template?.bodyTemplate.includes('{online_link_sentence}')
   const bodyOff = template && hasOnline ? fill({ ...filled, online_link_sentence: '' }).text : null
   const [shareDefaults] = await getSettings(['links.share_defaults'] as const)
   for (const m of filledBody?.missing ?? [])
