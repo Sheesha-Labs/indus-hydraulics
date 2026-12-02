@@ -133,6 +133,16 @@ export const linkToken = z
   .max(512)
   .regex(/^[A-Za-z0-9_-]+$/)
 
+/**
+ * S18: a client document link token (/q, /d, /s): two base64url parts joined by one dot
+ * (`ops-core/links/doc-token.ts`), bounded like linkToken. The page verifies the signature.
+ */
+export const docLinkToken = z
+  .string()
+  .min(16)
+  .max(512)
+  .regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/)
+
 /** A website quote code on `/q/legacy/[code]` (the retired storefront quote links, S21). */
 export const legacyQuoteCode = z
   .string()

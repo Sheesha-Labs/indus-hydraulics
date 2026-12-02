@@ -73,6 +73,8 @@ describe.skipIf(!DB_URL)('Send quotation (#20) · local database', () => {
   beforeAll(async () => {
     process.env.OPS_TOKEN_KEYS ??= JSON.stringify({ t1: Buffer.alloc(32, 4).toString('base64') })
     process.env.OPS_TOKEN_KEY_ACTIVE ??= 't1'
+    // S18-T07: client links are signed (a fixed local test secret).
+    process.env.OPS_DOC_TOKEN_SECRET ??= Buffer.alloc(48, 5).toString('base64')
     storage = await import('../storage/storage')
     storage.setStorageForTests(memoryStorage(objects))
     await import('../assistant/actions')
@@ -241,6 +243,57 @@ describe.skipIf(!DB_URL)('Send quotation (#20) · local database', () => {
     const r = await decisions.approve({ actionId, version: again.version }, owner)
     expect(r.state).toBe('queued')
     expect((await quotation()).number).toBe(firstNumber)
+  })
+
+  it('S18-T07: the online link is made at approval and is in the email; Undo withdraws it; the switch off makes none', async () => {
+    const links = async (documentId: string, status: 'active' | 'withdrawn') =>
+      opsDb.shareLink.findMany({
+        where: { documentId, status },
+        select: { id: true, withdrawnReason: true },
+      })
+    const outbound = () =>
+      opsDb.outboundEmail.findFirstOrThrow({
+        where: { actionId, status: { in: ['scheduled', 'held'] } },
+        select: { bodyText: true },
+      })
+    const q1 = await quotation()
+    expect(await links(q1.documentId!, 'active')).toHaveLength(1)
+    const body = (await outbound()).bodyText ?? ''
+    expect(body).toMatch(
+      /You can also view and accept it online: https?:\/\/[^\s]+\/q\/[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/
+    )
+    expect(body).not.toContain('[online link')
+    // The URL carries no name, number or email: only the signed link id.
+    const token = /\/q\/([^\s]+)/.exec(body)![1]!
+    expect(Buffer.from(token.split('.')[0]!, 'base64url').toString()).toMatch(
+      /^\{"typ":"ops-doc","v":1,"lid":"[^"]+","exp":\d+\}$/
+    )
+
+    const back = await decisions.undoApproval({ actionId }, owner)
+    const withdrawn = await links(q1.documentId!, 'withdrawn')
+    expect(withdrawn.map((l) => l.withdrawnReason)).toContain('quotation undone')
+    expect(await links(q1.documentId!, 'active')).toHaveLength(0)
+
+    // The switch off: no link, and the email without the sentence.
+    let again = await opsDb.assistantAction.findUniqueOrThrow({
+      where: { ref: back.ref },
+      select: { id: true, version: true },
+    })
+    actionId = again.id
+    await decisions.approve({ actionId, version: again.version, toggle: false }, owner)
+    const q2 = await quotation()
+    expect(await links(q2.documentId!, 'active')).toHaveLength(0)
+    expect((await outbound()).bodyText).not.toContain('view and accept it online')
+
+    // Undo keeps the person's edits (S17): approved again, the switch stays off and still makes no link.
+    const back2 = await decisions.undoApproval({ actionId }, owner)
+    again = await opsDb.assistantAction.findUniqueOrThrow({
+      where: { ref: back2.ref },
+      select: { id: true, version: true },
+    })
+    actionId = again.id
+    await decisions.approve({ actionId, version: again.version }, owner)
+    expect(await links((await quotation()).documentId!, 'active')).toHaveLength(0)
   })
 
   it('board 106: the internal panel is the Owner’s only; the A4 and email carry no supplier name', async () => {

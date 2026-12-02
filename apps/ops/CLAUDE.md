@@ -127,6 +127,27 @@ Supabase project and the Vercel team. Gmail is the record of correspondence; Zoh
 8. Client pages never read a console session, set `Cache-Control: private, no-store` and
    `Referrer-Policy: no-referrer`, and render only `ClientSafe*` DTOs.
 
+### Client pages (S18, ADR-16)
+
+- **D14, client-page domain: `operations.indushydraulics.com`** (the plan's default, taken on 2026-12-02 in S18;
+  awaiting KB's sign-off as the setting `links.public_host`). The routes are host-independent: nothing under
+  `(client)` reads the host. Moving to `docs.indushydraulics.com` later needs DNS (Ayush), a Vercel domain and
+  alias, `OPS_DOCS_HOST`, and the setting changed; the proxy then serves only client paths and assets on that host
+  and 404s everything else (no sign-in redirect there).
+- **Token:** `b64url(JSON {typ:'ops-doc', v:1, lid, exp})` `.` `b64url(HMAC-SHA256(OPS_DOC_TOKEN_SECRET,
+  'ops-doc.v1.' + payload))` (`ops-core/links/doc-token.ts`; the HMAC is injected, so ops-core stays pure). The
+  `ops-doc.v1.` prefix is the domain separator against the website's quote tokens (`@indus/ops-crosscheck`
+  proves both directions). The token carries no name, number or email. `OPS_DOC_TOKEN_SECRET_PREVIOUS` verifies
+  during a rotation.
+- **The row decides.** `ops.share_link` (lid, status active / regenerated / replaced / withdrawn, expiresAt) is
+  read on every request (`server/documents/links.ts resolveToken`): regenerate, withdraw, replace and a changed
+  expiry act on the next request. A signature failure, unknown lid or wrong prefix is "This link is not valid"
+  and nothing else.
+- Client pages **never read a session** (no `requireOpsUser`, no `auth()`), never fetch from the browser to
+  Supabase, render only from the issued `DocumentVersion.dataSnapshot` and serve the issued PDF bytes.
+- Opens are recorded server-side in `after()` (no pixel, no client script): bots and prefetches skipped, no raw IP
+  or full user agent stored, device hash salted per day.
+
 ## 6. Data access
 
 1. Page reads: RSC → `src/data/*` (`import 'server-only'`) → Prisma. At most two queries per request (or one with

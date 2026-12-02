@@ -31,7 +31,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@indus/ops-core', '@indus/ops-ui', '@indus/ops-pdf', '@indus/intake'],
   experimental: {
     serverActions: {
-      allowedOrigins: ['operations.indushydraulics.com'],
+      // D14 (S18): the neutral client-page host joins only when OPS_DOCS_HOST is set.
+      allowedOrigins: [
+        'operations.indushydraulics.com',
+        ...(process.env.OPS_DOCS_HOST ? [process.env.OPS_DOCS_HOST] : []),
+      ],
       bodySizeLimit: '4mb',
     },
   },

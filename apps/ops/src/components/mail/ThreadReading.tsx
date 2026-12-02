@@ -116,6 +116,32 @@ export default function ThreadReading({
             />
           </li>
         ))}
+        {thread.portalReplies.map((r) => (
+          <li key={r.id} data-part="portal-reply" className="flex flex-col gap-1">
+            <p className="text-io-ink-3 text-[11.5px]">
+              From the online quotation{r.quotation ? ` ${r.quotation}` : ''} ·{' '}
+              {new Date(r.at).toLocaleString('en-GB', {
+                timeZone: 'Asia/Dubai',
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </p>
+            <div className="border-io-line rounded-io-card bg-io-paper flex flex-col gap-1.5 border px-4 py-3 text-[13px]">
+              <p className="text-io-ink m-0 font-medium">
+                Change request
+                {r.lines.length
+                  ? ` on line${r.lines.length === 1 ? '' : 's'} ${r.lines.join(', ')}`
+                  : ''}
+              </p>
+              <p className="text-io-ink-2 m-0 whitespace-pre-line">{r.message}</p>
+              {r.files.length ? (
+                <p className="text-io-ink-3 m-0 text-[12px]">Files: {r.files.join(', ')}</p>
+              ) : null}
+            </div>
+          </li>
+        ))}
       </ol>
       <ReplyBox
         threadId={thread.id}

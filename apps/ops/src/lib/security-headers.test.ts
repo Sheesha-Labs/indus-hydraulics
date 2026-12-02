@@ -33,14 +33,14 @@ describe('buildHeaders', () => {
     expect(h['Cache-Control']).toBeUndefined()
   })
 
-  it('client pages: no Supabase connect, no referrer, never cached', () => {
+  it('client pages: Supabase only for signed uploads (S18), no referrer, never cached', () => {
     const h = buildHeaders({ nonce: 'n2', kind: 'client', env: ENV })
+    // A PO or payment advice up to 20 MB goes straight to a signed single-object upload URL (Vercel caps a
+    // function body at 4.5 MB); images and scripts still come from the app's own origin only.
     expect(h['Content-Security-Policy']).toContain(
-      "connect-src 'self' https://o123.ingest.sentry.io"
+      "connect-src 'self' https://abcd.supabase.co https://o123.ingest.sentry.io"
     )
-    expect(h['Content-Security-Policy']).not.toContain(
-      "connect-src 'self' https://abcd.supabase.co"
-    )
+    expect(h['Content-Security-Policy']).toContain("frame-ancestors 'none'")
     expect(h['Referrer-Policy']).toBe('no-referrer')
     expect(h['Cache-Control']).toBe('private, no-store')
   })

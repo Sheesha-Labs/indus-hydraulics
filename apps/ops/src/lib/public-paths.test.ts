@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { classify, isClientPage, normalisePath, type PathKind } from './public-paths'
+import {
+  classify,
+  docsHostRefuses,
+  isClientPage,
+  normalisePath,
+  type PathKind,
+} from './public-paths'
 
 const CASES: Array<[string, PathKind]> = [
   // Auth pages: one prefix covers every sign-in screen.
@@ -101,5 +107,43 @@ describe('isClientPage', () => {
     expect(isClientPage('/u/tok')).toBe(true)
     expect(isClientPage('/quotations')).toBe(false)
     expect(isClientPage('/today')).toBe(false)
+  })
+})
+
+describe('docsHostRefuses (D14)', () => {
+  const DOCS = 'docs.indushydraulics.com'
+
+  it('changes nothing without a docs host', () => {
+    expect(docsHostRefuses(DOCS, '/today', undefined)).toBe(false)
+    expect(docsHostRefuses('operations.indushydraulics.com', '/today', undefined)).toBe(false)
+  })
+
+  it('serves only client pages and assets on the docs host', () => {
+    for (const p of [
+      '/q/tok',
+      '/q/tok/pdf',
+      '/q/tok/accept',
+      '/d/tok',
+      '/s/tok',
+      '/u/tok',
+      '/_next/static/x.js',
+      '/favicon.ico',
+    ])
+      expect({ p, refused: docsHostRefuses(DOCS, p, DOCS) }).toEqual({ p, refused: false })
+    for (const p of [
+      '/',
+      '/today',
+      '/sign-in',
+      '/api/health/live',
+      '/api/inngest',
+      '/qa',
+      '/q/..%2Ftoday',
+      '/_kit',
+    ])
+      expect({ p, refused: docsHostRefuses(`${DOCS}:443`, p, DOCS) }).toEqual({ p, refused: true })
+  })
+
+  it('leaves the console host alone when a docs host is set', () => {
+    expect(docsHostRefuses('operations.indushydraulics.com', '/today', DOCS)).toBe(false)
   })
 })

@@ -5,8 +5,8 @@ export interface T12ClientProps {
   brandBar: ReactNode
   /** Superseded or expired: a Status `Banner` under the brand bar. */
   banner?: ReactNode
-  /** "Quotation · INDUS/Q10001-R2 · 2 Oct 2026". */
-  eyebrow: string
+  /** "Quotation · INDUS/Q10001-R2 · 2 Oct 2026". None on a link-state page (board 231). */
+  eyebrow?: string
   /** The document's title, the page's h1. */
   title: string
   /**
@@ -66,7 +66,7 @@ export default function T12Client({
           data-slot="document"
           className="flex min-w-0 flex-col gap-[18px] lg:col-start-1 lg:row-span-3 lg:row-start-1"
         >
-          <span className="io-eyebrow">{eyebrow}</span>
+          {eyebrow ? <span className="io-eyebrow">{eyebrow}</span> : null}
           <h1 className="io-display text-io-record lg:text-io-section">{title}</h1>
           {document}
         </div>

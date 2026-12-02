@@ -275,5 +275,14 @@ if (step === 'map-sheet') {
   const { setQuotationSequence } = await import('./quotation-world')
   await setQuotationSequence(arg === 'on')
   console.log(JSON.stringify({ seeded: arg === 'on' }))
+} else if (step === 'client-link-world') {
+  // S18: the quotation world issued as INDUS/Q, sent and shared online (tests/support/client-link-world.ts).
+  const { buildClientLinkWorld } = await import('./client-link-world')
+  const world = await buildClientLinkWorld(JSON.parse(readFileSync(arg, 'utf8')))
+  console.log(JSON.stringify(world))
+} else if (step === 'client-link-states') {
+  // S18-T05: one link in every state (tests/support/client-link-world.ts).
+  const { buildLinkStates } = await import('./client-link-world')
+  console.log(JSON.stringify(await buildLinkStates(JSON.parse(readFileSync(arg, 'utf8')))))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

@@ -48,7 +48,8 @@ const SIGNED_OUT = [
 /** The nonce the response's CSP grants, and every `<script …>` open tag in its HTML that lacks it. */
 async function unnoncedScripts(page: Page, path: string) {
   const res = await page.context().request.get(path)
-  expect(res.status(), path).toBe(200)
+  // S18: an unsigned client token answers 404 with the "not valid" page; its scripts carry the nonce too.
+  expect([200, 404], path).toContain(res.status())
   const csp = res.headers()['content-security-policy'] ?? ''
   const nonce = /'nonce-([^']+)'/.exec(/script-src [^;]+/.exec(csp)?.[0] ?? '')?.[1]
   expect(nonce, `${path}: script-src carries a nonce`).toBeTruthy()
