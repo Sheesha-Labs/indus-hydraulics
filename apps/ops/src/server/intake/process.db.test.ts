@@ -38,7 +38,8 @@ vi.mock('../../inngest/emit', () => ({
   emitEvent: async (e: { name: string; id?: string }) => (h.emitted.push(e), true),
 }))
 
-const { processIntakeEvent, splitAttachments } = await import('./process')
+const { processIntakeEvent, splitAttachments, restoreSpamSubmission } = await import('./process')
+const { dailyIntake } = await import('./inbox')
 const { checkIntakeHealth } = await import('./health')
 
 const TAG = `s19p${Date.now()}`
@@ -378,6 +379,55 @@ describe.skipIf(!DB_URL)('website intake processing · local database', () => {
       select: { attachmentsRefused: true },
     })
     expect(sub.attachmentsRefused).toHaveLength(2)
+  })
+
+  it('"Not spam" restores a closed submission and records it like a new one', async () => {
+    const email = `misjudged@${TAG}.example.test`
+    const id = await outbox(
+      payload({
+        contact: { name: 'Misjudged', email, company: 'Sample Client LLC' },
+        message:
+          'SEO for your site, backlinks, guest post: https://a.example https://b.example https://c.example',
+      })
+    )
+    const out = await processIntakeEvent(id)
+    expect(out.status).toBe('spam')
+    if (out.status !== 'spam') return
+    const owner = (
+      await opsDb.user.findFirstOrThrow({ where: { role: 'owner', status: 'active' } })
+    ).id
+    const f = await restoreSpamSubmission(out.submissionId, { id: owner })
+    expect(f).toMatchObject({
+      submissionId: out.submissionId,
+      enquiryCreated: true,
+      acknowledge: true,
+    })
+    const sub = await opsDb.websiteSubmission.findUniqueOrThrow({
+      where: { id: out.submissionId },
+      select: { status: true, spamReason: true, enquiryId: true },
+    })
+    expect(sub).toEqual({ status: 'enquiry_created', spamReason: null, enquiryId: f.enquiryId })
+    await expect(restoreSpamSubmission(out.submissionId, { id: owner })).rejects.toThrow(
+      'not in spam'
+    )
+  })
+
+  it('the dark-run monitor counts written, recorded and waiting per day', async () => {
+    const before = (await dailyIntake(1))[0] ?? { written: 0, recorded: 0, waiting: 0 }
+    const a = await outbox(
+      payload({ contact: { name: 'Mon A', email: `mona@${TAG}.example.test` } })
+    )
+    await outbox(payload({ contact: { name: 'Mon B', email: `monb@${TAG}.example.test` } }))
+    await processIntakeEvent(a)
+    const after = (await dailyIntake(1))[0]!
+    expect(after.written - before.written).toBe(2)
+    expect(after.recorded - before.recorded).toBe(1)
+    expect(after.waiting - before.waiting).toBe(1)
+    expect(after.slowestSeconds).not.toBeNull()
+    // Leave nothing waiting for the health test below.
+    await su.$executeRawUnsafe(
+      `UPDATE public.ops_intake_event SET "consumedAt" = now(), "consumerRef" = 'test' WHERE "sourceId" LIKE '${TAG}-%' AND "consumedAt" IS NULL`
+    )
   })
 
   it('health: an unconsumed row past 10 minutes raises one notice; consuming it resolves it', async () => {

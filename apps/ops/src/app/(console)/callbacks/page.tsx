@@ -47,7 +47,7 @@ export default async function CallbacksPage({
       sideLabel="Selected call-back"
       header={<PageHeader crumb="Call-backs" title="Call-back queue" meta={q.deskHours} />}
       detail={
-        <div className="flex flex-col gap-4">
+        <div data-built="callback-queue" className="flex flex-col gap-4">
           <nav aria-label="Call-back status" className="flex flex-wrap gap-2">
             {CALLBACK_TABS.map((t) => (
               <Link
@@ -148,7 +148,21 @@ export default async function CallbacksPage({
                 {s.description ? (
                   <p className="text-io-ink-2 m-0 text-[13px] leading-[1.5]">{s.description}</p>
                 ) : null}
-                {s.merged || s.enquiryRef ? (
+                {s.enquiryRef && s.open ? (
+                  <p
+                    role="status"
+                    className="bg-io-accent-tint text-io-ink-2 rounded-io-ctl m-0 px-3.5 py-2.5 text-[12.5px]"
+                  >
+                    Merged: the call-back is attached to{' '}
+                    <Link
+                      href={`/enquiries/${s.enquiryRef}` as Route}
+                      className="text-io-accent io-focus rounded-io-tag underline underline-offset-2"
+                    >
+                      {s.enquiryRef}
+                    </Link>{' '}
+                    and the call opens the enquiry.
+                  </p>
+                ) : s.enquiryRef ? (
                   <p className="m-0 text-[13px]">
                     {s.merged ? 'Merged with ' : 'Enquiry '}
                     <Link

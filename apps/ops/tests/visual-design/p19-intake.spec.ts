@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import type { Page } from '@playwright/test'
 import { opsDb } from '@indus/ops-db'
 import { expect, test } from '../signed-in'
-import type { CallbackWorldOut, IntakeWorldOut } from '../support/intake-world'
+import type { CallbackWorldOut, IntakeWorldOut, StatesWorldOut } from '../support/intake-world'
 import { runStep } from '../support/steps'
 import { prepare, settle } from '../visual/helpers'
 import { compareToBoardPng, recordParity, type Mask } from './compare'
@@ -11,7 +11,7 @@ import { hasReference } from './reference'
 
 /**
  * S19 · website intake and call-backs (local design parity at 1440 × 940) on the intake world: board 233 one
- * website RFQ with four lines; board 234 the call-back queue; boards 235–236 Settings › Intake. Names, the ref and the history differ from the board (neutral world, no past
+ * website RFQ with four lines; board 234 the call-back queue; boards 235–236 Settings › Intake; board 238 one state page. Names, the ref and the history differ from the board (neutral world, no past
  * quotations locally, the dark run's "acknowledgement skipped"); the sidebar's counts are masked.
  */
 test.describe.configure({ mode: 'serial' })
@@ -37,6 +37,7 @@ const tag = `s19v${Date.now().toString(36)}`
 const dir = join(process.cwd(), 'test-results', 'p19')
 let w: IntakeWorldOut
 let cb: CallbackWorldOut
+let st: StatesWorldOut
 
 test.beforeAll(async () => {
   mkdirSync(dir, { recursive: true })
@@ -49,6 +50,9 @@ test.beforeAll(async () => {
   const cfile = join(dir, `${tag}-callbacks.json`)
   writeFileSync(cfile, JSON.stringify({ tag }))
   cb = runStep('callback-world', cfile) as unknown as CallbackWorldOut
+  const sfile = join(dir, `${tag}-states.json`)
+  writeFileSync(sfile, JSON.stringify({ tag }))
+  st = runStep('states-world', sfile) as unknown as StatesWorldOut
 })
 
 test.afterAll(async () => {
@@ -86,6 +90,13 @@ const FRAMES = [
     path: () => '/settings/intake/visitor-emails',
     limit: 0.2,
     note: 'Neutral sample in the preview, the Owner’s editor under it, the sub-nav, and the local sent log (empty or test rows); sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '238',
+    path: () => `/mail/website/${st.refused}`,
+    limit: 0.3,
+    note: 'State sheet of six cards; here one state full width, the RFQ whose drawings.zip (48 MB) was refused, in its owner screen (233); sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

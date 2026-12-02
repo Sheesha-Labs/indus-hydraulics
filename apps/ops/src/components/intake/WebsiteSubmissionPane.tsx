@@ -1,3 +1,5 @@
+import type { Route } from 'next'
+import Link from 'next/link'
 import { Check } from '@indus/ops-ui/status'
 import type { WebsiteSubmissionView } from '../../data/website-submissions'
 
@@ -49,6 +51,15 @@ export default function WebsiteSubmissionPane({ s }: { s: WebsiteSubmissionView 
           >
             {s.refused.map((r) => `${r.filename}, ${r.why}.`).join(' ')} The acknowledgement asks
             for it by email.
+          </p>
+        ) : null}
+        {s.callbackMerged ? (
+          <p
+            role="status"
+            className="bg-io-accent-tint text-io-ink-2 rounded-io-ctl m-0 px-3.5 py-2.5 text-[12.5px]"
+          >
+            Merged: the call-back is attached to {s.callbackMerged.ref} and the call opens the
+            enquiry.
           </p>
         ) : null}
         {s.merged ? (
@@ -115,6 +126,26 @@ export default function WebsiteSubmissionPane({ s }: { s: WebsiteSubmissionView 
               </li>
             ))}
           </ol>
+        </section>
+      ) : s.noLines ? (
+        <section
+          aria-label="Lines"
+          className="bg-io-card border-io-line rounded-io-card flex items-center justify-between gap-4 border px-5 py-4"
+        >
+          <div className="flex flex-col gap-0.5">
+            <p className="m-0 text-[13px] font-medium">No lines in this request</p>
+            <p className="text-io-ink-2 m-0 text-[12.5px]">
+              The Assistant drafted a question asking for part numbers or nameplate photos.
+            </p>
+          </div>
+          {s.noLines.cardRef ? (
+            <Link
+              href={`/review?card=${s.noLines.cardRef}` as Route}
+              className="text-io-accent io-focus rounded-io-tag text-[12.5px] whitespace-nowrap underline underline-offset-2"
+            >
+              Open the question
+            </Link>
+          ) : null}
         </section>
       ) : s.enquiry && s.kind === 'website_rfq' ? (
         <section

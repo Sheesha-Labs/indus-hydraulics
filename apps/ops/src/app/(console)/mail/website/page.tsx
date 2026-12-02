@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { Chip } from '@indus/ops-ui/status'
 import { T7Settings } from '@indus/ops-ui/templates'
+import NotSpamButton from '../../../../components/intake/NotSpamButton'
 import { listWebsiteFolder, type WebsiteRow } from '../../../../data/website-submissions'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
@@ -59,7 +60,7 @@ export default async function MailWebsitePage() {
         />
       }
     >
-      <div className="flex flex-col gap-5">
+      <div data-built="website-folder" className="flex flex-col gap-5">
         <section
           aria-label="Website submissions"
           className="bg-io-card border-io-line rounded-io-card border"
@@ -78,7 +79,23 @@ export default async function MailWebsitePage() {
             <summary className="io-focus text-io-ink-2 cursor-pointer px-5 py-3 text-[12.5px]">
               Auto-closed spam · {f.spamThisWeek} this week · Show
             </summary>
-            <Rows rows={f.spam} />
+            <ol className="m-0 flex list-none flex-col p-0">
+              {f.spam.map((r) => (
+                <li
+                  key={r.id}
+                  className="border-io-line flex items-center justify-between gap-4 border-t px-5 py-3 text-[12.5px]"
+                >
+                  <Link
+                    href={`/mail/website/${r.id}` as Route}
+                    className="io-focus rounded-io-tag min-w-0 truncate hover:underline"
+                  >
+                    <span className="text-io-ink-2 tabular-nums">{r.receivedLabel}</span> ·{' '}
+                    <span className="font-medium">{r.name}</span> · {r.summary}
+                  </Link>
+                  <NotSpamButton id={r.id} name={r.name} />
+                </li>
+              ))}
+            </ol>
           </details>
         ) : null}
       </div>

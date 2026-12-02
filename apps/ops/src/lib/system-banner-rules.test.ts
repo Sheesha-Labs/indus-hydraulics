@@ -202,3 +202,37 @@ describe('board 102 banners (S07-T04)', () => {
     expect(s?.text).toBe('The Assistant can’t read or send client mail. purchase@ still runs.')
   })
 })
+
+describe('board 238 banner (S19-T06)', () => {
+  const run = (
+    intake: { notReaching: boolean; testFailed: boolean; quietHours: number | null } | null
+  ) => bannerSpecs({ mailboxes: [], assistantPause: null, capReset: '04:00', now: NOW, intake })
+
+  it('the test submission failed: hours since the last submission, one action', () => {
+    expect(run({ notReaching: false, testFailed: true, quietHours: 26 })).toEqual([
+      {
+        kind: 'intake-not-reaching',
+        tone: 'bad',
+        title: 'No website submissions for 26 hours; the test submission failed.',
+        text: 'The website still records and emails every form; Operations picks them up when this clears.',
+        action: { label: 'Send a test submission', href: '/settings/intake' },
+      },
+    ])
+  })
+
+  it('the monitor says not reaching', () => {
+    expect(run({ notReaching: true, testFailed: false, quietHours: 1 })[0]?.title).toBe(
+      'Website forms are not reaching Operations.'
+    )
+  })
+
+  it('nothing while live, and it sorts after a failed send', () => {
+    expect(run({ notReaching: false, testFailed: false, quietHours: 2 })).toEqual([])
+    expect(run(null)).toEqual([])
+    const ordered = orderBanners([
+      { kind: 'intake-not-reaching', props: { tone: 'bad', title: 'x', children: 'x' } },
+      { kind: 'mailbox-disconnected', props: { tone: 'bad', title: 'y', children: 'y' } },
+    ])
+    expect(ordered.map((b) => b.kind)).toEqual(['mailbox-disconnected', 'intake-not-reaching'])
+  })
+})

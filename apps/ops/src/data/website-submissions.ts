@@ -140,6 +140,10 @@ export interface WebsiteSubmissionView {
   spamReason: string | null
   rejectReason: string | null
   merged: { ref: string | null } | null
+  /** Board 238: an RFQ and a call-back from the same visitor minutes apart are one enquiry. */
+  callbackMerged: { ref: string } | null
+  /** Board 238 "Message, no lines": nothing to quote; the #7 card asking for part numbers, when drafted. */
+  noLines: { cardRef: string | null } | null
 }
 
 const ACTION_TITLE: Record<string, (state: string, output: Record<string, unknown> | null) => string> = {
@@ -187,8 +191,9 @@ export async function getWebsiteSubmission(id: string): Promise<WebsiteSubmissio
             },
           },
           intakeBatches: {
-            select: { files: { select: { filename: true, kind: true } } },
+            select: { status: true, files: { select: { filename: true, kind: true } } },
           },
+          callbacks: { select: { id: true }, take: 1 },
         },
       },
     },
@@ -307,6 +312,8 @@ export async function getWebsiteSubmission(id: string): Promise<WebsiteSubmissio
     }
   }
 
+  const callbackMerged =
+    e && (s.kind === 'callback' ? s.status === 'merged' : e.callbacks.length > 0) ? { ref: e.ref } : null
   const contact = p.contact ?? { name: 'Visitor', email: '' }
   const source = [
     p.page?.url ? `From ${pathOf(p.page.url)}` : null,
@@ -338,7 +345,12 @@ export async function getWebsiteSubmission(id: string): Promise<WebsiteSubmissio
     timeline,
     spamReason: s.spamReason,
     rejectReason: s.rejectReason,
-    merged: s.status === 'merged' ? { ref: e?.ref ?? null } : null,
+    merged: s.status === 'merged' && s.kind !== 'callback' && !callbackMerged ? { ref: e?.ref ?? null } : null,
+    callbackMerged,
+    noLines:
+      e && s.kind !== 'callback' && s.status !== 'spam' && e.lines.length === 0 && !e.intakeBatches.some((b) => b.status === 'open')
+        ? { cardRef: actions.find((a) => a.actionKey === 'ask_client_questions')?.ref ?? null }
+        : null,
   }
 }
 

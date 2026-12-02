@@ -14,6 +14,7 @@ import {
 } from '@indus/ops-core'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import { parseSubmission, type WebsiteSubmission } from '@indus/intake'
+import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { uuid7 } from '../../lib/uuid7'
 import { writeTracked } from '../assistant/write-tracked'
@@ -165,9 +166,8 @@ async function matchRows(s: WebsiteSubmission): Promise<WebsiteMatchRow[]> {
 async function recentFor(s: WebsiteSubmission, contactIds: string[], since: Date) {
   const email = s.contact.email
   const phone = s.contact.phoneE164 ?? null
-  const sameVisitor: Prisma.Sql = phone
-    ? Prisma.sql`(lower("payload"->'contact'->>'email') = ${email} OR "payload"->'contact'->>'phoneE164' = ${phone})`
-    : Prisma.sql`lower("payload"->'contact'->>'email') = ${email}`
+  // One flat query (no nested Prisma.sql fragment: across a dev reload the fragment's class no longer matches
+  // and it would be sent as a JSON parameter).
   const [recent, enquiries, leads] = await Promise.all([
     opsDb.$queryRaw<
       Array<{
@@ -181,7 +181,8 @@ async function recentFor(s: WebsiteSubmission, contactIds: string[], since: Date
              "callbackRequestId"::text AS "callbackRequestId"
       FROM ops.website_submission
       WHERE "receivedAt" >= ${since} AND "status" IN ('enquiry_created', 'merged', 'received')
-        AND ${sameVisitor}
+        AND (lower("payload"->'contact'->>'email') = ${email}
+             OR (${phone}::text IS NOT NULL AND "payload"->'contact'->>'phoneE164' = ${phone}))
       ORDER BY "receivedAt" DESC LIMIT 20`,
     opsDb.enquiry.findMany({
       where: {
@@ -437,21 +438,13 @@ export async function processIntakeEvent(
     }
   }
 
-  const match = decideWebsiteClient(await matchRows(s))
-  const since = new Date(now.getTime() - settings.windowDays * 86_400_000)
-  const knownContacts = match.kind === 'matched' && match.contactId ? [match.contactId] : []
-  const { recent, enquiries, leads } = await recentFor(s, knownContacts, since)
-  const decision = decideDuplicate({
-    kind: s.kind,
+  const { match, decision, accepted, refused, due } = await plan(
+    s,
     receivedAt,
-    recent,
-    openEnquiries: enquiries,
-    openLeads: leads,
-    windowDays: settings.windowDays,
-    mergeMinutes: settings.mergeMinutes,
-  })
-  const { accepted, refused } = splitAttachments(s.attachments, buckets, settings.maxUploadMb)
-  const due = await callbackSchedule(receivedAt)
+    now,
+    settings,
+    buckets
+  )
 
   try {
     const followUp = await opsDb.$transaction(
@@ -470,6 +463,98 @@ export async function processIntakeEvent(
     if (isRace(e)) return { status: 'already', submissionId: null }
     throw e
   }
+}
+
+/** Who the visitor is, what the submission joins, which files Ops may copy and the call-back promise. */
+async function plan(
+  s: WebsiteSubmission,
+  receivedAt: Date,
+  now: Date,
+  settings: IntakeSettings,
+  buckets: readonly string[]
+) {
+  const match = decideWebsiteClient(await matchRows(s))
+  const since = new Date(now.getTime() - settings.windowDays * 86_400_000)
+  const knownContacts = match.kind === 'matched' && match.contactId ? [match.contactId] : []
+  const { recent, enquiries, leads } = await recentFor(s, knownContacts, since)
+  const decision = decideDuplicate({
+    kind: s.kind,
+    receivedAt,
+    recent,
+    openEnquiries: enquiries,
+    openLeads: leads,
+    windowDays: settings.windowDays,
+    mergeMinutes: settings.mergeMinutes,
+  })
+  const { accepted, refused } = splitAttachments(s.attachments, buckets, settings.maxUploadMb)
+  const due = await callbackSchedule(receivedAt)
+  return { match, decision, accepted, refused, due }
+}
+
+/**
+ * "Not spam" (board 238): a person restores a submission the filter closed. It is recorded as if it had just
+ * arrived (client, enquiry or call-back, intake batch), on the same submission row, and the caller runs the
+ * same follow-ups. The receipt time stays the visitor's.
+ */
+export async function restoreSpamSubmission(
+  submissionId: string,
+  by: { id: string },
+  deps: { now?: Date } = {}
+): Promise<FollowUp> {
+  const now = deps.now ?? new Date()
+  const sub = await opsDb.websiteSubmission.findUnique({
+    where: { id: submissionId },
+    select: { id: true, status: true, payload: true, receivedAt: true, deliveryId: true },
+  })
+  if (!sub || sub.status !== 'spam') throw new SafeError('That submission is not in spam.')
+  const parsed = parseSubmission(sub.payload)
+  if (!parsed.success) throw new SafeError('That submission could not be read.')
+  const s = parsed.data
+  const settings = await loadSettings()
+  const buckets = (await getSettingEntries(['intake.sources'] as const))[0].value.buckets
+  const p = await plan(s, sub.receivedAt, now, settings, buckets)
+  return opsDb.$transaction(async (tx) => {
+    const claimed = await tx.websiteSubmission.updateMany({
+      where: { id: sub.id, status: 'spam' },
+      data: { status: 'received', spamReason: null },
+    })
+    if (claimed.count !== 1) throw new SafeError('Someone restored it a moment ago.')
+    const f = await record(tx, {
+      id: sub.deliveryId,
+      s,
+      base: {
+        deliveryId: sub.deliveryId,
+        payload: s as unknown as Prisma.InputJsonValue,
+        kind: s.kind,
+        receivedAt: sub.receivedAt,
+        legacyId: `${s.legacy.table}:${s.legacy.id}`,
+        spamScore: new Prisma.Decimal(0),
+      },
+      ...p,
+      now,
+      existingId: sub.id,
+    })
+    const subject = f.enquiryId
+      ? { subjectType: 'enquiry' as const, subjectId: f.enquiryId }
+      : f.callbackRequestId
+        ? { subjectType: 'callback_request' as const, subjectId: f.callbackRequestId }
+        : null
+    if (subject)
+      await writeTracked(
+        tx,
+        {
+          actor: { kind: 'user', id: by.id },
+          enquiryId: f.enquiryId,
+          ...subject,
+          changes: [
+            { field: 'website submission', before: 'spam', after: 'not spam', kind: 'status' },
+          ],
+          note: 'Not spam: restored from the spam filter',
+        },
+        async () => undefined
+      )
+    return f
+  }, TX_OPTIONS)
 }
 
 class AlreadyConsumed extends Error {}
@@ -539,18 +624,26 @@ async function record(
     refused: Array<{ filename: string; size: number; why: string }>
     now: Date
     due: { dueAt: Date; alertAt: Date; afterHours: boolean }
+    /** "Not spam": record onto this existing submission (already consumed) instead of a new one. */
+    existingId?: string
   }
 ): Promise<FollowUp> {
   const { s, decision } = i
-  const sub = await tx.websiteSubmission.create({
-    data: {
-      ...i.base,
-      status: 'received',
-      ...(i.refused.length ? { attachmentsRefused: i.refused as Prisma.InputJsonValue } : {}),
-    },
-    select: { id: true },
-  })
-  if (!(await markConsumed(tx, i.id, sub.id))) throw new AlreadyConsumed()
+  const sub = i.existingId
+    ? await tx.websiteSubmission.update({
+        where: { id: i.existingId },
+        data: i.refused.length ? { attachmentsRefused: i.refused as Prisma.InputJsonValue } : {},
+        select: { id: true },
+      })
+    : await tx.websiteSubmission.create({
+        data: {
+          ...i.base,
+          status: 'received',
+          ...(i.refused.length ? { attachmentsRefused: i.refused as Prisma.InputJsonValue } : {}),
+        },
+        select: { id: true },
+      })
+  if (!i.existingId && !(await markConsumed(tx, i.id, sub.id))) throw new AlreadyConsumed()
   const client = await ensureClient(tx, s, i.match)
 
   const text = [s.message, ...s.lines.filter((l) => !l.productId).map((l) => l.text)]

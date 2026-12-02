@@ -16,6 +16,7 @@ export type BannerKind =
   | 'mailbox-paused'
   | 'sync-delayed'
   | 'send-failed'
+  | 'intake-not-reaching'
   | 'limit-reached'
   | 'backfill-paused'
 
@@ -67,6 +68,11 @@ export type BannerInput = {
    * hard_stop: every model call is refused. The Owner gets "Raise limit".
    */
   budget?: { state: 'research_paused' | 'hard_stop'; canRaise: boolean } | null
+  /**
+   * S19-T06 (board 238 "Form not reaching Operations"): the intake monitor says not reaching, or the last test
+   * submission was not received within two minutes. `quietHours` is how long since the last real submission.
+   */
+  intake?: { notReaching: boolean; testFailed: boolean; quietHours: number | null } | null
 }
 
 /** A sync older than this is "behind" (board 89; S04-T09 uses the same line for the health state). */
@@ -125,6 +131,21 @@ export function bannerSpecs(input: BannerInput): BannerSpec[] {
       ...(input.budget.canRaise
         ? { action: { label: 'Raise limit', href: '/assistant/cost' } }
         : {}),
+    })
+  }
+  if (input.intake && (input.intake.notReaching || input.intake.testFailed)) {
+    const i = input.intake
+    out.push({
+      kind: 'intake-not-reaching',
+      tone: 'bad',
+      title:
+        i.testFailed && i.quietHours !== null
+          ? `No website submissions for ${i.quietHours} hour${i.quietHours === 1 ? '' : 's'}; the test submission failed.`
+          : i.testFailed
+            ? 'The test submission did not reach Operations.'
+            : 'Website forms are not reaching Operations.',
+      text: 'The website still records and emails every form; Operations picks them up when this clears.',
+      action: { label: 'Send a test submission', href: '/settings/intake' },
     })
   }
   for (const m of input.mailboxes) {

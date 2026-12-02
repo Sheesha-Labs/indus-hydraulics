@@ -428,3 +428,48 @@ priced client email without a person's `approvedById`. Each action is a module
 `src/server/assistant/actions/<kebab-key>.ts` (gather → propose → verify → decide by level → effect → record),
 with its prompt in `src/server/assistant/prompts/<kebab-key>.v<N>.ts` when it calls a model. The full mapping is
 Appendix F of the prompt book.
+
+## 18. Website intake and the intake route runbook (S19)
+
+The website's forms and call-back popup reach Ops through the outbox `public.ops_intake_event`, written in the
+storefront's own transaction (ADR-23, C25). Ops reads it only through `ops.intake_event_inbox`
+(`src/server/intake/inbox.ts` is the one module that touches it). `public.store_settings."intakeRoute"` decides
+what the website does; the view `ops.intake_route_status` shows it read-only.
+
+| Route | Website | Ops | Visitor acknowledgement |
+|---|---|---|---|
+| `admin` | records and emails as before; writes no outbox row | nothing arrives | the website's email (visitor in CC) |
+| `both` (dark run) | also writes one outbox row per submission | records everything; links the website's alert email by `X-Indus-Intake` (S19-T07) | still the website's email; `ack_website` records "skipped" |
+| `ops` (S21 cutover) | writes the row; drops the visitor from CC | records everything | Ops, through the system sender (`ack_website`) |
+
+"We tried to call you" is sent by Ops on `both` and `ops`: the website has no such email.
+
+**Flip to `both`** (production, after the S19 deploy is Ready and its migrations are applied):
+
+```bash
+# 1. nothing building on either Vercel project (vercel api "/v6/deployments?state=BUILDING,QUEUED,INITIALIZING")
+# 2. from apps/ops, as the postgres role (ops_app has no right on public):
+OPS_MIGRATION_URL=<postgres URL> bun scripts/record-intake-route-change.ts --to both --reason "Start the S19 dark run"
+# 3. Settings › Intake › Send a test submission → "Test received at hh:mm"
+```
+
+The script reads the route, sets it and writes one activity row ("Intake route changed admin → both · …") in one
+transaction; it refuses without `--reason`, on a no-op, and from `admin` straight to `ops`. A flip done by SQL is
+recorded afterwards with `--record-only`.
+
+**Monitor** (daily during the dark run): the "Dark run" card on Settings › Intake (written by the website vs
+recorded by Ops vs waiting, slowest consume) and, as postgres, `psql "$OPS_MIGRATION_URL" -f
+scripts/intake-dark-run-report.sql` (read-only; the second result must be empty). `ops.intake.health` raises
+"Website forms are not reaching Operations" after `intake.alerts.silenceMinutes` of unconsumed rows; a failed test
+submission raises the same banner.
+
+**Roll back to `admin`** (forms not reaching Ops and not fixed):
+
+```bash
+OPS_MIGRATION_URL=<postgres URL> bun scripts/record-intake-route-change.ts --to admin --reason "Roll back: <why>"
+```
+
+Nothing is lost: the website kept recording and emailing every form, and rows already in the outbox stay there.
+When Ops is fixed, the sweep (`ops.intake.sweep`, every two minutes) replays every unconsumed row exactly once
+(the claim and the records commit together); then flip back to `both` with the script. From S21 the switch is
+Settings › Data › Cutover and this runbook is its fallback.

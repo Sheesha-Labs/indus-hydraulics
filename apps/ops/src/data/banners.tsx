@@ -19,7 +19,7 @@ export async function getSystemBanners(
   now = new Date()
 ): Promise<SystemBanner[]> {
   const since = new Date(now.getTime() - 24 * 3_600_000)
-  const [rows, pause, timing, budget] = await Promise.all([
+  const [rows, pause, timing, budget, intake] = await Promise.all([
     opsDb.mailbox.findMany({
       select: {
         id: true,
@@ -57,6 +57,7 @@ export async function getSystemBanners(
     assistantPauseState(),
     getSetting('send.timing'),
     displayBudgetState(now),
+    intakeBannerState(now),
   ])
   const initialsOf = (id: string | null, ownerId: string | undefined, ownerInitials: string | undefined) =>
     id === null ? null : id === user.id ? user.initials : id === ownerId ? (ownerInitials ?? null) : null
@@ -99,8 +100,35 @@ export async function getSystemBanners(
       budget === 'research_paused' || budget === 'hard_stop'
         ? { state: budget, canRaise: user.role === 'owner' }
         : null,
+    intake,
   })
   return specs.map(toBanner)
+}
+
+/**
+ * S19-T06: the intake state for the banner. The monitor row (ops.intake.health) and, for "the test submission
+ * failed", a test sent more than two minutes ago in the last day with no receipt since.
+ */
+async function intakeBannerState(
+  now: Date
+): Promise<{ notReaching: boolean; testFailed: boolean; quietHours: number | null }> {
+  const [m, newest] = await Promise.all([
+    opsDb.intakeMonitor.findUnique({ where: { id: 1 } }),
+    opsDb.websiteSubmission.findFirst({
+      where: { isTest: false },
+      orderBy: { receivedAt: 'desc' },
+      select: { receivedAt: true },
+    }),
+  ])
+  const t = m?.lastTestAt?.getTime() ?? null
+  const ok = m?.lastTestOkAt?.getTime() ?? 0
+  const testFailed =
+    t !== null && ok < t && now.getTime() - t > 2 * 60_000 && now.getTime() - t < 86_400_000
+  return {
+    notReaching: m?.health === 'not_reaching',
+    testFailed,
+    quietHours: newest ? Math.floor((now.getTime() - newest.receivedAt.getTime()) / 3_600_000) : null,
+  }
 }
 
 export function toBanner(spec: BannerSpec): SystemBanner {

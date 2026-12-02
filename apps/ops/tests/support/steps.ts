@@ -24,6 +24,8 @@ export function runStep(
     | 'intake-world'
     | 'callback-world'
     | 'intake-sweep'
+    | 'states-world'
+    | 'intake-health'
     | 'intake-route',
   id: string,
   answerPath?: string

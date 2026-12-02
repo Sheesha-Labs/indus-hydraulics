@@ -89,3 +89,54 @@ export async function sendTestEvent(db: Db = opsDb): Promise<string> {
   >`SELECT ops.intake_test_event()::text AS "id"`
   return rows[0]!.id
 }
+
+export interface IntakeDay {
+  /** YYYY-MM-DD in Gulf time. */
+  day: string
+  /** Outbox rows the website wrote (each is one website rfq or callback_lead row: the legacy count). */
+  written: number
+  /** Rows Ops consumed into a website_submission. */
+  recorded: number
+  /** Rows not consumed. */
+  waiting: number
+  /** The slowest consume that day, in seconds (null when none). */
+  slowestSeconds: number | null
+}
+
+/**
+ * The dark-run evidence (S19-T06, board 235 monitor card): per Gulf day for the last `days`, outbox rows written
+ * vs consumed into Ops submissions vs still waiting, and the slowest consume. Test rows are left out. The
+ * legacy count is the outbox's own: every row names its website rfqs / callback_leads id.
+ */
+export async function dailyIntake(
+  days = 7,
+  db: Db = opsDb,
+  now = new Date()
+): Promise<IntakeDay[]> {
+  const since = new Date(now.getTime() - days * 86_400_000)
+  const rows = await db.$queryRaw<
+    Array<{
+      day: string
+      written: bigint
+      recorded: bigint
+      waiting: bigint
+      slowest: number | null
+    }>
+  >`
+    SELECT to_char(e."createdAt" AT TIME ZONE 'Asia/Dubai', 'YYYY-MM-DD') AS "day",
+           count(*) AS "written",
+           count(s."id") AS "recorded",
+           count(*) FILTER (WHERE e."consumedAt" IS NULL) AS "waiting",
+           max(extract(epoch FROM (e."consumedAt" - e."createdAt")))::float8 AS "slowest"
+    FROM ops.intake_event_inbox e
+    LEFT JOIN ops.website_submission s ON s."deliveryId" = e."id"::text
+    WHERE e."createdAt" >= ${since} AND e."sourceTable" <> 'test'
+    GROUP BY 1 ORDER BY 1 DESC`
+  return rows.map((r) => ({
+    day: r.day,
+    written: Number(r.written),
+    recorded: Number(r.recorded),
+    waiting: Number(r.waiting),
+    slowestSeconds: r.slowest === null ? null : Math.round(r.slowest),
+  }))
+}

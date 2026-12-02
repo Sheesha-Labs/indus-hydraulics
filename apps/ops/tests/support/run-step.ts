@@ -300,6 +300,15 @@ if (step === 'map-sheet') {
   const out = []
   for (const r of rows) out.push((await processIntakeEvent(r.id)).status)
   console.log(JSON.stringify({ swept: out }))
+} else if (step === 'states-world') {
+  // S19-T06: one submission in each board 238 state (tests/support/intake-world.ts).
+  const { buildStatesWorld } = await import('./intake-world')
+  console.log(JSON.stringify(await buildStatesWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-health') {
+  // S19-T06: the monitor not reaching (`arg` = down) or live (anything else).
+  const { setIntakeHealth } = await import('./intake-world')
+  await setIntakeHealth(arg === 'down')
+  console.log(JSON.stringify({ down: arg === 'down' }))
 } else if (step === 'intake-route') {
   // S19: the website route back to 'admin' (`arg` is ignored).
   const { resetIntakeRoute } = await import('./intake-world')

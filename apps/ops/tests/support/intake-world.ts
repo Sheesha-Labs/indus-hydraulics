@@ -135,6 +135,13 @@ export async function resetIntakeRoute(): Promise<void> {
   }
 }
 
+/** Earlier runs' open test call-backs (example.test addresses only) closed, so the Open tab shows this run's. */
+async function closeStaleTestCallbacks(su: PrismaClient): Promise<void> {
+  await su.$executeRawUnsafe(
+    `UPDATE ops.callback_request SET status = 'closed' WHERE status IN ('new', 'calling', 'no_answer') AND email LIKE '%.example.test'`
+  )
+}
+
 export interface CallbackWorldOut {
   /** Due in about 18 minutes. */
   soon: string
@@ -157,6 +164,7 @@ export async function buildCallbackWorld(i: IntakeWorldIn): Promise<CallbackWorl
   const { liveMailbox } = await import('../../src/server/sourcing/testing/chasing-seed')
   try {
     await su.$executeRawUnsafe(`UPDATE public.store_settings SET "intakeRoute" = 'both'`)
+    await closeStaleTestCallbacks(su)
     const people = [
       ['Hamad', 'Hose assemblies', '/products/hose-assemblies', 'hoses_fittings'],
       ['Ravi', 'Hydraulic cylinders', '/markets/saudi-arabia', 'cylinders'],
@@ -239,4 +247,143 @@ export async function buildCallbackWorld(i: IntakeWorldIn): Promise<CallbackWorl
   } finally {
     await su.$disconnect()
   }
+}
+
+export interface StatesWorldOut {
+  noLines: string
+  spam: string
+  refused: string
+  mergedRfq: string
+  mergedCallback: string
+  mergedRef: string
+  holidayCallback: string
+}
+
+/**
+ * S19-T06 · one website submission in each board 238 state, through the same processing: a message with no
+ * lines (and no text), spam, a file over the upload cap, an RFQ minutes after a call-back from the same visitor,
+ * and a call-back due at the next working morning (its promise set to that morning, as a holiday would).
+ */
+export async function buildStatesWorld(i: IntakeWorldIn): Promise<StatesWorldOut> {
+  const su = new PrismaClient({ datasourceUrl: SUPER })
+  try {
+    await su.$executeRawUnsafe(`UPDATE public.store_settings SET "intakeRoute" = 'both'`)
+    await closeStaleTestCallbacks(su)
+    const base = { v: 1, lines: [], campaign: {}, attachments: [], page: {} }
+    const rfq = async (who: string, over: Record<string, unknown>) => {
+      const id = await outbox(su, i.tag, {
+        ...base,
+        kind: 'website_rfq',
+        form: 'contact',
+        contact: {
+          name: `${who} Test ${i.tag}`,
+          email: `${who.toLowerCase()}@${i.tag}.example.test`,
+        },
+        legacy: { table: 'rfqs', id: randomUUID() },
+        ...over,
+      })
+      return processIntakeEvent(id, { buckets: ['product-documents'] })
+    }
+    const newCallback = async (who: string, phone: string) => {
+      const id = await outbox(su, i.tag, {
+        ...base,
+        kind: 'callback',
+        form: 'callback',
+        contact: {
+          name: `${who} Test ${i.tag}`,
+          email: `${who.toLowerCase()}@${i.tag}.example.test`,
+          phoneE164: phone,
+          phoneCountry: 'AE',
+        },
+        callback: {
+          surface: 'D',
+          trigger: 'exit',
+          deskOpen: false,
+          requestedAt: new Date().toISOString(),
+        },
+        legacy: { table: 'callback_leads', id: randomUUID() },
+      })
+      await su.$executeRawUnsafe(
+        `UPDATE public.ops_intake_event SET "kind" = 'callback', "sourceTable" = 'callback_leads' WHERE id = $1::uuid`,
+        id
+      )
+      return processIntakeEvent(id)
+    }
+    const sub = (o: Awaited<ReturnType<typeof processIntakeEvent>>) => {
+      if (o.status !== 'recorded' && o.status !== 'spam')
+        throw new Error(`states world: ${o.status}`)
+      return o
+    }
+
+    const noLines = sub(await rfq('Quiet', { message: undefined }))
+    const spam = sub(
+      await rfq('Marketer', {
+        message:
+          'We offer SEO services and backlinks: https://a.example https://b.example https://c.example',
+      })
+    )
+    const refused = sub(
+      await rfq('Files', {
+        message: 'Please quote the parts on the attached drawings.',
+        attachments: [
+          {
+            bucket: 'product-documents',
+            path: `rfq-uploads/${i.tag}/drawings.zip`,
+            filename: 'drawings.zip',
+            size: 48 * 1024 * 1024,
+            mime: 'application/zip',
+          },
+        ],
+      })
+    )
+    const phone = `+97155${String(Date.now()).slice(-7)}`
+    const cb = sub(await newCallback('Salim', phone))
+    const merged = sub(
+      await rfq('Salim', {
+        contact: {
+          name: `Salim Test ${i.tag}`,
+          email: `salim@${i.tag}.example.test`,
+          phoneE164: phone,
+        },
+        message: 'Please quote 10 x 1/2in 2SN hose assemblies.',
+      })
+    )
+    const holiday = sub(await newCallback('Holiday', `+97154${String(Date.now()).slice(-7)}`))
+    const holidayId = holiday.status === 'recorded' ? holiday.followUp.callbackRequestId! : ''
+    const morning = new Date(Date.now() + 2 * 86_400_000)
+    await opsDb.callbackRequest.update({
+      where: { id: holidayId },
+      data: {
+        afterHours: true,
+        dueAt: morning,
+        alertAt: new Date(morning.getTime() - 15 * 60_000),
+      },
+    })
+    const mergedEnquiry = merged.status === 'recorded' ? merged.followUp.enquiryRef! : ''
+    return {
+      noLines: noLines.submissionId,
+      spam: spam.submissionId,
+      refused: refused.submissionId,
+      mergedRfq: merged.submissionId,
+      mergedCallback: cb.status === 'recorded' ? cb.followUp.callbackRequestId! : '',
+      mergedRef: mergedEnquiry,
+      holidayCallback: holidayId,
+    }
+  } finally {
+    await su.$disconnect()
+  }
+}
+
+/** S19-T06: the intake monitor says not reaching (on) or live (off). */
+export async function setIntakeHealth(down: boolean): Promise<void> {
+  await opsDb.intakeMonitor.updateMany({
+    where: { id: 1 },
+    data: down
+      ? {
+          health: 'not_reaching',
+          since: new Date(Date.now() - 26 * 3_600_000),
+          updatedAt: new Date(),
+        }
+      : { health: 'live', since: null, updatedAt: new Date() },
+  })
 }

@@ -1,8 +1,10 @@
 import type { Route } from 'next'
 import Link from 'next/link'
 import { Check, Chip, SignoffTag } from '@indus/ops-ui/status'
+import IntakeMonitorCard from '../../../../components/settings/intake/IntakeMonitorCard'
 import IntakeSettingsForm from '../../../../components/settings/intake/IntakeSettingsForm'
 import TestSubmissionButton from '../../../../components/settings/intake/TestSubmissionButton'
+import { getIntakeMonitorCard } from '../../../../data/intake-monitor'
 import { getIntakeSettingsPage } from '../../../../data/intake-settings'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
@@ -42,7 +44,7 @@ function Row({
 
 export default async function SettingsIntakePage() {
   const user = await requireOpsUser().catch(signInFor(`/settings/intake`))
-  const p = await getIntakeSettingsPage(user)
+  const [p, monitor] = await Promise.all([getIntakeSettingsPage(user), getIntakeMonitorCard()])
   const live = p.health.state === 'live'
   return (
     <div data-built="intake-settings" className="flex flex-col gap-5">
@@ -60,6 +62,20 @@ export default async function SettingsIntakePage() {
         </p>
         <TestSubmissionButton />
       </section>
+      {live ? null : (
+        <details className="bg-io-bad-tint rounded-io-card px-5 py-3">
+          <summary className="io-focus text-io-bad cursor-pointer text-[13px] font-medium">
+            How to roll back
+          </summary>
+          <p className="text-io-ink m-0 mt-2 text-[12.5px] leading-[1.55]">
+            Nothing is lost while forms are not reaching Operations: the website still records and
+            emails every form, and Operations replays every waiting row when it recovers. If it does
+            not recover, the website route goes back to admin (website only): from Settings › Data ›
+            Cutover once that ships (S21); until then by the intake route runbook in the Operations
+            engineering notes, run by the developer with the database owner role.
+          </p>
+        </details>
+      )}
       <p className="text-io-ink-2 m-0 flex items-center gap-2 text-[12.5px]">
         Route <Chip tone={p.route === 'admin' ? 'n' : 'acc'} label={ROUTE[p.route]} /> Switched at
         the cutover (Settings › Data › Cutover).
@@ -141,6 +157,7 @@ export default async function SettingsIntakePage() {
           </dl>
         </section>
       </div>
+      <IntakeMonitorCard card={monitor} />
       {p.canEdit ? <IntakeSettingsForm page={p} /> : null}
     </div>
   )
