@@ -31,7 +31,7 @@ ANSI LC 4 with UAE pipe). The brochure also prints "200 PSI" and "Schedule 5" â€
 ## Images and documents
 
 58 attachments: Viega web-catalog product photos (PP*) and line drawings (LD*), maker images used as authorised
-distributor. Documents (`data/viega-documents-gas-press`, 104 attachments): product instructions, submittal package (the
+distributor. Documents (`data/viega-documents-gas-press`, 103 attachments; CSA 2492156 lists the fittings only, so it is not on the ball valve): product instructions, submittal package (the
 one datasheet per product), CSA 2492156, UL MH65252, IAPMO 5318, ICC-ES ESL-1443; valve instructions and TDS. The Viega
 Middle East catalogue is not attached (it prints Viega's own sales contacts).
 
