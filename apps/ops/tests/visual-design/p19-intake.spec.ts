@@ -1,8 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from '@playwright/test'
+import { opsDb } from '@indus/ops-db'
 import { expect, test } from '../signed-in'
-import type { IntakeWorldOut } from '../support/intake-world'
+import type { CallbackWorldOut, IntakeWorldOut } from '../support/intake-world'
 import { runStep } from '../support/steps'
 import { prepare, settle } from '../visual/helpers'
 import { compareToBoardPng, recordParity, type Mask } from './compare'
@@ -10,7 +11,7 @@ import { hasReference } from './reference'
 
 /**
  * S19 · website intake and call-backs (local design parity at 1440 × 940) on the intake world: board 233 one
- * website RFQ with four lines. Names, the ref and the history differ from the board (neutral world, no past
+ * website RFQ with four lines; board 234 the call-back queue. Names, the ref and the history differ from the board (neutral world, no past
  * quotations locally, the dark run's "acknowledgement skipped"); the sidebar's counts are masked.
  */
 test.describe.configure({ mode: 'serial' })
@@ -22,7 +23,12 @@ async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]
     for (const el of await page.locator(s).all()) {
       const b = await el.boundingBox()
       if (b)
-        out.push({ x: Math.floor(b.x), y: Math.floor(b.y), w: Math.ceil(b.width), h: Math.ceil(b.height) })
+        out.push({
+          x: Math.floor(b.x),
+          y: Math.floor(b.y),
+          w: Math.ceil(b.width),
+          h: Math.ceil(b.height),
+        })
     }
   return out
 }
@@ -30,6 +36,7 @@ async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]
 const tag = `s19v${Date.now().toString(36)}`
 const dir = join(process.cwd(), 'test-results', 'p19')
 let w: IntakeWorldOut
+let cb: CallbackWorldOut
 
 test.beforeAll(async () => {
   mkdirSync(dir, { recursive: true })
@@ -39,10 +46,17 @@ test.beforeAll(async () => {
   const req = join(dir, `${tag}-ack.json`)
   writeFileSync(req, JSON.stringify(w.ackRequest))
   runStep('action', req)
+  const cfile = join(dir, `${tag}-callbacks.json`)
+  writeFileSync(cfile, JSON.stringify({ tag }))
+  cb = runStep('callback-world', cfile) as unknown as CallbackWorldOut
 })
 
-test.afterAll(() => {
+test.afterAll(async () => {
   runStep('intake-route', 'admin')
+  await opsDb.mailbox.updateMany({
+    where: { address: `sales-${tag}@example.test`, role: 'client' },
+    data: { role: 'personal' },
+  })
 })
 
 const FRAMES = [
@@ -53,10 +67,20 @@ const FRAMES = [
     note: 'Neutral intake world: a new client, four lines with no past quotations ("Not quoted before"), no product photos, the dark run’s skipped acknowledgement; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '234',
+    path: () => `/callbacks?tab=open&item=${cb.soon}`,
+    limit: 0.2,
+    note: 'Call-back world: two open plus an after-hours one in the Open tab (the board lists five across states), no "After the call" card until a call is logged, the after-the-call form in its place; sidebar and countdown chips masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {
-  test(`board-${f.board} · P27 website intake parity @b${f.board}`, async ({ page, signedInAs }) => {
+  test(`board-${f.board} · P27 website intake parity @b${f.board}`, async ({
+    page,
+    signedInAs,
+  }) => {
     test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
     await signedInAs('owner')
     await prepare(page)

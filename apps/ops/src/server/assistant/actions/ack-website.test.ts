@@ -23,6 +23,7 @@ const base: Input = {
   to: 'buyer@example.test',
   contactId: 'c1',
   visitorName: 'Test Buyer',
+  visitorPhone: '+971500000000',
   refused: [],
   due: null,
   template: TEMPLATE,
@@ -46,6 +47,27 @@ describe('ack_website: one acknowledgement', () => {
     expect(out.send).toBe(send)
     expect(out.skipReason).toBe(why)
   })
+
+  it.each([
+    ['admin', false],
+    ['both', true],
+    ['ops', true],
+  ] as const)(
+    '"We tried to call you" on route %s → send %s (the website has no such email)',
+    (route, send) => {
+      const out = composeAckWebsite({
+        ...base,
+        kind: 'visitor_callback_missed',
+        route,
+        template: {
+          subject: 'We tried to call you',
+          body: 'We tried {visitor_phone}. Call {company_phone}.',
+        },
+      })
+      expect(out.send).toBe(send)
+      expect(out.body).toBe('We tried +971500000000. Call +000 0000 0000.')
+    }
+  )
 
   it('never acknowledges spam, whatever the route', () => {
     expect(composeAckWebsite({ ...base, submissionStatus: 'spam' })).toMatchObject({

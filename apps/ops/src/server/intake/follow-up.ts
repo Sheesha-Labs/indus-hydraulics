@@ -46,7 +46,8 @@ export async function announce(f: FollowUp): Promise<void> {
     await emitEvent({
       name: CALLBACK_CREATED,
       id: `callback-created:${f.callbackRequestId}`,
-      data: { callbackRequestId: f.callbackRequestId },
+      // `id` is what ops.callback.alert's cancelOn matches against ops/callback.called.
+      data: { id: f.callbackRequestId, callbackRequestId: f.callbackRequestId },
     })
 }
 

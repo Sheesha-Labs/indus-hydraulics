@@ -19,13 +19,18 @@ import type { ActionDefinition, Check, ProposalDraft } from '../types'
  * the website stops copying the visitor and this sends. Spam never reaches this action; a call-back merged into
  * an RFQ minutes earlier is not acknowledged twice (process.ts does not request it).
  *
+ * "WE TRIED TO CALL YOU" (S19-T04, sourceVersion `missed:<submission>:<n>`): after a call-back with no answer the
+ * visitor gets visitor_callback_missed. The one-acknowledgement rule does not suppress it while the route is
+ * 'both': the website has no such email, so without this one the visitor hears nothing. It is sent on 'both' and
+ * 'ops' alike (never for spam).
+ *
  * The send itself is `ops.visitor.mail.send` after commit (the effect's emitted event): it waits out the
  * five-minute window, re-checks that this action was not undone, then sends once with idempotency key
  * `visitor:<actionId>`.
  */
 export const VISITOR_MAIL_REQUESTED = 'ops/visitor.mail.requested' as const
 
-type Kind = 'visitor_acknowledgement' | 'visitor_callback_confirmation'
+type Kind = 'visitor_acknowledgement' | 'visitor_callback_confirmation' | 'visitor_callback_missed'
 
 export interface AckWebsiteInput {
   kind: Kind
@@ -38,6 +43,7 @@ export interface AckWebsiteInput {
   to: string
   contactId: string | null
   visitorName: string
+  visitorPhone: string
   refused: Array<{ filename: string; why: string }>
   due: { at: string; afterHours: boolean } | null
   template: { subject: string; body: string } | null
@@ -91,8 +97,10 @@ export function attachmentSentence(
 export async function gatherAckWebsite(
   subjectType: string,
   subjectId: string,
-  submissionId: string
+  sourceVersion: string
 ): Promise<AckWebsiteInput> {
+  const missed = sourceVersion.startsWith('missed:')
+  const submissionId = missed ? (sourceVersion.split(':')[1] ?? '') : sourceVersion
   const sub = await opsDb.websiteSubmission.findUniqueOrThrow({
     where: { id: submissionId },
     select: {
@@ -108,10 +116,13 @@ export async function gatherAckWebsite(
     },
   })
   const payload = sub.payload as unknown as WebsiteSubmission
-  const kind: Kind =
-    subjectType === 'callback_request' ? 'visitor_callback_confirmation' : 'visitor_acknowledgement'
+  const kind: Kind = missed
+    ? 'visitor_callback_missed'
+    : subjectType === 'callback_request'
+      ? 'visitor_callback_confirmation'
+      : 'visitor_acknowledgement'
   const cb =
-    kind === 'visitor_callback_confirmation'
+    subjectType === 'callback_request'
       ? await opsDb.callbackRequest.findUnique({
           where: { id: subjectId },
           select: { dueAt: true, afterHours: true },
@@ -124,7 +135,9 @@ export async function gatherAckWebsite(
         key:
           kind === 'visitor_acknowledgement'
             ? 'visitor_rfq_received'
-            : 'visitor_callback_confirmed',
+            : kind === 'visitor_callback_missed'
+              ? 'visitor_callback_missed'
+              : 'visitor_callback_confirmed',
       },
       select: { subjectTemplate: true, bodyTemplate: true },
     }),
@@ -147,6 +160,7 @@ export async function gatherAckWebsite(
     to: payload.contact.email,
     contactId: sub.contactId,
     visitorName: payload.contact.name,
+    visitorPhone: payload.contact.phoneE164 ?? '',
     refused: Array.isArray(sub.attachmentsRefused)
       ? (sub.attachmentsRefused as Array<{ filename: string; why: string }>).map((r) => ({
           filename: r.filename,
@@ -171,9 +185,13 @@ export function composeAckWebsite(input: AckWebsiteInput): AckWebsiteOut {
   const skipReason =
     input.submissionStatus === 'spam'
       ? 'spam is never acknowledged'
-      : input.route !== 'ops'
-        ? `the website's email already acknowledged (route ${input.route})`
-        : null
+      : input.kind === 'visitor_callback_missed'
+        ? input.route === 'admin'
+          ? 'Operations is not live yet (route admin)'
+          : null
+        : input.route !== 'ops'
+          ? `the website's email already acknowledged (route ${input.route})`
+          : null
   const values = {
     visitor_name: input.visitorName,
     enquiry_ref: input.enquiryRef ?? '',
@@ -181,6 +199,7 @@ export function composeAckWebsite(input: AckWebsiteInput): AckWebsiteOut {
     company_phone: input.values.companyPhone,
     company_name: input.values.companyName,
     due_sentence: dueSentence(input.due, input.values.promiseWording),
+    visitor_phone: input.visitorPhone,
   }
   // An optional sentence: legitimately empty when nothing was refused, so it is placed before the fill (which
   // reports an empty value as missing and leaves the placeholder).
@@ -255,7 +274,13 @@ const definition: ActionDefinition<AckWebsiteInput, AckWebsiteOut> = {
   async verify(out, input) {
     const checks: Check[] = [
       out.send
-        ? { label: 'Route ops: Operations acknowledges the visitor', status: 'pass' }
+        ? {
+            label:
+              input.kind === 'visitor_callback_missed'
+                ? 'No website email for a missed call: Operations sends it'
+                : 'Route ops: Operations acknowledges the visitor',
+            status: 'pass',
+          }
         : {
             label: 'One acknowledgement only',
             status: 'pass',
@@ -297,7 +322,9 @@ const definition: ActionDefinition<AckWebsiteInput, AckWebsiteOut> = {
     const what =
       input.kind === 'visitor_acknowledgement'
         ? `${input.enquiryRef ?? 'the website RFQ'}`
-        : 'the call-back request'
+        : input.kind === 'visitor_callback_missed'
+          ? 'we tried to call'
+          : 'the call-back request'
     return {
       headline: v.out.send
         ? `Acknowledge ${input.visitorName}: ${what}`

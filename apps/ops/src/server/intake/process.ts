@@ -19,7 +19,7 @@ import { uuid7 } from '../../lib/uuid7'
 import { writeTracked } from '../assistant/write-tracked'
 import { allocateEnquiryRef } from '../enquiry/from-batch'
 import { getSettingEntries } from '../settings/get'
-import { callbackDueAt } from './callback-due'
+import { callbackSchedule } from './callbacks'
 import { markConsumed, readEvent } from './inbox'
 
 /**
@@ -451,7 +451,7 @@ export async function processIntakeEvent(
     mergeMinutes: settings.mergeMinutes,
   })
   const { accepted, refused } = splitAttachments(s.attachments, buckets, settings.maxUploadMb)
-  const due = await callbackDueAt(receivedAt, settings.promiseMinutes)
+  const due = await callbackSchedule(receivedAt)
 
   try {
     const followUp = await opsDb.$transaction(
@@ -538,7 +538,7 @@ async function record(
     accepted: WebsiteSubmission['attachments']
     refused: Array<{ filename: string; size: number; why: string }>
     now: Date
-    due: { dueAt: Date; afterHours: boolean }
+    due: { dueAt: Date; alertAt: Date; afterHours: boolean }
   }
 ): Promise<FollowUp> {
   const { s, decision } = i
@@ -585,6 +585,7 @@ async function record(
         ipHash: s.ipHash ?? null,
         deskOpen: cb.deskOpen,
         dueAt: i.due.dueAt,
+        alertAt: i.due.alertAt,
         afterHours: i.due.afterHours,
         legacyId: s.legacy.id,
         websiteSubmissionId: sub.id,

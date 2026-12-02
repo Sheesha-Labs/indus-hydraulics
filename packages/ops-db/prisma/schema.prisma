@@ -3251,6 +3251,8 @@ model Company {
   lessons            Lesson[]
   preferences        Preference[]
   leads              Lead[]
+  /// S19: call-backs matched to this company.
+  callbackRequests   CallbackRequest[]
   enquiries          Enquiry[]                 @relation("EnquiryClient")
   rfqRecipients      SupplierRfqRecipient[]
   supplierQuotes     SupplierQuote[]
@@ -3754,6 +3756,7 @@ model CallbackRequest {
   outcome             String?
   websiteSubmissionId String?   @db.Uuid
   companyId           String?   @db.Uuid
+  company             Company?  @relation(fields: [companyId], references: [id])
   contactId           String?   @db.Uuid
 
   @@index([status, dueAt])

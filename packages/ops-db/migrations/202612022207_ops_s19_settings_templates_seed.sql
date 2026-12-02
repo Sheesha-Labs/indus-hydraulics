@@ -14,6 +14,8 @@
 --   email templates   visitor_rfq_received, visitor_callback_confirmed, visitor_callback_missed: every phone, address
 --                     and company name is a merge field from Settings › Company, never a literal here
 --
+-- callback_follow_up is the "After the call" email from sales@ (log_call_follow_up, Draft and ask, S19-T04).
+--
 -- The duplicate window (7 days), the call-back alert (45 minutes) and the upload cap (20 MB) stay in `intake` (S03).
 -- ON CONFLICT DO NOTHING keeps anything the Owner has changed.
 
@@ -46,6 +48,11 @@ VALUES
    'We tried to call you',
    E'Dear {visitor_name},\n\nWe tried to call you on {visitor_phone} but could not reach you. Reply to this email with a good time to call, or call us on {company_phone}.\n\nKind regards,\n{company_name}',
    ARRAY['visitor_name', 'visitor_phone', 'company_phone', 'company_name'],
+   'awaiting', now()),
+  ('callback_follow_up', 'Call-back · follow-up after the call', 'client',
+   'Following our call · {company_name}',
+   E'{salutation}\n\nThank you for speaking with us today about {interest}. We will come back to you shortly; in the meantime, reply to this email with part numbers, drawings or nameplate photos at any time.\n\nKind regards,\n{company_name}',
+   ARRAY['salutation', 'interest', 'company_name'],
    'awaiting', now())
 ON CONFLICT ("key") DO NOTHING;
 

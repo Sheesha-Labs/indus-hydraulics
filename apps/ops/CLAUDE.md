@@ -414,6 +414,7 @@ function ships.
 | `ops.intake.sweep` | cron `*/2 * * * *` (outbox rows older than 2 minutes and not consumed, 50 a run, oldest first, each through the same steps; the claim makes a race with consume harmless) | house | 1 | exempt | S19 |
 | `ops.intake.health` | cron `*/5 * * * *` (oldest unconsumed row past `intake.alerts.silenceMinutes`: one intake_not_reaching notification and the monitor not reaching; resolved when it clears) | house | 0 | exempt | S19 |
 | `ops.visitor.mail.send` | `ops/visitor.mail.requested` (ack_website's effect; cancelOn `ops/visitor.mail.cancelled`): sleeps the 5-minute window, re-checks the action and the route, sends once through Resend with key `visitor:<actionId>` | live | **0** | wait | S19 |
+| `ops.callback.alert` | `ops/callback.created` (cancelOn `ops/callback.called` by `data.id`): sleeps to the reminder (promise less 15 working minutes) and to the promise; each raises callback_overdue in-app and emails the Owner until Web Push (S30), only while the call-back is open | house + id · 1 | 2 | exempt | S19 |
 
 ## 17. Assistant actions
 

@@ -68,7 +68,8 @@ export async function buildIntakeWorld(i: IntakeWorldIn): Promise<IntakeWorldOut
         email: `buyer@${i.tag}.example.test`,
         country: 'Oman',
       },
-      message: 'Please quote the items below for a workboat refit. Delivery to the port by mid-December.',
+      message:
+        'Please quote the items below for a workboat refit. Delivery to the port by mid-December.',
       page: { url: 'https://example.test/products/hydraulic-hoses', market: 'Oman' },
       legacy: { table: 'rfqs', id: randomUUID(), code: 'RFQ-TEST' },
     })
@@ -129,6 +130,112 @@ export async function resetIntakeRoute(): Promise<void> {
   const su = new PrismaClient({ datasourceUrl: SUPER })
   try {
     await su.$executeRawUnsafe(`UPDATE public.store_settings SET "intakeRoute" = 'admin'`)
+  } finally {
+    await su.$disconnect()
+  }
+}
+
+export interface CallbackWorldOut {
+  /** Due in about 18 minutes. */
+  soon: string
+  /** 4 minutes past its promise. */
+  overdue: string
+  /** After hours: due at the next opening. */
+  afterHours: string
+  lead: string
+  spam: string
+  mailboxAddress: string
+}
+
+/**
+ * S19-T04 · the call-back world (board 234): five call-backs from the website through the same processing,
+ * then their promises set to the board's states (a fixed clock is not available to the dev server). A live
+ * sales mailbox for the "After the call" email (the spec hands it back by its address).
+ */
+export async function buildCallbackWorld(i: IntakeWorldIn): Promise<CallbackWorldOut> {
+  const su = new PrismaClient({ datasourceUrl: SUPER })
+  const { liveMailbox } = await import('../../src/server/sourcing/testing/chasing-seed')
+  try {
+    await su.$executeRawUnsafe(`UPDATE public.store_settings SET "intakeRoute" = 'both'`)
+    const people = [
+      ['Hamad', 'Hose assemblies', '/products/hose-assemblies', 'hoses_fittings'],
+      ['Ravi', 'Hydraulic cylinders', '/markets/saudi-arabia', 'cylinders'],
+      ['Fatima', 'Fittings', '/markets/morocco', 'hoses_fittings'],
+      ['Peter', 'Industrial hoses', '/markets/ghana', 'hoses_fittings'],
+      ['Spammer', 'Other', '/', 'other'],
+    ] as const
+    const ids: string[] = []
+    for (const [n, , page, category] of people) {
+      const id = await outbox(su, i.tag, {
+        v: 1,
+        kind: 'callback',
+        form: 'callback',
+        contact: {
+          name: `${n} Test ${i.tag}`,
+          email: `${n.toLowerCase()}@${i.tag}.example.test`,
+          phoneE164: `+9715${String(Date.now() + ids.length).slice(-8)}`,
+          phoneCountry: 'AE',
+        },
+        lines: [],
+        callback: {
+          category,
+          surface: 'D',
+          trigger: 'exit',
+          deskOpen: true,
+          requestedAt: new Date().toISOString(),
+        },
+        page: { url: `https://example.test${page}` },
+        campaign: {},
+        attachments: [],
+        legacy: { table: 'callback_leads', id: randomUUID() },
+      }).then(async (eventId) => {
+        await su.$executeRawUnsafe(
+          `UPDATE public.ops_intake_event SET "kind" = 'callback', "sourceTable" = 'callback_leads' WHERE id = $1::uuid`,
+          eventId
+        )
+        return eventId
+      })
+      const out = await processIntakeEvent(id)
+      if (out.status !== 'recorded' || !out.followUp.callbackRequestId)
+        throw new Error(`callback world: ${out.status}`)
+      ids.push(out.followUp.callbackRequestId)
+    }
+    const now = Date.now()
+    const set = (id: string, received: number, due: number, extra: Record<string, unknown> = {}) =>
+      opsDb.callbackRequest.update({
+        where: { id },
+        data: {
+          receivedAt: new Date(received),
+          dueAt: new Date(due),
+          alertAt: new Date(due - 15 * 60_000),
+          afterHours: false,
+          ...extra,
+        },
+      })
+    await set(ids[0]!, now - 42 * 60_000, now + 18 * 60_000)
+    await set(ids[1]!, now - 64 * 60_000, now - 4 * 60_000)
+    await set(ids[2]!, now - 26 * 3_600_000, now - 25 * 3_600_000, {
+      status: 'converted_lead',
+      outcome: 'spoke',
+    })
+    await set(ids[3]!, now - 12 * 3_600_000, now + 3 * 86_400_000, { afterHours: true })
+    await set(ids[4]!, now - 6 * 3_600_000, now - 5 * 3_600_000, {
+      status: 'spam',
+      outcome: 'spam',
+    })
+    const mailbox = await liveMailbox(opsDb, 'client', i.tag)
+    const m = await opsDb.mailbox.findUniqueOrThrow({
+      where: { id: mailbox },
+      select: { address: true },
+    })
+    return {
+      soon: ids[0]!,
+      overdue: ids[1]!,
+      lead: ids[2]!,
+      afterHours: ids[3]!,
+      spam: ids[4]!,
+      mailboxAddress: m.address,
+    }
   } finally {
     await su.$disconnect()
   }
