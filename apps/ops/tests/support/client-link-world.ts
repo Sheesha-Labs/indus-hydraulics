@@ -212,3 +212,89 @@ export async function buildClientLinkWorld(input: {
       : {}),
   }
 }
+
+export type LinkStatePaths = Record<
+  'expired' | 'regenerated' | 'withdrawn' | 'replaced' | 'generating',
+  { path: string; linkId: string }
+> & { replacedByNumber: string }
+
+/**
+ * S18-T05: one link in every state a client can meet (board 231), on copies of the world's issued quotation so the
+ * world's own link stays active: expired (its expiry in the past), regenerated (a newer link exists), withdrawn,
+ * replaced (an R1 whose revision is the world's document, which has an active link) and generating (a document
+ * whose version has no stored file yet).
+ */
+export async function buildLinkStates(input: {
+  documentId: string
+  ownerId: string
+  tag: string
+}): Promise<LinkStatePaths> {
+  const links = await import('../../src/server/documents/links')
+  const by = { kind: 'user' as const, id: input.ownerId }
+  const main = await opsDb.document.findUniqueOrThrow({
+    where: { id: input.documentId },
+    select: {
+      number: true,
+      subjectType: true,
+      subjectId: true,
+      enquiryId: true,
+      companyId: true,
+      versions: {
+        orderBy: { version: 'desc' },
+        take: 1,
+        select: { dataSnapshot: true, fileId: true },
+      },
+    },
+  })
+  const v = main.versions[0]!
+  async function copy(suffix: string, withFile: boolean): Promise<string> {
+    const d = await opsDb.document.create({
+      data: {
+        kind: 'quotation',
+        direction: 'produced',
+        number: `${main.number}-${suffix}`,
+        status: 'sent',
+        subjectType: main.subjectType,
+        subjectId: main.subjectId,
+        enquiryId: main.enquiryId,
+        companyId: main.companyId,
+        currentVersion: 1,
+        versions: {
+          create: {
+            version: 1,
+            fileId: withFile ? v.fileId : null,
+            dataSnapshot: v.dataSnapshot ?? {},
+            createdByKind: 'system',
+          },
+        },
+      },
+      select: { id: true },
+    })
+    return d.id
+  }
+  const path = (url: string) => new URL(url).pathname
+  const a = await copy(`X${input.tag}`, true)
+  const expired = await links.createShareLink({
+    kind: 'quotation',
+    documentId: a,
+    by,
+    now: new Date(Date.now() - 400 * 86_400_000),
+  })
+  const regenerated = await links.createShareLink({ kind: 'quotation', documentId: a, by })
+  await links.regenerateLink(regenerated.id, by)
+  const withdrawn = await links.createShareLink({ kind: 'quotation', documentId: a, by })
+  await links.withdrawLink(withdrawn.id, 'quotation undone', by)
+  const r1 = await copy(`R1${input.tag}`, true)
+  const replaced = await links.createShareLink({ kind: 'quotation', documentId: r1, by })
+  await opsDb.$transaction((tx) => links.markReplaced(tx, r1, input.documentId, by))
+  const g = await copy(`G${input.tag}`, false)
+  const generating = await links.createShareLink({ kind: 'quotation', documentId: g, by })
+  return {
+    expired: { path: path(expired.url), linkId: expired.id },
+    regenerated: { path: path(regenerated.url), linkId: regenerated.id },
+    withdrawn: { path: path(withdrawn.url), linkId: withdrawn.id },
+    replaced: { path: path(replaced.url), linkId: replaced.id },
+    generating: { path: path(generating.url), linkId: generating.id },
+    replacedByNumber: main.number!,
+  }
+}

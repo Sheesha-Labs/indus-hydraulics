@@ -19,12 +19,13 @@ export function runStep(
     | 'compare-world'
     | 'quotation-world'
     | 'quotation-sequence'
-    | 'client-link-world',
+    | 'client-link-world'
+    | 'client-link-states',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {
   // Steps that render a PDF run with React's client build (react-pdf needs its reconciler) and a server-only shim.
-  const pdf = step === 'client-link-world'
+  const pdf = step === 'client-link-world' || step === 'client-link-states'
   const r = spawnSync(
     'bun',
     [

@@ -27,6 +27,8 @@ export default async function QTokenPage({ params }: { params: Promise<{ token: 
   if (q.state === 'expired' || q.state === 'regenerated')
     return <LinkStatePage kind="expired" contact={q.contact} token={parsed.data} />
   if (q.state === 'withdrawn') return <LinkStatePage kind="withdrawn" contact={q.contact} />
+  // Approved, its PDF still being rendered: the state page refreshes itself until the issued file is stored.
+  if (q.state === 'generating') return <LinkStatePage kind="generating" contact={q.contact} />
   const view = q.view
   if (!view) return <LinkStatePage kind="generating" contact={q.contact} />
   await recordOpenAfterResponse(q.record)

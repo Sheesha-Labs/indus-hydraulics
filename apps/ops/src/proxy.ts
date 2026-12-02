@@ -5,6 +5,7 @@ import { classify, docsHostRefuses, isClientPage } from './lib/public-paths'
 import { safeNextPath } from './lib/safe-next-path'
 import { isSessionRevoked } from './lib/session-revocation'
 import { buildHeaders } from './lib/security-headers'
+import { clientLinkRefused } from './lib/client-link-gate'
 
 /**
  * Default-deny proxy for both Ops surfaces (ADR-05, §2.4).
@@ -96,6 +97,25 @@ export default async function proxy(request: NextRequest) {
   if (docsHostRefuses(request.headers.get('host'), pathname, process.env.OPS_DOCS_HOST)) {
     return done(
       new NextResponse('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
+    )
+  }
+
+  // S18-T05: a client link whose token is malformed or not signed by Ops is a 404 with the "not valid" page.
+  if (
+    kind === 'public-page' &&
+    clientLinkRefused(pathname, {
+      current: process.env.OPS_DOC_TOKEN_SECRET,
+      previous: process.env.OPS_DOC_TOKEN_SECRET_PREVIOUS,
+    })
+  ) {
+    const requestHeaders = new Headers(request.headers)
+    requestHeaders.set('x-nonce', n)
+    requestHeaders.set('Content-Security-Policy', headers['Content-Security-Policy']!)
+    return done(
+      NextResponse.rewrite(new URL('/link-not-valid', request.url), {
+        status: 404,
+        request: { headers: requestHeaders },
+      })
     )
   }
 

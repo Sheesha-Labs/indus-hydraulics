@@ -253,14 +253,19 @@ test.describe('routes · outside the shell', () => {
       `/u/${token}`,
     ]) {
       const res = await page.goto(path)
-      expect(res?.status()).toBe(200)
+      // S18: a /q, /d or /s token Ops did not sign is a 404 with the "This link is not valid" page (board 231).
+      expect(res?.status()).toBe(
+        /^\/(q|d|s)\/[^/]+(\/(accept|changes))?$/.test(path) && !path.startsWith('/q/legacy')
+          ? 404
+          : 200
+      )
       expect(res?.headers()['x-robots-tag']).toContain('noindex')
       await expect(page.locator('[data-template="T12"]')).toBeVisible()
       await expect(page.locator('main')).toHaveCount(1)
       await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0)
     }
     await page.goto('/q/short')
-    await expect(page.getByRole('heading', { name: 'This link does not work' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'This link is not valid' })).toBeVisible()
   })
 
   test('routes: the sign-in pages render in the T11 card without a session', async ({ page }) => {

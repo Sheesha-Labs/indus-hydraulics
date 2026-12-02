@@ -187,6 +187,36 @@ describe.skipIf(!DB_URL)('client page actions · local database', () => {
     expect(objects.has(`ops-uploads/${key}`)).toBe(false)
   })
 
+  it('a fresh link is asked from an expired or regenerated link only, three a day, with who asked', async () => {
+    const fresh = await import('./fresh-link')
+    const call = define.defineClientAction({
+      name: 'fresh',
+      schema: z.object({ token: z.string(), email: z.string().optional() }),
+      prefix: '/q',
+      states: ['expired', 'regenerated', 'replaced'],
+      limit: 'fresh',
+      handler: (i, ctx) => fresh.requestFreshLink({ email: i.email }, ctx),
+    })
+    expect((await call({ token: (await link('active')).token })).success).toBe(false)
+    expect((await call({ token: (await link('withdrawn')).token })).success).toBe(false)
+    const l = await link('expired')
+    const r = []
+    for (let i = 0; i < 4; i++) r.push(await call({ token: l.token, email: 'Buyer@Example.test' }))
+    expect(r.map((x) => x.success)).toEqual([true, true, true, false])
+    const subs = await opsDb.clientPortalSubmission.findMany({
+      where: { shareLinkId: l.id, kind: 'request_fresh_link' },
+    })
+    expect(subs).toHaveLength(3)
+    expect(subs[0]!.email).toBe('buyer@example.test')
+    expect(
+      await opsDb.notification.count({
+        where: { dedupeKey: `fresh_link:${subs[0]!.id}`, event: 'fresh_link_requested' },
+      })
+    ).toBeGreaterThan(0)
+    const g = await link('regenerated')
+    expect((await call({ token: g.token })).success).toBe(true)
+  })
+
   it('strips HTML from a change request message', () => {
     expect(portal.plainMessage('<p>Please <b>quote</b></p>\n\n\n\nline 1')).toBe(
       'Please quote \n\nline 1'
