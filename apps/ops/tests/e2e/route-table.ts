@@ -81,7 +81,7 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
   ['/callbacks', null, 'T1'],
   ['/search', null, 'T1'],
   ['/history-import', null, 'T9'],
-  [`/documents/${ID}/share`, null, 'T7'],
+  // S18: /documents/<id>/share is real (a fixture id is not found): tests/e2e/sharing.spec.ts opens a real one.
   ...[
     '',
     '/company',
