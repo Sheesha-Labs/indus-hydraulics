@@ -40,6 +40,7 @@ function thread(
     subject: 'RFQ for ball valves',
     mailbox: { id: 'm1', address: 'purchase@example.test', role: 'supplier' },
     gmailUrl: 'https://mail.google.com/mail/u/?authuser=purchase%40example.test#all/abc',
+    portalReplies: [],
     latest: {
       id: 'msg1',
       classification: 'auto_reply',

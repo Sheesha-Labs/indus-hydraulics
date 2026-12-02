@@ -87,3 +87,28 @@ test('@b228-phone one column, sticky 44 px actions, stacked lines, no sideways s
   )
   await ctx.close()
 })
+
+test('@b229-phone accept and ask for changes fit the phone with 44 px controls', async ({
+  browser,
+}) => {
+  const { ctx, page } = await phone(browser)
+  for (const [path, button] of [
+    [`${w.path}/accept`, 'Continue'],
+    [`${w.path}/changes`, 'Send to Indus'],
+  ] as const) {
+    const res = await page.goto(path)
+    expect(res?.status()).toBe(200)
+    const main = page.locator('#content')
+    await expect(main.getByRole('button', { name: button })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    expect(
+      (await main.getByRole('button', { name: button }).boundingBox())!.height
+    ).toBeGreaterThanOrEqual(44)
+    expect(await domScan(page, w.forbidden)).toEqual([])
+    const a11y = await new AxeBuilder({ page }).analyze()
+    expect(a11y.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual(
+      []
+    )
+  }
+  await ctx.close()
+})

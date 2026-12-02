@@ -9,7 +9,7 @@ import {
 import { opsDb } from '@indus/ops-db'
 import { signFileToken } from '../server/documents/file-token'
 import { linkUrl, resolveToken, type Resolved } from '../server/documents/links'
-import { getSettings } from '../server/settings/get'
+import { getSetting, getSettings } from '../server/settings/get'
 
 /**
  * Client page reads (S18-T02/T04/T05). The token is the only credential; no console session is read. Each page
@@ -136,5 +136,28 @@ export async function getLinkStateOnly(
     state: r.state,
     contact: await clientContact(),
     documentNumber: r.state === 'invalid' ? null : (r.document?.number ?? null),
+  }
+}
+
+/** The accept and change pages (board 229): the quotation's state and view, its lines and the upload cap. */
+export async function getQuotationForm(token: string): Promise<
+  PublicQuotation & { maxMb: number; lines: { no: number; label: string }[]; deliveryPrefill: string }
+> {
+  const [q, intake] = await Promise.all([getPublicQuotation(token), getSetting('intake')])
+  const view = q.view
+  const lines = view
+    ? view.table.rows
+        .map((r) => ({
+          no: Number(r.cells[0]?.v),
+          label: (r.cells[view.table.descCol]?.v ?? '').slice(0, 80),
+        }))
+        .filter((l) => Number.isInteger(l.no) && l.no > 0)
+    : []
+  const inc = view?.incoterm ?? ''
+  return {
+    ...q,
+    maxMb: intake.maxUploadMb,
+    lines,
+    deliveryPrefill: /^DAP\s+/i.test(inc) ? inc.replace(/^DAP\s+/i, '') : '',
   }
 }

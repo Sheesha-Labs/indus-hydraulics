@@ -3,8 +3,8 @@
  *
  * Console pages get a nonce CSP with 'strict-dynamic'; Next.js reads the nonce
  * from the request's Content-Security-Policy header and stamps it on its own
- * scripts. Client document pages (/q, /d, /s, /u) never reach Supabase from the
- * browser, never send a referrer and are never cached.
+ * scripts. Client document pages (/q, /d, /s, /u) reach Supabase from the browser only to PUT an upload to a
+ * signed single-object URL (S18), never send a referrer and are never cached.
  */
 export type HeaderKind = 'console' | 'client'
 
@@ -41,11 +41,10 @@ export function buildCsp(nonce: string, kind: HeaderKind, env: HeaderEnv = {}): 
   // React Refresh evaluates code in development only.
   if (env.dev) script.push("'unsafe-eval'")
   const img = ["'self'", 'data:', 'blob:', ...(supabase ? [supabase] : [])]
-  const connect = [
-    "'self'",
-    ...(kind === 'console' && supabase ? [supabase] : []),
-    ...(sentry ? [sentry] : []),
-  ]
+  // Both surfaces upload straight to Storage through a signed, single-object upload URL: a client page's PO or
+  // payment advice (S18) and a supplier's documents on /u (S10) are up to 20 MB, over Vercel's 4.5 MB function
+  // body limit, so they cannot pass through a route. No key reaches the browser; the URL names one object.
+  const connect = ["'self'", ...(supabase ? [supabase] : []), ...(sentry ? [sentry] : [])]
   return [
     "default-src 'self'",
     `script-src ${script.join(' ')}`,

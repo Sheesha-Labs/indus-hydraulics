@@ -1,4 +1,5 @@
 import 'server-only'
+import * as Sentry from '@sentry/nextjs'
 import { headers } from 'next/headers'
 import type { z } from 'zod'
 import type { LinkPrefix, LinkState } from '@indus/ops-core'
@@ -17,12 +18,14 @@ import { SafeError } from './safe-message'
  * the browser gets a sentence. Next's own Server Action origin check stays on.
  *
  * Abuse controls beyond the limits: a honeypot field (`website`, hidden from people) and a minimum of 1.5 s from
- * the form's render to its submit (`renderedAt`), as the website's call-back form does.
+ * the form's render to its submit (`fillMs`, measured on the page itself so no clock is compared), as the
+ * website's call-back form does.
  */
 export type ClientResult<T> =
   { success: true; data: T } | { success: false; error: string; state?: LinkState | 'invalid' }
 
-export type Limit = 'submit' | 'upload' | 'fresh'
+/** Which counter a call spends: a submission, an upload URL, a fresh-link request, or none (a step check). */
+export type Limit = 'submit' | 'upload' | 'fresh' | 'none'
 
 export interface ClientCallContext {
   link: Extract<Resolved, { link: unknown }>
@@ -59,10 +62,10 @@ export function defineClientAction<S extends z.ZodType<{ token: string }>, T>(de
       if (!parsed.success) return { success: false, error: 'Check the form and try again.' }
       const input = parsed.data
       if (def.humanCheck) {
-        const r = raw as { website?: unknown; renderedAt?: unknown }
+        const r = raw as { website?: unknown; fillMs?: unknown }
         if (typeof r.website === 'string' && r.website.trim())
           return { success: true, data: undefined as T }
-        if (typeof r.renderedAt === 'number' && Date.now() - r.renderedAt < MIN_FILL_MS)
+        if (typeof r.fillMs !== 'number' || r.fillMs < MIN_FILL_MS)
           return { success: false, error: 'Please try again.' }
       }
       let link: Resolved = { state: 'invalid' }
@@ -82,38 +85,43 @@ export function defineClientAction<S extends z.ZodType<{ token: string }>, T>(de
       const ip = ipHash(clientIp(h))
       const limits = await getSetting('links.rate_limits')
       const ok =
-        def.limit === 'fresh'
-          ? await hit(`client-fresh:${link.link.id}`, {
-              windowSeconds: 86_400,
-              max: limits.freshLinkPerLinkPerDay,
-            })
-          : def.limit === 'upload'
-            ? await hit(`client-upload:${link.link.id}`, {
-                windowSeconds: 3_600,
-                max: limits.uploadUrlPerLinkPerHour,
+        def.limit === 'none'
+          ? true
+          : def.limit === 'fresh'
+            ? await hit(`client-fresh:${link.link.id}`, {
+                windowSeconds: 86_400,
+                max: limits.freshLinkPerLinkPerDay,
               })
-            : (
-                await Promise.all([
-                  hit(`client-submit:${link.link.id}`, {
-                    windowSeconds: 3_600,
-                    max: limits.submitPerLinkPerHour,
-                  }),
-                  hit(`client-submit-ip:${ip}`, {
-                    windowSeconds: 3_600,
-                    max: limits.submitPerIpPerHour,
-                  }),
-                ])
-              ).every(Boolean)
+            : def.limit === 'upload'
+              ? await hit(`client-upload:${link.link.id}`, {
+                  windowSeconds: 3_600,
+                  max: limits.uploadUrlPerLinkPerHour,
+                })
+              : (
+                  await Promise.all([
+                    hit(`client-submit:${link.link.id}`, {
+                      windowSeconds: 3_600,
+                      max: limits.submitPerLinkPerHour,
+                    }),
+                    hit(`client-submit-ip:${ip}`, {
+                      windowSeconds: 3_600,
+                      max: limits.submitPerIpPerHour,
+                    }),
+                  ])
+                ).every(Boolean)
       if (!ok)
         return { success: false, error: 'Too many attempts. Try again in an hour, or email Indus.' }
       const data = await def.handler(input, { link, ipHash: ip, userAgent: h.get('user-agent') })
       return { success: true, data }
     } catch (error) {
       if (error instanceof SafeError) return { success: false, error: error.message }
-      console.error(
-        `[client-action] ${def.name} failed`,
-        error instanceof Error ? error.name : 'error'
-      )
+      // Server-side only, with the request's context for Sentry; the browser gets a sentence.
+      Sentry.withScope((scope) => {
+        scope.setTag('client_action', def.name)
+        Sentry.captureException(error)
+      })
+      if (process.env.NODE_ENV === 'development')
+        console.error(`[client-action] ${def.name}`, error)
       return {
         success: false,
         error: 'Something went wrong. Try again in a minute, or email Indus.',

@@ -160,3 +160,159 @@ test('@b228 Download PDF serves the issued file and records the download', async
     (await request.get('/api/client/pdf/not.avalidtoken-at-all', { maxRedirects: 0 })).status()
   ).toBe(404)
 })
+
+const TINY_PDF =
+  '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n'
+
+function card(request: Record<string, unknown>): { actionId: string; ref: string; state: string } {
+  const file = join(dir, `${tag}-card-${Date.now()}.json`)
+  writeFileSync(file, JSON.stringify(request))
+  return runStep('action', file) as unknown as { actionId: string; ref: string; state: string }
+}
+
+test('@b229-accept four steps with a PO upload: the PO document, the submission and a "PO arrives" card', async ({
+  browser,
+  page,
+  signedInAs,
+}) => {
+  const po = join(dir, `${tag}-po.pdf`)
+  writeFileSync(po, TINY_PDF)
+  const ctx = await browser.newContext({ userAgent: PERSON_UA })
+  const client = await ctx.newPage()
+  await client.goto(`${w.path}/accept`)
+  const main = client.locator('#content')
+  await expect(main.getByRole('heading', { level: 1, name: 'Accept this quotation' })).toBeVisible()
+  await expect(main.getByRole('list', { name: 'Accepting the quotation' })).toBeVisible()
+  await main.getByLabel('Your name').fill('Jordan Example')
+  await main.getByLabel('Your role').fill('Procurement lead')
+  await main.getByLabel('Your email').fill(`buyer-${tag}@example.test`)
+  await main.getByRole('button', { name: 'Continue' }).click()
+  await main.getByLabel('Purchase order number').fill(`PO-${tag}`)
+  await main.locator('input[type="file"]').setInputFiles(po)
+  await expect(main.getByText(`${tag}-po.pdf`)).toBeVisible({ timeout: 30_000 })
+  await main.getByRole('button', { name: 'Continue' }).click()
+  await expect(main.getByLabel('Delivery address')).toBeVisible()
+  await main.getByRole('button', { name: 'Continue' }).click()
+  await expect(main.locator('[data-part="accept-summary"]')).toContainText(`PO-${tag}`)
+  const a11y = await new AxeBuilder({ page: client }).include('#content').analyze()
+  expect(a11y.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual(
+    []
+  )
+  // A person takes longer than the 1.5 s minimum; Playwright does not.
+  await client.waitForTimeout(1_600)
+  await main.getByRole('button', { name: 'Confirm acceptance' }).click()
+  await expect(client).toHaveURL(/\/accept\?done=1$/, { timeout: 30_000 })
+  await expect(
+    client.getByText('We’ll confirm within one working day with an order acknowledgement.')
+  ).toBeVisible()
+  await ctx.close()
+
+  const sub = await db.clientPortalSubmission.findFirstOrThrow({
+    where: { shareLinkId: w.linkId, kind: 'accept' },
+    orderBy: { createdAt: 'desc' },
+  })
+  expect(sub).toMatchObject({
+    name: 'Jordan Example',
+    contactRole: 'Procurement lead',
+    poNumber: `PO-${tag}`,
+    poToFollow: false,
+  })
+  expect(sub.ipHash).toMatch(/^[0-9a-f]{64}$/)
+  const doc = await db.document.findUniqueOrThrow({
+    where: { id: sub.documentId! },
+    include: { versions: true },
+  })
+  expect(doc).toMatchObject({ kind: 'client_po', direction: 'received', number: `PO-${tag}` })
+  expect(doc.versions[0]?.fileId).toBe(sub.poFileId)
+  const file = await db.storedFile.findUniqueOrThrow({ where: { id: sub.poFileId! } })
+  expect(file).toMatchObject({
+    bucket: 'ops-uploads',
+    mimeType: 'application/pdf',
+    source: 'client_portal',
+  })
+  expect(file.path).toMatch(new RegExp(`^client/${w.linkId}/[0-9a-f-]{36}\\.pdf$`))
+  expect(await db.shareLinkEvent.count({ where: { linkId: w.linkId, kind: 'accepted' } })).toBe(1)
+  expect(
+    (await db.quotation.findUniqueOrThrow({ where: { id: w.quotationId! } })).clientStatus
+  ).toBe('po_received')
+
+  const c = card({
+    actionKey: 'recognise_client_po',
+    subjectType: 'quotation',
+    subjectId: w.quotationId,
+    enquiryId: w.enquiryId,
+    trigger: 'client_portal.accept',
+    origin: 'live',
+    sourceVersion: `portal-accept:${sub.id}`,
+  })
+  expect(c.state).toBe('proposed')
+  await signedInAs('owner')
+  await page.goto(`/review?card=${c.ref}`)
+  const card0 = page.locator('article[data-part="proposal"]').first()
+  await expect(card0.getByText('PO arrives', { exact: true })).toBeVisible({ timeout: 60_000 })
+  await expect(
+    card0.getByText(
+      new RegExp(`accepted ${w.number.replace('/', '\\/')} online · PO-${tag} attached`)
+    )
+  ).toBeVisible()
+  await expect(card0.locator('[data-part="client-portal-aside"]')).toContainText(
+    'Jordan Example, Procurement lead'
+  )
+})
+
+test('@b229-changes lines, a message and a file: the submission, the thread entry and a "Client reply" card', async ({
+  browser,
+  page,
+  signedInAs,
+}) => {
+  const att = join(dir, `${tag}-drawing.pdf`)
+  writeFileSync(att, TINY_PDF)
+  const ctx = await browser.newContext({ userAgent: PERSON_UA })
+  const client = await ctx.newPage()
+  await client.goto(`${w.path}/changes`)
+  const main = client.locator('#content')
+  await expect(main.getByRole('heading', { level: 1, name: 'Ask for changes' })).toBeVisible()
+  await main.getByText(/^Line 1 · /).click()
+  await main.getByText(/^Line 2 · /).click()
+  await main.getByLabel('Message').fill('Please quote <b>line 1</b> with 6 weeks delivery.')
+  await main.locator('input[type="file"]').setInputFiles(att)
+  await expect(main.getByText(`${tag}-drawing.pdf`)).toBeVisible({ timeout: 30_000 })
+  await client.waitForTimeout(1_600)
+  await main.getByRole('button', { name: 'Send to Indus' }).click()
+  await expect(main.getByText(/has your message and will reply by email\.$/)).toBeVisible({
+    timeout: 30_000,
+  })
+  await ctx.close()
+
+  const sub = await db.clientPortalSubmission.findFirstOrThrow({
+    where: { shareLinkId: w.linkId, kind: 'ask_changes' },
+    orderBy: { createdAt: 'desc' },
+  })
+  expect(sub.lineNumbers).toEqual([1, 2])
+  expect(sub.message).toBe('Please quote line 1 with 6 weeks delivery.')
+  expect(sub.fileIds).toHaveLength(1)
+  expect(
+    (await db.quotation.findUniqueOrThrow({ where: { id: w.quotationId! } })).clientStatus
+  ).toBe('asked_for_changes')
+  expect(
+    await db.activityEvent.count({
+      where: { field: 'client_portal_reply', subjectType: 'mail_thread' },
+    })
+  ).toBeGreaterThan(0)
+  const c = card({
+    actionKey: 'recognise_client_po',
+    subjectType: 'quotation',
+    subjectId: w.quotationId,
+    enquiryId: w.enquiryId,
+    trigger: 'client_portal.changes',
+    origin: 'live',
+    sourceVersion: `portal-changes:${sub.id}`,
+  })
+  await signedInAs('owner')
+  await page.goto(`/review?card=${c.ref}`)
+  const card0 = page.locator('article[data-part="proposal"]').first()
+  await expect(card0.getByText('Client reply', { exact: true })).toBeVisible({ timeout: 60_000 })
+  await expect(
+    card0.getByText('Change request on lines 1 and 2 from the online quotation')
+  ).toBeVisible()
+})

@@ -91,6 +91,26 @@ export interface QuoteCapturePreview {
   exceptions: number
 }
 
+/** S18-T03: a client-portal card ("PO arrives", "Client reply") and its facts, from the notice's detail. */
+export interface ClientPortalPreview {
+  label: string
+  href: string
+  facts: { label: string; value: string }[]
+  message: string | null
+}
+
+function clientPortalOf(actionKey: string, detail: unknown): ClientPortalPreview | null {
+  if (actionKey !== 'recognise_client_po' || !detail || typeof detail !== 'object') return null
+  const d = detail as Partial<ClientPortalPreview> & { kind?: string }
+  if (d.kind !== 'client_portal' || !d.label || !d.href) return null
+  return {
+    label: d.label,
+    href: d.href,
+    facts: Array.isArray(d.facts) ? d.facts : [],
+    message: typeof d.message === 'string' ? d.message : null,
+  }
+}
+
 function quoteCaptureOf(actionKey: string, detail: unknown): QuoteCapturePreview | null {
   if (actionKey !== 'capture_supplier_quotes' || !detail || typeof detail !== 'object') return null
   const d = detail as { kind?: string; quoteId?: string; enquiryRef?: string; exceptions?: unknown[] }
@@ -127,6 +147,8 @@ export interface ProposalCardData {
   messages: RfqMessagesPreview | null
   /** S15 (#17): the captured quote behind the card, and its open exceptions (board 143). */
   quoteCapture: QuoteCapturePreview | null
+  /** S18-T03: an online acceptance or change request (board 229). */
+  portal: ClientPortalPreview | null
   editable: readonly string[]
   edited: { by: string | null; fields: string[] } | null
   state: 'open' | 'approved' | 'rejected' | 'collapsed'
@@ -251,7 +273,9 @@ export function toProposalCardData(
     ref: row.ref,
     actionKey: row.actionKey,
     kind: parsed.kind,
-    type: row.def.label,
+    type:
+      clientPortalOf(row.actionKey, p && p.kind === 'notice' ? (p as { detail?: unknown }).detail : null)
+        ?.label ?? row.def.label,
     level: {
       label: locked ? 'Locked · you send' : LEVEL_LABEL[row.levelAtTime],
       locked,
@@ -278,7 +302,11 @@ export function toProposalCardData(
     rfqPlan: p && p.kind === 'rfq_send' ? (p as RfqSendProposal).plan : null,
     equivalence: p && p.kind === 'equivalence' ? (p as EquivalenceProposal).equivalence : null,
     messages: p && p.kind === 'rfq_messages' ? (p as RfqMessagesProposal).messages : null,
-    quoteCapture: quoteCaptureOf(row.actionKey, p && p.kind === 'notice' ? (p as { detail?: unknown }).detail : null),
+    quoteCapture: quoteCaptureOf(row.actionKey, p && p.kind === 'notice' ? (p as { detail?: unknown }).detail : null),    portal: clientPortalOf(
+      row.actionKey,
+      p && p.kind === 'notice' ? (p as { detail?: unknown }).detail : null
+    ),
+
     editable: parsed.ok ? parsed.editable : [],
     edited: diff?.fields?.length ? { by: diff.by ?? null, fields: diff.fields } : null,
     state,

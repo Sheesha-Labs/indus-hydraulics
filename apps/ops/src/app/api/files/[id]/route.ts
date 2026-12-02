@@ -43,7 +43,7 @@ async function signedIn(): Promise<Response | null> {
 const notFound = () => new Response('Not found', { status: 404, headers: NO_STORE })
 
 const PORTAL_KEY =
-  /^supplier\/[0-9a-f-]{36}\/request\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(pdf|png|jpe?g)$/
+  /^(supplier\/[0-9a-f-]{36}\/request\/[0-9a-f-]{36}|client\/[0-9a-f-]{36})\/[0-9a-f-]{36}\.(pdf|png|jpe?g)$/
 
 /** A stored file id (UUID) or the local stand-in's path; anything else is not a file. */
 const FILE_ID = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|local)$/i
@@ -132,7 +132,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   const grant = verifyLocalUrl(new URL(request.url).searchParams, 'put')
   if (!grant) return notFound()
   // S10: a supplier on /u has no session; like a Storage signed upload URL in production, the signed grant for the
-  // portal's own prefix (supplier/<id>/request/<requestId>/…) is the credential. Every other PUT needs a session.
+  // portal's own prefix (supplier/<id>/request/<requestId>/…) is the credential. S18: likewise a client's PO or
+  // payment advice under client/<linkId>/…. Every other PUT needs a session.
   if (!PORTAL_KEY.test(grant.key)) {
     const refused = await signedIn()
     if (refused) return refused
