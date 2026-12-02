@@ -159,7 +159,8 @@ export async function gatherAckWebsite(
     callbackRequestId: sub.callbackRequestId,
     to: payload.contact.email,
     contactId: sub.contactId,
-    visitorName: payload.contact.name,
+    // The salutation uses the first name (board 236: "Dear Salim,").
+    visitorName: payload.contact.name.trim().split(/\s+/)[0] ?? payload.contact.name,
     visitorPhone: payload.contact.phoneE164 ?? '',
     refused: Array.isArray(sub.attachmentsRefused)
       ? (sub.attachmentsRefused as Array<{ filename: string; why: string }>).map((r) => ({
@@ -176,7 +177,14 @@ export async function gatherAckWebsite(
       companyPhone: company.phone,
       salesAddress: sender.replyTo,
     },
-    sender: { from: sender.from, replyTo: sender.replyTo },
+    // C26: no-reply with Reply-To sales@ by default; "sales" sends as the sales address through the system sender.
+    sender:
+      sender.mode === 'sales'
+        ? {
+            from: `${company.tradingName || company.legalName} <${sender.replyTo}>`,
+            replyTo: sender.replyTo,
+          }
+        : { from: sender.from, replyTo: sender.replyTo },
   }
 }
 
@@ -200,6 +208,7 @@ export function composeAckWebsite(input: AckWebsiteInput): AckWebsiteOut {
     company_name: input.values.companyName,
     due_sentence: dueSentence(input.due, input.values.promiseWording),
     visitor_phone: input.visitorPhone,
+    sales_address: input.values.salesAddress,
   }
   // An optional sentence: legitimately empty when nothing was refused, so it is placed before the fill (which
   // reports an empty value as missing and leaves the placeholder).

@@ -23,6 +23,7 @@ export function runStep(
     | 'client-link-states'
     | 'intake-world'
     | 'callback-world'
+    | 'intake-sweep'
     | 'intake-route',
   id: string,
   answerPath?: string

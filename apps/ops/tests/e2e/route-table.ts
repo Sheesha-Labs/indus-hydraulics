@@ -100,6 +100,7 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     '/document-templates',
     '/numbering',
     '/intake',
+    '/intake/visitor-emails',
     '/integrations',
     '/accounting',
     '/privacy',

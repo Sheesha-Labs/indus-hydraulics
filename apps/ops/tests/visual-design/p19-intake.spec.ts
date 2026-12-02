@@ -11,7 +11,7 @@ import { hasReference } from './reference'
 
 /**
  * S19 · website intake and call-backs (local design parity at 1440 × 940) on the intake world: board 233 one
- * website RFQ with four lines; board 234 the call-back queue. Names, the ref and the history differ from the board (neutral world, no past
+ * website RFQ with four lines; board 234 the call-back queue; boards 235–236 Settings › Intake. Names, the ref and the history differ from the board (neutral world, no past
  * quotations locally, the dark run's "acknowledgement skipped"); the sidebar's counts are masked.
  */
 test.describe.configure({ mode: 'serial' })
@@ -72,6 +72,20 @@ const FRAMES = [
     path: () => `/callbacks?tab=open&item=${cb.soon}`,
     limit: 0.2,
     note: 'Call-back world: two open plus an after-hours one in the Open tab (the board lists five across states), no "After the call" card until a call is logged, the after-the-call form in its place; sidebar and countdown chips masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '235',
+    path: () => '/settings/intake',
+    limit: 0.2,
+    note: 'Live page with the settings sub-nav (the board draws none), the route line and the Owner’s edit form under the cards; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '236',
+    path: () => '/settings/intake/visitor-emails',
+    limit: 0.2,
+    note: 'Neutral sample in the preview, the Owner’s editor under it, the sub-nav, and the local sent log (empty or test rows); sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
 ] as const

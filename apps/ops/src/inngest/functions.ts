@@ -17,6 +17,7 @@ import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
 import { fxFetch } from './fx/fx-fetch'
+import { resendEvent } from './mail/resend-event'
 import { callbackAlert } from './intake/callback-alert'
 import { intakeConsume } from './intake/intake-consume'
 import { intakeHealth } from './intake/intake-health'
@@ -90,4 +91,5 @@ export const opsFunctions = [
   intakeHealth,
   visitorMailSend,
   callbackAlert,
+  resendEvent,
 ]

@@ -35,9 +35,9 @@ INSERT INTO "ops"."email_template"
   ("key", "label", "mailboxRole", "subjectTemplate", "bodyTemplate", "variables", "signoffStatus", "updatedAt")
 VALUES
   ('visitor_rfq_received', 'Website visitor · RFQ received', NULL,
-   'We received your request · {enquiry_ref}',
-   E'Dear {visitor_name},\n\nThank you for your request for quotation. Your reference is {enquiry_ref}. We will reply with a quotation or a question within {reply_within_working_days} working days.{attachment_sentence}\n\nIf anything is urgent, call us on {company_phone}.\n\nKind regards,\n{company_name}',
-   ARRAY['visitor_name', 'enquiry_ref', 'reply_within_working_days', 'attachment_sentence', 'company_phone', 'company_name'],
+   'We have your request · {enquiry_ref}',
+   E'Dear {visitor_name},\n\nThank you for your request for quotation. Your reference is {enquiry_ref}.\n\nWe will reply with a quotation or a question within {reply_within_working_days} working days. If anything is urgent, call us on {company_phone}.{attachment_sentence}\n\n{company_name}\n{sales_address}',
+   ARRAY['visitor_name', 'enquiry_ref', 'reply_within_working_days', 'attachment_sentence', 'company_phone', 'company_name', 'sales_address'],
    'awaiting', now()),
   ('visitor_callback_confirmed', 'Website visitor · call-back confirmed', NULL,
    'We will call you back',

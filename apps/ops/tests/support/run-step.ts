@@ -292,6 +292,14 @@ if (step === 'map-sheet') {
   // S19-T04: call-backs in the board's states (tests/support/intake-world.ts).
   const { buildCallbackWorld } = await import('./intake-world')
   console.log(JSON.stringify(await buildCallbackWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-sweep') {
+  // S19: what ops.intake.sweep does, once (the local stub runs no function): every unconsumed outbox row.
+  const { listUnconsumed } = await import('../../src/server/intake/inbox')
+  const { processIntakeEvent } = await import('../../src/server/intake/process')
+  const rows = await listUnconsumed(new Date(Date.now() + 60_000), 50)
+  const out = []
+  for (const r of rows) out.push((await processIntakeEvent(r.id)).status)
+  console.log(JSON.stringify({ swept: out }))
 } else if (step === 'intake-route') {
   // S19: the website route back to 'admin' (`arg` is ignored).
   const { resetIntakeRoute } = await import('./intake-world')

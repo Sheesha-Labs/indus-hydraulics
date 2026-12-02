@@ -47,6 +47,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.intake.health': 'exempt',
   'ops.visitor.mail.send': 'wait',
   'ops.callback.alert': 'exempt',
+  'ops.resend.event': 'exempt',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

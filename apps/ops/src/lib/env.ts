@@ -53,6 +53,9 @@ const schema = z.object({
   // S03-T01: system mail (Resend, C26). Optional everywhere: without a key every system email is
   // recorded as failed and nothing is sent, so production boots before the key exists.
   RESEND_OPS_API_KEY: z.string().min(1).optional(),
+  // S19-T05: the Resend webhook's signing secret (whsec_…), for the delivery log. Optional: without it the
+  // webhook answers 503 and nothing is recorded.
+  RESEND_OPS_WEBHOOK_SECRET: z.string().min(1).optional(),
   // S05-T01: the Assistant's Messages API key (ADR-08), from the Anthropic Console workspace
   // "indus-operations" with its own spend limit. Optional so production boots before the key exists: without
   // it every model call fails as "not configured" and /api/health says so. Preview gets none.

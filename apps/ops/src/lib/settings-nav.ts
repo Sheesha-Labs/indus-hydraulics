@@ -68,7 +68,15 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
   },
   {
     label: 'Intake',
-    items: [{ label: 'Website and call-back', href: to('/settings/intake'), title: 'Intake' }],
+    items: [
+      { label: 'Website and call-back', href: to('/settings/intake'), title: 'Intake' },
+      // S19-T05 (board 236).
+      {
+        label: 'Visitor emails',
+        href: to('/settings/intake/visitor-emails'),
+        title: 'Visitor emails',
+      },
+    ],
   },
   {
     label: 'Integrations',
