@@ -125,7 +125,7 @@ export async function runQuotationChecks(
       ? 'From sales@ with the Owner’s signature, in the client’s thread'
       : `New thread to ${i.email.to ?? 'the client'} from sales@ (the enquiry’s thread is not in sales@)`,
     live ? (i.email.inThread ? 'pass' : 'warn') : 'fail',
-    live ? undefined : WAITING_FOR_SALES
+    live ? undefined : 'Not live'
   )
 
   // No supplier names, costs or margins on the PDF, the email or the file name (ADR-13; a deterministic hit blocks).
@@ -135,7 +135,7 @@ export async function runQuotationChecks(
   if (scan.identity.length || margins.length) {
     const terms = [...new Set([...scan.identity, ...margins].map((h) => `“${h.term}”`))].slice(0, 3)
     const t = `A supplier name, cost or margin is on the quotation or email: ${terms.join(', ')}`
-    add('identity', 'No supplier names, costs or margins on the PDF or email', 'fail', t)
+    add('identity', 'No supplier names, costs or margins on the PDF or email', 'fail', 'Found')
     block('identity', t)
   } else add('identity', 'No supplier names, costs or margins on the PDF or email', 'pass')
 
@@ -227,7 +227,7 @@ export async function runQuotationChecks(
   // Template variables.
   if (i.email.missing.length) {
     const t = `The cover email is missing ${i.email.missing.join(', ')}.`
-    add('template', 'Cover email complete', 'fail', t)
+    add('template', 'Cover email complete', 'fail', 'Missing a value')
     block('template', t)
   } else add('template', 'Cover email complete', 'pass')
 
@@ -235,7 +235,7 @@ export async function runQuotationChecks(
   if (!i.doc.stampOnFile && q.stampMode !== 'no_stamp') {
     const t =
       'No company stamp on file. Upload it in Settings › Company, or make this quotation without a stamp.'
-    add('stamp', 'Company stamp', 'fail', t)
+    add('stamp', 'Company stamp', 'fail', 'Not on file')
     block('stamp', t)
   } else
     add(
@@ -246,7 +246,7 @@ export async function runQuotationChecks(
 
   // Bank block (open item 1).
   if (!bank.allowed) {
-    add('bank', 'Bank details on the quotation', 'fail', bank.reason)
+    add('bank', 'Bank details on the quotation', 'fail', 'Not confirmed')
     block('bank', bank.reason)
   } else add('bank', 'Bank details confirmed', 'pass')
 
@@ -256,14 +256,14 @@ export async function runQuotationChecks(
     if (q.creditHoldAckAt) add('credit', 'Client on credit hold: you chose to send anyway', 'warn')
     else {
       const t = `Client is on credit hold${p.creditHoldSince ? ` since ${p.creditHoldSince.toISOString().slice(0, 10)}` : ''}${p.creditHoldReason ? `: ${p.creditHoldReason}` : ''}.`
-      add('credit', 'Credit hold', 'fail', t)
+      add('credit', 'Credit hold', 'fail', 'On hold')
       block('credit', t)
     }
   }
 
   // Numbering (S21 seeds the quotation sequence).
   if (!seeded) {
-    add('numbering', 'Quotation number', 'fail', NUMBERING_UNSEEDED)
+    add('numbering', 'Quotation number', 'fail', 'Not seeded yet')
     block('numbering', NUMBERING_UNSEEDED)
   } else
     add(

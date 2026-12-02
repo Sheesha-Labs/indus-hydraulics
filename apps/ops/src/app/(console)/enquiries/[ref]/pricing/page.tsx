@@ -54,7 +54,7 @@ export default async function EnquiriesRefPricingPage({
     return (
       <div className="flex flex-col gap-4 p-6">
         <p className="text-io-ink-2 text-[12.5px]">
-          Sell prices in {view.currency}. Margins and costs are visible to the Owner.
+          Sell prices in {view.currency}. The Owner prices the quotation.
         </p>
         <PricingTableSell lines={view.lines} />
         <Card

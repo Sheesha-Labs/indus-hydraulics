@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
+import { useRef, useState, useTransition } from 'react'
 import { Button, Segmented, Select } from '@indus/ops-ui/controls'
 import {
   setGlobalMarginAction,
@@ -52,6 +52,12 @@ export default function PricingControls({
     })
   const commit = (v: number) =>
     run(setGlobalMarginAction({ enquiryRef, version, pct: String(Math.round(v * 2) / 2) }))
+  // Keys step the slider; one save once they stop (each save moves the quotation's version).
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const later = (v: number) => {
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = setTimeout(() => commit(v), 600)
+  }
 
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-busy={pending}>
@@ -109,7 +115,7 @@ export default function PricingControls({
                   'PageDown',
                 ].includes(e.key)
               )
-                commit(Number((e.target as HTMLInputElement).value))
+                later(Number((e.target as HTMLInputElement).value))
             }}
             className="io-focus absolute inset-0 h-5 w-full cursor-pointer opacity-0"
           />

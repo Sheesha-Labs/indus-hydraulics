@@ -147,7 +147,14 @@ async function readA(ref: string): Promise<RowA | null> {
   return rows[0] ?? null
 }
 
-async function readB(enquiryId: string): Promise<{ pending: number; done: string[] }> {
+/** S17: actions whose headlines carry margins (pricing): left out of the strip for a viewer without margins. */
+const MARGIN_ACTIONS = ['price_quotation']
+
+async function readB(
+  enquiryId: string,
+  margins: boolean
+): Promise<{ pending: number; done: string[] }> {
+  const hide = margins ? [] : MARGIN_ACTIONS
   const rows = await opsDb.$queryRaw<Array<{ pending: number; done: string[] | null }>>(Prisma.sql`
     SELECT (SELECT count(*)::int FROM ops.assistant_action a
              WHERE a."enquiryId" = ${enquiryId}::uuid AND a.state IN ('proposed', 'later')
@@ -156,6 +163,7 @@ async function readB(enquiryId: string): Promise<{ pending: number; done: string
            (SELECT array_agg(d.headline) FROM (
               SELECT a.headline FROM ops.assistant_action a
                WHERE a."enquiryId" = ${enquiryId}::uuid AND a.state = 'done'
+                 AND NOT (a."actionKey" = ANY(${hide}::text[]))
                ORDER BY coalesce(a."decidedAt", a."updatedAt") DESC LIMIT 3) d) AS done`)
   return { pending: rows[0]?.pending ?? 0, done: rows[0]?.done ?? [] }
 }
@@ -174,7 +182,10 @@ function deadlineMeta(a: RowA, left: number | null): HeaderMeta {
 async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boolean): Promise<EnquiryCockpit | null> {
   const a = await readA(ref)
   if (!a) return null
-  const [b, weekends] = await Promise.all([readB(a.id), getSetting('calendar.country_weekends')])
+  const [b, weekends] = await Promise.all([
+    readB(a.id, role === 'owner' || canSeeMargins),
+    getSetting('calendar.country_weekends'),
+  ])
   const now = new Date()
   const left = a.deadline
     ? a.deadline.getTime() < now.getTime()

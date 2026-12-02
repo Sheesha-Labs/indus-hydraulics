@@ -263,5 +263,17 @@ if (step === 'map-sheet') {
   const { opsDb } = await import('@indus/ops-db')
   await releaseSeedMailboxes(opsDb)
   console.log(JSON.stringify(world))
+} else if (step === 'quotation-world') {
+  // S17: the compare world priced into a draft quotation (tests/support/quotation-world.ts).
+  const { buildQuotationWorld } = await import('./quotation-world')
+  // The sales@ the seed may have created stays live for the spec (the quotation goes out from it); the spec hands
+  // it back in afterAll by its address (sales-<tag>@example.test).
+  const world = await buildQuotationWorld(JSON.parse(readFileSync(arg, 'utf8')))
+  console.log(JSON.stringify(world))
+} else if (step === 'quotation-sequence') {
+  // S17: the fictional local INDUS/Q block, on or off (`arg` = on | off).
+  const { setQuotationSequence } = await import('./quotation-world')
+  await setQuotationSequence(arg === 'on')
+  console.log(JSON.stringify({ seeded: arg === 'on' }))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

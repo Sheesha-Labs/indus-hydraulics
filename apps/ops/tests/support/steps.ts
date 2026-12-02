@@ -15,7 +15,10 @@ export function runStep(
     | 'lines-change'
     | 'question-world'
     | 'relay-card'
-    | 'quote-world',
+    | 'quote-world'
+    | 'compare-world'
+    | 'quotation-world'
+    | 'quotation-sequence',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {

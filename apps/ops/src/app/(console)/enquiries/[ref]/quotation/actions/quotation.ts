@@ -38,9 +38,11 @@ function refresh(enquiryRef: string) {
   revalidatePath(`/enquiries/${enquiryRef}`, 'layout')
 }
 
-async function reprice(enquiryRef: string, by: { id: string }, change: PricingChange, v: number) {
+async function reprice(enquiryRef: string, by: { id: string }, change: PricingChange, _v: number) {
   const enquiryId = await enquiryIdOf(enquiryRef)
-  const r = await priceQuotation(enquiryId, by, { change, expectedVersion: v })
+  // The Owner's own draft: each change applies to the latest (two quick clicks never refuse each other). A send
+  // card built on an older version still goes stale.
+  const r = await priceQuotation(enquiryId, by, { change })
   await afterPricing(enquiryId, r)
   refresh(enquiryRef)
   return { version: r.version }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
+import { useRef, useState, useTransition } from 'react'
 import { cn } from '@indus/ops-ui/lib/cn'
 import { setLineMarginAction } from '../../app/(console)/enquiries/[ref]/pricing/actions/pricing'
 
@@ -34,8 +34,10 @@ export default function LineMarginCell({
   const [pending, start] = useTransition()
   const shownSuggestion = suggested && `${value}%` !== suggested ? suggested : null
 
+  const saved = useRef(value ?? '')
   const save = () => {
-    if (draft === (value ?? '')) return
+    if (draft === saved.current) return
+    saved.current = draft
     start(async () => {
       const r = await setLineMarginAction({ enquiryRef, version, enquiryLineId, pct: draft.trim() })
       setError(r.success ? null : r.error)

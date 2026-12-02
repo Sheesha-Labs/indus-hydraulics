@@ -68,7 +68,7 @@ export default async function ReviewSendQuotationPage({
       {...(banner ? { banner } : {})}
       detailLabel="Quotation and cover email"
       detail={
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-5">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5">
           <section aria-label="Quotation A4" className="flex flex-col gap-2">
             <h2 className="io-eyebrow m-0">Quotation · A4</h2>
             <DocumentViewer
@@ -84,9 +84,9 @@ export default async function ReviewSendQuotationPage({
                   Open full size ↗
                 </Link>
               }
-              className="h-[760px] w-full"
+              className="w-[374px]"
             >
-              <DocumentPages data={v.doc.data} letterhead={v.doc.letterhead} scale="m" />
+              <DocumentPages data={v.doc.data} letterhead={v.doc.letterhead} scale="s" />
             </DocumentViewer>
           </section>
           <section aria-label="Cover email" className="flex flex-col gap-2">

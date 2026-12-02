@@ -348,7 +348,8 @@ export async function getPricing(
             e.client?.clientProfile?.paymentTermsText ?? null
           ),
         })
-        return { aed: formatDecimal(c.aed, 0).digits, sentence: c.sentence.replace(/^AED [\d,]+: /, '') }
+        const rest = c.sentence.replace(/^AED [\d,]+: /, '')
+        return { aed: formatDecimal(c.aed, 0).digits, sentence: `${rest[0]!.toUpperCase()}${rest.slice(1)}` }
       })(),
     },
     belowFloor: lines.filter((l) => l.belowFloor).map((l) => l.no),

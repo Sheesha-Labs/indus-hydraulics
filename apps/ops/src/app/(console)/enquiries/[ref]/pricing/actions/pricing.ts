@@ -66,7 +66,8 @@ export const setGlobalMarginAction = defineAction({
       throw new SafeError(
         `The slider stops at the ${s.defaults.hardMinPct}% minimum; set a line by hand below it.`
       )
-    return apply(i.enquiryRef, ctx.user, { kind: 'global', pct: i.pct }, i.version)
+    // A quotation-wide setting: the latest drag wins (the Owner alone prices), so no version guard.
+    return apply(i.enquiryRef, ctx.user, { kind: 'global', pct: i.pct }, undefined)
   },
 })
 
@@ -125,7 +126,7 @@ export const setRoundingAction = defineAction({
           : i.choice === 'up10'
             ? { step: 10 }
             : null
-    return apply(i.enquiryRef, ctx.user, { kind: 'rounding', rule }, i.version)
+    return apply(i.enquiryRef, ctx.user, { kind: 'rounding', rule }, undefined)
   },
 })
 
@@ -138,7 +139,7 @@ export const setQuotationCurrencyAction = defineAction({
   }),
   roles: ['owner'],
   handler: async (i, ctx) =>
-    apply(i.enquiryRef, ctx.user, { kind: 'currency', currency: i.currency }, i.version),
+    apply(i.enquiryRef, ctx.user, { kind: 'currency', currency: i.currency }, undefined),
 })
 
 /** Board 107: ask for a judgement call on this quotation (a line below the floor, a discount, a target, credit, an alternative). */
