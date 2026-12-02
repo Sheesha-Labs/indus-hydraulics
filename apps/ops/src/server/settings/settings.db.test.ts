@@ -65,6 +65,9 @@ const AWAITING = [
   'assistant.budget',
   'research.cap',
   'links',
+  'links.share_defaults', // S18
+  'links.public_host', // S18 (D14)
+  'links.rate_limits', // S18
   'intake',
   'retention',
   'auth',

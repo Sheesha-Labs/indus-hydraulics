@@ -115,7 +115,7 @@ async function buildOrderDocs(w: QuotationWorldOut & { tag: string }, ownerId: s
 export async function issueForTests(quotationId: string, ownerId: string) {
   const { allocate } = await import('../../src/server/numbering/allocate')
   const { quotationDocument } = await import('../../src/server/quotation/document')
-  const { issueDocument } = await import('../../src/server/documents/issue')
+  const { issueVersion } = await import('../../src/server/documents/issue')
   const today = new Date().toISOString().slice(0, 10)
   const q = await opsDb.quotation.findUniqueOrThrow({
     where: { id: quotationId },
@@ -138,14 +138,49 @@ export async function issueForTests(quotationId: string, ownerId: string) {
     return n.formatted
   })
   const doc = await quotationDocument(quotationId, { number, date: today })
-  const issued = await issueDocument(
+  // As the approval does (S18-T07): a number released by an Undo elsewhere comes back with its voided row.
+  const voided = await opsDb.document.findFirst({
+    where: { kind: 'quotation', number, status: 'void' },
+    select: { id: true },
+  })
+  const documentId = voided
+    ? (
+        await opsDb.document.update({
+          where: { id: voided.id },
+          data: {
+            status: 'draft',
+            subjectType: 'quotation',
+            subjectId: quotationId,
+            enquiryId: q.enquiryId,
+            companyId: q.clientId,
+          },
+          select: { id: true },
+        })
+      ).id
+    : (
+        await opsDb.document.create({
+          data: {
+            kind: 'quotation',
+            direction: 'produced',
+            number,
+            revision: q.revision,
+            status: 'draft',
+            subjectType: 'quotation',
+            subjectId: quotationId,
+            enquiryId: q.enquiryId,
+            companyId: q.clientId,
+            currentVersion: 0,
+          },
+          select: { id: true },
+        })
+      ).id
+  const issued = await issueVersion(
+    documentId,
     {
       kind: 'quotation',
       data: doc.data,
       number,
       revision: q.revision,
-      subjectType: 'quotation',
-      subjectId: quotationId,
       enquiryId: q.enquiryId,
       companyId: q.clientId,
       currency: q.currency,
@@ -153,10 +188,10 @@ export async function issueForTests(quotationId: string, ownerId: string) {
       actor: { kind: 'user', id: ownerId },
     },
     {
-      inTransaction: async (tx, documentId) => {
+      inTransaction: async (tx, id) => {
         await tx.quotation.update({
           where: { id: quotationId },
-          data: { documentId, status: 'sent' },
+          data: { documentId: id, status: 'sent' },
         })
       },
     }
