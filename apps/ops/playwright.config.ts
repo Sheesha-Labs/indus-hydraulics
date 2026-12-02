@@ -49,6 +49,19 @@ export default defineConfig({
       use: chromium,
     },
     {
+      // S18 (§6.9): the client pages at 390 × 844 with a touch screen, the one responsive surface: layout, the
+      // sticky action bar, 44 px buttons and the DOM scan (tests/client-mobile).
+      name: 'client-mobile',
+      testDir: './tests/client-mobile',
+      use: {
+        ...chromium,
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
       // Committed regression baselines, neutral fixtures only.
       name: 'ops-visual',
       testDir: './tests/visual',

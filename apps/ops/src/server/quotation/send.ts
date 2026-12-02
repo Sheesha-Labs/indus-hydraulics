@@ -6,14 +6,23 @@ import { emitEvent, emitEventOrThrow } from '../../inngest/emit'
 import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor, writeTracked } from '../assistant/write-tracked'
-import { issueDocument, issueVersion } from '../documents/issue'
+import { issueVersion } from '../documents/issue'
+import {
+  createShareLinkTx,
+  linkExpiryDays,
+  linksEnabled,
+  markReplaced,
+  publicOrigin,
+  signLink,
+  withdrawLinkTx,
+} from '../documents/links'
 import { enquiryDenyList, scanClientBound } from '../identity/client-bound'
 import { clientThread } from '../enquiry/client-thread'
 import { walkEnquiryTo } from '../enquiry/transition'
 import { replySubject } from '../mail/reply'
 import { undoSend } from '../mail-send/undo'
 import { allocate, release } from '../numbering/allocate'
-import { getSetting } from '../settings/get'
+import { getSetting, getSettings } from '../settings/get'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
 import { quotationDocument, type TermsDiffer } from './document'
 
@@ -25,11 +34,15 @@ import { quotationDocument, type TermsDiffer } from './document'
  *                     the next free number, the checks and their hard blocks
  *   scheduleSend…     on approval: Tx1 allocates INDUS/Q in the transaction that approves the quotation, snapshots
  *                     its deviations and terms and schedules the email; then the PDF is rendered and issued outside
- *                     any transaction (its SHA-256 stored) and attached in issueDocument's own transaction; only then
+ *                     any transaction (its SHA-256 stored) and attached in issueVersion's own transaction; only then
  *                     is the send requested. A render failure holds the email (never sent without its PDF); the
  *                     number stays allocated until Undo
  *   undo…             inside the window: the email is cancelled, the quotation returns to draft with every edit kept,
- *                     the number is released and the issued file is voided (kept for audit, never served)
+ *                     the number is released, the issued file is voided (kept for audit, never served) and the
+ *                     online link withdrawn ("quotation undone")
+ *   S18-T07           Tx1 also makes the document row (no version yet), the online link when the card's "View
+ *                     online link" is on (its URL replaces ONLINE_LINK_MARK in the email) and, for a revision,
+ *                     marks the previous quotation's links replaced
  *   onSent…           once it has left: quotation sent, document sent, enquiry Quoted, follow-up date, label
  */
 export interface SendInputs {
@@ -51,6 +64,13 @@ export interface SendInputs {
   referencesRfcIds: string[]
   subject: string
   body: string
+  /**
+   * S18-T07: the body without the online-link sentence (the card's "View online link" switch off), or null when the
+   * cover template has no {online_link_sentence} (then there is no switch and no link).
+   */
+  bodyOff: string | null
+  /** The switch's default: `links.share_defaults.quotation`. */
+  onlineDefault: boolean
   missing: string[]
   fileName: string
   currency: string
@@ -71,6 +91,12 @@ const DAY = new Intl.DateTimeFormat('en-GB', {
 })
 const fmtDay = (d: Date) => DAY.format(d).replace('Sept', 'Sep')
 const PREVIEW = 'INDUS/Q · next free'
+/**
+ * S18-T07: where the online link goes in the cover email until approval makes it. The approving transaction creates
+ * the link and puts its URL here; an approved body without this mark (the switch off, or edited away) gets no link.
+ */
+export const ONLINE_LINK_MARK = '[online link, made when you approve]'
+const OPTIONAL_SENTENCES = ['to_follow_sentence', 'online_link_sentence'] as const
 
 export function fileNameFor(number: string | null): string {
   return `${(number ?? 'INDUS-Q-draft').replace(/\//g, '-')}.pdf`
@@ -124,17 +150,35 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
       : '',
     valid_until: fmtDay(until),
     owner_name: owner?.name ?? null,
+    online_link_sentence: '',
   }
-  // contact_first_name falls back to a polite salutation; the others are required.
+  // contact_first_name falls back to a polite salutation; the optional sentences may be empty; the others are required.
   const missing = Object.entries(vars)
     .filter(([k, v]) => v === null && k !== 'contact_first_name')
     .map(([k]) => k.replace(/_/g, ' '))
+  // S18-T07: offered only when the template has the sentence and client links can be signed.
+  const hasOnline = !!template?.bodyTemplate.includes('{online_link_sentence}') && linksEnabled()
   const filled = {
     ...vars,
     contact_first_name: vars.contact_first_name ?? 'Sir or Madam',
+    online_link_sentence: hasOnline
+      ? `\n\nYou can also view and accept it online: ${ONLINE_LINK_MARK}`
+      : '',
   } as Record<string, string>
-  const filledBody = template ? fillTemplate(template.bodyTemplate, filled) : null
+  // Optional sentences may be empty (every line priced; the online link off): an empty one is left out, never
+  // reported missing (fillTemplate keeps a placeholder whose value is empty).
+  const fill = (values: Record<string, string>) =>
+    fillTemplate(
+      OPTIONAL_SENTENCES.reduce(
+        (t, k) => (values[k] === '' ? t.split(`{${k}}`).join('') : t),
+        template!.bodyTemplate
+      ),
+      values
+    )
+  const filledBody = template ? fill(filled) : null
   const body = filledBody?.text ?? ''
+  const bodyOff = template && hasOnline ? fill({ ...filled, online_link_sentence: '' }).text : null
+  const [shareDefaults] = await getSettings(['links.share_defaults'] as const)
   for (const m of filledBody?.missing ?? [])
     if (!missing.includes(m)) missing.push(m.replace(/_/g, ' '))
   const subject = thread.source
@@ -167,6 +211,8 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
     referencesRfcIds: thread.source?.inSales ? thread.source.referencesRfcIds : [],
     subject,
     body,
+    bodyOff,
+    onlineDefault: hasOnline && shareDefaults.quotation,
     missing,
     fileName,
     currency: q.currency,
@@ -221,8 +267,15 @@ export async function scheduleQuotationSend(i: {
   const doc0 = await quotationDocument(i.quotationId)
   const q0 = await opsDb.quotation.findUniqueOrThrow({
     where: { id: i.quotationId },
-    select: { validityDays: true, revision: true, enquiryId: true },
+    select: {
+      validityDays: true,
+      revision: true,
+      enquiryId: true,
+      supersedes: { select: { documentId: true } },
+    },
   })
+  // S18-T07: read before the transaction (the pool holds one connection): the link's expiry and origin.
+  const [expiryDays, origin] = await Promise.all([linkExpiryDays(), publicOrigin()])
   const today = i.now.toISOString().slice(0, 10)
   // The exact text this person approves (after edits): no supplier name, cost or margin (ADR-13).
   {
@@ -239,7 +292,7 @@ export async function scheduleQuotationSend(i: {
   }
 
   // Tx1: the number, the approval, the snapshots and the scheduled email, together or not at all.
-  let tx1: { number: string; outboundId: string }
+  let tx1: { number: string; outboundId: string; documentId: string }
   try {
     tx1 = await opsDb.$transaction(async (tx) => {
       await setActor(tx, { kind: 'user', id: i.decidedById })
@@ -259,7 +312,63 @@ export async function scheduleQuotationSend(i: {
           s
         )
       const subject = swap(edit.subject ?? preview.subject ?? inputs.subject)
-      const body = swap(edit.body ?? preview.text ?? inputs.body)
+      let body = swap(edit.body ?? preview.text ?? inputs.body)
+      // S18-T07: the document row exists from this transaction on (no version yet: its link shows "Preparing your
+      // PDF" until the issued file is stored). After an Undo the number comes back with its voided document.
+      // A released number can come back to ANOTHER quotation (Undo on one, approval of the next): its voided row
+      // is taken over (never served; its old version stays as history) rather than a second row with that number.
+      const voided = await tx.document.findFirst({
+        where: { kind: 'quotation', number: n.formatted, status: 'void' },
+        orderBy: { createdAt: 'desc' },
+        select: { id: true },
+      })
+      const documentId = voided
+        ? (
+            await tx.document.update({
+              where: { id: voided.id },
+              data: {
+                status: 'draft',
+                subjectType: 'quotation',
+                subjectId: i.quotationId,
+                enquiryId: q0.enquiryId,
+                companyId: inputs.clientId,
+              },
+              select: { id: true },
+            })
+          ).id
+        : (
+            await tx.document.create({
+              data: {
+                kind: 'quotation',
+                direction: 'produced',
+                number: n.formatted,
+                revision: q0.revision,
+                status: 'draft',
+                subjectType: 'quotation',
+                subjectId: i.quotationId,
+                enquiryId: q0.enquiryId,
+                companyId: inputs.clientId,
+                currentVersion: 0,
+              },
+              select: { id: true },
+            })
+          ).id
+      const actor = { kind: 'user' as const, id: i.decidedById }
+      if (body.includes(ONLINE_LINK_MARK)) {
+        const l = await createShareLinkTx(tx, {
+          kind: 'quotation',
+          documentId,
+          expiresInDays: expiryDays,
+          by: actor,
+          enquiryId: q0.enquiryId,
+          now: i.now,
+        })
+        body = body.split(ONLINE_LINK_MARK).join(`${origin}${l.pathPrefix}/${signLink(l)}`)
+      }
+      // A revision (R2) replaces the previous quotation's online links: their page shows "replaced by" this one.
+      if (q0.supersedes?.documentId)
+        await markReplaced(tx, q0.supersedes.documentId, documentId, actor)
+      await tx.quotation.update({ where: { id: i.quotationId }, data: { documentId } })
       const devs = await tx.deviation.findMany({
         where: { enquiryLine: { enquiryId: q0.enquiryId }, status: 'accepted' },
         orderBy: [{ enquiryLine: { no: 'asc' } }, { createdAt: 'asc' }],
@@ -362,7 +471,7 @@ export async function scheduleQuotationSend(i: {
         where: { id: o.id },
         data: { proposedRfcMessageId: proposedMessageId(o.id) },
       })
-      return { number: n.formatted, outboundId: o.id }
+      return { number: n.formatted, outboundId: o.id, documentId }
     }, TX_OPTIONS)
   } catch (e) {
     if (e instanceof Error && /not seeded/.test(e.message)) throw new SafeError(NUMBERING_UNSEEDED)
@@ -426,23 +535,8 @@ export async function scheduleQuotationSend(i: {
       actor: { kind: 'user' as const, id: i.decidedById },
       now: i.now,
     }
-    // After an Undo the number comes back with its voided document: a new version of it, never a second document.
-    const voided = await opsDb.document.findFirst({
-      where: {
-        subjectType: 'quotation',
-        subjectId: i.quotationId,
-        number: tx1.number,
-        status: 'void',
-      },
-      orderBy: { createdAt: 'desc' },
-      select: { id: true },
-    })
-    if (voided) await issueVersion(voided.id, issue, { inTransaction: attach })
-    else
-      await issueDocument(
-        { ...issue, subjectType: 'quotation', subjectId: i.quotationId },
-        { inTransaction: attach }
-      )
+    // The document row was made in Tx1 (S18-T07): this stores its first (or, after an Undo, next) version.
+    await issueVersion(tx1.documentId, issue, { inTransaction: attach })
   } catch (error) {
     Sentry.withScope((scope) => {
       scope.setTag('step', 'quotation-render')
@@ -535,6 +629,19 @@ export async function undoQuotationSend(
           await t.document.update({ where: { id: q.documentId }, data: { status: 'void' } })
       }
     )
+    // S18-T07: nothing left the building, so neither does the online link.
+    if (q.documentId)
+      for (const l of await tx.shareLink.findMany({
+        where: { documentId: q.documentId, status: 'active' },
+        select: { id: true },
+      }))
+        await withdrawLinkTx(
+          tx,
+          l.id,
+          'quotation undone',
+          by ? { kind: 'user', id: by.id } : { kind: 'system' },
+          now
+        )
   }, TX_OPTIONS)
 }
 

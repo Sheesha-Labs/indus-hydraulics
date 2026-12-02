@@ -83,6 +83,17 @@ const schema = z.object({
   GMAIL_PUSH_SA_EMAIL: z.string().email().optional(),
   // HMAC key for the mailbox OAuth `state` (single-use, 10 minutes). At least 32 bytes once decoded.
   OPS_STATE_SECRET: stateSecret.optional(),
+  // S18 (ADR-16): HMAC secret of client document links (/q, /d, /s). 48 random bytes, base64; a different value
+  // in Preview. On rotation the old value moves to OPS_DOC_TOKEN_SECRET_PREVIOUS until every link it signed has
+  // expired. Optional until the first link is created; a missing secret makes every client link "not valid".
+  OPS_DOC_TOKEN_SECRET: stateSecret.optional(),
+  OPS_DOC_TOKEN_SECRET_PREVIOUS: stateSecret.optional(),
+  // S18 (D14): set only if client pages move to a neutral host (docs.indushydraulics.com). On that host the proxy
+  // serves client paths and assets only; everything else is a 404.
+  OPS_DOCS_HOST: z
+    .string()
+    .regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/)
+    .optional(),
   // ops_maint through the transaction pooler (purge jobs only). Required in production from the sprint
   // that ships the first purge job; optional until then.
   OPS_MAINT_DATABASE_URL: z.string().min(1).optional(),

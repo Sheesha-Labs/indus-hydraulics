@@ -101,6 +101,18 @@ const definition: ActionDefinition<SendInputs, SendQuotationOut> = {
         to: v.out.to.length ? v.out.to : ['client contact missing'],
         subject: v.out.subject,
         text: v.out.body || ' ',
+        // S18-T07 (boards 106/157): "View online link". On, approval creates the client link and puts its URL in
+        // the email; off sends the body without the sentence and creates no link.
+        ...(input.bodyOff !== null
+          ? {
+              toggle: {
+                name: 'online_link',
+                label: 'View online link',
+                defaultOn: input.onlineDefault,
+                textOff: input.bodyOff,
+              },
+            }
+          : {}),
       },
       checks: v.checks,
       confidence: v.confidence,

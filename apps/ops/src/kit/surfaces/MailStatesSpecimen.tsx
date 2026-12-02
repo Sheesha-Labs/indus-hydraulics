@@ -33,6 +33,7 @@ function thread(
     subject: 'Specimen',
     mailbox: { id: 'm', address: 'purchase@example.test', role: 'supplier' },
     gmailUrl: 'https://mail.google.com/mail/u/?authuser=purchase%40example.test#all/specimen',
+    portalReplies: [],
     latest: {
       id: '00000000-0000-7000-8000-000000000002',
       classification: 'auto_reply',

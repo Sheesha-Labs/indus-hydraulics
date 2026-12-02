@@ -86,7 +86,8 @@ test.describe('one-primary · signed out', () => {
   for (const path of SIGNED_OUT) {
     test(`one-primary: ${path} (signed out)`, async ({ page }) => {
       const res = await page.goto(path)
-      expect(res?.status()).toBe(200)
+      // S18: an unsigned /q, /d or /s token is a 404 with the "not valid" page (board 231).
+      expect([200, 404]).toContain(res?.status())
       await expect(page.locator('[data-template]').first()).toBeVisible()
       const found = await visiblePrimaries(page)
       expect(found.length, found.join(', ')).toBeLessThanOrEqual(1)

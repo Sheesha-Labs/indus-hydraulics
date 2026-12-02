@@ -250,6 +250,34 @@ const researchCap = z.strictObject({
 
 const links = z.strictObject({ expiryDays: wholeNumber(1, 365, 'days') })
 
+/** S18 (P26): whether a newly issued document of each kind is shared online by default. */
+const linksShareDefaults = z.strictObject({
+  quotation: z.boolean(),
+  order_acknowledgement: z.boolean(),
+  proforma_invoice: z.boolean(),
+  tax_invoice: z.boolean(),
+  delivery_note: z.boolean(),
+  order_status: z.boolean(),
+})
+
+/** S18 (D14, C27): the host client links are written with. The routes do not read it. */
+const linksPublicHost = z.strictObject({
+  host: z
+    .string()
+    .regex(
+      /^(localhost(:\d{2,5})?|[a-z0-9-]+(\.[a-z0-9-]+)+)$/,
+      'Use a host name such as operations.indushydraulics.com.'
+    ),
+})
+
+/** S18 (08 §6): client page abuse limits. */
+const linksRateLimits = z.strictObject({
+  submitPerLinkPerHour: wholeNumber(1, 100, 'submissions'),
+  submitPerIpPerHour: wholeNumber(1, 200, 'submissions'),
+  uploadUrlPerLinkPerHour: wholeNumber(1, 100, 'uploads'),
+  freshLinkPerLinkPerDay: wholeNumber(1, 20, 'requests'),
+})
+
 const intake = z.strictObject({
   callbackAlertMinutes: wholeNumber(1, 1440, 'minutes'),
   duplicateWindowDays: wholeNumber(1, 90, 'days'),
@@ -733,6 +761,27 @@ export const SETTINGS = {
     ownerOnly: true,
     signoff: true,
     label: 'Client link expiry',
+    section: 'documents',
+  }),
+  'links.share_defaults': def({
+    schema: linksShareDefaults,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Share online by default, per document',
+    section: 'documents',
+  }),
+  'links.public_host': def({
+    schema: linksPublicHost,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Client link host (D14)',
+    section: 'documents',
+  }),
+  'links.rate_limits': def({
+    schema: linksRateLimits,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Client page limits',
     section: 'documents',
   }),
   intake: def({

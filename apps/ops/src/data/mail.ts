@@ -300,6 +300,15 @@ export interface ThreadView {
     state: MailStateView
   }
   records: Array<{ subjectType: string; subjectId: string; label: string }>
+  /** S18-T03: change requests sent from the online quotation, read as replies in this thread. */
+  portalReplies: Array<{
+    id: string
+    at: string
+    quotation: string | null
+    lines: number[]
+    message: string
+    files: string[]
+  }>
   messages: ThreadMessageView[]
   earlier: number
   /** Board 97 (6): the hidden messages sit after the first one shown. */
@@ -477,7 +486,7 @@ export async function getThread(
   if (!thread || thread.messages.length === 0) return null
   const own = thread.messages
   const ids = new Set(own.flatMap((m) => [m.rfcMessageId, m.inReplyToRfcId, ...m.referencesRfcIds]).filter((x): x is string => !!x))
-  const [other, actions] = await Promise.all([
+  const [other, portal, actions] = await Promise.all([
     ids.size
       ? opsDb.mailMessage.findMany({
           where: {
@@ -489,6 +498,13 @@ export async function getThread(
           select: MESSAGE_SELECT,
         })
       : Promise.resolve([] as MessageRow[]),
+    // S18-T03: change requests from the online quotation, shown under the client's thread as replies.
+    opsDb.activityEvent.findMany({
+      where: { subjectType: 'mail_thread', subjectId: thread.id, field: 'client_portal_reply' },
+      orderBy: { at: 'asc' },
+      take: 20,
+      select: { id: true, at: true, after: true },
+    }),
     opsDb.assistantAction.findMany({
       where: { subjectType: 'mail_message', subjectId: { in: own.map((m) => m.id) } },
       orderBy: { createdAt: 'asc' },
@@ -556,6 +572,17 @@ export async function getThread(
       state: mailState(latestInbound),
     },
     records,
+    portalReplies: portal.map((p) => {
+      const a = (p.after ?? {}) as { quotation?: string | null; lines?: number[]; message?: string; files?: string[] }
+      return {
+        id: p.id,
+        at: p.at.toISOString(),
+        quotation: a.quotation ?? null,
+        lines: Array.isArray(a.lines) ? a.lines : [],
+        message: typeof a.message === 'string' ? a.message : '',
+        files: Array.isArray(a.files) ? a.files : [],
+      }
+    }),
     earlier: merged.length - shown.length,
     collapsedAfterFirst,
     crossMailbox,

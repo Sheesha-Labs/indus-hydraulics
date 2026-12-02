@@ -30,8 +30,11 @@ vi.mock('../../inngest/emit', () => ({
 }))
 
 const TAG = `s17f${Date.now().toString(36)}`
-const FAR = new Date('2999-12-30T00:00:00Z')
-const FARTHER = new Date('2999-12-31T00:00:00Z')
+// Far-future rate days, different on every run: ops_app may not delete a rate, so a fixed day would collide with the
+// stale rows an earlier run left behind.
+const FAR = new Date(Date.UTC(2999, 0, 1) + (Math.floor(Date.now() / 1000) % 360) * 86_400_000)
+const FARTHER = new Date(FAR.getTime() + 86_400_000)
+const day = (d: Date) => d.toISOString().slice(0, 10)
 
 describe.skipIf(!DB_URL)('FX moved and quotation states · local database', () => {
   let quotationId: string
@@ -91,7 +94,7 @@ describe.skipIf(!DB_URL)('FX moved and quotation states · local database', () =
   it('1.5% raises nothing', async () => {
     await store(FAR, 1.015)
     emitted.length = 0
-    await (await import('../pricing/reprice-fx')).checkFxForOpenQuotations('2999-12-30')
+    await (await import('../pricing/reprice-fx')).checkFxForOpenQuotations(day(FAR))
     expect(asks()).toHaveLength(0)
   })
 
@@ -99,8 +102,8 @@ describe.skipIf(!DB_URL)('FX moved and quotation states · local database', () =
     await store(FARTHER, 1.026)
     emitted.length = 0
     const fx = await import('../pricing/reprice-fx')
-    await fx.checkFxForOpenQuotations('2999-12-31')
-    await fx.checkFxForOpenQuotations('2999-12-31')
+    await fx.checkFxForOpenQuotations(day(FARTHER))
+    await fx.checkFxForOpenQuotations(day(FARTHER))
     expect(asks()).toHaveLength(2)
     expect(new Set(asks().map((a) => a.id)).size).toBe(1)
     const r = await fx.fxEffectFor(quotationId)
@@ -120,7 +123,7 @@ describe.skipIf(!DB_URL)('FX moved and quotation states · local database', () =
       fx.keepPricesForFxIn(tx, { quotationId, latest, by: owner.id, actionId: any.id })
     )
     emitted.length = 0
-    await fx.checkFxForOpenQuotations('2999-12-31')
+    await fx.checkFxForOpenQuotations(day(FARTHER))
     expect(asks()).toHaveLength(0)
   })
 

@@ -230,12 +230,14 @@ describe('route tree', () => {
     expect(private_).toEqual([])
   })
 
-  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview and the S17 quotation preview', () => {
+  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview, the S17 quotation preview and the S18 client PDF', () => {
     const api = ALL.filter((d) => d.startsWith('api') && has(d, 'route.ts')).sort()
     expect(api).toEqual([
       // S06-T04: the Assistant log CSV (Owner only, session checked in the route; streams, never a page).
       'api/assistant/log/export',
       'api/auth/[...nextauth]',
+      // S18-T02: a client link's ISSUED PDF (the signed link token is the credential; no session; public prefix).
+      'api/client/pdf/[token]',
       // S11-T05: a template's DRAFT preview PDF of the kind's sample (session checked in the route; never stored).
       'api/documents/template-preview/[kind]',
       'api/files/[id]',

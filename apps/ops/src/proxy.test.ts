@@ -138,3 +138,102 @@ describe('proxy · session revocation', () => {
     expect((await proxy(plain)).status).toBe(307)
   })
 })
+
+describe('proxy · client pages (S18-T01)', () => {
+  let proxy: typeof import('./proxy').default
+
+  beforeAll(async () => {
+    proxy = (await import('./proxy')).default
+  })
+
+  it('serves client paths without a session, with the client headers', async () => {
+    for (const p of [
+      '/q/not-a-token',
+      '/q/not-a-token/pdf',
+      '/q/x/accept',
+      '/d/x',
+      '/s/x',
+      '/u/x',
+    ]) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 200 })
+      expect(res.headers.get('x-robots-tag')).toContain('noindex, nofollow, noarchive')
+      expect(res.headers.get('referrer-policy')).toBe('no-referrer')
+      expect(res.headers.get('cache-control')).toBe('private, no-store')
+      expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
+    }
+  })
+
+  it('keeps console paths default-deny', async () => {
+    for (const p of ['/today', '/documents/x/share', '/qa']) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 307 })
+      expect(res.headers.get('location')).toContain('/sign-in')
+    }
+  })
+
+  it('on the docs host, 404s every console path and serves client paths', async () => {
+    const prev = process.env.OPS_DOCS_HOST
+    process.env.OPS_DOCS_HOST = 'docs.example.test'
+    try {
+      const on = (p: string) =>
+        new NextRequest(new URL(p, 'https://docs.example.test'), {
+          headers: { host: 'docs.example.test' },
+        })
+      expect((await proxy(on('/today'))).status).toBe(404)
+      expect((await proxy(on('/sign-in'))).status).toBe(404)
+      expect((await proxy(on('/q/tok'))).status).toBe(200)
+      expect((await proxy(get('/today'))).status).toBe(307)
+    } finally {
+      if (prev === undefined) delete process.env.OPS_DOCS_HOST
+      else process.env.OPS_DOCS_HOST = prev
+    }
+  })
+})
+
+describe('proxy · client link gate (S18-T05)', () => {
+  let proxy: typeof import('./proxy').default
+  let sign: (lid: string) => string
+  const SECRET = Buffer.alloc(48, 3).toString('base64')
+
+  beforeAll(async () => {
+    process.env.OPS_DOC_TOKEN_SECRET = SECRET
+    proxy = (await import('./proxy')).default
+    const { signDocToken } = await import('@indus/ops-core')
+    const { createHmac } = await import('node:crypto')
+    sign = (lid) =>
+      signDocToken(
+        { lid, exp: Math.floor(Date.now() / 1000) + 3600 },
+        SECRET,
+        (s, m) => new Uint8Array(createHmac('sha256', s).update(m).digest())
+      )
+  })
+
+  afterAll(() => {
+    delete process.env.OPS_DOC_TOKEN_SECRET
+  })
+
+  it('answers a malformed or forged token with a 404 rewrite to the "not valid" page', async () => {
+    for (const p of [
+      '/q/short',
+      '/q/abc.def',
+      '/d/x.y/',
+      '/q/eyJhIjoxfQ.AAAA/accept',
+      '/s/nonsense',
+    ]) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 404 })
+      expect(res.headers.get('x-middleware-rewrite')).toContain('/link-not-valid')
+      expect(res.headers.get('referrer-policy')).toBe('no-referrer')
+    }
+  })
+
+  it('passes a token Ops signed, under any client prefix (the row decides the rest)', async () => {
+    const t = sign('AAAAAAAAAAAAAAAAAAAAAA')
+    for (const p of [`/q/${t}`, `/q/${t}/accept`, `/d/${t}`, `/s/${t}`]) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 200 })
+    }
+    expect((await proxy(get('/q/legacy/Q-2026-ABCD'))).status).toBe(200)
+  })
+})
