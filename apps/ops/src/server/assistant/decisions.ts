@@ -110,6 +110,7 @@ async function permission(a: Row, user: Decider): Promise<string | null> {
   if (user.role === 'owner') return null
   const locked = a.def.lockedLevel !== null
   if (locked || a.def.group === 'money') return 'Only the Owner decides this.'
+  if (actionDefinition(a.actionKey)?.ownerOnly) return 'Only the Owner decides client prices.'
   if (a.actionKey === 'manual_reply') return 'Only the Owner sends from the client mailbox.'
   const def = actionDefinition(a.actionKey)
   if (def?.external) {
@@ -273,6 +274,17 @@ export async function approve(
   }
   const def = actionDefinition(a.actionKey)
   const option = input.optionValue
+  // S17-T04: a gate before any decision is written (numbering unseeded, bank block, credit hold): nothing changes.
+  if (def?.approvalGate) {
+    const req = requestOf(a)
+    const reason = req
+      ? await def.approvalGate(verifiedOf(a), req, {
+          decidedById: user.id,
+          optionValue: option ?? null,
+        })
+      : null
+    if (reason) throw new DecisionError('blocked', reason)
+  }
   const sends =
     !!def?.external && !!def.outbound && !!card.email && !(option && NO_SEND_OPTIONS.has(option))
   const decided: $Enums.ActionState = diff.length ? 'edited_approved' : 'approved'

@@ -11,6 +11,7 @@
  *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
  *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
  *   bun run --filter @indus/ops eval -- --suite recommend [--dry-run]       (S16-T04, recommend_sources@1; dry run = no model)
+ *   bun run --filter @indus/ops eval -- --suite price [--dry-run]           (S17-T02, price_quotation@1; dry run = code reasons)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -63,6 +64,8 @@ import {
 } from './research-suite'
 import { runCaptureSuite } from './capture/suite'
 import { runRecommendSuite } from './recommend/suite'
+import { runPriceSuite } from './price/suite'
+import { PROMPT_VERSION as PRICE_PROMPT } from '../src/server/assistant/prompts/price-quotation.v1'
 import { PROMPT_VERSION as RECOMMEND_PROMPT } from '../src/server/assistant/prompts/recommend-sources.v1'
 import { PROMPT_VERSION as CAPTURE_PROMPT_VERSION } from '../src/server/assistant/prompts/capture-supplier-quote.v1'
 import { safePageFetcher } from '../src/server/sourcing/page-fetch'
@@ -103,6 +106,7 @@ type Suite =
   | 'research'
   | 'capture'
   | 'recommend'
+  | 'price'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -651,6 +655,21 @@ async function main(): Promise<void> {
     for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
     console.log(
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${RECOMMEND_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'price') {
+    const dry = process.argv.includes('--dry-run')
+    console.log(
+      `suite price · set synthetic · ${dry ? 'dry run (code reasons, no model)' : ai ? 'live' : 'NO KEY: skipped'}`
+    )
+    if (!dry && !ai) return
+    const { failures, ...summary } = await runPriceSuite(dry ? null : ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${PRICE_PROMPT}`
     )
     if (!summary.passes) process.exitCode = 1
     return

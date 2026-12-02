@@ -1,6 +1,8 @@
 import 'server-only'
 import {
+  createClientSafeQuotation,
   createSupplierSafeRfq,
+  docDate,
   internalLineRef,
   type ClientSafeOrderDoc,
   type ClientSafeQuotation,
@@ -17,7 +19,7 @@ import { opsDb } from '@indus/ops-db'
  *
  * The records arrive in later sprints, so these are signatures until then; calling one throws (a test proves
  * each still does, so a sprint that builds it also replaces its test):
- *   toClientSafeQuotation   S17 (quotation approval)
+ *   toClientSafeQuotation   built in S17-T03: client-safe columns only (select, never omit)
  *   toSupplierSafeRfq       built in S12-T04: our line refs, the cleaned descriptions as sent, quantities, the
  *                           delivery point Dubai, UAE; the supplier block is generic (one PDF per ref goes to every
  *                           supplier asked)
@@ -33,8 +35,107 @@ export class MapperNotBuilt extends Error {
   }
 }
 
-export async function toClientSafeQuotation(_quotationId: string): Promise<ClientSafeQuotation> {
-  throw new MapperNotBuilt('toClientSafeQuotation', 'S17')
+/**
+ * The client quotation's input (S17-T03): a Prisma `select` of client-safe columns only (never `omit`), so a
+ * cost, margin, supplier or internal note is never read. Lines print the client's part number under the
+ * description, delivery in weeks, VAT per line by the quotation's treatment, and the reason a line has no price.
+ */
+export async function toClientSafeQuotation(
+  quotationId: string,
+  opts: { date?: string; previewNumber?: string; notes?: { label: string; text: string }[] } = {}
+): Promise<ClientSafeQuotation> {
+  const q = await opsDb.quotation.findUniqueOrThrow({
+    where: { id: quotationId },
+    select: {
+      number: true,
+      revision: true,
+      kind: true,
+      quotationDate: true,
+      clientRef: true,
+      currency: true,
+      incoterm: true,
+      incotermPlace: true,
+      validityDays: true,
+      validUntil: true,
+      vatTreatment: true,
+      fxRateToAed: true,
+      client: { select: { name: true, legalName: true, city: true, country: true } },
+      attention: { select: { name: true } },
+      lines: {
+        orderBy: { position: 'asc' },
+        select: {
+          lineNo: true,
+          description: true,
+          clientPartNo: true,
+          qty: true,
+          uom: true,
+          rate: true,
+          leadWeeks: true,
+          leadText: true,
+          taxPct: true,
+          status: true,
+          notQuotedReason: true,
+          expectedBy: true,
+        },
+      },
+    },
+  })
+  const date =
+    opts.date ??
+    q.quotationDate?.toISOString().slice(0, 10) ??
+    new Date().toISOString().slice(0, 10)
+  const until =
+    q.validUntil?.toISOString().slice(0, 10) ??
+    new Date(Date.parse(`${date}T00:00:00Z`) + q.validityDays * 86_400_000)
+      .toISOString()
+      .slice(0, 10)
+  const vatApplies = q.lines.some((l) => l.taxPct && !l.taxPct.isZero())
+  const place = [q.incoterm, q.incotermPlace].filter(Boolean).join(' ')
+  return createClientSafeQuotation({
+    number: q.number,
+    ...(opts.previewNumber ? { previewNumber: opts.previewNumber } : {}),
+    ...(q.revision > 1 ? { revision: q.revision } : {}),
+    ...(q.kind === 'supplementary' ? { supplementary: true } : {}),
+    date,
+    currency: q.currency,
+    billTo: {
+      label: 'Bill to',
+      name: q.client?.legalName || q.client?.name || 'Client',
+      lines: [
+        ...(q.attention?.name ? [`Attn: ${q.attention.name}`] : []),
+        [q.client?.city, q.client?.country].filter(Boolean).join(', '),
+      ].filter(Boolean),
+    },
+    lines: q.lines.map((l) => ({
+      lineNo: l.lineNo,
+      description: l.description,
+      ...(l.clientPartNo ? { clientPartNumber: l.clientPartNo } : {}),
+      qty: l.qty.toDecimalPlaces(4).toString(),
+      uom: l.uom,
+      ...(l.status === 'priced' && l.rate ? { rate: l.rate.toDecimalPlaces(4).toString() } : {}),
+      ...(l.leadWeeks
+        ? { delivery: l.leadWeeks.toDecimalPlaces(0).toString() }
+        : l.leadText
+          ? { delivery: l.leadText }
+          : {}),
+      vat: l.taxPct && !l.taxPct.isZero() ? ('standard' as const) : ('zero_rated' as const),
+      state: l.status,
+      ...(l.status === 'not_quoted'
+        ? { note: l.notQuotedReason ?? 'no source available' }
+        : l.status === 'price_to_follow'
+          ? {
+              note: `Price to follow${l.expectedBy ? ` · expected by ${docDate(l.expectedBy.toISOString().slice(0, 10))}` : ''}`,
+            }
+          : {}),
+    })),
+    ...(vatApplies && q.currency !== 'AED' && q.fxRateToAed
+      ? { aedRate: q.fxRateToAed.toDecimalPlaces(4).toString() }
+      : {}),
+    validity: docDate(until),
+    ...(q.clientRef ? { clientRef: q.clientRef } : {}),
+    ...(place ? { incoterm: place } : {}),
+    ...(opts.notes?.length ? { notes: opts.notes } : {}),
+  })
 }
 
 export async function toSupplierSafeRfq(

@@ -194,6 +194,20 @@ export interface ActionDefinition<In = Json, Out = Json> {
    * its level, and the guardrail is recorded on the row.
    */
   alwaysAsk?: { guardrail: string; reason: string }
+  /**
+   * S17: only the Owner decides this card (client prices: #19 pricing and floor exceptions). The Review card is
+   * read-only for a Helper and approve refuses; locked actions are Owner-only already.
+   */
+  ownerOnly?: boolean
+  /**
+   * S17-T04: a last check before ANY decision is written (the card stays open when it refuses): #20's numbering
+   * gate, bank block, credit hold. A sentence refuses the approval with that sentence; null lets it through.
+   */
+  approvalGate?(
+    verified: Verified<Out>,
+    request: ActionRequest,
+    ctx: { decidedById: string; optionValue: string | null }
+  ): Promise<string | null>
   /** S06-T02: several may be approved at once from the BatchBar (chasers, Sure captures). Never a quotation. */
   batchable?: boolean
   /**

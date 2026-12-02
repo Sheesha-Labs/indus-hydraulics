@@ -181,3 +181,86 @@ export async function issueDocument(
     throw error
   }
 }
+
+/**
+ * S17-T04: a new version of an existing document under the same number (a quotation approved again after Undo, the
+ * first file voided). Rendered and stored like issueDocument; an object already at the key (the same bytes, so the
+ * same SHA) is the voided version's own file and is reused, never overwritten. The document returns to approved
+ * with this version current.
+ */
+export async function issueVersion(
+  documentId: string,
+  i: Omit<IssueInput, 'subjectType' | 'subjectId'>,
+  extra?: { inTransaction?: (tx: Prisma.TransactionClient, documentId: string) => Promise<void> }
+): Promise<Issued> {
+  const now = i.now ?? new Date()
+  const revision = i.revision ?? 1
+  const recordKind = RECORD_KIND[i.kind]
+  const active = i.templateId === undefined ? await getActiveTemplate(i.kind) : null
+  const data = active ? applyTemplate(i.data, active.definition) : i.data
+  const templateId = active ? active.id : (i.templateId ?? null)
+  const { letterhead, assets } = await loadLetterhead({
+    role: mailboxRoleFor(i.kind),
+    currency: i.currency ?? null,
+    signerId: i.signerId ?? null,
+  })
+  const bytes = await renderDocumentPdf(data, letterhead, assets, { draft: false })
+  const sha256 = sha256OfBytes(bytes)
+  const key = documentKey({ kind: recordKind, issuedAt: now, number: i.number, revision, sha256 })
+  const same = await opsDb.storedFile.findFirst({
+    where: { bucket: OPS_BUCKETS.documents, path: key, sha256 },
+    select: { id: true },
+  })
+  if (!same) {
+    const { existed } = await getStorage().upload(
+      OPS_BUCKETS.documents,
+      key,
+      bytes,
+      'application/pdf'
+    )
+    if (existed) throw new DocumentKeyTaken(key)
+  }
+  return opsDb.$transaction(async (tx) => {
+    const fileId =
+      same?.id ??
+      (
+        await tx.storedFile.create({
+          data: {
+            bucket: OPS_BUCKETS.documents,
+            path: key,
+            filename: downloadName(i.number, revision),
+            mimeType: 'application/pdf',
+            sizeBytes: bytes.length,
+            sha256,
+            pageCount: pdfPageCount(bytes),
+            source: 'generated',
+            uploadedById: i.actor.kind === 'user' ? i.actor.id : null,
+          },
+          select: { id: true },
+        })
+      ).id
+    const doc = await tx.document.findUniqueOrThrow({
+      where: { id: documentId },
+      select: { currentVersion: true },
+    })
+    const version = doc.currentVersion + 1
+    await tx.documentVersion.create({
+      data: {
+        documentId,
+        version,
+        fileId,
+        templateId,
+        dataSnapshot: data as unknown as Prisma.InputJsonValue,
+        sha256,
+        renderedAt: now,
+        ...actorCols(i.actor),
+      },
+    })
+    await tx.document.update({
+      where: { id: documentId },
+      data: { status: 'approved', currentVersion: version, issuedAt: now },
+    })
+    if (extra?.inTransaction) await extra.inTransaction(tx, documentId)
+    return { documentId, fileId, sha256, key }
+  })
+}

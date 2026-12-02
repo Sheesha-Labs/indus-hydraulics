@@ -26,6 +26,7 @@ import * as supplierQuestions from './extract-supplier-questions.v1'
 import * as answerFromEnquiry from './answer-from-enquiry.v1'
 import * as relayQuestions from './relay-supplier-questions.v1'
 import * as captureQuote from './capture-supplier-quote.v1'
+import * as priceQuotation from './price-quotation.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -72,6 +73,8 @@ const RELEASED: Record<string, string> = {
   'capture_supplier_quote@1': '5fda928a2cc5457adef41e6b46c05fa24c8a2c3be07c2818367e3a623167ce0a',
   // S16-T04: #18, a pick and a reason per line among code-ranked candidates; placeholders only.
   'recommend_sources@1': 'c9ad2864dccdbc66c3e26124a45658da0f5d1a4cb46e51c5eba1206ce29b8bc4',
+  // S17-T02: #19, one paragraph and a reason per line for code-computed prices; placeholders only.
+  'price_quotation@1': '131af33a29ad23241d6845d37e8c953111f396444e88e3dd9abc45256d8322b9',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -101,6 +104,7 @@ describe('released prompts are byte-stable', () => {
     relayQuestions,
     captureQuote,
     recommendSources,
+    priceQuotation,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

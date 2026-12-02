@@ -96,6 +96,8 @@ test('board-115: groups, sources, switch off, remove, add a rule', async ({ page
     page.getByText(`Leave chasers alone in the first week of August ${tag}`)
   ).toBeVisible()
 
+  // The "Rule added" toast fades in; axe measures its contrast only once it has settled (as rfq-send.spec).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   const axe = await new AxeBuilder({ page }).analyze()
   expect(axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact ?? ''))).toEqual([])
 })
