@@ -166,7 +166,8 @@ export async function startEmailIntake(
 
 /**
  * After a file of a batch settles (Ready, Needs attention, expanded): an intake the Assistant opened for a live
- * client enquiry (no person started it) asks for the Create enquiry card once every file is settled (#4).
+ * client enquiry (no person started it) asks for the Create enquiry card once every file is settled (#4). A
+ * website batch (S19-T03) settles into the enquiry it was opened for instead.
  */
 export async function requestEnquiryWhenSettled(batchId: string): Promise<string | null> {
   const b = await opsDb.intakeBatch.findUnique({
@@ -180,6 +181,12 @@ export async function requestEnquiryWhenSettled(batchId: string): Promise<string
       files: { where: { status: { in: ['queued', 'extracting'] } }, select: { id: true } },
     },
   })
+  // S19-T03: a website RFQ's batch already has its enquiry; its lines join it when every file settles.
+  if (b?.source === 'website') {
+    const { settleWebsiteBatch } = await import('./follow-up')
+    await settleWebsiteBatch(b.id)
+    return null
+  }
   if (!b || b.source !== 'mail' || b.createdById || b.status !== 'open' || !b.mailMessageId)
     return null
   if (b.files.length) return null

@@ -17,6 +17,10 @@ import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
 import { fxFetch } from './fx/fx-fetch'
+import { intakeConsume } from './intake/intake-consume'
+import { intakeHealth } from './intake/intake-health'
+import { intakeSweep } from './intake/intake-sweep'
+import { visitorMailSend } from './intake/visitor-mail'
 import { landedCompute } from './quotes/landed-compute'
 import { fxRepriceCheck } from './pricing/fx-reprice-check'
 import { quoteCapture } from './quotes/quote-capture'
@@ -80,4 +84,8 @@ export const opsFunctions = [
   quoteCapture,
   landedCompute,
   fxRepriceCheck,
+  intakeConsume,
+  intakeSweep,
+  intakeHealth,
+  visitorMailSend,
 ]

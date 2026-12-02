@@ -289,6 +289,8 @@ const intake = z.strictObject({
 const intakeCallback = z.strictObject({
   promiseMinutes: wholeNumber(15, 480, 'minutes'),
   promiseWording: z.string().trim().min(1, 'Write the promise.').max(200),
+  /** An RFQ and a call-back from the same visitor this close together are one enquiry (the call opens it). */
+  mergeMinutes: wholeNumber(0, 240, 'minutes'),
 })
 /** S19: the spam filter on website submissions. */
 const intakeSpam = z.strictObject({ filter: z.enum(['off', 'standard', 'strict']) })
@@ -314,7 +316,11 @@ const intakeSources = z.strictObject({
   alertSenders: z.array(z.string().trim().toLowerCase().email()).max(5),
 })
 /** S19: the visitor acknowledgement's reply promise. */
-const intakeVisitor = z.strictObject({ replyWithinWorkingDays: wholeNumber(1, 10, 'days') })
+const intakeVisitor = z.strictObject({
+  replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
+  /** #7 on a website RFQ with no part to quote (no lines, no text, no file). */
+  noLinesQuestion: z.string().trim().min(10, 'Write the question.').max(400),
+})
 /** S19 (C26): visitor mail's sender. */
 const visitorSender = z.strictObject({
   from: z.string().trim().min(3).max(200),

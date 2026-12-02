@@ -62,6 +62,15 @@ export default function MailRail({
         ))}
       </div>
       <div className="flex flex-col gap-0.5 pb-2.5">
+        <p className="io-eyebrow px-2.5 pt-1.5 pb-1">Website</p>
+        <MailFolder
+          label="Website forms"
+          count={counts.website}
+          href={'/mail/website' as Route}
+          active={false}
+        />
+      </div>
+      <div className="flex flex-col gap-0.5 pb-2.5">
         <p className="io-eyebrow px-2.5 pt-1.5 pb-1">Type</p>
         {MAIL_TYPE_SLUGS.map((slug) => (
           <MailFolder

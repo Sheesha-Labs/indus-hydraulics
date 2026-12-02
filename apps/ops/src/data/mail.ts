@@ -186,6 +186,8 @@ export interface FolderCounts {
   type: Record<MailTypeSlug, number>
   today: number
   unsure: number
+  /** S19-T03: today's website submissions (not spam), for the Website folder. */
+  website: number
 }
 
 function startOfDubaiDay(now: Date): Date {
@@ -199,7 +201,7 @@ function startOfDubaiDay(now: Date): Date {
  * (Unsure, Not linked and Needs you count every open item, not only today's).
  */
 export async function folderCounts(now = new Date()): Promise<FolderCounts> {
-  const [groups, mailboxes, open] = await Promise.all([
+  const [groups, mailboxes, open, website] = await Promise.all([
     opsDb.mailMessage.groupBy({
       by: ['mailboxId', 'classification', 'confidence', 'handledState'],
       where: { direction: 'inbound', origin: 'live', receivedAt: { gte: startOfDubaiDay(now) } },
@@ -207,6 +209,9 @@ export async function folderCounts(now = new Date()): Promise<FolderCounts> {
     }),
     opsDb.mailbox.findMany({ select: { id: true, role: true } }),
     readCounters(['mail.unsure', 'mail.not_linked', 'mail.needs_you']),
+    opsDb.websiteSubmission.count({
+      where: { receivedAt: { gte: startOfDubaiDay(now) }, status: { not: 'spam' }, isTest: false },
+    }),
   ])
   const roleOf = new Map(mailboxes.map((m) => [m.id, m.role]))
   const type = Object.fromEntries(Object.keys(MAIL_TYPES).map((k) => [k, 0])) as Record<MailTypeSlug, number>
@@ -238,6 +243,7 @@ export async function folderCounts(now = new Date()): Promise<FolderCounts> {
     type,
     today: all,
     unsure,
+    website,
   }
 }
 

@@ -8,7 +8,7 @@
 --                            in the ops schema so ops_app needs no right on public.
 -- ops.intake_monitor         one row: intake health (live · not reaching) and the last test submission.
 -- website_submission         kind, spam score, refused attachments, the call-back / duplicate / lead / client it became,
---                            isTest; deliveryId now holds the outbox event id.
+--                            isTest, why a payload was refused; deliveryId now holds the outbox event id.
 -- callback_request           afterHours, lastAlertAt, noAnswerCount, outcome (spoke · no_answer · wrong_number · spam),
 --                            the submission it came from, the client company and contact it matched.
 --
@@ -75,7 +75,8 @@ ALTER TABLE ops.website_submission
   ADD COLUMN IF NOT EXISTS "leadId" uuid REFERENCES ops.lead ("id"),
   ADD COLUMN IF NOT EXISTS "companyId" uuid REFERENCES ops.company ("id"),
   ADD COLUMN IF NOT EXISTS "contactId" uuid REFERENCES ops.contact ("id"),
-  ADD COLUMN IF NOT EXISTS "isTest" boolean NOT NULL DEFAULT false;
+  ADD COLUMN IF NOT EXISTS "isTest" boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS "rejectReason" text;
 
 DO $$
 BEGIN

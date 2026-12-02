@@ -33,11 +33,18 @@ export function memoryStorage() {
       removed.push(id(b, k))
       objects.delete(id(b, k))
     },
+    // S19: a website bucket (any name) on the same map.
+    async readSource(b, k, max) {
+      const bytes = objects.get(`${b}/${k}`)
+      return bytes && bytes.length <= max ? bytes : null
+    },
   }
   return {
     storage,
     objects,
     removed,
     put: (b: OpsBucket, k: string, bytes: Uint8Array) => objects.set(id(b, k), bytes),
+    /** A file in a website bucket (S19). */
+    putSource: (b: string, k: string, bytes: Uint8Array) => objects.set(`${b}/${k}`, bytes),
   }
 }

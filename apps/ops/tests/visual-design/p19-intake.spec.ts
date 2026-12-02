@@ -1,0 +1,83 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { Page } from '@playwright/test'
+import { expect, test } from '../signed-in'
+import type { IntakeWorldOut } from '../support/intake-world'
+import { runStep } from '../support/steps'
+import { prepare, settle } from '../visual/helpers'
+import { compareToBoardPng, recordParity, type Mask } from './compare'
+import { hasReference } from './reference'
+
+/**
+ * S19 · website intake and call-backs (local design parity at 1440 × 940) on the intake world: board 233 one
+ * website RFQ with four lines. Names, the ref and the history differ from the board (neutral world, no past
+ * quotations locally, the dark run's "acknowledgement skipped"); the sidebar's counts are masked.
+ */
+test.describe.configure({ mode: 'serial' })
+test.setTimeout(240_000)
+
+async function boxesOf(page: Page, selectors: readonly string[]): Promise<Mask[]> {
+  const out: Mask[] = []
+  for (const s of selectors)
+    for (const el of await page.locator(s).all()) {
+      const b = await el.boundingBox()
+      if (b)
+        out.push({ x: Math.floor(b.x), y: Math.floor(b.y), w: Math.ceil(b.width), h: Math.ceil(b.height) })
+    }
+  return out
+}
+
+const tag = `s19v${Date.now().toString(36)}`
+const dir = join(process.cwd(), 'test-results', 'p19')
+let w: IntakeWorldOut
+
+test.beforeAll(async () => {
+  mkdirSync(dir, { recursive: true })
+  const file = join(dir, `${tag}-world.json`)
+  writeFileSync(file, JSON.stringify({ tag, route: 'both' }))
+  w = runStep('intake-world', file) as unknown as IntakeWorldOut
+  const req = join(dir, `${tag}-ack.json`)
+  writeFileSync(req, JSON.stringify(w.ackRequest))
+  runStep('action', req)
+})
+
+test.afterAll(() => {
+  runStep('intake-route', 'admin')
+})
+
+const FRAMES = [
+  {
+    board: '233',
+    path: () => `/mail/website/${w.submissionId}`,
+    limit: 0.2,
+    note: 'Neutral intake world: a new client, four lines with no past quotations ("Not quoted before"), no product photos, the dark run’s skipped acknowledgement; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+] as const
+
+for (const f of FRAMES) {
+  test(`board-${f.board} · P27 website intake parity @b${f.board}`, async ({ page, signedInAs }) => {
+    test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
+    await signedInAs('owner')
+    await prepare(page)
+    await page.setViewportSize({ width: 1440, height: 940 })
+    await page.goto(f.path())
+    await settle(page)
+    await page.waitForLoadState('networkidle')
+    const masks = await boxesOf(page, f.masks)
+    const { ratio, size } = await compareToBoardPng(page, `${f.board}.png`, {
+      name: `p19-${f.board}`,
+      masks,
+    })
+    recordParity({
+      board: f.board,
+      group: 'P27 website intake and call-backs',
+      ratio,
+      area: `full frame ${size}, ${masks.length} masks`,
+      limit: f.limit,
+      note: f.note,
+    })
+    console.log(`board-${f.board}: ${ratio.toFixed(4)}`)
+    expect(ratio).toBeLessThanOrEqual(f.limit)
+  })
+}

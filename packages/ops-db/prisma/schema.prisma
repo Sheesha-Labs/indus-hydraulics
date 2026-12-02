@@ -3786,6 +3786,8 @@ model WebsiteSubmission {
   companyId            String?  @db.Uuid
   contactId            String?  @db.Uuid
   isTest               Boolean  @default(false)
+  /// A payload the intake contract refused: the Zod summary (field paths and messages, no values).
+  rejectReason         String?
 
   @@index([status, receivedAt])
   @@map("website_submission")
@@ -6967,6 +6969,8 @@ enum IntakeSource {
   upload
   mail
   paste
+  /// S19: a website RFQ's message and files.
+  website
 
   @@schema("ops")
 }

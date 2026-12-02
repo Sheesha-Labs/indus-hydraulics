@@ -284,5 +284,14 @@ if (step === 'map-sheet') {
   // S18-T05: one link in every state (tests/support/client-link-world.ts).
   const { buildLinkStates } = await import('./client-link-world')
   console.log(JSON.stringify(await buildLinkStates(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-world') {
+  // S19: website submissions processed by the server code (tests/support/intake-world.ts).
+  const { buildIntakeWorld } = await import('./intake-world')
+  console.log(JSON.stringify(await buildIntakeWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-route') {
+  // S19: the website route back to 'admin' (`arg` is ignored).
+  const { resetIntakeRoute } = await import('./intake-world')
+  await resetIntakeRoute()
+  console.log(JSON.stringify({ route: 'admin' }))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)
