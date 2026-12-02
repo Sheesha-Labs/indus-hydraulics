@@ -1,0 +1,3494 @@
+{
+ "source": "Maker catalogue 2026-12-02 — Viega copper-nickel-press-fittings (viega.com international catalogue and viega.us product catalog)",
+ "imageDir": "",
+ "brandSlug": "viega",
+ "specTemplateSlug": "press-fitting-spec",
+ "categories": [
+  {
+   "slug": "copper-nickel-press-fittings",
+   "name": "Copper-Nickel Press Fittings (Marine)",
+   "parentSlug": "press-fitting-systems-uae",
+   "position": 5,
+   "shortDescription": "Viega Seapress and MegaPress CuNi press fittings for copper-nickel seawater piping on ships, offshore and desalination plant.",
+   "seoTitle": "Copper-Nickel Press Fittings UAE: Seapress",
+   "seoDescription": "Viega copper-nickel press fittings: Seapress (metric CuNiFe) and MegaPress CuNi 90:10 for seawater, fire and ballast piping. Class-society approved.",
+   "focusKeyword": "copper nickel press fittings",
+   "bands": {
+    "hero": {
+     "intro": "Press fittings for seawater piping, approved by the class societies."
+    },
+    "guidance": {
+     "heading": "Pressing CuNi instead of brazing",
+     "body": "A press joint on copper-nickel pipe needs no hot work or gas freeing, which matters on board. Seapress is metric (d15–108.0); MegaPress CuNi is inch (½–4\") for Schedule 40 and Class 200 pipe."
+    },
+    "faq": {
+     "heading": null,
+     "items": [
+      {
+       "q": "Are you an authorised Viega distributor?",
+       "a": "Yes. Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools in the UAE and the GCC."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-VGA-0326-1",
+   "slug": "viega-seapress-elbow-45-0326-1",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega Seapress elbow 45°, d22 mm, Model 0326.1",
+   "focusKeyword": "viega seapress elbow 45°",
+   "descriptionShort": "Viega Seapress elbow 45°, d22 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. Sealing: EPDM. 1 part number. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega Seapress elbow 45° is part of Viega's Seapress range. Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. This listing covers Viega Model 0326.1, d22 mm, 1 part number.</p><p><strong>Viega specification (Model 0326.1)</strong></p><ul><li>CuNiFe</li><li>press connection, plug-in end</li></ul><br /><p><strong>Equipment</strong></p>EPDM sealing element<br /><h3>About Viega Seapress</h3><ul><li><strong>Material:</strong> CuNiFe (copper-nickel-iron) alloy</li><li><strong>Sealing:</strong> EPDM, black, factory fitted</li><li><strong>Pipe:</strong> CuNiFe pipe</li><li><strong>System sizes:</strong> d15–54 and 76.1–108.0 mm</li><li><strong>Applications:</strong> shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination</li><li><strong>Standards and approvals:</strong> Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals</li></ul><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0326.1</td><td>d22 mm press</td><td></td><td>453954</td><td>10</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "Seapress elbow 45°, d22 mm, Model 0326.1",
+   "seoDescription": "Viega Seapress elbow 45° d22 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and UAE supply.",
+   "faqs": [
+    {
+     "question": "What is the Viega Seapress elbow 45° used for?",
+     "answer": "It belongs to Viega's Seapress system, which Viega lists for shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega Seapress range fit?",
+     "answer": "CuNiFe pipe. Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega Seapress elbow 45°?",
+     "answer": "Send the Viega article or part number from the table (for example 453954) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Elbow",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega Seapress",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0326.1",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "d22 mm",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "CuNiFe pipe",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "EPDM, black, factory fitted",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNiFe (copper-nickel-iron) alloy",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega Seapress",
+    "Seapress",
+    "Model 0326.1",
+    "453954"
+   ],
+   "images": [
+    {
+     "file": "PPm03261i453954v01.jpg",
+     "alt": "Viega Seapress elbow 45°, Model 0326.1, d22 mm",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "LDm03261.png",
+     "alt": "Viega Seapress elbow 45°, Model 0326.1, d22 mm — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0326i453909v01.jpg",
+     "alt": "Viega Seapress elbow 45°, Model 0326.1, d22 mm, second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-453954",
+     "position": 0,
+     "portLabel": "d22 mm press",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "453954"
+  },
+  {
+   "sku": "IH-VGA-0359-3",
+   "slug": "viega-seapress-flange-0359-3",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega Seapress flange, d22–54 mm, Model 0359.3",
+   "focusKeyword": "viega seapress flange",
+   "descriptionShort": "Viega Seapress flange, d22–54 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. Sealing: EPDM. 5 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega Seapress flange is part of Viega's Seapress range. Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. This listing covers Viega Model 0359.3, d22–54 mm, 5 part numbers.</p><p><strong>Viega specification (Model 0359.3)</strong></p><ul><li>for loose flange PN 10/16</li><li>CuNiFe</li><li>plug-in end</li></ul><br /><h3>About Viega Seapress</h3><ul><li><strong>Material:</strong> CuNiFe (copper-nickel-iron) alloy</li><li><strong>Sealing:</strong> EPDM, black, factory fitted</li><li><strong>Pipe:</strong> CuNiFe pipe</li><li><strong>System sizes:</strong> d15–54 and 76.1–108.0 mm</li><li><strong>Applications:</strong> shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination</li><li><strong>Standards and approvals:</strong> Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals</li></ul><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0359.3</td><td>d22 mm</td><td></td><td>454067</td><td>1</td></tr><tr><td>0359.3</td><td>d28 mm</td><td></td><td>454074</td><td>1</td></tr><tr><td>0359.3</td><td>d35 mm</td><td></td><td>454081</td><td>1</td></tr><tr><td>0359.3</td><td>d42 mm</td><td></td><td>454098</td><td>1</td></tr><tr><td>0359.3</td><td>d54 mm</td><td></td><td>454104</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "Seapress flange, d22–54 mm, Model 0359.3",
+   "seoDescription": "Viega Seapress flange d22–54 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and UAE supply.",
+   "faqs": [
+    {
+     "question": "What is the Viega Seapress flange used for?",
+     "answer": "It belongs to Viega's Seapress system, which Viega lists for shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega Seapress range fit?",
+     "answer": "CuNiFe pipe. Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega Seapress flange?",
+     "answer": "Send the Viega article or part number from the table (for example 454067) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Flange",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega Seapress",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0359.3",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "d22–54 mm",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "CuNiFe pipe",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "EPDM, black, factory fitted",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNiFe (copper-nickel-iron) alloy",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega Seapress",
+    "Seapress",
+    "Model 0359.3",
+    "454067",
+    "454074",
+    "454081",
+    "454098",
+    "454104"
+   ],
+   "images": [
+    {
+     "file": "PPm03593i454104v01.jpg",
+     "alt": "Viega Seapress flange, Model 0359.3, d22–54 mm",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "LDm03593.png",
+     "alt": "Viega Seapress flange, Model 0359.3, d22–54 mm — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-454067",
+     "position": 0,
+     "portLabel": "d22 mm",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-454074",
+     "position": 1,
+     "portLabel": "d28 mm",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-454081",
+     "position": 2,
+     "portLabel": "d35 mm",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-454098",
+     "position": 3,
+     "portLabel": "d42 mm",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-454104",
+     "position": 4,
+     "portLabel": "d54 mm",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "454067"
+  },
+  {
+   "sku": "IH-VGA-0318",
+   "slug": "viega-seapress-t-piece-0318",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega Seapress T-piece, d22 mm, Model 0318",
+   "focusKeyword": "viega seapress t-piece",
+   "descriptionShort": "Viega Seapress T-piece, d22 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. Sealing: EPDM. 1 part number. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega Seapress T-piece is part of Viega's Seapress range. Viega's copper-nickel-iron press system for seawater piping in shipbuilding and desalination. This listing covers Viega Model 0318, d22 mm, 1 part number.</p><p><strong>Viega specification (Model 0318)</strong></p><ul><li>CuNiFe</li><li>press connections, Rp-thread</li></ul><br /><p><strong>Equipment</strong></p>EPDM sealing elements, polygon<br /><p><strong>Model 0318:</strong> CuNiFe press connections Equipment EPDM sealing elements</p><h3>About Viega Seapress</h3><ul><li><strong>Material:</strong> CuNiFe (copper-nickel-iron) alloy</li><li><strong>Sealing:</strong> EPDM, black, factory fitted</li><li><strong>Pipe:</strong> CuNiFe pipe</li><li><strong>System sizes:</strong> d15–54 and 76.1–108.0 mm</li><li><strong>Applications:</strong> shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination</li><li><strong>Standards and approvals:</strong> Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals</li></ul><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0318</td><td>d22 mm press × d22 mm press × d22 mm press</td><td></td><td>453480</td><td>10</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "Seapress T-piece, d22 mm, Model 0318",
+   "seoDescription": "Viega Seapress T-piece d22 mm: Viega's copper-nickel-iron press system for seawater piping in shipbuilding and UAE supply.",
+   "faqs": [
+    {
+     "question": "What is the Viega Seapress T-piece used for?",
+     "answer": "It belongs to Viega's Seapress system, which Viega lists for shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega Seapress range fit?",
+     "answer": "CuNiFe pipe. Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega Seapress T-piece?",
+     "answer": "Send the Viega article or part number from the table (for example 453480) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "T-piece",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega Seapress",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0318",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "d22 mm",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "shipbuilding, fire-extinguishing and sprinkler systems, seawater cooling, bilge and ballast systems, seawater desalination",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "CuNiFe pipe",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "EPDM, black, factory fitted",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNiFe (copper-nickel-iron) alloy",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "Lloyd's Register, DNV, RINA, Bureau Veritas, ABS, Class NK, CCS and IRClass approvals",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega Seapress",
+    "Seapress",
+    "Model 0318",
+    "453480"
+   ],
+   "images": [
+    {
+     "file": "PPm03172i453749v01.jpg",
+     "alt": "Viega Seapress T-piece, Model 0318, d22 mm",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "LDm03172.png",
+     "alt": "Viega Seapress T-piece, Model 0318, d22 mm — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm03175i461096v01.jpg",
+     "alt": "Viega Seapress T-piece, Model 0318, d22 mm, second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-453480",
+     "position": 0,
+     "portLabel": "d22 mm press",
+     "port2Label": "d22 mm press",
+     "port3Label": "d22 mm press",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "453480"
+  },
+  {
+   "sku": "IH-VGA-0511",
+   "slug": "viega-megapress-cuni-adapter-0511",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi adapter, 1/2\"–2\", Models 0511–0512",
+   "focusKeyword": "viega megapress cuni adapter",
+   "descriptionShort": "Viega MegaPress CuNi adapter, 1/2\"–2\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 12 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi adapter is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0511, 0512, 1/2\"–2\", 12 part numbers.</p><p><strong>Viega specification (Model 0511)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection, male pipe thread</li></ul><br /><p><strong>Components</strong></p>FKM sealing element, grip ring, separator ring<br /><p><strong>Model 0512:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection, female pipe thread Components FKM sealing element, grip ring, separator ring</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0511</td><td>1/2\" press × 1/2\" NPT male</td><td></td><td>88320</td><td>10</td></tr><tr><td>0511</td><td>3/4\" press × 3/4\" NPT male</td><td></td><td>88325</td><td>10</td></tr><tr><td>0511</td><td>1\" press × 1\" NPT male</td><td></td><td>88330</td><td>5</td></tr><tr><td>0511</td><td>1-1/4\" press × 1-1/4\" NPT male</td><td></td><td>88335</td><td>1</td></tr><tr><td>0511</td><td>1-1/2\" press × 1-1/2\" NPT male</td><td></td><td>88340</td><td>1</td></tr><tr><td>0511</td><td>2\" press × 2\" NPT male</td><td></td><td>88345</td><td>1</td></tr><tr><td>0512</td><td>1/2\" press × 1/2\" NPT female</td><td></td><td>88350</td><td>10</td></tr><tr><td>0512</td><td>3/4\" press × 3/4\" NPT female</td><td></td><td>88355</td><td>10</td></tr><tr><td>0512</td><td>1\" press × 1\" NPT female</td><td></td><td>88360</td><td>5</td></tr><tr><td>0512</td><td>1-1/4\" press × 1-1/4\" NPT female</td><td></td><td>88365</td><td>1</td></tr><tr><td>0512</td><td>1-1/2\" press × 1-1/2\" NPT female</td><td></td><td>88370</td><td>1</td></tr><tr><td>0512</td><td>2\" press × 2\" NPT female</td><td></td><td>88375</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi adapter, 1/2\"–2\", Models 0511–0512",
+   "seoDescription": "Viega MegaPress CuNi adapter 1/2\"–2\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi adapter used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi adapter?",
+     "answer": "Send the Viega article or part number from the table (for example 88320) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Adapter",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0511, 0512",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press, NPT male, NPT female",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–2\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0511",
+    "Model 0512",
+    "88320",
+    "88325",
+    "88330",
+    "88335",
+    "88340",
+    "88345",
+    "88350",
+    "88355",
+    "88360",
+    "88365",
+    "88370",
+    "88375"
+   ],
+   "images": [
+    {
+     "file": "LDm0511.png",
+     "alt": "Viega MegaPress CuNi adapter, Model 0511, 1/2\"–2\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0511i88320v01.jpg",
+     "alt": "Viega MegaPress CuNi adapter, Model 0511, 1/2\"–2\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0512i88350v01.jpg",
+     "alt": "Viega MegaPress CuNi adapter, Model 0511, 1/2\"–2\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88320",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88325",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88330",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88335",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88340",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88345",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" NPT male (Model 0511)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88350",
+     "position": 6,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88355",
+     "position": 7,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88360",
+     "position": 8,
+     "portLabel": "1\" press",
+     "port2Label": "1\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88365",
+     "position": 9,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88370",
+     "position": 10,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88375",
+     "position": 11,
+     "portLabel": "2\" press",
+     "port2Label": "2\" NPT female (Model 0512)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88320"
+  },
+  {
+   "sku": "IH-VGA-0515",
+   "slug": "viega-megapress-cuni-coupling-0515",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi coupling, 1/2\"–4\", Models 0515–0515XL",
+   "focusKeyword": "viega megapress cuni coupling",
+   "descriptionShort": "Viega MegaPress CuNi coupling, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 18 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi coupling is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0515, 0515.5, 0515.5XL, 0515XL, 1/2\"–4\", 18 part numbers.</p><p><strong>Viega specification (Model 0515)</strong></p><strong>No stop</strong><br /><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection</li></ul><br /><p><strong>Components</strong></p>FKM sealing elements, grip rings, separator rings<br /><p><strong>Model 0515.5XL:</strong> No stop Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><p><strong>Model 0515:</strong> With stop Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings</p><p><strong>Model 0515XL:</strong> With stop Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0515.5</td><td>1/2\" press × 1/2\" press</td><td></td><td>88425</td><td>10</td></tr><tr><td>0515.5</td><td>3/4\" press × 3/4\" press</td><td></td><td>88430</td><td>10</td></tr><tr><td>0515.5</td><td>1\" press × 1\" press</td><td></td><td>88435</td><td>5</td></tr><tr><td>0515.5</td><td>1-1/4\" press × 1-1/4\" press</td><td></td><td>88440</td><td>1</td></tr><tr><td>0515.5</td><td>1-1/2\" press × 1-1/2\" press</td><td></td><td>88445</td><td>1</td></tr><tr><td>0515.5</td><td>2\" press × 2\" press</td><td></td><td>88450</td><td>1</td></tr><tr><td>0515.5XL</td><td>2-1/2\" press × 2-1/2\" press</td><td></td><td>88455</td><td>1</td></tr><tr><td>0515.5XL</td><td>3\" press × 3\" press</td><td></td><td>88460</td><td>1</td></tr><tr><td>0515.5XL</td><td>4\" press × 4\" press</td><td></td><td>88465</td><td>1</td></tr><tr><td>0515</td><td>1/2\" press × 1/2\" press</td><td></td><td>88380</td><td>10</td></tr><tr><td>0515</td><td>3/4\" press × 3/4\" press</td><td></td><td>88385</td><td>10</td></tr><tr><td>0515</td><td>1\" press × 1\" press</td><td></td><td>88390</td><td>5</td></tr><tr><td>0515</td><td>1-1/4\" press × 1-1/4\" press</td><td></td><td>88395</td><td>1</td></tr><tr><td>0515</td><td>1-1/2\" press × 1-1/2\" press</td><td></td><td>88400</td><td>1</td></tr><tr><td>0515</td><td>2\" press × 2\" press</td><td></td><td>88405</td><td>1</td></tr><tr><td>0515XL</td><td>2-1/2\" press × 2-1/2\" press</td><td></td><td>88410</td><td>1</td></tr><tr><td>0515XL</td><td>3\" press × 3\" press</td><td></td><td>88415</td><td>1</td></tr><tr><td>0515XL</td><td>4\" press × 4\" press</td><td></td><td>88420</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi coupling, 1/2\"–4\", Models 0515–0515XL",
+   "seoDescription": "Viega MegaPress CuNi coupling 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi coupling used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi coupling?",
+     "answer": "Send the Viega article or part number from the table (for example 88425) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Coupling",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0515, 0515.5, 0515.5XL, 0515XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0515",
+    "Model 0515.5",
+    "Model 0515.5XL",
+    "Model 0515XL",
+    "88425",
+    "88430",
+    "88435",
+    "88440",
+    "88445",
+    "88450",
+    "88455",
+    "88460",
+    "88465",
+    "88380",
+    "88385",
+    "88390",
+    "88395",
+    "88400",
+    "88405",
+    "88410",
+    "88415",
+    "88420"
+   ],
+   "images": [
+    {
+     "file": "LDm05155.png",
+     "alt": "Viega MegaPress CuNi coupling, Model 0515, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05155i88425v01.jpg",
+     "alt": "Viega MegaPress CuNi coupling, Model 0515, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05155XL.jpg",
+     "alt": "Viega MegaPress CuNi coupling, Model 0515, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88425",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88430",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88435",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88440",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88445",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88450",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press (Model 0515.5)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88455",
+     "position": 6,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" press (Model 0515.5XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88460",
+     "position": 7,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press (Model 0515.5XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88465",
+     "position": 8,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press (Model 0515.5XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88380",
+     "position": 9,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88385",
+     "position": 10,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88390",
+     "position": 11,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88395",
+     "position": 12,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88400",
+     "position": 13,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88405",
+     "position": 14,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press (Model 0515)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88410",
+     "position": 15,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" press (Model 0515XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88415",
+     "position": 16,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press (Model 0515XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88420",
+     "position": 17,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press (Model 0515XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88425"
+  },
+  {
+   "sku": "IH-VGA-0526",
+   "slug": "viega-megapress-cuni-45-elbow-0526",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi 45° elbow, 1/2\"–4\", Models 0526–0526XL",
+   "focusKeyword": "viega megapress cuni 45° elbow",
+   "descriptionShort": "Viega MegaPress CuNi 45° elbow, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 9 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi 45° elbow is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0526, 0526XL, 1/2\"–4\", 9 part numbers.</p><p><strong>Viega specification (Model 0526)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection</li></ul><br /><p><strong>Components</strong></p>FKM sealing elements, grip rings, separator rings<br /><p><strong>Model 0526XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0526</td><td>1/2\" press × 1/2\" press</td><td></td><td>88090</td><td>10</td></tr><tr><td>0526</td><td>3/4\" press × 3/4\" press</td><td></td><td>88095</td><td>10</td></tr><tr><td>0526</td><td>1\" press × 1\" press</td><td></td><td>88100</td><td>5</td></tr><tr><td>0526</td><td>1-1/4\" press × 1-1/4\" press</td><td></td><td>88105</td><td>1</td></tr><tr><td>0526</td><td>1-1/2\" press × 1-1/2\" press</td><td></td><td>88110</td><td>1</td></tr><tr><td>0526</td><td>2\" press × 2\" press</td><td></td><td>88115</td><td>1</td></tr><tr><td>0526XL</td><td>2-1/2\" press × 2-1/2\" press</td><td></td><td>88120</td><td>1</td></tr><tr><td>0526XL</td><td>3\" press × 3\" press</td><td></td><td>88125</td><td>1</td></tr><tr><td>0526XL</td><td>4\" press × 4\" press</td><td></td><td>88130</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi 45° elbow, 1/2\"–4\", Models 0526–0526XL",
+   "seoDescription": "Viega MegaPress CuNi 45° elbow 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi 45° elbow used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi 45° elbow?",
+     "answer": "Send the Viega article or part number from the table (for example 88090) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Elbow",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0526, 0526XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0526",
+    "Model 0526XL",
+    "88090",
+    "88095",
+    "88100",
+    "88105",
+    "88110",
+    "88115",
+    "88120",
+    "88125",
+    "88130"
+   ],
+   "images": [
+    {
+     "file": "LDm0526.png",
+     "alt": "Viega MegaPress CuNi 45° elbow, Model 0526, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0526i88095v01.jpg",
+     "alt": "Viega MegaPress CuNi 45° elbow, Model 0526, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0526XL.jpg",
+     "alt": "Viega MegaPress CuNi 45° elbow, Model 0526, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88090",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88095",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88100",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88105",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88110",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88115",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press (Model 0526)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88120",
+     "position": 6,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" press (Model 0526XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88125",
+     "position": 7,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press (Model 0526XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88130",
+     "position": 8,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press (Model 0526XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88090"
+  },
+  {
+   "sku": "IH-VGA-0526-1",
+   "slug": "viega-megapress-cuni-45-street-elbow-0526-1",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi 45° street elbow, 1/2\"–4\", Models 0526.1–0526.1XL",
+   "focusKeyword": "viega megapress cuni 45° street elbow",
+   "descriptionShort": "Viega MegaPress CuNi 45° street elbow, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 9 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi 45° street elbow is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0526.1, 0526.1XL, 1/2\"–4\", 9 part numbers.</p><p><strong>Viega specification (Model 0526.1)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection, street</li></ul><br /><p><strong>Components</strong></p>FKM sealing element, grip ring, separator ring<br /><p><strong>Model 0526.1XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection, street Components FKM sealing element, grip ring, separator ring Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0526.1</td><td>1/2\" press × 1/2\" fitting end IPS</td><td></td><td>88135</td><td>10</td></tr><tr><td>0526.1</td><td>3/4\" press × 3/4\" fitting end IPS</td><td></td><td>88140</td><td>10</td></tr><tr><td>0526.1</td><td>1\" press × 1\" fitting end IPS</td><td></td><td>88145</td><td>5</td></tr><tr><td>0526.1</td><td>1-1/4\" press × 1-1/4\" fitting end IPS</td><td></td><td>88150</td><td>1</td></tr><tr><td>0526.1</td><td>1-1/2\" press × 1-1/2\" fitting end IPS</td><td></td><td>88155</td><td>1</td></tr><tr><td>0526.1</td><td>2\" press × 2\" fitting end IPS</td><td></td><td>88160</td><td>1</td></tr><tr><td>0526.1XL</td><td>2-1/2\" press × 2-1/2\" fitting end IPS</td><td></td><td>88165</td><td>1</td></tr><tr><td>0526.1XL</td><td>3\" press × 3\" fitting end IPS</td><td></td><td>88170</td><td>1</td></tr><tr><td>0526.1XL</td><td>4\" press × 4\" fitting end IPS</td><td></td><td>88175</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi 45° street elbow, 1/2\"–4\"",
+   "seoDescription": "Viega MegaPress CuNi 45° street elbow 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi 45° street elbow used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi 45° street elbow?",
+     "answer": "Send the Viega article or part number from the table (for example 88135) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Elbow",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0526.1, 0526.1XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press, fitting end IPS",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0526.1",
+    "Model 0526.1XL",
+    "88135",
+    "88140",
+    "88145",
+    "88150",
+    "88155",
+    "88160",
+    "88165",
+    "88170",
+    "88175"
+   ],
+   "images": [
+    {
+     "file": "LDm05261.png",
+     "alt": "Viega MegaPress CuNi 45° street elbow, Model 0526.1, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05261i88135v01.jpg",
+     "alt": "Viega MegaPress CuNi 45° street elbow, Model 0526.1, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0526.1XL.jpg",
+     "alt": "Viega MegaPress CuNi 45° street elbow, Model 0526.1, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88135",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88140",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88145",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88150",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88155",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88160",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" fitting end IPS (Model 0526.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88165",
+     "position": 6,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" fitting end IPS (Model 0526.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88170",
+     "position": 7,
+     "portLabel": "3\" press",
+     "port2Label": "3\" fitting end IPS (Model 0526.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88175",
+     "position": 8,
+     "portLabel": "4\" press",
+     "port2Label": "4\" fitting end IPS (Model 0526.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88135"
+  },
+  {
+   "sku": "IH-VGA-0516",
+   "slug": "viega-megapress-cuni-90-elbow-0516",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi 90° elbow, 1/2\"–4\", Models 0516–0516XL",
+   "focusKeyword": "viega megapress cuni 90° elbow",
+   "descriptionShort": "Viega MegaPress CuNi 90° elbow, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 9 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi 90° elbow is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0516, 0516XL, 1/2\"–4\", 9 part numbers.</p><p><strong>Viega specification (Model 0516)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection</li></ul><br /><p><strong>Components</strong></p>FKM sealing elements, grip rings, separator rings<br /><p><strong>Model 0516XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0516</td><td>1/2\" press × 1/2\" press</td><td></td><td>88000</td><td>10</td></tr><tr><td>0516</td><td>3/4\" press × 3/4\" press</td><td></td><td>88005</td><td>10</td></tr><tr><td>0516</td><td>1\" press × 1\" press</td><td></td><td>88010</td><td>5</td></tr><tr><td>0516</td><td>1-1/4\" press × 1-1/4\" press</td><td></td><td>88015</td><td>1</td></tr><tr><td>0516</td><td>1-1/2\" press × 1-1/2\" press</td><td></td><td>88020</td><td>1</td></tr><tr><td>0516</td><td>2\" press × 2\" press</td><td></td><td>88025</td><td>1</td></tr><tr><td>0516XL</td><td>2-1/2\" press × 2-1/2\" press</td><td></td><td>88030</td><td>1</td></tr><tr><td>0516XL</td><td>3\" press × 3\" press</td><td></td><td>88035</td><td>1</td></tr><tr><td>0516XL</td><td>4\" press × 4\" press</td><td></td><td>88040</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi 90° elbow, 1/2\"–4\", Models 0516–0516XL",
+   "seoDescription": "Viega MegaPress CuNi 90° elbow 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi 90° elbow used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi 90° elbow?",
+     "answer": "Send the Viega article or part number from the table (for example 88000) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Elbow",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0516, 0516XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0516",
+    "Model 0516XL",
+    "88000",
+    "88005",
+    "88010",
+    "88015",
+    "88020",
+    "88025",
+    "88030",
+    "88035",
+    "88040"
+   ],
+   "images": [
+    {
+     "file": "LDm0516.png",
+     "alt": "Viega MegaPress CuNi 90° elbow, Model 0516, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0516i88000v01.jpg",
+     "alt": "Viega MegaPress CuNi 90° elbow, Model 0516, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0516XL.jpg",
+     "alt": "Viega MegaPress CuNi 90° elbow, Model 0516, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88000",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88005",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88010",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88015",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88020",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88025",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press (Model 0516)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88030",
+     "position": 6,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" press (Model 0516XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88035",
+     "position": 7,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press (Model 0516XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88040",
+     "position": 8,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press (Model 0516XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88000"
+  },
+  {
+   "sku": "IH-VGA-0516-1",
+   "slug": "viega-megapress-cuni-90-street-elbow-0516-1",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi 90° street elbow, 1/2\"–4\", Models 0516.1–0516.1XL",
+   "focusKeyword": "viega megapress cuni 90° street elbow",
+   "descriptionShort": "Viega MegaPress CuNi 90° street elbow, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 9 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi 90° street elbow is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0516.1, 0516.1XL, 1/2\"–4\", 9 part numbers.</p><p><strong>Viega specification (Model 0516.1)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection, street</li></ul><br /><p><strong>Components</strong></p>FKM sealing element, grip ring, separator ring<br /><p><strong>Model 0516.1XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection, street Components FKM sealing element, grip ring, separator ring Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0516.1</td><td>1/2\" press × 1/2\" fitting end IPS</td><td></td><td>88045</td><td>10</td></tr><tr><td>0516.1</td><td>3/4\" press × 3/4\" fitting end IPS</td><td></td><td>88050</td><td>10</td></tr><tr><td>0516.1</td><td>1\" press × 1\" fitting end IPS</td><td></td><td>88055</td><td>5</td></tr><tr><td>0516.1</td><td>1-1/4\" press × 1-1/4\" fitting end IPS</td><td></td><td>88060</td><td>1</td></tr><tr><td>0516.1</td><td>1-1/2\" press × 1-1/2\" fitting end IPS</td><td></td><td>88065</td><td>1</td></tr><tr><td>0516.1</td><td>2\" press × 2\" fitting end IPS</td><td></td><td>88070</td><td>1</td></tr><tr><td>0516.1XL</td><td>2-1/2\" press × 2-1/2\" fitting end IPS</td><td></td><td>88075</td><td>1</td></tr><tr><td>0516.1XL</td><td>3\" press × 3\" fitting end IPS</td><td></td><td>88080</td><td>1</td></tr><tr><td>0516.1XL</td><td>4\" press × 4\" fitting end IPS</td><td></td><td>88085</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi 90° street elbow, 1/2\"–4\"",
+   "seoDescription": "Viega MegaPress CuNi 90° street elbow 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi 90° street elbow used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi 90° street elbow?",
+     "answer": "Send the Viega article or part number from the table (for example 88045) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Elbow",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0516.1, 0516.1XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press, fitting end IPS",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0516.1",
+    "Model 0516.1XL",
+    "88045",
+    "88050",
+    "88055",
+    "88060",
+    "88065",
+    "88070",
+    "88075",
+    "88080",
+    "88085"
+   ],
+   "images": [
+    {
+     "file": "LDm05161.png",
+     "alt": "Viega MegaPress CuNi 90° street elbow, Model 0516.1, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05161i88045v01.jpg",
+     "alt": "Viega MegaPress CuNi 90° street elbow, Model 0516.1, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05161XL.jpg",
+     "alt": "Viega MegaPress CuNi 90° street elbow, Model 0516.1, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88045",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88050",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88055",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88060",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88065",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88070",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" fitting end IPS (Model 0516.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88075",
+     "position": 6,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" fitting end IPS (Model 0516.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88080",
+     "position": 7,
+     "portLabel": "3\" press",
+     "port2Label": "3\" fitting end IPS (Model 0516.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88085",
+     "position": 8,
+     "portLabel": "4\" press",
+     "port2Label": "4\" fitting end IPS (Model 0516.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88045"
+  },
+  {
+   "sku": "IH-VGA-0559",
+   "slug": "viega-megapress-cuni-flange-0559",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi flange, 1\"–4\", Models 0559–0559.3XL",
+   "focusKeyword": "viega megapress cuni flange",
+   "descriptionShort": "Viega MegaPress CuNi flange, 1\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 7 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi flange is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0559, 0559.3XL, 1\"–4\", 7 part numbers.</p><p><strong>Viega specification (Model 0559)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection</li><li>ANSI 150lb drilled flange x press</li></ul><br /><p><strong>Components</strong></p>FKM sealing element, grip ring, separator ring<br /><p><strong>Note</strong></p>Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.<br /><p><strong>Model 0559:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection ANSI 150lb drilled flange x press Components FKM sealing element, grip ring, separator ring</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0559.3XL</td><td>2-1/2\" press</td><td>BP 4; BPd 5½</td><td>88700</td><td>1</td></tr><tr><td>0559.3XL</td><td>3\" press</td><td>BP 4; BPd 6</td><td>88705</td><td>1</td></tr><tr><td>0559.3XL</td><td>4\" press</td><td>BP 8; BPd 7½</td><td>88710</td><td>1</td></tr><tr><td>0559</td><td>1\" press</td><td>BP 4; BPd 3⅛</td><td>88680</td><td>1</td></tr><tr><td>0559</td><td>1-1/4\" press</td><td>BP 4; BPd 3⅞</td><td>88685</td><td>1</td></tr><tr><td>0559</td><td>1-1/2\" press</td><td>BP 4; BPd 3½</td><td>88690</td><td>1</td></tr><tr><td>0559</td><td>2\" press</td><td>BP 4; BPd 4¾</td><td>88695</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi flange, 1\"–4\", Models 0559–0559.3XL",
+   "seoDescription": "Viega MegaPress CuNi flange 1\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi flange used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi flange?",
+     "answer": "Send the Viega article or part number from the table (for example 88700) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Flange",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0559, 0559.3XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0559",
+    "Model 0559.3XL",
+    "88700",
+    "88705",
+    "88710",
+    "88680",
+    "88685",
+    "88690",
+    "88695"
+   ],
+   "images": [
+    {
+     "file": "PPm05593XL.jpg",
+     "alt": "Viega MegaPress CuNi flange, Model 0559, 1\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "LDm05593XL.png",
+     "alt": "Viega MegaPress CuNi flange, Model 0559, 1\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05593XLi88700v01.jpg",
+     "alt": "Viega MegaPress CuNi flange, Model 0559, 1\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88700",
+     "position": 0,
+     "portLabel": "2-1/2\" press (BP 4; BPd 5½; Model 0559.3XL)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88705",
+     "position": 1,
+     "portLabel": "3\" press (BP 4; BPd 6; Model 0559.3XL)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88710",
+     "position": 2,
+     "portLabel": "4\" press (BP 8; BPd 7½; Model 0559.3XL)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88680",
+     "position": 3,
+     "portLabel": "1\" press (BP 4; BPd 3⅛; Model 0559)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88685",
+     "position": 4,
+     "portLabel": "1-1/4\" press (BP 4; BPd 3⅞; Model 0559)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88690",
+     "position": 5,
+     "portLabel": "1-1/2\" press (BP 4; BPd 3½; Model 0559)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88695",
+     "position": 6,
+     "portLabel": "2\" press (BP 4; BPd 4¾; Model 0559)",
+     "port2Label": null,
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88700"
+  },
+  {
+   "sku": "IH-VGA-0515-1",
+   "slug": "viega-megapress-cuni-reducer-0515-1",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi reducer, 1/2\"–4\", Models 0515.1–0515.2XL",
+   "focusKeyword": "viega megapress cuni reducer",
+   "descriptionShort": "Viega MegaPress CuNi reducer, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 30 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi reducer is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0515.1, 0515.1XL, 0515.2, 0515.2XL, 1/2\"–4\", 30 part numbers.</p><p><strong>Viega specification (Model 0515.1)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Street, press connection</li></ul><br /><p><strong>Components</strong></p>FKM sealing element, grip ring, separator ring<br /><p><strong>Model 0515.1XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Street, press connection Components FKM sealing element, grip ring, separator ring Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><p><strong>Model 0515.2:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings</p><p><strong>Model 0515.2XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0515.1</td><td>3/4\" fitting end IPS × 1/2\" press</td><td></td><td>88545</td><td>5</td></tr><tr><td>0515.1</td><td>1\" fitting end IPS × 1/2\" press</td><td></td><td>88550</td><td>5</td></tr><tr><td>0515.1</td><td>1\" fitting end IPS × 3/4\" press</td><td></td><td>88555</td><td>5</td></tr><tr><td>0515.1</td><td>1-1/4\" fitting end IPS × 3/4\" press</td><td></td><td>88560</td><td>1</td></tr><tr><td>0515.1</td><td>1-1/4\" fitting end IPS × 1\" press</td><td></td><td>88565</td><td>1</td></tr><tr><td>0515.1</td><td>1-1/2\" fitting end IPS × 1\" press</td><td></td><td>88570</td><td>1</td></tr><tr><td>0515.1</td><td>1-1/2\" fitting end IPS × 1-1/4\" press</td><td></td><td>88575</td><td>1</td></tr><tr><td>0515.1</td><td>2\" fitting end IPS × 1-1/4\" press</td><td></td><td>88580</td><td>1</td></tr><tr><td>0515.1</td><td>2\" fitting end IPS × 1-1/2\" press</td><td></td><td>88585</td><td>1</td></tr><tr><td>0515.1XL</td><td>2-1/2\" fitting end IPS × 1-1/2\" press</td><td></td><td>88590</td><td>1</td></tr><tr><td>0515.1XL</td><td>2-1/2\" fitting end IPS × 2\" press</td><td></td><td>88595</td><td>1</td></tr><tr><td>0515.1XL</td><td>3\" fitting end IPS × 2\" press</td><td></td><td>88600</td><td>1</td></tr><tr><td>0515.1XL</td><td>3\" fitting end IPS × 2-1/2\" press</td><td></td><td>88605</td><td>1</td></tr><tr><td>0515.1XL</td><td>4\" fitting end IPS × 2-1/2\" press</td><td></td><td>88610</td><td>1</td></tr><tr><td>0515.1XL</td><td>4\" fitting end IPS × 3\" press</td><td></td><td>88615</td><td>1</td></tr><tr><td>0515.2</td><td>3/4\" press × 1/2\" press</td><td></td><td>88470</td><td>5</td></tr><tr><td>0515.2</td><td>1\" press × 1/2\" press</td><td></td><td>88475</td><td>5</td></tr><tr><td>0515.2</td><td>1\" press × 3/4\" press</td><td></td><td>88480</td><td>5</td></tr><tr><td>0515.2</td><td>1-1/4\" press × 3/4\" press</td><td></td><td>88485</td><td>1</td></tr><tr><td>0515.2</td><td>1-1/4\" press × 1\" press</td><td></td><td>88490</td><td>1</td></tr><tr><td>0515.2</td><td>1-1/2\" press × 1\" press</td><td></td><td>88495</td><td>1</td></tr><tr><td>0515.2</td><td>1-1/2\" press × 1-1/4\" press</td><td></td><td>88500</td><td>1</td></tr><tr><td>0515.2</td><td>2\" press × 1-1/4\" press</td><td></td><td>88505</td><td>1</td></tr><tr><td>0515.2</td><td>2\" press × 1-1/2\" press</td><td></td><td>88510</td><td>1</td></tr><tr><td>0515.2XL</td><td>2-1/2\" press × 1-1/2\" press</td><td></td><td>88515</td><td>1</td></tr><tr><td>0515.2XL</td><td>2-1/2\" press × 2\" press</td><td></td><td>88520</td><td>1</td></tr><tr><td>0515.2XL</td><td>3\" press × 2\" press</td><td></td><td>88525</td><td>1</td></tr><tr><td>0515.2XL</td><td>3\" press × 2-1/2\" press</td><td></td><td>88530</td><td>1</td></tr><tr><td>0515.2XL</td><td>4\" press × 2-1/2\" press</td><td></td><td>88535</td><td>1</td></tr><tr><td>0515.2XL</td><td>4\" press × 3\" press</td><td></td><td>88540</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi reducer, 1/2\"–4\", Models 0515.1–0515.2XL",
+   "seoDescription": "Viega MegaPress CuNi reducer 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi reducer used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi reducer?",
+     "answer": "Send the Viega article or part number from the table (for example 88545) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Reducer",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0515.1, 0515.1XL, 0515.2, 0515.2XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "fitting end IPS, press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0515.1",
+    "Model 0515.1XL",
+    "Model 0515.2",
+    "Model 0515.2XL",
+    "88545",
+    "88550",
+    "88555",
+    "88560",
+    "88565",
+    "88570",
+    "88575",
+    "88580",
+    "88585",
+    "88590",
+    "88595",
+    "88600",
+    "88605",
+    "88610",
+    "88615",
+    "88470",
+    "88475",
+    "88480",
+    "88485",
+    "88490",
+    "88495",
+    "88500",
+    "88505",
+    "88510",
+    "88515",
+    "88520",
+    "88525",
+    "88530",
+    "88535",
+    "88540"
+   ],
+   "images": [
+    {
+     "file": "LDm05151.png",
+     "alt": "Viega MegaPress CuNi reducer, Model 0515.1, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05151i88545v01.jpg",
+     "alt": "Viega MegaPress CuNi reducer, Model 0515.1, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05151XL.jpg",
+     "alt": "Viega MegaPress CuNi reducer, Model 0515.1, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88545",
+     "position": 0,
+     "portLabel": "3/4\" fitting end IPS",
+     "port2Label": "1/2\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88550",
+     "position": 1,
+     "portLabel": "1\" fitting end IPS",
+     "port2Label": "1/2\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88555",
+     "position": 2,
+     "portLabel": "1\" fitting end IPS",
+     "port2Label": "3/4\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88560",
+     "position": 3,
+     "portLabel": "1-1/4\" fitting end IPS",
+     "port2Label": "3/4\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88565",
+     "position": 4,
+     "portLabel": "1-1/4\" fitting end IPS",
+     "port2Label": "1\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88570",
+     "position": 5,
+     "portLabel": "1-1/2\" fitting end IPS",
+     "port2Label": "1\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88575",
+     "position": 6,
+     "portLabel": "1-1/2\" fitting end IPS",
+     "port2Label": "1-1/4\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88580",
+     "position": 7,
+     "portLabel": "2\" fitting end IPS",
+     "port2Label": "1-1/4\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88585",
+     "position": 8,
+     "portLabel": "2\" fitting end IPS",
+     "port2Label": "1-1/2\" press (Model 0515.1)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88590",
+     "position": 9,
+     "portLabel": "2-1/2\" fitting end IPS",
+     "port2Label": "1-1/2\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88595",
+     "position": 10,
+     "portLabel": "2-1/2\" fitting end IPS",
+     "port2Label": "2\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88600",
+     "position": 11,
+     "portLabel": "3\" fitting end IPS",
+     "port2Label": "2\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88605",
+     "position": 12,
+     "portLabel": "3\" fitting end IPS",
+     "port2Label": "2-1/2\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88610",
+     "position": 13,
+     "portLabel": "4\" fitting end IPS",
+     "port2Label": "2-1/2\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88615",
+     "position": 14,
+     "portLabel": "4\" fitting end IPS",
+     "port2Label": "3\" press (Model 0515.1XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88470",
+     "position": 15,
+     "portLabel": "3/4\" press",
+     "port2Label": "1/2\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88475",
+     "position": 16,
+     "portLabel": "1\" press",
+     "port2Label": "1/2\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88480",
+     "position": 17,
+     "portLabel": "1\" press",
+     "port2Label": "3/4\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88485",
+     "position": 18,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "3/4\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88490",
+     "position": 19,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88495",
+     "position": 20,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88500",
+     "position": 21,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/4\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88505",
+     "position": 22,
+     "portLabel": "2\" press",
+     "port2Label": "1-1/4\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88510",
+     "position": 23,
+     "portLabel": "2\" press",
+     "port2Label": "1-1/2\" press (Model 0515.2)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88515",
+     "position": 24,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "1-1/2\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88520",
+     "position": 25,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88525",
+     "position": 26,
+     "portLabel": "3\" press",
+     "port2Label": "2\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88530",
+     "position": 27,
+     "portLabel": "3\" press",
+     "port2Label": "2-1/2\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88535",
+     "position": 28,
+     "portLabel": "4\" press",
+     "port2Label": "2-1/2\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88540",
+     "position": 29,
+     "portLabel": "4\" press",
+     "port2Label": "3\" press (Model 0515.2XL)",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88545"
+  },
+  {
+   "sku": "IH-VGA-0518",
+   "slug": "viega-megapress-cuni-tee-0518",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi tee, 1/2\"–4\", Models 0518–0518XL",
+   "focusKeyword": "viega megapress cuni tee",
+   "descriptionShort": "Viega MegaPress CuNi tee, 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 19 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi tee is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Models 0518, 0518XL, 1/2\"–4\", 19 part numbers.</p><p><strong>Viega specification (Model 0518)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection, female pipe thread</li></ul><br /><p><strong>Components</strong></p>FKM sealing elements, grip rings, separator rings<br /><p><strong>Model 0518:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings</p><p><strong>Model 0518XL:</strong> Smart Connect Technology For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe CuNiFe 90/10 Press connection Components FKM sealing elements, grip rings, separator rings Note Must be installed with MegaPress XL rings and PressBooster/Z3 actuator.</p><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0518</td><td>1/2\" press × 1/2\" press × 1/2\" press</td><td></td><td>88180</td><td>5</td></tr><tr><td>0518</td><td>3/4\" press × 3/4\" press × 3/4\" press</td><td></td><td>88185</td><td>5</td></tr><tr><td>0518</td><td>1\" press × 1\" press × 1/2\" press</td><td></td><td>88225</td><td>5</td></tr><tr><td>0518</td><td>1\" press × 1\" press × 3/4\" press</td><td></td><td>88230</td><td>5</td></tr><tr><td>0518</td><td>1\" press × 1\" press × 1\" press</td><td></td><td>88190</td><td>5</td></tr><tr><td>0518</td><td>1-1/4\" press × 1-1/4\" press × 1-1/4\" press</td><td></td><td>88195</td><td>1</td></tr><tr><td>0518</td><td>1-1/2\" press × 1-1/2\" press × 1-1/2\" press</td><td></td><td>88200</td><td>1</td></tr><tr><td>0518</td><td>2\" press × 2\" press × 1/2\" press</td><td></td><td>88235</td><td>1</td></tr><tr><td>0518</td><td>2\" press × 2\" press × 3/4\" press</td><td></td><td>88240</td><td>1</td></tr><tr><td>0518</td><td>2\" press × 2\" press × 1\" press</td><td></td><td>88245</td><td>1</td></tr><tr><td>0518</td><td>2\" press × 2\" press × 2\" press</td><td></td><td>88205</td><td>1</td></tr><tr><td>0518XL</td><td>2-1/2\" press × 2-1/2\" press × 2-1/2\" press</td><td></td><td>88210</td><td>1</td></tr><tr><td>0518XL</td><td>3\" press × 3\" press × 2\" press</td><td></td><td>88250</td><td>1</td></tr><tr><td>0518XL</td><td>3\" press × 3\" press × 2-1/2\" press</td><td></td><td>88255</td><td>1</td></tr><tr><td>0518XL</td><td>3\" press × 3\" press × 3\" press</td><td></td><td>88215</td><td>1</td></tr><tr><td>0518XL</td><td>4\" press × 4\" press × 2\" press</td><td></td><td>88260</td><td>1</td></tr><tr><td>0518XL</td><td>4\" press × 4\" press × 2-1/2\" press</td><td></td><td>88265</td><td>1</td></tr><tr><td>0518XL</td><td>4\" press × 4\" press × 3\" press</td><td></td><td>88270</td><td>1</td></tr><tr><td>0518XL</td><td>4\" press × 4\" press × 4\" press</td><td></td><td>88220</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi tee, 1/2\"–4\", Models 0518–0518XL",
+   "seoDescription": "Viega MegaPress CuNi tee 1/2\"–4\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi tee used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi tee?",
+     "answer": "Send the Viega article or part number from the table (for example 88180) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Tee",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0518, 0518XL",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–4\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0518",
+    "Model 0518XL",
+    "88180",
+    "88185",
+    "88225",
+    "88230",
+    "88190",
+    "88195",
+    "88200",
+    "88235",
+    "88240",
+    "88245",
+    "88205",
+    "88210",
+    "88250",
+    "88255",
+    "88215",
+    "88260",
+    "88265",
+    "88270",
+    "88220"
+   ],
+   "images": [
+    {
+     "file": "LDm05172.png",
+     "alt": "Viega MegaPress CuNi tee, Model 0518, 1/2\"–4\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05172i88280v01.jpg",
+     "alt": "Viega MegaPress CuNi tee, Model 0518, 1/2\"–4\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm05172XL.jpg",
+     "alt": "Viega MegaPress CuNi tee, Model 0518, 1/2\"–4\", second view",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88180",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press",
+     "port3Label": "1/2\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88185",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press",
+     "port3Label": "3/4\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88225",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press",
+     "port3Label": "1/2\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88230",
+     "position": 3,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press",
+     "port3Label": "3/4\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88190",
+     "position": 4,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press",
+     "port3Label": "1\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88195",
+     "position": 5,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press",
+     "port3Label": "1-1/4\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88200",
+     "position": 6,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press",
+     "port3Label": "1-1/2\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88235",
+     "position": 7,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press",
+     "port3Label": "1/2\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88240",
+     "position": 8,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press",
+     "port3Label": "3/4\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88245",
+     "position": 9,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press",
+     "port3Label": "1\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88205",
+     "position": 10,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press",
+     "port3Label": "2\" press (Model 0518)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88210",
+     "position": 11,
+     "portLabel": "2-1/2\" press",
+     "port2Label": "2-1/2\" press",
+     "port3Label": "2-1/2\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88250",
+     "position": 12,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press",
+     "port3Label": "2\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88255",
+     "position": 13,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press",
+     "port3Label": "2-1/2\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88215",
+     "position": 14,
+     "portLabel": "3\" press",
+     "port2Label": "3\" press",
+     "port3Label": "3\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88260",
+     "position": 15,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press",
+     "port3Label": "2\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88265",
+     "position": 16,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press",
+     "port3Label": "2-1/2\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88270",
+     "position": 17,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press",
+     "port3Label": "3\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88220",
+     "position": 18,
+     "portLabel": "4\" press",
+     "port2Label": "4\" press",
+     "port3Label": "4\" press (Model 0518XL)",
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88180"
+  },
+  {
+   "sku": "IH-VGA-0560",
+   "slug": "viega-megapress-cuni-union-0560",
+   "category": "copper-nickel-press-fittings",
+   "title": "Viega MegaPress CuNi union, 1/2\"–2\", Model 0560",
+   "focusKeyword": "viega megapress cuni union",
+   "descriptionShort": "Viega MegaPress CuNi union, 1/2\"–2\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. Sealing: FKM (EPDM version available). 6 part numbers. Authorised Viega distributor, UAE.",
+   "descriptionLong": "<p>The Viega MegaPress CuNi union is part of Viega's MegaPress CuNi range. Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM seal. This listing covers Viega Model 0560, 1/2\"–2\", 6 part numbers.</p><p><strong>Viega specification (Model 0560)</strong></p><strong>Smart Connect Technology</strong><br /><ul><li>For use in installations of Class 200 or Schedule 40 IPS copper nickel pipe</li><li>CuNiFe 90/10</li><li>Press connection</li></ul><br /><p><strong>Components</strong></p>Aramid fiber gasket, FKM sealing elements, grip rings, separator rings<br /><h3>About Viega MegaPress CuNi</h3><ul><li><strong>Material:</strong> CuNi 90:10 (UNS C70600, DIN 86019)</li><li><strong>Sealing:</strong> FKM (EPDM version available)</li><li><strong>Pipe:</strong> Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)</li><li><strong>System sizes:</strong> ½–4\"</li><li><strong>Applications:</strong> seawater cooling, fuel, fire sprinkler, marine and naval systems</li><li><strong>Standards and approvals:</strong> NAVSEA approval; DIN 86019</li></ul><p>Smart Connect (SC-Contur): an unpressed joint leaks on purpose during the leakage test, so a missed press is found before the system goes into service.</p><h3>Sizes and part numbers</h3><table><thead><tr><th>Viega model</th><th>Connections</th><th>Details</th><th>Viega article / part no.</th><th>Pack</th></tr></thead><tbody><tr><td>0560</td><td>1/2\" press × 1/2\" press</td><td></td><td>88620</td><td>5</td></tr><tr><td>0560</td><td>3/4\" press × 3/4\" press</td><td></td><td>88625</td><td>5</td></tr><tr><td>0560</td><td>1\" press × 1\" press</td><td></td><td>88630</td><td>5</td></tr><tr><td>0560</td><td>1-1/4\" press × 1-1/4\" press</td><td></td><td>88635</td><td>1</td></tr><tr><td>0560</td><td>1-1/2\" press × 1-1/2\" press</td><td></td><td>88640</td><td>1</td></tr><tr><td>0560</td><td>2\" press × 2\" press</td><td></td><td>88645</td><td>1</td></tr></tbody></table><p>Indus Hydraulics is an authorised Viega distributor and supplies Viega press systems, valves and tools to MEP contractors in the UAE and the GCC. Send the Viega article numbers or your bill of quantities for a quotation, with the Viega technical documents and certificates your project needs.</p>",
+   "seoTitle": "MegaPress CuNi union, 1/2\"–2\", Model 0560",
+   "seoDescription": "Viega MegaPress CuNi union 1/2\"–2\": Viega's 90:10 copper-nickel press system for marine and industrial piping, NAVSEA approved, with an FKM",
+   "faqs": [
+    {
+     "question": "What is the Viega MegaPress CuNi union used for?",
+     "answer": "It belongs to Viega's MegaPress CuNi system, which Viega lists for seawater cooling, fuel, fire sprinkler, marine and naval systems. Tell us the medium and we confirm the right Viega system."
+    },
+    {
+     "question": "Which pipe does the Viega MegaPress CuNi range fit?",
+     "answer": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K). Keep pipe and fittings to the system Viega approves together, and use the Viega press jaw or ring for the system and size."
+    },
+    {
+     "question": "How do I order the Viega MegaPress CuNi union?",
+     "answer": "Send the Viega article or part number from the table (for example 88620) with quantities. Indus Hydraulics is an authorised Viega distributor and quotes from Dubai for UAE and GCC delivery."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Product type",
+     "value": "Union",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": "fitting_form"
+    },
+    {
+     "group": "Identification",
+     "label": "System",
+     "value": "Viega MegaPress CuNi",
+     "unit": null,
+     "position": 1,
+     "isFilterable": true,
+     "templateKey": "system"
+    },
+    {
+     "group": "Identification",
+     "label": "Maker",
+     "value": "Viega",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Viega model",
+     "value": "0560",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "model"
+    },
+    {
+     "group": "Connections",
+     "label": "End connections",
+     "value": "press",
+     "unit": null,
+     "position": 4,
+     "isFilterable": true,
+     "templateKey": "end_connections"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Size range",
+     "value": "1/2\"–2\"",
+     "unit": null,
+     "position": 5,
+     "isFilterable": true,
+     "templateKey": "size_range"
+    },
+    {
+     "group": "Application",
+     "label": "Applications",
+     "value": "seawater cooling, fuel, fire sprinkler, marine and naval systems",
+     "unit": null,
+     "position": 6,
+     "isFilterable": true,
+     "templateKey": "media"
+    },
+    {
+     "group": "Application",
+     "label": "Pipe",
+     "value": "Schedule 40 and Class 200 90/10 copper-nickel pipe (ASTM B466, MIL-T-16420K)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": true,
+     "templateKey": "pipe_compatibility"
+    },
+    {
+     "group": "Construction",
+     "label": "Sealing element",
+     "value": "FKM (EPDM version available)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": true,
+     "templateKey": "sealing_element"
+    },
+    {
+     "group": "Construction",
+     "label": "Material",
+     "value": "CuNi 90:10 (UNS C70600, DIN 86019)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": "material"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards and approvals",
+     "value": "NAVSEA approval; DIN 86019",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": "standards"
+    }
+   ],
+   "searchAliases": [
+    "Viega MegaPress CuNi",
+    "MegaPress CuNi",
+    "Model 0560",
+    "88620",
+    "88625",
+    "88630",
+    "88635",
+    "88640",
+    "88645"
+   ],
+   "images": [
+    {
+     "file": "LDm0560.png",
+     "alt": "Viega MegaPress CuNi union, Model 0560, 1/2\"–2\" — line drawing",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    },
+    {
+     "file": "PPm0560i88620v01.jpg",
+     "alt": "Viega MegaPress CuNi union, Model 0560, 1/2\"–2\"",
+     "caption": "Viega maker image (Viega product catalogue), used as authorised Viega distributor (2026-12)."
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VGA-88620",
+     "position": 0,
+     "portLabel": "1/2\" press",
+     "port2Label": "1/2\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88625",
+     "position": 1,
+     "portLabel": "3/4\" press",
+     "port2Label": "3/4\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88630",
+     "position": 2,
+     "portLabel": "1\" press",
+     "port2Label": "1\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88635",
+     "position": 3,
+     "portLabel": "1-1/4\" press",
+     "port2Label": "1-1/4\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88640",
+     "position": 4,
+     "portLabel": "1-1/2\" press",
+     "port2Label": "1-1/2\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    },
+    {
+     "partNumber": "IH-VGA-88645",
+     "position": 5,
+     "portLabel": "2\" press",
+     "port2Label": "2\" press",
+     "port3Label": null,
+     "competitorBrand": null,
+     "competitorMpn": null,
+     "dimensions": {}
+    }
+   ],
+   "crossReferences": [],
+   "mpn": "88620"
+  }
+ ],
+ "hold": []
+}
