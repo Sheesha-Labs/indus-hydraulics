@@ -42,6 +42,11 @@ export async function routeReceived(data: {
   await markStaleOnInbound(m.id)
   // S05-T09: the switch. Off, the message stays unclassified; switching on sorts it with the backlog.
   if (!(await isMailPipelineEnabled())) return { requested: null, skipped: 'pipeline_off' }
+  // S19-T07: the website's own alert email (X-Indus-Intake from the configured sender) is linked to the
+  // enquiry the intake already made, and skips #1–#4, so a website enquiry is never created twice.
+  const { linkWebsiteAlert } = await import('../intake/alert-link')
+  const alert = await linkWebsiteAlert(m.id)
+  if (alert.linked) return { requested: null, skipped: 'website_alert' }
   const id = await requestAction({
     actionKey: 'classify_mail',
     subjectType: 'mail_message',
