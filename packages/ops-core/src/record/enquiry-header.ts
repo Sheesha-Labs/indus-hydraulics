@@ -206,6 +206,11 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
     ['sourcing', 'quotes_in'].includes(i.stage)
   )
     cta = { label: 'Build quotation', href: `${base(i.ref)}/pricing` }
+  // S17 (boards 154, 156): Pricing leads to the quotation; the quotation to its send card.
+  if (i.tab === 'pricing' && ['sourcing', 'quotes_in', 'pricing'].includes(i.stage))
+    cta = { label: 'Build quotation', href: `${base(i.ref)}/quotation` }
+  if (i.tab === 'quotation' && ['sourcing', 'quotes_in', 'pricing'].includes(i.stage))
+    cta = { label: 'Send', href: `${base(i.ref)}/quotation?send=1` }
   const c = chip(i.counts, i.tab)
   return {
     stageLabel: ENQUIRY_STAGE_WORD[i.stage],

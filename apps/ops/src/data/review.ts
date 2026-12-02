@@ -14,7 +14,7 @@ import type { ReviewSearch } from '../lib/review-params'
 import { DRAFT_EDIT_FIELD, draftVersionOf } from '../server/assistant/decisions'
 import { actionDefinition } from '../server/assistant/registry'
 import { nextExpected } from '../server/clocks'
-import { toProposalCardData, type ProposalCardData } from './proposal-mapper'
+import { MARGIN_CARD_KEYS, toProposalCardData, type ProposalCardData } from './proposal-mapper'
 
 // Definitions say which actions batch; they register themselves on import.
 import '../server/assistant/actions'
@@ -164,10 +164,13 @@ export async function listReviewQueue(
   search: ReviewSearch,
   now = new Date()
 ): Promise<ReviewQueue> {
+  const masked = user.role !== 'owner' && !user.canSeeMargins
   const rows = await opsDb.assistantAction.findMany({
     where: {
       surface: 'review',
       OR: [{ state: 'proposed' }, { state: 'later', laterUntil: { lte: now } }],
+      // S17: pricing cards carry margins; a Helper without "can see margins" never sees them (ADR-05).
+      ...(masked ? { actionKey: { notIn: [...MARGIN_CARD_KEYS] } } : {}),
     },
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: MAX,

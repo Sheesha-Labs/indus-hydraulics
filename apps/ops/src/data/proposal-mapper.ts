@@ -152,6 +152,11 @@ export const LEVEL_LABEL: Readonly<Record<$Enums.AutopilotLevel, string>> = {
 
 const MONEY = /\b(cost|margin|landed|sell|selling|price)\b/i
 
+/** S17: cards only the Owner decides (client prices); a Helper sees them read-only. Mirrors ActionDefinition.ownerOnly. */
+export const OWNER_ONLY_KEYS: ReadonlySet<string> = new Set(['price_quotation'])
+/** S17: cards that carry margins in their headline and reasons; hidden from a Helper without "can see margins". */
+export const MARGIN_CARD_KEYS: ReadonlySet<string> = new Set(['price_quotation'])
+
 function isSensitive(c: StoredCheck): boolean {
   return c.sensitive === true || MONEY.test(c.label) || MONEY.test(c.detail ?? '')
 }
@@ -293,7 +298,8 @@ export function toProposalCardData(
     askedBecause: askedBecauseOf(row.levelReasons, masked),
     // A Helper never approves a locked action (#20 quotation, #28 supplier POs) or a client-mailbox reply.
     readOnly:
-      (user.role !== 'owner' && (locked || row.actionKey === 'manual_reply')) ||
+      (user.role !== 'owner' &&
+        (locked || row.actionKey === 'manual_reply' || OWNER_ONLY_KEYS.has(row.actionKey))) ||
       // S06-T08: an instruction the Assistant could not turn into an action has nothing to approve.
       (row.actionKey === 'instruction' && row.onApproveText === null),
   }

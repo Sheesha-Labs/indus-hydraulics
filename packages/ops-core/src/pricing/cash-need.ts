@@ -93,3 +93,44 @@ export function cashNeed(i: CashNeedInput): CashNeed {
     sentence: `AED ${formatDecimal(aed, 0).digits}: ${supplierPart}; ${clientPart}`,
   }
 }
+
+/**
+ * A supplier's advance from its quote's payment terms text: "30% advance with PO", "50% before shipment",
+ * "100% against proforma". Terms that name no percentage are credit (no advance).
+ */
+export function advanceFromTerms(text: string | null | undefined): {
+  pct: number
+  due: AdvanceDue
+} {
+  const t = (text ?? '').toLowerCase()
+  const m = /(\d{1,3})\s*%/.exec(t)
+  if (!m)
+    return /\b(advance|prepay|proforma|pro-forma|before (shipment|dispatch))\b/.test(t)
+      ? { pct: 100, due: /before (shipment|dispatch)/.test(t) ? 'before_shipment' : 'with_po' }
+      : { pct: 0, due: 'none' }
+  const pct = Math.min(100, Number(m[1]))
+  // The clause the first percentage sits in decides ("30% advance with PO, balance before shipment").
+  const clause = t.slice(m.index).split(/[,;.]/)[0] ?? ''
+  if (
+    /advance|with (the )?(po|order)|against (po|proforma|pro-forma|order)|down ?payment|prepay/.test(
+      clause
+    )
+  )
+    return { pct, due: 'with_po' }
+  if (
+    /before (shipment|dispatch|delivery)|prior to (shipment|dispatch)|against (b\/?l|shipping)/.test(
+      clause
+    )
+  )
+    return { pct, due: 'before_shipment' }
+  return { pct: 0, due: 'none' }
+}
+
+/** "30 days from delivery" → 30; "on delivery" → 0; null when the terms say nothing countable. */
+export function clientPayDays(text: string | null | undefined): number | null {
+  const t = (text ?? '').toLowerCase()
+  const m = /(\d{1,3})\s*days?/.exec(t)
+  if (m) return Number(m[1])
+  if (/(on|upon|cash against) delivery|\bcod\b/.test(t)) return 0
+  return null
+}
