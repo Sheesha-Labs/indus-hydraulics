@@ -92,6 +92,9 @@
   --color-io-google-green: var(--io-google-green);
   --color-io-google-yellow: var(--io-google-yellow);
   --color-io-google-red: var(--io-google-red);
+  --color-io-pick-line: var(--io-pick-line);
+  --color-io-cell-muted: var(--io-cell-muted);
+  --color-io-override-wash: var(--io-override-wash);
 
   /* families: Geist everywhere; font-mono deliberately resolves to Geist too */
   --font-sans: var(--io-sans);

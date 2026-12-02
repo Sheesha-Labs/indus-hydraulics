@@ -255,5 +255,13 @@ if (step === 'map-sheet') {
   const { opsDb } = await import('@indus/ops-db')
   await releaseSeedMailboxes(opsDb)
   console.log(JSON.stringify(world))
+} else if (step === 'compare-world') {
+  // S16: board 148 (and 149–152) built with confirmed quotes landed in AED (tests/support/compare-world.ts).
+  const { buildCompareWorld } = await import('./compare-world')
+  const world = await buildCompareWorld(JSON.parse(readFileSync(arg, 'utf8')))
+  const { releaseSeedMailboxes } = await import('../../src/server/sourcing/testing/chasing-seed')
+  const { opsDb } = await import('@indus/ops-db')
+  await releaseSeedMailboxes(opsDb)
+  console.log(JSON.stringify(world))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

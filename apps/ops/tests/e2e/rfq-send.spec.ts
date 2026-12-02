@@ -121,6 +121,8 @@ test('board-136 · rfq send: approve schedules all three, undo returns the card,
     .click()
   await expect.poll(async () => (await statuses()).filter((s) => s === 'scheduled').length).toBe(3)
 
+  // The receipt toast slides and fades in; axe measures its contrast only once it has settled (as today.spec).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
   expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
     []

@@ -323,7 +323,11 @@ export async function getEnquiryOverview(
                           KIND[c.kind],
                           c.basis === 'default_pct' && c.pct
                             ? { basis: 'default_pct' as const, pct: c.pct.toString() }
-                            : { basis: c.basis === 'override' ? ('override' as const) : ('data' as const), amountAed: c.amountAed.toString() },
+                            : {
+                                basis: c.basis === 'override' ? ('override' as const) : ('data' as const),
+                                // Stored per unit (S16, board 149); the estimate adds line amounts.
+                                amountAed: c.amountAed.mul(l.qty).toDecimalPlaces(4).toString(),
+                              },
                         ])
                       ),
                     }

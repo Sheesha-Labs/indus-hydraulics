@@ -171,4 +171,7 @@
   --io-google-green: #34a853;
   --io-google-yellow: #fbbc05;
   --io-google-red: #ea4335;
+  --io-pick-line: oklch(0.6 0.1 150);
+  --io-cell-muted: oklch(0.985 0.002 250);
+  --io-override-wash: oklch(0.975 0.012 248);
 }

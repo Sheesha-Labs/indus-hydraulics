@@ -593,6 +593,11 @@ export async function persistCapture(
       const dup = existing.find((e) => isDuplicate(fp, e.fp))
       if (dup) {
         await addSource(tx, dup.row.id, ctx, 'all')
+        // S16-T06: the same prices again after "Ask for better price": Compare shows "Asked · no change".
+        await tx.supplierQuote.updateMany({
+          where: { id: dup.row.id, priceAskOutcome: 'pending' },
+          data: { priceAskOutcome: 'no_change' },
+        })
         out.push({
           quoteId: dup.row.id,
           outcome: 'duplicate',
@@ -642,7 +647,14 @@ export async function persistCapture(
         now,
         fx
       )
-      if (revise) await supersede(tx, prior.row, p.quoteId, rfq.enquiryId, now)
+      if (revise) {
+        await supersede(tx, prior.row, p.quoteId, rfq.enquiryId, now)
+        // S16-T06: an answer to "Ask for better price" that changed the quote.
+        await tx.supplierQuote.updateMany({
+          where: { id: prior.row.id, priceAskOutcome: 'pending' },
+          data: { priceAskOutcome: 'revised' },
+        })
+      }
       out.push(p)
     }
 

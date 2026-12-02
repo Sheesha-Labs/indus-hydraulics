@@ -64,12 +64,15 @@ export default async function EnquiryLayout({
         questions: <StateRecordHeader state={c.header('questions')} />,
         suppliers: <StateRecordHeader state={c.header('suppliers')} />,
         rfqs: <StateRecordHeader state={c.header('rfqs')} />,
+        compare: <StateRecordHeader state={c.header('compare')} />,
+        deviations: <StateRecordHeader state={c.header('deviations')} />,
       }}
       strip={<RecordStrip state={overview} />}
       rail={<EnquiryRail c={c} />}
       bleed={['quotation']}
       // Overview (board 05/167), Questions (171), Suppliers (134) and RFQs (137) draw their own columns.
-      wide={['activity', '', 'questions', 'suppliers', 'rfqs']}
+      // S16: Compare (148), Deviations (150) and Lines (164/169) are full width.
+      wide={['activity', '', 'questions', 'suppliers', 'rfqs', 'compare', 'deviations', 'lines']}
       bareNested={['rfqs', 'suppliers', 'compare']}
     >
       {children}

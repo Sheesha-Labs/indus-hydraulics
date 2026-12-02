@@ -49,6 +49,18 @@ describe('resolveEnquiryHeader', () => {
     expect(resolveEnquiryHeader(input({ stage })).cta).toEqual(cta)
   })
 
+  it('Compare and Deviations lead to Build quotation while quotes are in (S16, boards 148 and 150)', () => {
+    for (const tab of ['compare', 'deviations'] as const)
+      expect(resolveEnquiryHeader(input({ stage: 'quotes_in', tab })).cta).toEqual({
+        label: 'Build quotation',
+        href: `${R}/pricing`,
+      })
+    expect(resolveEnquiryHeader(input({ stage: 'pricing', tab: 'compare' })).cta).toEqual({
+      label: 'Price',
+      href: `${R}/pricing`,
+    })
+  })
+
   it('won opens the order when there is one; a Helper gets no Reopen', () => {
     expect(resolveEnquiryHeader(input({ stage: 'won', orderRef: 'SO-0001' })).cta).toEqual({
       label: 'Open order',

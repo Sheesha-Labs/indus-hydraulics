@@ -84,6 +84,9 @@ export const IO_COLORS = [
   'io-google-green',
   'io-google-yellow',
   'io-google-red',
+  'io-pick-line',
+  'io-cell-muted',
+  'io-override-wash',
 ] as const
 
 export const IO_TEXT_ROLES = [
@@ -347,6 +350,9 @@ export const IO_VARS = [
   '--io-google-green',
   '--io-google-yellow',
   '--io-google-red',
+  '--io-pick-line',
+  '--io-cell-muted',
+  '--io-override-wash',
 ] as const
 
 /** Raw values, for the specimen's labels only. Style with classes, never with these. */
@@ -506,4 +512,7 @@ export const IO_VALUES: Readonly<Record<string, string>> = {
   '--io-google-green': '#34a853',
   '--io-google-yellow': '#fbbc05',
   '--io-google-red': '#ea4335',
+  '--io-pick-line': 'oklch(0.6 0.1 150)',
+  '--io-cell-muted': 'oklch(0.985 0.002 250)',
+  '--io-override-wash': 'oklch(0.975 0.012 248)',
 }

@@ -11,6 +11,7 @@ import { TX_OPTIONS } from '../../lib/tx-options'
 import { bumpCounters } from '../assistant/live-counter'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import { rfqsLiveKey, transitionRecipient } from '../sourcing/recipient-transition'
+import { afterQuoteConfirmed } from './after-confirm'
 
 /**
  * Board 142's person actions (S15-T04). Mappings are confirmed or changed; printed and parsed values are never
@@ -54,7 +55,7 @@ export async function recomputeRecipient(
 }
 
 export async function confirmQuote(quoteId: string, who: Person): Promise<void> {
-  await opsDb.$transaction(async (tx) => {
+  const confirmed = await opsDb.$transaction(async (tx) => {
     await setActor(tx, { kind: 'user', id: who.id })
     const q = await tx.supplierQuote.findUniqueOrThrow({
       where: { id: quoteId },
@@ -67,7 +68,7 @@ export async function confirmQuote(quoteId: string, who: Person): Promise<void> 
         lines: { where: { isAlternativeMake: true }, select: { id: true } },
       },
     })
-    if (q.status === 'confirmed') return
+    if (q.status === 'confirmed') return false
     if (who.role === 'helper' && (q._count.exceptions || q.lines.length))
       throw new SafeError('A quote with flags is confirmed by the Owner.')
     const c = canTransitionSupplierQuote(q.status, 'confirmed', {
@@ -96,7 +97,10 @@ export async function confirmQuote(quoteId: string, who: Person): Promise<void> 
         })
     )
     await bumpCounters([rfqsLiveKey(q.enquiry.ref)], 1, tx)
+    return true
   }, TX_OPTIONS)
+  // S16: land the confirmed quote once the confirm has committed.
+  if (confirmed) await afterQuoteConfirmed(quoteId)
 }
 
 export type RemapTarget =

@@ -17,6 +17,7 @@ import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
 import { fxFetch } from './fx/fx-fetch'
+import { landedCompute } from './quotes/landed-compute'
 import { quoteCapture } from './quotes/quote-capture'
 import { rfqChange } from './sourcing/rfq-change'
 import { rfqQuestion } from './sourcing/rfq-question'
@@ -76,4 +77,5 @@ export const opsFunctions = [
   rfqQuestion,
   fxFetch,
   quoteCapture,
+  landedCompute,
 ]
