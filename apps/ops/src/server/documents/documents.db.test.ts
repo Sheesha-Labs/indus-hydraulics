@@ -274,8 +274,7 @@ describe.skipIf(!DB_URL)('documents service · local database', () => {
     expect(objects.size).toBe(before)
   })
 
-  it('the mappers not yet built are signatures until their sprint (toSupplierSafeRfq: S12, sourcing tests)', async () => {
-    await expect(mappers.toClientSafeQuotation(subjectId)).rejects.toThrow(/S17/)
+  it('the mappers not yet built are signatures until their sprint (S12 RFQ and S17 quotation are tested with their sprints)', async () => {
     await expect(mappers.toSupplierSafePo(subjectId)).rejects.toThrow(/S24/)
     await expect(mappers.toClientSafeOrderDoc('oa', subjectId)).rejects.toThrow(/S24/)
   })

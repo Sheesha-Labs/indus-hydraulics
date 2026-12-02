@@ -54,6 +54,7 @@ export type PricingChange =
       reason: string | null
     }
   | { kind: 'line_vat'; enquiryLineId: string; vat: 'export_zero_rated' | 'local_standard' }
+  | { kind: 'vat'; treatment: QuoteVatTreatment }
   | { kind: 'rounding'; rule: RoundingRule | null }
   | { kind: 'currency'; currency: string }
 
@@ -515,6 +516,7 @@ export async function priceQuotation(
         : ruleFor(currency, { AED: s.aedRule }, parseClientRounding(profile?.roundingRule))
   const globalPct = change?.kind === 'global' ? change.pct : d4(existing?.globalMarginPct ?? null)
   const vat: QuoteVatTreatment =
+    (change?.kind === 'vat' ? change.treatment : undefined) ??
     (existing?.vatTreatment as QuoteVatTreatment | undefined) ??
     (profile?.vatTreatmentDefault as QuoteVatTreatment | null | undefined) ??
     (enq.client?.country && enq.client.country !== 'AE' ? 'export_zero_rated' : 'local_standard')
