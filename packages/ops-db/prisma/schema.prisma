@@ -233,6 +233,7 @@ enum OutboundKind {
   forwarder_claim
   visitor_acknowledgement
   visitor_callback_confirmation
+  visitor_callback_missed
   morning_brief
   evening_summary
   month_pack
@@ -1885,6 +1886,7 @@ enum NotificationEvent {
   fx_moved
   quotation_viewed
   payment_advice_uploaded
+  intake_not_reaching
 
   @@schema("ops")
 }
@@ -3744,6 +3746,15 @@ model CallbackRequest {
   enquiry         Enquiry?       @relation(fields: [enquiryId], references: [id])
   /// public.callback_leads.id when imported at cutover.
   legacyId        String?        @unique
+  /// S19: requested outside desk hours (the promise starts at the next opening).
+  afterHours          Boolean   @default(false)
+  lastAlertAt         DateTime? @db.Timestamptz(3)
+  noAnswerCount       Int       @default(0)
+  /// spoke | no_answer | wrong_number | spam (CHECK).
+  outcome             String?
+  websiteSubmissionId String?   @db.Uuid
+  companyId           String?   @db.Uuid
+  contactId           String?   @db.Uuid
 
   @@index([status, dueAt])
   @@index([email, receivedAt])
@@ -3757,13 +3768,24 @@ model WebsiteSubmission {
   receivedAt DateTime                @default(now()) @db.Timestamptz(3)
   payload    Json
   visitor    Json?
-  /// HMAC-verified delivery id from the storefront, for idempotency.
+  /// S19: the website outbox event id (public.ops_intake_event.id), for idempotency.
   deliveryId String                  @unique
   status     WebsiteSubmissionStatus @default(received)
   enquiryId  String?                 @db.Uuid
   enquiry    Enquiry?                @relation(fields: [enquiryId], references: [id])
   spamReason String?
   legacyId   String?                 @unique
+  /// S19: website_rfq | callback (CHECK).
+  kind                 String   @default("website_rfq")
+  spamScore            Decimal? @db.Decimal(5, 2)
+  /// Files over intake.maxUploadMb or from an unknown bucket: [{ filename, size, why }].
+  attachmentsRefused   Json?
+  callbackRequestId    String?  @db.Uuid
+  duplicateOfEnquiryId String?  @db.Uuid
+  leadId               String?  @db.Uuid
+  companyId            String?  @db.Uuid
+  contactId            String?  @db.Uuid
+  isTest               Boolean  @default(false)
 
   @@index([status, receivedAt])
   @@map("website_submission")
@@ -7204,5 +7226,18 @@ model IdentifierCheckRun {
   @@index([subjectType, subjectId, createdAt], map: "identifier_check_run_subject_idx")
   @@index([enquiryId, createdAt], map: "identifier_check_run_enquiry_idx")
   @@map("identifier_check_run")
+  @@schema("ops")
+}
+
+/// S19: website intake health (one row): live or not reaching Operations since when, and the last test submission.
+model IntakeMonitor {
+  id           Int       @id @default(1)
+  health       String    @default("live")
+  since        DateTime? @db.Timestamptz(3)
+  lastTestAt   DateTime? @db.Timestamptz(3)
+  lastTestOkAt DateTime? @db.Timestamptz(3)
+  updatedAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@map("intake_monitor")
   @@schema("ops")
 }

@@ -1845,6 +1845,12 @@ model StoreSettings {
   // bytes, so the operator says which. See LOGO_STYLES in lib/brand-identity.ts.
   logoStyle String @default("mark_and_name")
 
+  // S19 (Indus Operations): who answers a website enquiry or call-back.
+  // admin = the website alone (today); both = Operations records everything
+  // too, the website still acknowledges (dark run); ops = after the S21
+  // cutover. CHECK in migration 202612022204_ops_intake_outbox.sql.
+  intakeRoute String @default("admin")
+
   // The footer sits on the navy surface, so the file that works there is
   // normally the reversed (light) variant of the header artwork. Its own
   // column rather than a reuse of logoMediaId, which would force a choice of
@@ -3176,4 +3182,22 @@ model CallbackLead {
   @@index([status])
   @@index([ipHash, createdAt])
   @@map("callback_leads")
+}
+
+/// The website → Indus Operations outbox (S19, C25, ADR-23). The storefront writes one row in the same
+/// transaction as its own enquiry or call-back rows when StoreSettings.intakeRoute is not "admin"; Operations
+/// reads and marks it consumed through its own view. `payload` is the @indus/intake WebsiteSubmissionV1.
+model OpsIntakeEvent {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind          String
+  schemaVersion Int       @default(1)
+  sourceTable   String
+  sourceId      String
+  payload       Json
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  consumedAt    DateTime? @db.Timestamptz(3)
+  consumerRef   String?
+
+  @@unique([sourceTable, sourceId], map: "ops_intake_event_source_uq")
+  @@map("ops_intake_event")
 }
