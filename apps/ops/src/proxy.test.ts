@@ -138,3 +138,55 @@ describe('proxy · session revocation', () => {
     expect((await proxy(plain)).status).toBe(307)
   })
 })
+
+describe('proxy · client pages (S18-T01)', () => {
+  let proxy: typeof import('./proxy').default
+
+  beforeAll(async () => {
+    proxy = (await import('./proxy')).default
+  })
+
+  it('serves client paths without a session, with the client headers', async () => {
+    for (const p of [
+      '/q/not-a-token',
+      '/q/not-a-token/pdf',
+      '/q/x/accept',
+      '/d/x',
+      '/s/x',
+      '/u/x',
+    ]) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 200 })
+      expect(res.headers.get('x-robots-tag')).toContain('noindex, nofollow, noarchive')
+      expect(res.headers.get('referrer-policy')).toBe('no-referrer')
+      expect(res.headers.get('cache-control')).toBe('private, no-store')
+      expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
+    }
+  })
+
+  it('keeps console paths default-deny', async () => {
+    for (const p of ['/today', '/documents/x/share', '/qa']) {
+      const res = await proxy(get(p))
+      expect({ p, status: res.status }).toEqual({ p, status: 307 })
+      expect(res.headers.get('location')).toContain('/sign-in')
+    }
+  })
+
+  it('on the docs host, 404s every console path and serves client paths', async () => {
+    const prev = process.env.OPS_DOCS_HOST
+    process.env.OPS_DOCS_HOST = 'docs.example.test'
+    try {
+      const on = (p: string) =>
+        new NextRequest(new URL(p, 'https://docs.example.test'), {
+          headers: { host: 'docs.example.test' },
+        })
+      expect((await proxy(on('/today'))).status).toBe(404)
+      expect((await proxy(on('/sign-in'))).status).toBe(404)
+      expect((await proxy(on('/q/tok'))).status).toBe(200)
+      expect((await proxy(get('/today'))).status).toBe(307)
+    } finally {
+      if (prev === undefined) delete process.env.OPS_DOCS_HOST
+      else process.env.OPS_DOCS_HOST = prev
+    }
+  })
+})

@@ -1,0 +1,14 @@
+{
+  "name": "@indus/ops-crosscheck",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Test-only: proves the website's quote tokens and Ops document tokens never verify each other. Imported by nothing.",
+  "scripts": {
+    "test": "bun test --parallel --isolate=modules --randomize"
+  },
+  "devDependencies": {
+    "@indus/domain": "workspace:^",
+    "@indus/ops-core": "workspace:^",
+    "@types/node": "^20"
+  }
+}

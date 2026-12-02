@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { opsCookieNames, secureCookiesEnabled } from './lib/auth-cookies'
-import { classify, isClientPage } from './lib/public-paths'
+import { classify, docsHostRefuses, isClientPage } from './lib/public-paths'
 import { safeNextPath } from './lib/safe-next-path'
 import { isSessionRevoked } from './lib/session-revocation'
 import { buildHeaders } from './lib/security-headers'
@@ -90,6 +90,13 @@ export default async function proxy(request: NextRequest) {
   const done = (res: NextResponse) => {
     for (const [name, value] of Object.entries(headers)) res.headers.set(name, value)
     return res
+  }
+
+  // D14: on the neutral docs host (when set) only client pages and assets exist; never a sign-in redirect there.
+  if (docsHostRefuses(request.headers.get('host'), pathname, process.env.OPS_DOCS_HOST)) {
+    return done(
+      new NextResponse('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
+    )
   }
 
   const isProtected = kind === 'protected-page' || kind === 'protected-api'

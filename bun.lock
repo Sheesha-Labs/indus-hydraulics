@@ -232,6 +232,15 @@
         "fast-check": "^4.11.0",
       },
     },
+    "packages/ops-crosscheck": {
+      "name": "@indus/ops-crosscheck",
+      "version": "0.0.1",
+      "devDependencies": {
+        "@indus/domain": "workspace:^",
+        "@indus/ops-core": "workspace:^",
+        "@types/node": "^20",
+      },
+    },
     "packages/ops-db": {
       "name": "@indus/ops-db",
       "version": "0.0.1",
@@ -564,6 +573,8 @@
     "@indus/ops-ai": ["@indus/ops-ai@workspace:packages/ops-ai"],
 
     "@indus/ops-core": ["@indus/ops-core@workspace:packages/ops-core"],
+
+    "@indus/ops-crosscheck": ["@indus/ops-crosscheck@workspace:packages/ops-crosscheck"],
 
     "@indus/ops-db": ["@indus/ops-db@workspace:packages/ops-db"],
 

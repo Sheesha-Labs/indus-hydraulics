@@ -1536,6 +1536,16 @@ enum ExtractionStatus {
   @@schema("ops")
 }
 
+/// S18 (ADR-16): the console's decision on a link; expiry is the clock, not a status.
+enum ShareLinkStatus {
+  active
+  regenerated
+  replaced
+  withdrawn
+
+  @@schema("ops")
+}
+
 enum ShareEventKind {
   opened
   downloaded_pdf
@@ -1873,6 +1883,8 @@ enum NotificationEvent {
   action_failed
   other
   fx_moved
+  quotation_viewed
+  payment_advice_uploaded
 
   @@schema("ops")
 }
@@ -3774,10 +3786,18 @@ model ClientPortalSubmission {
   fileIds         String[]               @db.Uuid
   enquiryId       String?                @db.Uuid
   enquiry         Enquiry?               @relation(fields: [enquiryId], references: [id])
+  /// S18: the accepting person's role, the PO file and the document the submission made (FK only).
+  contactRole     String?
+  poFileId        String?                @db.Uuid
+  documentId      String?                @db.Uuid
+  poToFollow      Boolean                @default(false)
+  /// The daily keyed hash of the address (never the address).
+  ipHash          String?
   createdAt       DateTime               @default(now()) @db.Timestamptz(3)
   processedAt     DateTime?              @db.Timestamptz(3)
 
   @@index([status, createdAt])
+  @@index([shareLinkId, createdAt])
   @@map("client_portal_submission")
   @@schema("ops")
 }
@@ -5896,10 +5916,23 @@ model ShareLink {
   order             Order?    @relation(fields: [orderId], references: [id])
   /// sha256 of the random token; the token itself is only in the URL.
   tokenHash         String    @unique
+  /// S18: the random link id the signed token carries (16 bytes, base64url). tokenHash = sha256(lid).
+  lid               String    @unique
+  status            ShareLinkStatus @default(active)
+  documentKind      DocumentKind?
+  /// "/q" quotation, "/d" order documents, "/s" order status (ADR-16).
   pathPrefix        String
   expiresAt         DateTime  @db.Timestamptz(3)
   revokedAt         DateTime? @db.Timestamptz(3)
   regeneratedFromId String?   @db.Uuid
+  /// Replaced: the revision that took this document's place (R2). FK only, no relation field.
+  replacedByDocumentId String? @db.Uuid
+  withdrawnAt       DateTime? @db.Timestamptz(3)
+  withdrawnById     String?   @db.Uuid
+  withdrawnReason   String?
+  openCount         Int       @default(0)
+  downloadCount     Int       @default(0)
+  lastOpenedAt      DateTime? @db.Timestamptz(3)
   createdById       String?   @db.Uuid
   createdAt         DateTime  @default(now()) @db.Timestamptz(3)
 
@@ -5908,6 +5941,7 @@ model ShareLink {
 
   @@index([documentId])
   @@index([orderId])
+  @@index([status, expiresAt])
   @@map("share_link")
   @@schema("ops")
 }
@@ -5922,6 +5956,9 @@ model ShareLinkEvent {
   isNewDevice Boolean        @default(false)
   city        String?
   country     String?        @db.Char(2)
+  /// S18: browser family and "Chrome on Windows"; never a raw IP or full user agent (C39).
+  uaFamily    String?
+  deviceLabel String?
 
   @@index([linkId, at])
   @@map("share_link_event")

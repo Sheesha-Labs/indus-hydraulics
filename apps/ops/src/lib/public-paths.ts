@@ -88,3 +88,24 @@ export function isClientPage(pathname: string): boolean {
   const path = normalisePath(pathname)
   return ['/q', '/d', '/s', '/u'].some((p) => matchesPrefix(path, p))
 }
+
+/**
+ * D14 (S18-T01): when client pages are served on a neutral host (OPS_DOCS_HOST, e.g. docs.indushydraulics.com),
+ * that host serves the client pages, their PDF routes and the static assets only. Every other path is a 404 there:
+ * a console path on the docs host never redirects to sign-in, so the host never reveals the console exists. With
+ * no docs host set, or on any other host, nothing changes.
+ */
+export function docsHostRefuses(
+  host: string | null | undefined,
+  pathname: string,
+  docsHost: string | undefined
+): boolean {
+  if (!docsHost) return false
+  const h = (host ?? '').toLowerCase().replace(/:\d+$/, '')
+  if (h !== docsHost.toLowerCase()) return false
+  const path = normalisePath(pathname)
+  if (STATIC_EXACT.includes(path) || STATIC_PREFIXES.some((p) => matchesPrefix(path, p)))
+    return false
+  if (matchesPrefix(path, '/_next')) return false
+  return !['/q', '/d', '/s', '/u'].some((p) => matchesPrefix(path, p))
+}
