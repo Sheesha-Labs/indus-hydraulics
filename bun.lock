@@ -88,6 +88,7 @@
         "@indus/db": "workspace:^",
         "@indus/domain": "workspace:^",
         "@indus/email": "workspace:^",
+        "@indus/intake": "workspace:^",
         "@indus/pdf": "workspace:^",
         "@indus/ui": "workspace:^",
         "@next/third-parties": "^16.2.6",

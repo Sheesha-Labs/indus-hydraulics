@@ -22,6 +22,7 @@ import {
   SYSTEM_PARTS,
   type ClientQuestionsOut,
 } from '../prompts/client-questions.v1'
+import { getSetting } from '../../settings/get'
 import { registerAction } from '../registry'
 import { registerUndoRelease } from '../undo-hooks'
 import type { ActionDefinition, Check, OutboundDraft, ProposalDraft } from '../types'
@@ -39,6 +40,10 @@ import type { ActionDefinition, Check, OutboundDraft, ProposalDraft } from '../t
  *   verify   only the asked lines, each answered once; the reverse identifier check and the money scan
  *   approve  onScheduled: a draft ClientQuestion per line, the line open → held; undo of the send takes both back
  *   onSent   sentAt, the clock (day-2 reminder, day-3 call, fallback, last day), the response-time clock paused
+ *
+ * S19-T03 `nolines:<id>`: a website RFQ with nothing to quote (no catalogue line, nothing #5 could read) gets ONE
+ * question asking for part numbers or nameplate photos, worded by the setting `intake.visitor.noLinesQuestion`
+ * (no model call). Nothing is held: the enquiry has no lines yet.
  */
 
 export interface AskInput {
@@ -55,6 +60,8 @@ export interface AskInput {
   thread: ClientThread
   template: { subject: string; body: string } | null
   deny: DenyTerm[]
+  /** S19-T03: the website "no lines" question, when this is that mode. */
+  noLines?: { question: string } | null
 }
 
 export interface AskOut {
@@ -77,13 +84,16 @@ export async function gatherAsk(
   const deviation = String(sourceVersion).startsWith('deviation:')
   // S16-T05 (board 169): `nosource:13@…` asks for a drawing or a nameplate photo for a line nobody could quote.
   const noSource = String(sourceVersion).startsWith('nosource:')
-  const { lineNos } = parseScopeVersion(
-    deviation
-      ? `lines:${String(sourceVersion).slice(10)}`
-      : noSource
-        ? `lines:${String(sourceVersion).slice(9)}`
-        : sourceVersion
-  )
+  const noLines = String(sourceVersion).startsWith('nolines:')
+  const { lineNos } = noLines
+    ? { lineNos: [] as number[] }
+    : parseScopeVersion(
+        deviation
+          ? `lines:${String(sourceVersion).slice(10)}`
+          : noSource
+            ? `lines:${String(sourceVersion).slice(9)}`
+            : sourceVersion
+      )
   const devs = deviation
     ? await opsDb.deviation.findMany({
         where: {
@@ -119,13 +129,14 @@ export async function gatherAsk(
       },
     },
   })
-  const [thread, tpl, deny] = await Promise.all([
+  const [thread, tpl, deny, visitor] = await Promise.all([
     clientThread(e.id),
     opsDb.emailTemplate.findUnique({
       where: { key: 'client_questions' },
       select: { subjectTemplate: true, bodyTemplate: true },
     }),
     enquiryDenyList(e.id),
+    noLines ? getSetting('intake.visitor') : null,
   ])
   const asked = e.lines.filter((l) => lineNos.includes(l.no))
   const askable =
@@ -166,6 +177,7 @@ export async function gatherAsk(
     thread,
     template: tpl ? { subject: tpl.subjectTemplate, body: tpl.bodyTemplate } : null,
     deny,
+    noLines: visitor ? { question: visitor.noLinesQuestion } : null,
   }
 }
 
@@ -200,6 +212,17 @@ const definition: ActionDefinition<AskInput, AskOut> = {
   },
 
   async propose(input, ai) {
+    if (input.noLines)
+      return {
+        ok: true,
+        out: renderAsk(input, [
+          { lineNo: NO_LINES, question: input.noLines.question, fallbackAssumption: '' },
+        ]),
+        costUsd: '0.000000',
+        model: null,
+        promptVersion: null,
+        callIds: [],
+      }
     if (!input.lines.length)
       return {
         ok: true,
@@ -253,7 +276,7 @@ const definition: ActionDefinition<AskInput, AskOut> = {
   },
 
   async verify(out, input) {
-    const asked = new Set(input.lines.map((l) => l.no))
+    const asked = new Set(input.noLines ? [NO_LINES] : input.lines.map((l) => l.no))
     const got = out.questions.map((q) => q.lineNo)
     const stray = got.filter((n) => !asked.has(n))
     const missingLines = [...asked].filter((n) => !got.includes(n))
@@ -280,7 +303,9 @@ const definition: ActionDefinition<AskInput, AskOut> = {
             status: 'fail',
             detail: problems.join('; '),
           }
-        : { label: `Only the held lines, one question each (${got.length})`, status: 'pass' },
+        : input.noLines
+          ? { label: 'One question: part numbers or nameplate photos', status: 'pass' }
+          : { label: `Only the held lines, one question each (${got.length})`, status: 'pass' },
       input.thread.source?.inSales
         ? {
             label: 'In the client’s thread from sales@',
@@ -332,6 +357,28 @@ const definition: ActionDefinition<AskInput, AskOut> = {
     const mailbox = input.thread.mailbox?.address ?? 'sales@'
     const name = input.thread.contact?.name ?? 'the client'
     const n = v.out.questions.length
+    if (input.noLines)
+      return {
+        headline: `Ask ${name} for part numbers or nameplate photos on ${input.ref}.`,
+        reasons: [
+          {
+            text: 'The website form named no part and carried nothing the Assistant could read, so there is nothing to quote yet.',
+          },
+        ],
+        preview:
+          input.thread.source?.to && input.thread.mailbox
+            ? ({
+                mailbox,
+                to: [input.thread.source.to],
+                subject: v.out.subject,
+                text: v.out.body,
+              } as Prisma.InputJsonValue)
+            : null,
+        checks: v.checks,
+        confidence: v.confidence,
+        unsureAbout: v.unsure?.[0]?.why ?? null,
+        onApproveText: `Sends from ${mailbox} in 5 minutes; nothing is held, the enquiry has no lines yet.`,
+      }
     return {
       headline: `Ask ${name} ${n} question${n === 1 ? '' : 's'} on ${input.ref} before sourcing ${n === 1 ? 'that line' : 'those lines'}.`,
       reasons: [
@@ -461,11 +508,15 @@ const definition: ActionDefinition<AskInput, AskOut> = {
   },
 }
 
+/** S19-T03: the "line number" of the website no-lines question (no line exists). */
+export const NO_LINES = 0
+
 /** The template filled in code: the questions listed by line, the held count, the references. */
 export function renderAsk(input: AskInput, questions: ClientQuestionsOut['questions']): AskOut {
   const byNo = new Map(input.lines.map((l) => [l.no, l]))
   const list = questions
     .map((q) => {
+      if (q.lineNo === NO_LINES) return q.question
       const l = byNo.get(q.lineNo)
       return `Line ${q.lineNo}${l ? ` · ${l.description.slice(0, 80)}` : ''}\n${q.question}`
     })

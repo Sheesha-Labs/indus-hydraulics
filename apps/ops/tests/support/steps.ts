@@ -20,7 +20,13 @@ export function runStep(
     | 'quotation-world'
     | 'quotation-sequence'
     | 'client-link-world'
-    | 'client-link-states',
+    | 'client-link-states'
+    | 'intake-world'
+    | 'callback-world'
+    | 'intake-sweep'
+    | 'states-world'
+    | 'intake-health'
+    | 'intake-route',
   id: string,
   answerPath?: string
 ): Record<string, unknown> {

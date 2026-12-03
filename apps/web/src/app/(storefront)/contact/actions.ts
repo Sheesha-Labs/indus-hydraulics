@@ -3,6 +3,13 @@
 import { z } from 'zod'
 import { db, nextRfqCode } from '@indus/db'
 import { sendEnquiryEmail } from '../../../lib/enquiry-email'
+import {
+  buildRfqSubmission,
+  dropsVisitorCc,
+  fireAfterResponse,
+  getIntakeRoute,
+  writeIntakeEvent,
+} from '../../../lib/ops-intake'
 import { resolveOrCreateAnonymousContact } from '../../../lib/rfq-intake'
 import { urlFor } from '../../../lib/seo'
 
@@ -89,6 +96,8 @@ export async function submitContactForm(
     else: a bounced or filtered mail lost the lead with no trace in admin.
   */
   let rfq: { id: string; code: string } | null = null
+  let intakeEventId: string | null = null
+  const route = await getIntakeRoute()
   try {
     const { accountId, contactId } = await resolveOrCreateAnonymousContact({
       firstName: data.firstName,
@@ -139,8 +148,24 @@ export async function submitContactForm(
           },
         },
       })
+      if (route !== 'admin') {
+        intakeEventId = await writeIntakeEvent(
+          tx,
+          buildRfqSubmission({
+            form: 'contact',
+            name: customerName,
+            company: data.company,
+            email: data.email,
+            phone: data.phone,
+            message: [applicationContext, data.message].filter(Boolean).join('\n\n'),
+            pageUrl: urlFor('/contact'),
+            rfq: created,
+          })
+        )
+      }
       return created
     })
+    fireAfterResponse(intakeEventId)
   } catch (err) {
     // Never shown to the visitor; the email below still reaches the desk.
     console.error('[submitContactForm] could not record the enquiry', err)
@@ -160,6 +185,8 @@ export async function submitContactForm(
     ],
     message: data.message || null,
     pageUrl: urlFor('/contact'),
+    intakeEventId,
+    dropVisitorCc: dropsVisitorCc(route),
   })
 
   // Lost only when it was neither recorded nor sent.

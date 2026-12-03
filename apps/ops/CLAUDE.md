@@ -410,6 +410,12 @@ function ships.
 | `ops.quote.capture` | `ops/quote.capture.requested` (a reply classified supplier_quote, or a manual drop: load → capture with no connection held (capture_supplier_quote@1, spans, code-parsed money, mapping) → persist per message (duplicate / fragment / v2 / new, exceptions, FX lock, recipient outcome) → #17 card or automatic confirm, ask_open_copy for an unclear currency or unreadable copy, a portal task; labels re-planned) | live + messageId · 1 | 2 | wait | S15 |
 | `ops.landed.compute` | `ops/quote.confirmed` (a quote the Assistant confirmed on its own; a person's confirm lands in the request after its commit): every mapped line landed in AED from the FX locked at capture, rate cards, HS duty, lessons and people's overrides; an unchanged inputs hash writes nothing | house + enquiryId · 1 | 2 | exempt | S16 |
 | `ops.fx.reprice.check` | `ops/fx.rates.stored` (every open quotation, at most 500, compared with the FX snapshot it was priced on; a cost currency moved past `fx.repriceThresholdPct` raises one #19 "FX moved" card per quotation and rate date, and an in-app fx_moved notification) | house | 2 | skip | S17 |
+| `ops.intake.consume` | `ops/intake.received` (the website's fast path after its transaction, event id `intake:<outbox id>`): the outbox row → submission, client, enquiry or call-back in one transaction with the claim; then the message and files into a website intake batch, ops/enquiry.created, ack_website, #7 or the quick read, each its own step | live | 4 | exempt | S19 |
+| `ops.intake.sweep` | cron `*/2 * * * *` (outbox rows older than 2 minutes and not consumed, 50 a run, oldest first, each through the same steps; the claim makes a race with consume harmless) | house | 1 | exempt | S19 |
+| `ops.intake.health` | cron `*/5 * * * *` (oldest unconsumed row past `intake.alerts.silenceMinutes`: one intake_not_reaching notification and the monitor not reaching; resolved when it clears) | house | 0 | exempt | S19 |
+| `ops.visitor.mail.send` | `ops/visitor.mail.requested` (ack_website's effect; cancelOn `ops/visitor.mail.cancelled`): sleeps the 5-minute window, re-checks the action and the route, sends once through Resend with key `visitor:<actionId>` | live | **0** | wait | S19 |
+| `ops.callback.alert` | `ops/callback.created` (cancelOn `ops/callback.called` by `data.id`): sleeps to the reminder (promise less 15 working minutes) and to the promise; each raises callback_overdue in-app and emails the Owner until Web Push (S30), only while the call-back is open | house + id · 1 | 2 | exempt | S19 |
+| `ops.resend.event` | `ops/resend.event` (the Resend webhook, verified, enqueues `{ type, emailId }` only): the outbound_email row's deliveryStatus, forward only; a bounce or complaint marks the contact (bouncedAt, tracked) | house | 3 | exempt | S19 |
 
 ## 17. Assistant actions
 
@@ -422,3 +428,48 @@ priced client email without a person's `approvedById`. Each action is a module
 `src/server/assistant/actions/<kebab-key>.ts` (gather → propose → verify → decide by level → effect → record),
 with its prompt in `src/server/assistant/prompts/<kebab-key>.v<N>.ts` when it calls a model. The full mapping is
 Appendix F of the prompt book.
+
+## 18. Website intake and the intake route runbook (S19)
+
+The website's forms and call-back popup reach Ops through the outbox `public.ops_intake_event`, written in the
+storefront's own transaction (ADR-23, C25). Ops reads it only through `ops.intake_event_inbox`
+(`src/server/intake/inbox.ts` is the one module that touches it). `public.store_settings."intakeRoute"` decides
+what the website does; the view `ops.intake_route_status` shows it read-only.
+
+| Route | Website | Ops | Visitor acknowledgement |
+|---|---|---|---|
+| `admin` | records and emails as before; writes no outbox row | nothing arrives | the website's email (visitor in CC) |
+| `both` (dark run) | also writes one outbox row per submission | records everything; links the website's alert email by `X-Indus-Intake` (S19-T07) | still the website's email; `ack_website` records "skipped" |
+| `ops` (S21 cutover) | writes the row; drops the visitor from CC | records everything | Ops, through the system sender (`ack_website`) |
+
+"We tried to call you" is sent by Ops on `both` and `ops`: the website has no such email.
+
+**Flip to `both`** (production, after the S19 deploy is Ready and its migrations are applied):
+
+```bash
+# 1. nothing building on either Vercel project (vercel api "/v6/deployments?state=BUILDING,QUEUED,INITIALIZING")
+# 2. from apps/ops, as the postgres role (ops_app has no right on public):
+OPS_MIGRATION_URL=<postgres URL> bun scripts/record-intake-route-change.ts --to both --reason "Start the S19 dark run"
+# 3. Settings › Intake › Send a test submission → "Test received at hh:mm"
+```
+
+The script reads the route, sets it and writes one activity row ("Intake route changed admin → both · …") in one
+transaction; it refuses without `--reason`, on a no-op, and from `admin` straight to `ops`. A flip done by SQL is
+recorded afterwards with `--record-only`.
+
+**Monitor** (daily during the dark run): the "Dark run" card on Settings › Intake (written by the website vs
+recorded by Ops vs waiting, slowest consume) and, as postgres, `psql "$OPS_MIGRATION_URL" -f
+scripts/intake-dark-run-report.sql` (read-only; the second result must be empty). `ops.intake.health` raises
+"Website forms are not reaching Operations" after `intake.alerts.silenceMinutes` of unconsumed rows; a failed test
+submission raises the same banner.
+
+**Roll back to `admin`** (forms not reaching Ops and not fixed):
+
+```bash
+OPS_MIGRATION_URL=<postgres URL> bun scripts/record-intake-route-change.ts --to admin --reason "Roll back: <why>"
+```
+
+Nothing is lost: the website kept recording and emailing every form, and rows already in the outbox stay there.
+When Ops is fixed, the sweep (`ops.intake.sweep`, every two minutes) replays every unconsumed row exactly once
+(the claim and the records commit together); then flip back to `both` with the script. From S21 the switch is
+Settings › Data › Cutover and this runbook is its fallback.

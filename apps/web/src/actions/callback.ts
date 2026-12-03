@@ -5,6 +5,13 @@ import { headers } from 'next/headers'
 import { z } from 'zod'
 import { db } from '@indus/db'
 import { sendEnquiryEmail } from '../lib/enquiry-email'
+import {
+  buildCallbackSubmission,
+  dropsVisitorCc,
+  fireAfterResponse,
+  getIntakeRoute,
+  writeIntakeEvent,
+} from '../lib/ops-intake'
 import { clientIp } from '../lib/request-origin'
 import { OFFICES } from '../lib/site-locations'
 import { deskStatus, dubaiNow, parseOpeningHours } from '../lib/opening-hours'
@@ -194,32 +201,71 @@ export async function requestCallback(fd: FormData): Promise<CallbackResult> {
   const catLabel = p.surface === 'B' ? categoryLabel(p.category) : null
 
   let stored = false
+  let intakeEventId: string | null = null
+  const route = await getIntakeRoute()
   try {
-    await db.callbackLead.create({
-      data: {
-        name,
-        email: p.email,
-        phoneE164,
-        phoneCountry: p.phoneCountry,
-        category: p.surface === 'B' ? p.category : null,
-        description: p.surface === 'B' ? p.description : null,
-        surface: p.surface,
-        trigger: p.trigger,
-        pageUrl,
-        pageTitle: p.pageTitle,
-        referrer: p.referrer,
-        market: p.market,
-        utmSource: p.utm_source,
-        utmMedium: p.utm_medium,
-        utmCampaign: p.utm_campaign,
-        utmTerm: p.utm_term,
-        utmContent: p.utm_content,
-        ipHash,
-        userAgent,
-        deskOpen: desk.open,
-      },
+    /*
+      One transaction: when Operations is listening, the outbox row is written with the lead row or not
+      at all, so a call-back can never reach the website and miss Operations.
+    */
+    intakeEventId = await db.$transaction(async (tx) => {
+      const lead = await tx.callbackLead.create({
+        data: {
+          name,
+          email: p.email,
+          phoneE164,
+          phoneCountry: p.phoneCountry,
+          category: p.surface === 'B' ? p.category : null,
+          description: p.surface === 'B' ? p.description : null,
+          surface: p.surface,
+          trigger: p.trigger,
+          pageUrl,
+          pageTitle: p.pageTitle,
+          referrer: p.referrer,
+          market: p.market,
+          utmSource: p.utm_source,
+          utmMedium: p.utm_medium,
+          utmCampaign: p.utm_campaign,
+          utmTerm: p.utm_term,
+          utmContent: p.utm_content,
+          ipHash,
+          userAgent,
+          deskOpen: desk.open,
+        },
+        select: { id: true, createdAt: true },
+      })
+      if (route === 'admin') return null
+      return writeIntakeEvent(
+        tx,
+        buildCallbackSubmission({
+          id: lead.id,
+          name,
+          email: p.email,
+          phoneE164,
+          phoneCountry: p.phoneCountry,
+          category: p.surface === 'B' ? catLabel : null,
+          description: p.surface === 'B' ? p.description : null,
+          surface: p.surface,
+          trigger: p.trigger,
+          deskOpen: desk.open,
+          pageUrl,
+          pageTitle: p.pageTitle,
+          referrer: p.referrer,
+          market: p.market,
+          utm: {
+            source: p.utm_source,
+            medium: p.utm_medium,
+            campaign: p.utm_campaign,
+            term: p.utm_term,
+            content: p.utm_content,
+          },
+          ipHash,
+          requestedAt: lead.createdAt,
+        })
+      )
     })
     stored = true
+    fireAfterResponse(intakeEventId)
   } catch (err) {
     console.error('[requestCallback] insert failed', err)
   }
@@ -247,6 +293,8 @@ export async function requestCallback(fd: FormData): Promise<CallbackResult> {
     ],
     message: p.surface === 'B' ? p.description : null,
     pageUrl,
+    intakeEventId,
+    dropVisitorCc: dropsVisitorCc(route),
     nextStep: `A hydraulic engineer from our export desk will call you on ${phoneDisplay} ${when}.`,
   })
 

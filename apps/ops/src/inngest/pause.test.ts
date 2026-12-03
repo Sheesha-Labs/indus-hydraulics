@@ -41,6 +41,13 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.quote.capture': 'wait',
   'ops.landed.compute': 'exempt',
   'ops.fx.reprice.check': 'skip',
+  // S19: recording a website submission is internal; the external effects it requests wait in their actions.
+  'ops.intake.consume': 'exempt',
+  'ops.intake.sweep': 'exempt',
+  'ops.intake.health': 'exempt',
+  'ops.visitor.mail.send': 'wait',
+  'ops.callback.alert': 'exempt',
+  'ops.resend.event': 'exempt',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

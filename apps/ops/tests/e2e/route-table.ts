@@ -17,6 +17,8 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
   ['/mail/needs-you', 'Mail', 'T3'],
   // S05: a thread page is real now (a fixture id is not found); tests/e2e/mail.spec.ts opens real threads.
   ['/mail/clients', 'Mail', 'T3'],
+  // S19: the Website folder (board 233's list); a submission page is real (tests/e2e/intake-website.spec.ts).
+  ['/mail/website', 'Mail', 'T7'],
   ['/enquiries', 'Enquiries', 'T1'],
   // S08: board 14 is a T1 page; the intake list too. An intake batch page is real now (a fixture id is not found):
   // tests/e2e/intake-review.spec.ts and intake-map-email.spec.ts open real batches under T9.
@@ -78,7 +80,7 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
   ['/assistant/learned', 'Autopilot', 'T7'],
   ['/assistant/log', 'Assistant log', 'T1'],
   ['/tasks', null, 'T10'],
-  ['/callbacks', null, 'T1'],
+  ['/callbacks', null, 'T4'],
   ['/search', null, 'T1'],
   ['/history-import', null, 'T9'],
   // S18: /documents/<id>/share is real (a fixture id is not found): tests/e2e/sharing.spec.ts opens a real one.
@@ -98,6 +100,7 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     '/document-templates',
     '/numbering',
     '/intake',
+    '/intake/visitor-emails',
     '/integrations',
     '/accounting',
     '/privacy',

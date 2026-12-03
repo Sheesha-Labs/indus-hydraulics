@@ -1,7 +1,7 @@
 import 'server-only'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { createReadStream } from 'node:fs'
-import { mkdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { Readable } from 'node:stream'
@@ -110,6 +110,16 @@ export function localStorage(): OpsStorage {
       if (await localObjectExists(bucket, key)) return { existed: true }
       await writeLocalObject(bucket, key, bytes)
       return { existed: false }
+    },
+    // A website bucket on the same disk stand-in: <root>/<bucket>/<key>, the bucket a plain slug.
+    async readSource(bucket, key, maxBytes) {
+      if (!/^[a-z0-9][a-z0-9._-]{1,62}$/.test(bucket)) return null
+      const base = resolve(ROOT, bucket)
+      const full = resolve(base, key)
+      if (!full.startsWith(base + '/')) return null
+      const s = await stat(full).catch(() => null)
+      if (!s?.isFile() || s.size > maxBytes) return null
+      return new Uint8Array(await readFile(full))
     },
   }
 }

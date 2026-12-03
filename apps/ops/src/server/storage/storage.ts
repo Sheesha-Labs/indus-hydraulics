@@ -37,6 +37,11 @@ export interface OpsStorage {
     bytes: Uint8Array,
     contentType: string
   ): Promise<{ existed: boolean }>
+  /**
+   * S19-T03: read one object from a website bucket named in Settings › Intake (`intake.sources.buckets`, ADR-21):
+   * the only read outside Ops's own buckets, never a write. Null when it does not exist or is over `maxBytes`.
+   */
+  readSource?(bucket: string, key: string, maxBytes: number): Promise<Uint8Array | null>
 }
 
 function supabaseStorage(url: string, secretKey: string): OpsStorage {
@@ -79,6 +84,11 @@ function supabaseStorage(url: string, secretKey: string): OpsStorage {
       if (String(status) === '409' || /exists|duplicate/i.test(error.message))
         return { existed: true }
       throw new Error(`storage: upload failed (${bucket})`)
+    },
+    async readSource(bucket, key, maxBytes) {
+      const { data, error } = await client.storage.from(bucket).download(key)
+      if (error || !data || data.size > maxBytes) return null
+      return new Uint8Array(await data.arrayBuffer())
     },
   }
 }

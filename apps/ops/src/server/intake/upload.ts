@@ -202,7 +202,9 @@ export async function confirmIntakeUpload(input: {
 export async function pasteIntakeText(input: {
   batchId: string
   text: string
-  userId: string
+  /** Null when Ops itself pastes (S19-T03: a website visitor's message). */
+  userId: string | null
+  filename?: string
 }): Promise<{ intakeFileId: string }> {
   const text = input.text.trim()
   if (!text) throw new SafeError('Paste the email text first.')
@@ -217,7 +219,7 @@ export async function pasteIntakeText(input: {
       data: {
         bucket: OPS_BUCKETS.uploads,
         path: key,
-        filename: 'Pasted email text',
+        filename: input.filename ?? 'Pasted email text',
         mimeType: 'text/plain',
         sizeBytes: bytes.length,
         sha256,
@@ -230,7 +232,7 @@ export async function pasteIntakeText(input: {
       data: {
         batchId: input.batchId,
         storedFileId: stored.id,
-        filename: 'Pasted email text',
+        filename: input.filename ?? 'Pasted email text',
         kind: 'paste',
         sizeBytes: bytes.length,
         uploadedById: input.userId,
@@ -243,20 +245,30 @@ export async function pasteIntakeText(input: {
   return { intakeFileId: file.id }
 }
 
-/** A file Ops expanded out of an archive: written server-side, then queued like an upload. */
+/**
+ * A file Ops wrote itself — expanded out of an archive, or (S19-T03) copied from a website visitor's upload —
+ * written server-side, then queued like an upload. `keyPrefix` replaces `intake/<batch>` (website copies live at
+ * `website/<submission>/<uuid>.<ext>`); an archive is accepted only when `allowZip` (a visitor's ZIP is expanded
+ * by capture like an upload; an expanded file never is).
+ */
 export async function addExpandedFile(input: {
   batchId: string
-  parentFileId: string
+  parentFileId?: string | null
   name: string
   bytes: Uint8Array
   userId: string | null
+  keyPrefix?: string
+  allowZip?: boolean
 }): Promise<{ intakeFileId: string } | { refused: string }> {
   const ext = extOf(input.name)
   const spec = ALLOWED[ext]
-  if (!spec || spec.kind === 'zip') return { refused: `${input.name}: not a file intake reads` }
+  if (!spec || (spec.kind === 'zip' && !input.allowZip))
+    return { refused: `${input.name}: not a file intake reads` }
   const s = await sniff(input.bytes, input.name)
   if (!spec.sniffs.includes(s.kind)) return { refused: `${input.name} is not what its name says` }
-  const key = intakeKey(input.batchId, input.name)
+  const key = input.keyPrefix
+    ? `${input.keyPrefix}/${randomUUID()}.${ext}`
+    : intakeKey(input.batchId, input.name)
   await getStorage().upload(OPS_BUCKETS.uploads, key, input.bytes, s.mime)
   const sha256 = createHash('sha256').update(input.bytes).digest('hex')
   const file = await opsDb.$transaction(async (tx) => {
@@ -277,7 +289,7 @@ export async function addExpandedFile(input: {
       data: {
         batchId: input.batchId,
         storedFileId: stored.id,
-        parentFileId: input.parentFileId,
+        parentFileId: input.parentFileId ?? null,
         filename: input.name.slice(0, 200),
         kind: spec.kind,
         sizeBytes: input.bytes.length,

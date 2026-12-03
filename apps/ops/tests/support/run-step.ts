@@ -284,5 +284,35 @@ if (step === 'map-sheet') {
   // S18-T05: one link in every state (tests/support/client-link-world.ts).
   const { buildLinkStates } = await import('./client-link-world')
   console.log(JSON.stringify(await buildLinkStates(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-world') {
+  // S19: website submissions processed by the server code (tests/support/intake-world.ts).
+  const { buildIntakeWorld } = await import('./intake-world')
+  console.log(JSON.stringify(await buildIntakeWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'callback-world') {
+  // S19-T04: call-backs in the board's states (tests/support/intake-world.ts).
+  const { buildCallbackWorld } = await import('./intake-world')
+  console.log(JSON.stringify(await buildCallbackWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-sweep') {
+  // S19: what ops.intake.sweep does, once (the local stub runs no function): every unconsumed outbox row.
+  const { listUnconsumed } = await import('../../src/server/intake/inbox')
+  const { processIntakeEvent } = await import('../../src/server/intake/process')
+  const rows = await listUnconsumed(new Date(Date.now() + 60_000), 50)
+  const out = []
+  for (const r of rows) out.push((await processIntakeEvent(r.id)).status)
+  console.log(JSON.stringify({ swept: out }))
+} else if (step === 'states-world') {
+  // S19-T06: one submission in each board 238 state (tests/support/intake-world.ts).
+  const { buildStatesWorld } = await import('./intake-world')
+  console.log(JSON.stringify(await buildStatesWorld(JSON.parse(readFileSync(arg, 'utf8')))))
+} else if (step === 'intake-health') {
+  // S19-T06: the monitor not reaching (`arg` = down) or live (anything else).
+  const { setIntakeHealth } = await import('./intake-world')
+  await setIntakeHealth(arg === 'down')
+  console.log(JSON.stringify({ down: arg === 'down' }))
+} else if (step === 'intake-route') {
+  // S19: the website route back to 'admin' (`arg` is ignored).
+  const { resetIntakeRoute } = await import('./intake-world')
+  await resetIntakeRoute()
+  console.log(JSON.stringify({ route: 'admin' }))
 } else throw new Error(`unknown step ${step}`)
 process.exit(0)

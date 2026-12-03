@@ -16,6 +16,7 @@ export type SystemBannerKind =
   | 'mailbox-paused'
   | 'sync-delayed'
   | 'send-failed'
+  | 'intake-not-reaching'
   | 'limit-reached'
   | 'zoho-disconnected'
   | 'offline'
@@ -29,6 +30,8 @@ export const SYSTEM_BANNER_ORDER: readonly SystemBannerKind[] = [
   'mailbox-paused',
   'sync-delayed',
   'send-failed',
+  // S19-T06 (board 238): website forms not reaching Operations.
+  'intake-not-reaching',
   'limit-reached',
   'zoho-disconnected',
   'offline',

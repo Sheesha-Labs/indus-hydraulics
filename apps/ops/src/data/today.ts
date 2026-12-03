@@ -15,6 +15,7 @@ import {
 import { opsDb, type $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
 import { todayProviders, type TodayContext, type TodayRow } from '../server/today/providers'
+import { callbacksTodayRow, openCallbacksQuery } from './callbacks'
 import { REVIEW_SELECT, reviewCardOf, type ReviewCard } from './review'
 
 /**
@@ -110,7 +111,7 @@ export async function getTodayModel(
         ],
       }
   const since14 = new Date(now.getTime() - 15 * 86_400_000)
-  const [holidays, weekendsRow, top, total, byRecord, notifications, pause] = await opsDb.$transaction([
+  const [holidays, weekendsRow, top, total, byRecord, notifications, pause, callbacks] = await opsDb.$transaction([
     opsDb.holiday.findMany({
       where: { country: 'AE', date: { gte: since14, lte: now } },
       select: { country: true, date: true, kind: true, hoursStart: true, hoursEnd: true },
@@ -131,6 +132,8 @@ export async function getTodayModel(
     }),
     opsDb.notification.count({ where: { userId: user.id, resolvedAt: null, readAt: null } }),
     opsDb.assistantState.findUnique({ where: { id: 1 }, select: { pausedAt: true } }),
+    // S19-T04: open call-backs, for the "Call-backs · n open" row.
+    openCallbacksQuery(),
   ])
   const weekends = (weekendsRow?.value as WeekendTable | undefined) ?? DEFAULT_COUNTRY_WEEKENDS
   const rows: HolidayRow[] = holidays.map((h) => ({
@@ -173,12 +176,25 @@ export async function getTodayModel(
       approvable: false,
       href: '/mail',
     }))
+  // S19-T04 (board 234 "On today"): open call-backs lead the Needs-you rows; they open the queue.
+  const cb = callbacksTodayRow(callbacks, now)
+  if (cb)
+    items.unshift({
+      id: 'callbacks',
+      ref: 'callbacks',
+      version: 0,
+      tag: 'Call-backs',
+      title: `Call-backs · ${cb.open} open`,
+      sub: cb.line,
+      approvable: false,
+      href: '/callbacks',
+    })
   const doneTotal = sections.done!.reduce((n, r) => n + Number(/· (\d+)$/.exec(r.title)?.[1] ?? 0), 0)
   return {
     greeting: todayGreeting(now, user.name.split(/\s+/)[0] ?? user.name),
-    state: todayState(total),
+    state: todayState(total + (cb ? 1 : 0)),
     needs: {
-      total,
+      total: total + (cb ? 1 : 0),
       cards,
       items,
       moreByRecord:

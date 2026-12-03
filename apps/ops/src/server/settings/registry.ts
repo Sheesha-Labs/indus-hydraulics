@@ -285,6 +285,49 @@ const intake = z.strictObject({
   maxUploadMb: wholeNumber(1, 25, 'MB'),
 })
 
+/** S19 (P27): the call-back promise and its wording (board 235). */
+const intakeCallback = z.strictObject({
+  promiseMinutes: wholeNumber(15, 480, 'minutes'),
+  promiseWording: z.string().trim().min(1, 'Write the promise.').max(200),
+  /** An RFQ and a call-back from the same visitor this close together are one enquiry (the call opens it). */
+  mergeMinutes: wholeNumber(0, 240, 'minutes'),
+})
+/** S19: the spam filter on website submissions. */
+const intakeSpam = z.strictObject({ filter: z.enum(['off', 'standard', 'strict']) })
+/** S19: "form not reaching Operations" (board 238) and who hears about it. */
+const intakeAlerts = z.strictObject({
+  silenceMinutes: wholeNumber(5, 240, 'minutes'),
+  recipients: z
+    .array(z.enum(['owner', 'helper']))
+    .min(1)
+    .max(2),
+  email: z.boolean(),
+})
+/** S19: where website attachments may be copied from (ADR-21), and the website alert sender X-Indus-Intake trusts. */
+const intakeSources = z.strictObject({
+  buckets: z
+    .array(
+      z
+        .string()
+        .trim()
+        .regex(/^[a-z0-9][a-z0-9._-]{1,62}$/)
+    )
+    .max(5),
+  alertSenders: z.array(z.string().trim().toLowerCase().email()).max(5),
+})
+/** S19: the visitor acknowledgement's reply promise. */
+const intakeVisitor = z.strictObject({
+  replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
+  /** #7 on a website RFQ with no part to quote (no lines, no text, no file). */
+  noLinesQuestion: z.string().trim().min(10, 'Write the question.').max(400),
+})
+/** S19 (C26): visitor mail's sender. */
+const visitorSender = z.strictObject({
+  from: z.string().trim().min(3).max(200),
+  replyTo: z.string().trim().toLowerCase().email(),
+  mode: z.enum(['no_reply', 'sales']),
+})
+
 const retention = z.strictObject({ years: wholeNumber(1, 20, 'years') })
 
 const auth = z.strictObject({
@@ -783,6 +826,48 @@ export const SETTINGS = {
     signoff: true,
     label: 'Client page limits',
     section: 'documents',
+  }),
+  'intake.callback': def({
+    schema: intakeCallback,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Call-back promise',
+    section: 'enquiries',
+  }),
+  'intake.spam': def({
+    schema: intakeSpam,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Website spam filter',
+    section: 'enquiries',
+  }),
+  'intake.alerts': def({
+    schema: intakeAlerts,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Website intake alerts',
+    section: 'enquiries',
+  }),
+  'intake.sources': def({
+    schema: intakeSources,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Website attachment source and alert sender',
+    section: 'enquiries',
+  }),
+  'intake.visitor': def({
+    schema: intakeVisitor,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Visitor acknowledgement promise',
+    section: 'enquiries',
+  }),
+  'visitor.sender': def({
+    schema: visitorSender,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Visitor email sender',
+    section: 'sending',
   }),
   intake: def({
     schema: intake,

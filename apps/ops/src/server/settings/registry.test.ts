@@ -43,6 +43,12 @@ const AWAITING: readonly SettingKey[] = [
   'links.share_defaults', // S18
   'links.public_host', // S18 (D14)
   'links.rate_limits', // S18
+  'intake.callback', // S19
+  'intake.spam', // S19
+  'intake.alerts', // S19
+  'intake.sources', // S19
+  'intake.visitor', // S19
+  'visitor.sender', // S19
   'intake',
   'retention',
   'auth',
@@ -95,7 +101,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(53)
+    expect(SETTING_KEYS).toHaveLength(59)
   })
 
   it('every seeded value parses with its schema', () => {

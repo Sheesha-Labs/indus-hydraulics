@@ -25,7 +25,15 @@ import { systemEmailSender } from '../access/auth-settings'
  */
 export type SystemEmailKind = Extract<
   $Enums.OutboundKind,
-  'auth_password_reset' | 'auth_invite' | 'auth_security_notice'
+  | 'auth_password_reset'
+  | 'auth_invite'
+  | 'auth_security_notice'
+  // S19: website visitors (C26), from the visitor.sender setting rather than system_email.sender.
+  | 'visitor_acknowledgement'
+  | 'visitor_callback_confirmation'
+  | 'visitor_callback_missed'
+  // S19: an operational notice to the Owner (intake not reaching Operations).
+  | 'other'
 >
 
 export type SystemEmail = {
@@ -38,6 +46,16 @@ export type SystemEmail = {
   idempotencyKey: string
   /** Strings removed from the stored copy (links, tokens). */
   redactions?: string[]
+  /** S19: a different sender than system_email.sender (visitor mail: visitor.sender). */
+  sender?: { from: string; replyTo: string }
+  /** S19: what the row belongs to, for the enquiry's mail list and the Resend delivery log. */
+  links?: {
+    actionId?: string | null
+    enquiryId?: string | null
+    contactId?: string | null
+    subjectType?: $Enums.RecordType | null
+    subjectId?: string | null
+  }
 }
 
 export type SystemEmailResult = {
@@ -112,7 +130,7 @@ function resendDeliver(apiKey: string): Deliver {
 
 async function writeSink(dir: string, id: string, message: SystemEmail, status: string) {
   await mkdir(dir, { recursive: true })
-  const { redactions: _r, ...rest } = message
+  const { redactions: _r, sender: _s, links: _l, ...rest } = message
   await writeFile(
     join(dir, `${Date.now()}-${id}.json`),
     JSON.stringify({ id, status, ...rest }, null, 2)
@@ -125,7 +143,7 @@ export async function sendSystemEmail(
 ): Promise<SystemEmailResult> {
   const e = deps.env ?? env()
   const to = message.to.trim().toLowerCase()
-  const sender = await systemEmailSender()
+  const sender = message.sender ?? (await systemEmailSender())
 
   const existing = await opsDb.outboundEmail.findUnique({
     where: { idempotencyKey: message.idempotencyKey },
@@ -160,6 +178,11 @@ async function createRow(message: SystemEmail, to: string, deliverable: boolean)
         bodyText: redact(message.text, message.redactions),
         status: deliverable ? 'sending' : 'suppressed_preview',
         idempotencyKey: message.idempotencyKey,
+        actionId: message.links?.actionId ?? null,
+        enquiryId: message.links?.enquiryId ?? null,
+        contactId: message.links?.contactId ?? null,
+        subjectType: message.links?.subjectType ?? null,
+        subjectId: message.links?.subjectId ?? null,
       },
       select: { id: true },
     })

@@ -96,6 +96,28 @@ CREATE TABLE IF NOT EXISTS public.enquiries (
   "code" text NOT NULL UNIQUE
 );
 
+-- S19: the website's settings row (only the intake route) and the outbox, as packages/db migration
+-- 202612022204_ops_intake_outbox.sql creates them, so the Ops intake views have something to read.
+CREATE TABLE IF NOT EXISTS public.store_settings (
+  "id"          text PRIMARY KEY,
+  "intakeRoute" text NOT NULL DEFAULT 'admin' CHECK ("intakeRoute" IN ('admin', 'both', 'ops'))
+);
+INSERT INTO public.store_settings ("id") VALUES ('local') ON CONFLICT DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS public.ops_intake_event (
+  "id"            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  "kind"          text NOT NULL CHECK ("kind" IN ('website_rfq', 'callback')),
+  "schemaVersion" integer NOT NULL DEFAULT 1,
+  "sourceTable"   text NOT NULL,
+  "sourceId"      text NOT NULL,
+  "payload"       jsonb NOT NULL,
+  "createdAt"     timestamptz(3) NOT NULL DEFAULT now(),
+  "consumedAt"    timestamptz(3),
+  "consumerRef"   text,
+  UNIQUE ("sourceTable", "sourceId")
+);
+ALTER TABLE public.ops_intake_event ENABLE ROW LEVEL SECURITY;
+
 INSERT INTO public.brands ("id", "name")
 VALUES ('00000000-0000-4000-8000-00000000b001', 'Example Valve Co')
 ON CONFLICT DO NOTHING;
