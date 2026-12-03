@@ -40,7 +40,8 @@ describe.skipIf(!URL_)('schema vs database · every scalar field has its column'
       for (const f of m.fields) {
         if (f.kind === 'object') continue
         const column = f.dbName ?? f.name
-        if (!have.has(`${table}.${column}`)) missing.push(`${m.name}.${f.name} (${table}.${column})`)
+        if (!have.has(`${table}.${column}`))
+          missing.push(`${m.name}.${f.name} (${table}.${column})`)
       }
     }
     expect(missing).toEqual([])

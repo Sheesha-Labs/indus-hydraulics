@@ -1,8 +1,10 @@
 import { kindFromSlug } from '@indus/ops-core'
+import ClientChangeException from '../../../../../../components/orders/exceptions/ClientChangeException'
 import CollectionException from '../../../../../../components/orders/exceptions/CollectionException'
 import InspectionFailureException from '../../../../../../components/orders/exceptions/InspectionFailureException'
 import SupplierIssueException from '../../../../../../components/orders/exceptions/SupplierIssueException'
 import ExceptionSkeleton from '../../../../../../components/skeleton/ExceptionSkeleton'
+import { clientChangeView } from '../../../../../../server/orders/exceptions/client-change'
 import { collectionView } from '../../../../../../server/orders/exceptions/collection'
 import { inspectionFailureView } from '../../../../../../server/orders/exceptions/inspection'
 import { supplierIssueView } from '../../../../../../server/orders/exceptions/supplier-issue'
@@ -23,14 +25,17 @@ const TITLE: Readonly<Record<OrderException, string>> = {
 
 /**
  * Boards 195–201 · Order exceptions (X1). S28-T01 builds board 195 (Ex-Dubai collection), S28-T02 board 196 (failed
- * inspection), S28-T03 board 197 (supplier can't deliver); the other kinds show their skeleton until they are built.
+ * inspection), S28-T03 board 197 (supplier can't deliver), S28-T04 board 198 (client change); the other kinds show their skeleton until they are built.
  */
 export default async function OrdersRefExceptionsKindPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ ref: string; kind: string }>
+  searchParams: Promise<{ tab?: string }>
 }) {
   const { ref, kind } = await params
+  const { tab } = await searchParams
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/exceptions/${kind}`))
   const order = routeParam(orderRef, ref)
   const exception = routeParam(orderExceptionKind, kind)
@@ -38,6 +43,13 @@ export default async function OrdersRefExceptionsKindPage({
   if (kindKey === 'collection') {
     const v = await collectionView(order)
     if (v) return <CollectionException v={v} />
+  }
+  if (kindKey === 'client_change') {
+    const v = await clientChangeView(order, user)
+    if (v)
+      return (
+        <ClientChangeException v={v} tab={tab === 'date' || tab === 'quantity' ? tab : 'cancel'} />
+      )
   }
   if (kindKey === 'supplier_issue') {
     const v = await supplierIssueView(order, user)
