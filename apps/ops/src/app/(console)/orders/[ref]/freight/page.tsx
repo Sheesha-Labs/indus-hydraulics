@@ -1,9 +1,9 @@
-import Arrives from '../../../../../components/skeleton/Arrives'
+import OrderTabEmpty from '../../../../../components/orders/OrderTabEmpty'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { orderRef, routeParam } from '../../../../../lib/route-params'
 
-/** Freight tab of an order (T2, C11). S25 builds it. */
+/** Freight tab of an order (T2, C11). S22-T06: the tab's empty state; its board arrives in S24–S26. */
 export default async function OrdersRefFreightPage({
   params,
 }: {
@@ -12,5 +12,5 @@ export default async function OrdersRefFreightPage({
   const { ref } = await params
   await requireOpsUser().catch(signInFor(`/orders/${ref}/freight`))
   routeParam(orderRef, ref)
-  return <Arrives sprint="S25" what="Boards 43 and 72: freight quotes and the booking." />
+  return <OrderTabEmpty tab="freight" />
 }
