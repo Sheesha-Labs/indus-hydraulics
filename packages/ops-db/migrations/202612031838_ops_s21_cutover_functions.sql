@@ -6,7 +6,7 @@
 --                                       the change (activity row, checklist step, notification) in its transaction.
 -- ops.legacy_numbering_frozen()        SECURITY DEFINER, read-only: true when all three *_numbering_moved triggers
 --                                       exist on public.quotes, public.enquiries and public.counters (the website
---                                       migration freeze_legacy_quote_and_enquiry_numbering). The INDUS/Q seed refuses
+--                                       migration freeze_legacy_quote_and_enquiry_numbering, applied at the cutover). The INDUS/Q seed refuses
 --                                       until it is true, so two allocators never run at once.
 -- plpgsql with dynamic SQL: public.store_settings may not exist in every database (a local one).
 

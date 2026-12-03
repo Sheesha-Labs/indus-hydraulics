@@ -1,5 +1,3 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { opsDb, PrismaClient } from '@indus/ops-db'
 import { localDatabaseUrl } from '../mail-send/testing/fixture'
@@ -10,7 +8,7 @@ import { localDatabaseUrl } from '../mail-send/testing/fixture'
  *   - refused when the evidence moved since the dialog opened, or a source reaches the number
  *   - the Helper cannot seed
  *   - a good seed sets the next number, records the evidence and marks cutover step 2 done and signed off
- * The freeze triggers are applied to the local stand-in public schema and removed afterwards; the sequence is put
+ * Stand-in freeze triggers are created on the local public schema and removed afterwards; the sequence is put
  * back unseeded so the other quotation suites still see "not set up yet".
  */
 const DB_URL = localDatabaseUrl()
@@ -23,10 +21,6 @@ vi.mock('@sentry/nextjs', () => ({
 const { quotationEvidence, seedQuotationSequence } = await import('./quotation-seed')
 const { peek } = await import('./allocate')
 
-const MIGRATIONS = resolve(import.meta.dirname, '../../../../../packages/db/migrations')
-const FREEZE = readdirSync(MIGRATIONS).find((f) =>
-  f.endsWith('_freeze_legacy_quote_and_enquiry_numbering.sql')
-)!
 const OBS_VALUE = 990_001
 
 describe.skipIf(!DB_URL)('INDUS/Q seed · local database', () => {
@@ -49,20 +43,19 @@ describe.skipIf(!DB_URL)('INDUS/Q seed · local database', () => {
     ])
       await su.$executeRawUnsafe(`DROP TRIGGER IF EXISTS ${tg} ON public.${t}`)
   }
-  /** One statement per call (a prepared statement takes one); dollar-quoted bodies stay whole. */
-  const runFile = async (sql: string) => {
-    const body = sql.replace(/^--.*$/gm, '')
-    let cur = ''
-    let inDollar = false
-    for (const line of body.split('\n')) {
-      cur += `${line}\n`
-      if ((line.match(/\$\$/g) ?? []).length % 2 === 1) inDollar = !inDollar
-      if (!inDollar && line.trimEnd().endsWith(';')) {
-        const stmt = cur.trim().replace(/;$/, '')
-        if (stmt && !/^(BEGIN|COMMIT)$/i.test(stmt)) await su.$executeRawUnsafe(stmt)
-        cur = ''
-      }
-    }
+  /** The website's freeze (packages/db migration, held for the cutover): the three triggers, as stand-ins. */
+  const freeze = async () => {
+    await su.$executeRawUnsafe(
+      `CREATE OR REPLACE FUNCTION public.raise_numbering_moved() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION '%', TG_ARGV[0]; END $$`
+    )
+    for (const [t, tg] of [
+      ['quotes', 'quotes_numbering_moved'],
+      ['enquiries', 'enquiries_numbering_moved'],
+      ['counters', 'counters_numbering_moved'],
+    ])
+      await su.$executeRawUnsafe(
+        `CREATE TRIGGER ${tg} BEFORE INSERT ON public.${t} FOR EACH ROW EXECUTE FUNCTION public.raise_numbering_moved('moved')`
+      )
   }
 
   beforeAll(async () => {
@@ -117,7 +110,7 @@ describe.skipIf(!DB_URL)('INDUS/Q seed · local database', () => {
   })
 
   it('checks the evidence, the number and the person', async () => {
-    await runFile(readFileSync(join(MIGRATIONS, FREEZE), 'utf8'))
+    await freeze()
     const ev = await quotationEvidence()
     expect(ev.frozen).toBe(true)
     await expect(
