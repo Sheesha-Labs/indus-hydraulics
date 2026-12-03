@@ -63,6 +63,7 @@ const AWAITING: readonly SettingKey[] = [
   'profit', // S26
   'money', // S27
   'zoho.write', // S27
+  'exceptions', // S28
   'intake',
   'retention',
   'auth',
@@ -115,7 +116,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(73)
+    expect(SETTING_KEYS).toHaveLength(74)
   })
 
   it('every seeded value parses with its schema', () => {

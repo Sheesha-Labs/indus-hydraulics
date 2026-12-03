@@ -1,7 +1,9 @@
 import { kindFromSlug } from '@indus/ops-core'
 import CollectionException from '../../../../../../components/orders/exceptions/CollectionException'
+import InspectionFailureException from '../../../../../../components/orders/exceptions/InspectionFailureException'
 import ExceptionSkeleton from '../../../../../../components/skeleton/ExceptionSkeleton'
 import { collectionView } from '../../../../../../server/orders/exceptions/collection'
+import { inspectionFailureView } from '../../../../../../server/orders/exceptions/inspection'
 import { requireOpsUser } from '../../../../../../lib/access'
 import { signInFor } from '../../../../../../lib/page-access'
 import type { OrderException } from '../../../../../../lib/route-params'
@@ -18,8 +20,8 @@ const TITLE: Readonly<Record<OrderException, string>> = {
 }
 
 /**
- * Boards 195–201 · Order exceptions (X1). S28-T01 builds board 195 (Ex-Dubai collection); the other kinds arrive
- * with the rest of S28 and show their skeleton until then.
+ * Boards 195–201 · Order exceptions (X1). S28-T01 builds board 195 (Ex-Dubai collection), S28-T02 board 196 (failed
+ * inspection); the other kinds show their skeleton until they are built.
  */
 export default async function OrdersRefExceptionsKindPage({
   params,
@@ -30,9 +32,14 @@ export default async function OrdersRefExceptionsKindPage({
   await requireOpsUser().catch(signInFor(`/orders/${ref}/exceptions/${kind}`))
   const order = routeParam(orderRef, ref)
   const exception = routeParam(orderExceptionKind, kind)
-  if (kindFromSlug(exception) === 'collection') {
+  const kindKey = kindFromSlug(exception)
+  if (kindKey === 'collection') {
     const v = await collectionView(order)
     if (v) return <CollectionException v={v} />
+  }
+  if (kindKey === 'inspection_failure') {
+    const v = await inspectionFailureView(order)
+    if (v) return <InspectionFailureException v={v} />
   }
   return (
     <ExceptionSkeleton

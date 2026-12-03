@@ -1,5 +1,6 @@
 import 'server-only'
 import {
+  balanceAfterDeductions,
   canSupplierPaymentTransition,
   maskIban,
   paymentReadiness,
@@ -14,6 +15,7 @@ import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import { openIban } from '../directory/iban-seal'
+import { agreedDeductions, agreeSentDeductions } from '../orders/exceptions/adjustments'
 import { getSettings } from '../settings/get'
 
 /**
@@ -230,7 +232,11 @@ export async function preparePayment(
     orderBy: { verifiedAt: { sort: 'desc', nulls: 'last' } },
     select: { id: true },
   })
-  const amount = i.amount ?? po.total.toFixed(4)
+  // A balance with no amount given is the total less the advances and the agreed deductions (S28 board 196).
+  const amount =
+    i.amount ??
+    (i.kind === 'balance' ? await balanceDue(po.id, po.total.toFixed(4), po.currency) : null) ??
+    po.total.toFixed(4)
   if (!/^\d+(?:\.\d{1,4})?$/.test(amount)) throw new SafeError('Enter the amount as a number.')
   const paymentId = await opsDb.$transaction(async (tx) => {
     await setActor(
@@ -485,4 +491,25 @@ export async function copyInstruction(viewer: OpsUser, paymentId: string): Promi
     ...(v.bank.swift ? [`SWIFT: ${v.bank.swift}`] : []),
     `Reference: ${v.reference}`,
   ].join('\n')
+}
+
+/** The balance due on a PO: total less advances and agreed deductions (S28 board 196). */
+export async function balanceDue(
+  supplierPoId: string,
+  total: string,
+  currency: string
+): Promise<string> {
+  await agreeSentDeductions(opsDb, supplierPoId)
+  const [advances, deductions] = await Promise.all([
+    opsDb.supplierPayment.findMany({
+      where: { supplierPoId, kind: 'advance', status: { not: 'cancelled' }, currency },
+      select: { amount: true },
+    }),
+    agreedDeductions(opsDb, supplierPoId, currency),
+  ])
+  return balanceAfterDeductions({
+    total,
+    advances: advances.map((a) => a.amount.toFixed(4)),
+    deductions,
+  })
 }

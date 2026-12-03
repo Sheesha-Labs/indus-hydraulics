@@ -97,6 +97,10 @@ describe.skipIf(!DB_URL)('inspection check · local database', () => {
     await su.$transaction(async (t) => {
       await t.$executeRawUnsafe(`SET LOCAL session_replication_role = replica`)
       await t.$executeRawUnsafe(`DELETE FROM ops.document WHERE "orderId" = $1::uuid`, ids.order)
+      await t.$executeRawUnsafe(
+        `DELETE FROM ops.order_exception WHERE "orderId" = $1::uuid`,
+        ids.order
+      )
       if (ids.inspection)
         await t.$executeRawUnsafe(`DELETE FROM ops.inspection WHERE id = $1::uuid`, ids.inspection)
       await t.$executeRawUnsafe(`DELETE FROM ops.supplier_po WHERE id = $1::uuid`, ids.po)
