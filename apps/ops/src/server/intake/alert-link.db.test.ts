@@ -14,6 +14,8 @@ import {
  *   2. header present, the row not consumed yet → processed first, then linked (one enquiry)
  *   3. header with an id the outbox does not have → normal classification (and a Sentry warning)
  *   4. the same header from another sender (spoofed) → ignored, normal classification
+ *   5. the alert in both mailboxes, purchase@ first → both linked; the batch's thread is the sales@ copy
+ *   6. the alert stored while the pipeline was off → the backlog links it and does not classify it
  */
 const DB_URL = localDatabaseUrl()
 const SUPER = 'postgresql://postgres:postgres@localhost:54329/ops_s04'
@@ -31,6 +33,12 @@ vi.mock('next/cache', () => ({
   revalidateTag: () => undefined,
   revalidatePath: () => undefined,
 }))
+vi.mock('../../inngest/emit-batch', () => ({
+  emitEvents: async (es: Array<{ name: string; data: Record<string, unknown> }>) => {
+    h.emitted.push(...es)
+    return es.length
+  },
+}))
 vi.mock('../../inngest/emit', () => ({
   emitEventOrThrow: async (e: { name: string; data: Record<string, unknown> }) =>
     void h.emitted.push(e),
@@ -42,6 +50,7 @@ vi.mock('../../inngest/emit', () => ({
 
 const { processIntakeEvent } = await import('./process')
 const { routeReceived } = await import('../mail/router')
+const { requestBacklogBatch } = await import('../assistant/pipeline-switch')
 
 const TAG = `s19a${Date.now()}`
 const ALERT_FROM = 'sales@indushydraulics.com'
@@ -75,15 +84,17 @@ describe.skipIf(!DB_URL)('website alert email · local database', () => {
   async function alertMail(
     label: string,
     header: string | null,
-    from = ALERT_FROM
+    from = ALERT_FROM,
+    mailbox: 'sales' | 'purchase' = 'sales'
   ): Promise<string> {
+    const mailboxId = mailbox === 'sales' ? world.salesId : world.purchaseId
     const thread = await opsDb.mailThread.create({
-      data: { mailboxId: world.salesId, gmailThreadId: `t-${TAG}-${label}` },
+      data: { mailboxId, gmailThreadId: `t-${TAG}-${label}` },
       select: { id: true },
     })
     const m = await opsDb.mailMessage.create({
       data: {
-        mailboxId: world.salesId,
+        mailboxId,
         threadId: thread.id,
         gmailMessageId: `g-${TAG}-${label}`,
         rfcMessageId: `${randomUUID()}@example.test`,
@@ -230,5 +241,64 @@ describe.skipIf(!DB_URL)('website alert email · local database', () => {
     // Nothing was processed or linked on the spoofed mail's word.
     expect(await opsDb.websiteSubmission.count({ where: { deliveryId: id } })).toBe(0)
     expect(await opsDb.mailLink.count({ where: { messageId: mail } })).toBe(0)
+  })
+
+  it('5 · the alert in both mailboxes, purchase@ first: both linked, the batch takes the sales@ copy', async () => {
+    const email = `five@${TAG}.example.test`
+    const id = await outbox(email)
+    const purchaseCopy = await alertMail('five-p', id, ALERT_FROM, 'purchase')
+    const salesCopy = await alertMail('five-s', id)
+    expect(await routeReceived({ messageId: purchaseCopy })).toMatchObject({
+      skipped: 'website_alert',
+    })
+    const sub = await opsDb.websiteSubmission.findUniqueOrThrow({
+      where: { deliveryId: id },
+      select: { enquiryId: true },
+    })
+    const source = () =>
+      opsDb.intakeBatch.findFirstOrThrow({
+        where: { enquiryId: sub.enquiryId!, source: 'website' },
+        select: { mailMessageId: true },
+      })
+    // The purchase@ copy is linked but never the visitor's thread.
+    expect((await source()).mailMessageId).toBeNull()
+    expect(await routeReceived({ messageId: salesCopy })).toMatchObject({
+      skipped: 'website_alert',
+    })
+    expect((await source()).mailMessageId).toBe(salesCopy)
+    for (const mail of [purchaseCopy, salesCopy])
+      expect(
+        await opsDb.mailLink.count({
+          where: { messageId: mail, subjectType: 'enquiry', enquiryId: sub.enquiryId },
+        })
+      ).toBe(1)
+    expect(await opsDb.enquiry.count({ where: { contact: { email } } })).toBe(1)
+  })
+
+  it('6 · stored while the pipeline was off: the backlog links it and does not classify it', async () => {
+    const email = `six@${TAG}.example.test`
+    const id = await outbox(email)
+    expect(await processIntakeEvent(id)).toMatchObject({ status: 'recorded' })
+    // Not routed: the pipeline was off when it arrived, so it waits unclassified for the backlog.
+    const mail = await alertMail('six', id)
+    const plain = await alertMail('six-plain', null, `buyer@${TAG}.example.test`)
+    h.emitted.length = 0
+    let cursor: Awaited<ReturnType<typeof requestBacklogBatch>>['next'] = null
+    let linked = 0
+    for (let n = 0; n < 20; n += 1) {
+      const out = await requestBacklogBatch(cursor, { mailboxId: world.salesId })
+      linked += out.linked
+      if (!out.next) break
+      cursor = out.next
+    }
+    expect(linked).toBeGreaterThanOrEqual(1)
+    expect(classifyAsked(mail)).toBe(false)
+    expect(classifyAsked(plain)).toBe(true)
+    const m = await opsDb.mailMessage.findUniqueOrThrow({
+      where: { id: mail },
+      select: { classification: true, handledState: true },
+    })
+    expect(m).toEqual({ classification: 'client_enquiry', handledState: 'handled' })
+    expect(await opsDb.enquiry.count({ where: { contact: { email } } })).toBe(1)
   })
 })

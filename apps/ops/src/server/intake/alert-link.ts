@@ -16,8 +16,12 @@ import { processIntakeEvent } from './process'
  * message carries the header with a UUID AND comes from a sender in `intake.sources.alertSenders`, the outbox row
  * is processed first if it has not been (idempotent), and the message is linked to the submission's enquiry or
  * call-back (linkedBy rule), classified client_enquiry · Sure · handled, and skips #1–#4. Its attachments stay mail
- * attachments (they are the files the intake already copied). The website intake batch takes this message as its
- * source, so a question to the visitor (#7) goes out in this thread.
+ * attachments (they are the files the intake already copied). The website intake batch takes the copy in the
+ * client mailbox (sales@) as its source, so a question to the visitor (#7) goes out in that thread: the alert is
+ * sent to sales@ and purchase@ alike, and client mail never leaves from purchase@ (§8.5). The purchase@ copy is
+ * linked and handled the same way but never becomes the batch's source.
+ *
+ * The backlog run after the pipeline switch is turned on (assistant/pipeline-switch.ts) calls this too.
  *
  *   no header, a header that is not a UUID, or another sender (a spoofed header)  → normal classification
  *   the outbox has no such row                                                    → normal classification + Sentry
@@ -39,7 +43,14 @@ export type AlertLink =
 export async function linkWebsiteAlert(messageId: string): Promise<AlertLink> {
   const m = await opsDb.mailMessage.findUnique({
     where: { id: messageId },
-    select: { id: true, direction: true, fromAddress: true, headerFlags: true, threadId: true },
+    select: {
+      id: true,
+      direction: true,
+      fromAddress: true,
+      headerFlags: true,
+      threadId: true,
+      mailbox: { select: { role: true } },
+    },
   })
   if (!m || m.direction !== 'inbound') return { linked: false, why: 'not_inbound' }
   const header = (m.headerFlags as { xIndusIntake?: unknown } | null)?.xIndusIntake
@@ -110,11 +121,12 @@ export async function linkWebsiteAlert(messageId: string): Promise<AlertLink> {
         where: { id: m.threadId, enquiryId: null },
         data: { enquiryId: sub.enquiryId },
       })
-      // The visitor's thread for #7 and every later reply.
-      await tx.intakeBatch.updateMany({
-        where: { enquiryId: sub.enquiryId, source: 'website', mailMessageId: null },
-        data: { mailMessageId: m.id },
-      })
+      // The visitor's thread for #7 and every later reply: only the client mailbox's copy.
+      if (m.mailbox.role === 'client')
+        await tx.intakeBatch.updateMany({
+          where: { enquiryId: sub.enquiryId, source: 'website', mailMessageId: null },
+          data: { mailMessageId: m.id },
+        })
     }
   }, TX_OPTIONS)
 
