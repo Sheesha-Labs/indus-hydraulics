@@ -7,6 +7,8 @@ import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
 import { Chip } from '@indus/ops-ui/status'
 import { T5Document } from '@indus/ops-ui/templates'
 import OrderTabEmpty from '../../../../../components/orders/OrderTabEmpty'
+import MatchingView from '../../../../../components/orders/matching/MatchingView'
+import { getOrderMatching } from '../../../../../data/order-matching'
 import { getOrderPos } from '../../../../../data/order-suppliers'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -29,6 +31,15 @@ export default async function OrdersRefSuppliersPage({
   const r = routeParam(orderRef, ref)
   const sp = await searchParams
   const poId = typeof sp.po === 'string' && /^[0-9a-f-]{36}$/i.test(sp.po) ? sp.po : null
+  // S24-T05 (board 71): ?view=matching is the supplier order matching of the order's sent POs.
+  if (sp.view === 'matching') {
+    const m = await getOrderMatching(r, poId)
+    if (!m) notFound()
+    if (!m.view) return <OrderTabEmpty tab="suppliers" />
+    return (
+      <MatchingView orderRef={m.orderRef} pos={m.pos} v={m.view} isOwner={user.role === 'owner'} />
+    )
+  }
   const v = await getOrderPos(r, poId)
   if (!v) notFound()
   if (!v.current) return <OrderTabEmpty tab="suppliers" />
