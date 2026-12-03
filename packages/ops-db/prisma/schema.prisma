@@ -245,6 +245,8 @@ enum OutboundKind {
   /// S10-T04, T07.
   supplier_document_request
   supplier_bank_change_warning
+  supplier_not_chosen
+  client_po_query
 
   @@schema("ops")
 }
@@ -1163,6 +1165,7 @@ enum PoCheckField {
   inspection
   documents
   other
+  warranty
 
   @@schema("ops")
 }
@@ -1173,6 +1176,8 @@ enum PoCheckDecision {
   ask_client
   reject
   not_applicable
+  owner_decision
+  ours_applies
 
   @@schema("ops")
 }
@@ -2766,29 +2771,29 @@ model TipState {
 // ═════════════════════════════════════════════════════════════════════════════
 
 model IntegrationConnection {
-  provider      IntegrationProvider @id
-  status        IntegrationStatus   @default(not_connected)
+  provider       IntegrationProvider @id
+  status         IntegrationStatus   @default(not_connected)
   /// Encrypted OAuth tokens (Zoho refresh token etc.). Never the Gmail tokens:
   /// those live on Mailbox.
-  tokensEnc     Bytes?
-  externalOrg   String?
+  tokensEnc      Bytes?
+  externalOrg    String?
   /// Provider cursors, e.g. { paymentsSince: "...", fxLastDate: "2026-11-20" }.
-  cursor        Json                @default("{}")
-  lastSyncAt    DateTime?           @db.Timestamptz(3)
-  lastError     String?
-  errorCount    Int                 @default(0)
-  connectedAt   DateTime?           @db.Timestamptz(3)
-  connectedById String?             @db.Uuid
-  updatedAt     DateTime            @updatedAt @db.Timestamptz(3)
+  cursor         Json                @default("{}")
+  lastSyncAt     DateTime?           @db.Timestamptz(3)
+  lastError      String?
+  errorCount     Int                 @default(0)
+  connectedAt    DateTime?           @db.Timestamptz(3)
+  connectedById  String?             @db.Uuid
+  updatedAt      DateTime            @updatedAt @db.Timestamptz(3)
   /// S20 (Zoho, 08 §4.1): from the multi-DC callback and the token response; never hard-coded.
   apiDomain      String?
   accountsServer String?
   dataCentre     String?
   /// The pinned organisation's name (its id is externalOrg).
   orgName        String?
-  scopes         String[]           @default([])
+  scopes         String[]            @default([])
   /// True until write scopes are granted (S21).
-  readOnly       Boolean            @default(true)
+  readOnly       Boolean             @default(true)
 
   @@map("integration_connection")
   @@schema("ops")
@@ -3002,6 +3007,8 @@ model MailMessage {
   supplierQuestions SupplierQuestion[]
   intakeBatches     IntakeBatch[]
 
+  poChecks PoCheck[]
+
   @@unique([mailboxId, gmailMessageId])
   @@index([threadId, sentAt])
   @@index([rfcMessageId])
@@ -3193,17 +3200,17 @@ model ZohoObjectMap {
 }
 
 model ZohoSyncLog {
-  id        String        @id @default(uuid(7)) @db.Uuid
-  direction SyncDirection
-  object    ZohoObject
-  localType RecordType?
-  localId   String?       @db.Uuid
-  zohoId    String?
-  summary   String
-  status    SyncStatus
-  error     String?
-  attempt   Int           @default(1)
-  at        DateTime      @default(now()) @db.Timestamptz(3)
+  id          String        @id @default(uuid(7)) @db.Uuid
+  direction   SyncDirection
+  object      ZohoObject
+  localType   RecordType?
+  localId     String?       @db.Uuid
+  zohoId      String?
+  summary     String
+  status      SyncStatus
+  error       String?
+  attempt     Int           @default(1)
+  at          DateTime      @default(now()) @db.Timestamptz(3)
   /// S20: what a push built (dry_run rows show it) and its hash.
   payload     Json?
   payloadHash String?
@@ -3217,13 +3224,13 @@ model ZohoSyncLog {
 
 /// Daily reference rates to AED. Locks are snapshots on the quote/quotation.
 model FxRate {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  currency  String   @db.Char(3)
+  id          String   @id @default(uuid(7)) @db.Uuid
+  currency    String   @db.Char(3)
   /// AED per 1 unit (JPY per 1, not per 100).
-  rateToAed Decimal  @db.Decimal(20, 10)
-  rateDate  DateTime @db.Date
-  source    FxSource
-  fetchedAt DateTime @default(now()) @db.Timestamptz(3)
+  rateToAed   Decimal  @db.Decimal(20, 10)
+  rateDate    DateTime @db.Date
+  source      FxSource
+  fetchedAt   DateTime @default(now()) @db.Timestamptz(3)
   /// The page's unit: 1, or 100 for JPY ("per 100"). rateToAed = printedRate / quoteUnit.
   quoteUnit   Int      @default(1)
   printedRate Decimal? @db.Decimal(20, 10)
@@ -3770,48 +3777,48 @@ model LeadLine {
 
 /// Website call-back popup request, with the one-working-hour promise (234).
 model CallbackRequest {
-  id              String         @id @default(uuid(7)) @db.Uuid
-  receivedAt      DateTime       @default(now()) @db.Timestamptz(3)
-  name            String
-  email           String
-  phoneE164       String
-  phoneCountry    String         @db.Char(2)
-  category        String?
-  description     String?
-  surface         String
-  trigger         String
-  pageUrl         String?
-  pageTitle       String?
-  referrer        String?
-  market          String?
-  utm             Json?
-  ipHash          String?
-  deskOpen        Boolean        @default(false)
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  receivedAt          DateTime       @default(now()) @db.Timestamptz(3)
+  name                String
+  email               String
+  phoneE164           String
+  phoneCountry        String         @db.Char(2)
+  category            String?
+  description         String?
+  surface             String
+  trigger             String
+  pageUrl             String?
+  pageTitle           String?
+  referrer            String?
+  market              String?
+  utm                 Json?
+  ipHash              String?
+  deskOpen            Boolean        @default(false)
   /// One working hour from receipt, holiday-aware.
-  dueAt           DateTime       @db.Timestamptz(3)
-  alertAt         DateTime?      @db.Timestamptz(3)
-  status          CallbackStatus @default(new)
-  calledAt        DateTime?      @db.Timestamptz(3)
-  calledById      String?        @db.Uuid
-  callNotes       String?
-  voiceNoteFileId String?        @db.Uuid
-  duplicateOfId   String?        @db.Uuid
-  leadId          String?        @db.Uuid
-  lead            Lead?          @relation(fields: [leadId], references: [id])
-  enquiryId       String?        @db.Uuid
-  enquiry         Enquiry?       @relation(fields: [enquiryId], references: [id])
+  dueAt               DateTime       @db.Timestamptz(3)
+  alertAt             DateTime?      @db.Timestamptz(3)
+  status              CallbackStatus @default(new)
+  calledAt            DateTime?      @db.Timestamptz(3)
+  calledById          String?        @db.Uuid
+  callNotes           String?
+  voiceNoteFileId     String?        @db.Uuid
+  duplicateOfId       String?        @db.Uuid
+  leadId              String?        @db.Uuid
+  lead                Lead?          @relation(fields: [leadId], references: [id])
+  enquiryId           String?        @db.Uuid
+  enquiry             Enquiry?       @relation(fields: [enquiryId], references: [id])
   /// public.callback_leads.id when imported at cutover.
-  legacyId        String?        @unique
+  legacyId            String?        @unique
   /// S19: requested outside desk hours (the promise starts at the next opening).
-  afterHours          Boolean   @default(false)
-  lastAlertAt         DateTime? @db.Timestamptz(3)
-  noAnswerCount       Int       @default(0)
+  afterHours          Boolean        @default(false)
+  lastAlertAt         DateTime?      @db.Timestamptz(3)
+  noAnswerCount       Int            @default(0)
   /// spoke | no_answer | wrong_number | spam (CHECK).
   outcome             String?
-  websiteSubmissionId String?   @db.Uuid
-  companyId           String?   @db.Uuid
-  company             Company?  @relation(fields: [companyId], references: [id])
-  contactId           String?   @db.Uuid
+  websiteSubmissionId String?        @db.Uuid
+  companyId           String?        @db.Uuid
+  company             Company?       @relation(fields: [companyId], references: [id])
+  contactId           String?        @db.Uuid
 
   @@index([status, dueAt])
   @@index([email, receivedAt])
@@ -3821,28 +3828,28 @@ model CallbackRequest {
 
 /// Raw website RFQ form payload, delivered by signed webhook from the storefront.
 model WebsiteSubmission {
-  id         String                  @id @default(uuid(7)) @db.Uuid
-  receivedAt DateTime                @default(now()) @db.Timestamptz(3)
-  payload    Json
-  visitor    Json?
+  id                   String                  @id @default(uuid(7)) @db.Uuid
+  receivedAt           DateTime                @default(now()) @db.Timestamptz(3)
+  payload              Json
+  visitor              Json?
   /// S19: the website outbox event id (public.ops_intake_event.id), for idempotency.
-  deliveryId String                  @unique
-  status     WebsiteSubmissionStatus @default(received)
-  enquiryId  String?                 @db.Uuid
-  enquiry    Enquiry?                @relation(fields: [enquiryId], references: [id])
-  spamReason String?
-  legacyId   String?                 @unique
+  deliveryId           String                  @unique
+  status               WebsiteSubmissionStatus @default(received)
+  enquiryId            String?                 @db.Uuid
+  enquiry              Enquiry?                @relation(fields: [enquiryId], references: [id])
+  spamReason           String?
+  legacyId             String?                 @unique
   /// S19: website_rfq | callback (CHECK).
-  kind                 String   @default("website_rfq")
-  spamScore            Decimal? @db.Decimal(5, 2)
+  kind                 String                  @default("website_rfq")
+  spamScore            Decimal?                @db.Decimal(5, 2)
   /// Files over intake.maxUploadMb or from an unknown bucket: [{ filename, size, why }].
   attachmentsRefused   Json?
-  callbackRequestId    String?  @db.Uuid
-  duplicateOfEnquiryId String?  @db.Uuid
-  leadId               String?  @db.Uuid
-  companyId            String?  @db.Uuid
-  contactId            String?  @db.Uuid
-  isTest               Boolean  @default(false)
+  callbackRequestId    String?                 @db.Uuid
+  duplicateOfEnquiryId String?                 @db.Uuid
+  leadId               String?                 @db.Uuid
+  companyId            String?                 @db.Uuid
+  contactId            String?                 @db.Uuid
+  isTest               Boolean                 @default(false)
   /// A payload the intake contract refused: the Zod summary (field paths and messages, no values).
   rejectReason         String?
 
@@ -3986,6 +3993,8 @@ model Enquiry {
   websiteSubmissions WebsiteSubmission[]
   portalSubmissions  ClientPortalSubmission[]
   intakeBatches      IntakeBatch[]
+
+  poChecks PoCheck[]
 
   @@index([stage, deadline])
   @@index([clientId, receivedAt])
@@ -4141,17 +4150,17 @@ model ClientQuestion {
 
 /// Lines grouped by trade; one IH-RFQ ref per group (134).
 model TradeGroup {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  enquiryId String   @db.Uuid
-  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
-  name      String
-  tradeId   String?  @db.Uuid
-  trade     Trade?   @relation(fields: [tradeId], references: [id])
-  position  Int      @default(0)
+  id                String    @id @default(uuid(7)) @db.Uuid
+  enquiryId         String    @db.Uuid
+  enquiry           Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  name              String
+  tradeId           String?   @db.Uuid
+  trade             Trade?    @relation(fields: [tradeId], references: [id])
+  position          Int       @default(0)
   /// S12-T00: the group's reply-by and the pick_suppliers proposal that filled its shortlist.
   replyBy           DateTime? @db.Date
   shortlistActionId String?   @db.Uuid
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
 
   lines              EnquiryLine[]
   rfqs               SupplierRfq[]
@@ -4230,55 +4239,55 @@ model SupplierRfqLine {
 }
 
 model SupplierRfqRecipient {
-  id                String          @id @default(uuid(7)) @db.Uuid
-  rfqId             String          @db.Uuid
-  rfq               SupplierRfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
-  supplierId        String          @db.Uuid
-  supplier          Company         @relation(fields: [supplierId], references: [id])
-  contactId         String?         @db.Uuid
-  contact           Contact?        @relation(fields: [contactId], references: [id])
-  status            RecipientStatus @default(draft)
-  askCurrency       String?         @db.Char(3)
-  askPort           Boolean         @default(true)
-  supplierTimezone  String?
-  sendAt            DateTime?       @db.Timestamptz(3)
-  sentAt            DateTime?       @db.Timestamptz(3)
-  threadId          String?         @db.Uuid
-  thread            MailThread?     @relation(fields: [threadId], references: [id])
-  outboundId        String?         @db.Uuid
-  firstContact      Boolean         @default(false)
-  openerSentence    String?
-  openerSourceUrl   String?
-  chasersSent       Int             @default(0)
-  lastChasedAt      DateTime?       @db.Timestamptz(3)
-  nextChaseAt       DateTime?       @db.Timestamptz(3)
-  escalatedAt       DateTime?       @db.Timestamptz(3)
-  outOfOfficeUntil  DateTime?       @db.Date
-  repliedAt         DateTime?       @db.Timestamptz(3)
-  linesQuoted       Int             @default(0)
-  promisedBy        DateTime?       @db.Date
-  bounceReason      String?
-  withdrawnAt       DateTime?       @db.Timestamptz(3)
-  excludedFromStats Boolean         @default(false)
+  id                  String          @id @default(uuid(7)) @db.Uuid
+  rfqId               String          @db.Uuid
+  rfq                 SupplierRfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  supplierId          String          @db.Uuid
+  supplier            Company         @relation(fields: [supplierId], references: [id])
+  contactId           String?         @db.Uuid
+  contact             Contact?        @relation(fields: [contactId], references: [id])
+  status              RecipientStatus @default(draft)
+  askCurrency         String?         @db.Char(3)
+  askPort             Boolean         @default(true)
+  supplierTimezone    String?
+  sendAt              DateTime?       @db.Timestamptz(3)
+  sentAt              DateTime?       @db.Timestamptz(3)
+  threadId            String?         @db.Uuid
+  thread              MailThread?     @relation(fields: [threadId], references: [id])
+  outboundId          String?         @db.Uuid
+  firstContact        Boolean         @default(false)
+  openerSentence      String?
+  openerSourceUrl     String?
+  chasersSent         Int             @default(0)
+  lastChasedAt        DateTime?       @db.Timestamptz(3)
+  nextChaseAt         DateTime?       @db.Timestamptz(3)
+  escalatedAt         DateTime?       @db.Timestamptz(3)
+  outOfOfficeUntil    DateTime?       @db.Date
+  repliedAt           DateTime?       @db.Timestamptz(3)
+  linesQuoted         Int             @default(0)
+  promisedBy          DateTime?       @db.Date
+  bounceReason        String?
+  withdrawnAt         DateTime?       @db.Timestamptz(3)
+  excludedFromStats   Boolean         @default(false)
   /// S12-T00: the reply-by asked of this supplier (CN/JP get a working day more).
-  replyBy             DateTime?   @db.Date
+  replyBy             DateTime?       @db.Date
   currencyAskedReason String?
-  language            RfqLanguage @default(en)
+  language            RfqLanguage     @default(en)
   /// True when no page on the supplier's own site could be cited for the opener sentence.
-  openerGeneric       Boolean     @default(false)
-  openerFetchedAt     DateTime?   @db.Timestamptz(3)
+  openerGeneric       Boolean         @default(false)
+  openerFetchedAt     DateTime?       @db.Timestamptz(3)
   /// "Mon 09:00 Osaka = 04:00 Dubai", fixed when the send is scheduled.
   localSendLabel      String?
-  removedAt           DateTime?   @db.Timestamptz(3)
+  removedAt           DateTime?       @db.Timestamptz(3)
   /// S14-T00: reply-by paused while a question is open; the date it paused from (both or neither).
-  replyByPausedAt     DateTime?   @db.Timestamptz(3)
-  replyByBeforePause  DateTime?   @db.Date
+  replyByPausedAt     DateTime?       @db.Timestamptz(3)
+  replyByBeforePause  DateTime?       @db.Date
   /// ops.task(id): the Owner's task after the last chaser (SQL foreign key).
-  escalationTaskId    String?     @db.Uuid
+  escalationTaskId    String?         @db.Uuid
   /// ops.contact(id): an out-of-office stand-in proposed as a CC on the next message (SQL foreign key).
-  proposedCcContactId String?     @db.Uuid
-  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
-  updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
+  proposedCcContactId String?         @db.Uuid
+  createdAt           DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime        @updatedAt @db.Timestamptz(3)
 
   quotes    SupplierQuote[]
   questions SupplierQuestion[]
@@ -4294,21 +4303,21 @@ model SupplierRfqRecipient {
 
 /// Extra lines or changes after sending (139).
 model RfqChange {
-  id           String        @id @default(uuid(7)) @db.Uuid
-  rfqId        String        @db.Uuid
-  rfq          SupplierRfq   @relation(fields: [rfqId], references: [id], onDelete: Cascade)
-  kind         RfqChangeKind
-  details      Json
-  causeType    RecordType?
-  causeId      String?       @db.Uuid
-  recipientIds String[]      @db.Uuid
-  actionId     String?       @db.Uuid
+  id                   String        @id @default(uuid(7)) @db.Uuid
+  rfqId                String        @db.Uuid
+  rfq                  SupplierRfq   @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  kind                 RfqChangeKind
+  details              Json
+  causeType            RecordType?
+  causeId              String?       @db.Uuid
+  recipientIds         String[]      @db.Uuid
+  actionId             String?       @db.Uuid
   /// S14-T00: draft · proposed · sent · partially_sent · cancelled (CHECK in SQL).
-  status               String   @default("draft")
+  status               String        @default("draft")
   /// Recipients away until a date: their message waits for the return.
-  deferredRecipientIds String[] @default([]) @db.Uuid
-  outboundIds          String[] @default([]) @db.Uuid
-  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  deferredRecipientIds String[]      @default([]) @db.Uuid
+  outboundIds          String[]      @default([]) @db.Uuid
+  createdAt            DateTime      @default(now()) @db.Timestamptz(3)
 
   @@index([rfqId])
   @@map("rfq_change")
@@ -4374,26 +4383,26 @@ model SupplierQuestion {
 // ── Supplier discovery (P08) ───────────────────────────────────────────────
 
 model ResearchRun {
-  id            String            @id @default(uuid(7)) @db.Uuid
-  enquiryId     String            @db.Uuid
-  enquiry       Enquiry           @relation(fields: [enquiryId], references: [id])
-  status        ResearchRunStatus @default(queued)
+  id                String            @id @default(uuid(7)) @db.Uuid
+  enquiryId         String            @db.Uuid
+  enquiry           Enquiry           @relation(fields: [enquiryId], references: [id])
+  status            ResearchRunStatus @default(queued)
   /// Per-group briefs: spec only, never the client's name.
-  briefs        Json
-  regionsOrder  String[]
-  currentRegion String?
-  capUsd        Decimal           @db.Decimal(12, 6)
-  costUsd       Decimal           @default(0) @db.Decimal(12, 6)
-  startedById   String?           @db.Uuid
-  actionId      String?           @db.Uuid
-  startedAt     DateTime?         @db.Timestamptz(3)
-  endedAt       DateTime?         @db.Timestamptz(3)
-  stoppedReason String?
+  briefs            Json
+  regionsOrder      String[]
+  currentRegion     String?
+  capUsd            Decimal           @db.Decimal(12, 6)
+  costUsd           Decimal           @default(0) @db.Decimal(12, 6)
+  startedById       String?           @db.Uuid
+  actionId          String?           @db.Uuid
+  startedAt         DateTime?         @db.Timestamptz(3)
+  endedAt           DateTime?         @db.Timestamptz(3)
+  stoppedReason     String?
   /// S13: the Owner's "Allow USD 3 more" (research.cap allowMoreUsd), added once per run.
-  extraAllowanceUsd Decimal   @default(0) @db.Decimal(12, 6)
-  stopRequestedAt   DateTime? @db.Timestamptz(3)
-  stopRequestedById String?   @db.Uuid
-  groupIds          String[]  @db.Uuid
+  extraAllowanceUsd Decimal           @default(0) @db.Decimal(12, 6)
+  stopRequestedAt   DateTime?         @db.Timestamptz(3)
+  stopRequestedById String?           @db.Uuid
+  groupIds          String[]          @db.Uuid
   /// uae | gcc | india | oem_authorised | china
   resumeFromRegion  String?
 
@@ -4408,40 +4417,40 @@ model ResearchRun {
 }
 
 model ResearchCandidate {
-  id           String             @id @default(uuid(7)) @db.Uuid
-  runId        String             @db.Uuid
-  run          ResearchRun        @relation(fields: [runId], references: [id], onDelete: Cascade)
-  tradeGroupId String?            @db.Uuid
-  tradeGroup   TradeGroup?        @relation(fields: [tradeGroupId], references: [id])
-  companyId    String?            @db.Uuid
-  company      Company?           @relation(fields: [companyId], references: [id])
-  name         String
-  country      String?            @db.Char(2)
-  city         String?
-  typeGuess    SupplierType?
-  priority     CandidatePriority?
-  reason       String?
-  listsText    String?
-  shipsToUae   String?
+  id                String             @id @default(uuid(7)) @db.Uuid
+  runId             String             @db.Uuid
+  run               ResearchRun        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  tradeGroupId      String?            @db.Uuid
+  tradeGroup        TradeGroup?        @relation(fields: [tradeGroupId], references: [id])
+  companyId         String?            @db.Uuid
+  company           Company?           @relation(fields: [companyId], references: [id])
+  name              String
+  country           String?            @db.Char(2)
+  city              String?
+  typeGuess         SupplierType?
+  priority          CandidatePriority?
+  reason            String?
+  listsText         String?
+  shipsToUae        String?
   /// [{ flag, evidenceUrl }]
-  riskFlags    Json?
+  riskFlags         Json?
   /// [{ kind: email|phone|person, value, verification: on_page|directory_only, sourceUrl, fetchedAt }]
-  contacts     Json
-  sourceUrls   String[]
-  region       String?
-  status       CandidateStatus    @default(found)
-  decidedById  String?            @db.Uuid
-  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  contacts          Json
+  sourceUrls        String[]
+  region            String?
+  status            CandidateStatus    @default(found)
+  decidedById       String?            @db.Uuid
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
   /// S13: [{ url, quote }], at least one; a quote is verbatim text from that page.
-  evidence          Json           @default("[]")
-  sweepId           String?        @db.Uuid
-  sweep             ResearchSweep? @relation(fields: [sweepId], references: [id])
+  evidence          Json               @default("[]")
+  sweepId           String?            @db.Uuid
+  sweep             ResearchSweep?     @relation(fields: [sweepId], references: [id])
   /// The directory company this candidate duplicates (status merged).
-  dedupeCompanyId   String?        @db.Uuid
+  dedupeCompanyId   String?            @db.Uuid
   notSuitableReason String?
   /// What the extraction found, for the verify step: exactPart, authorised, localStock, unbranded, verdict,
   /// possibleContactPages, namedContacts, marketplaceUrls, riskSignals.
-  facts             Json           @default("{}")
+  facts             Json               @default("{}")
 
   @@index([runId])
   @@index([runId, tradeGroupId])
@@ -4451,27 +4460,27 @@ model ResearchCandidate {
 
 /// S13-T00: one sweep per (run, trade group, region), the unit `ops.research.run` works through.
 model ResearchSweep {
-  id                String              @id @default(uuid(7)) @db.Uuid
-  runId             String              @db.Uuid
-  run               ResearchRun         @relation(fields: [runId], references: [id], onDelete: Cascade)
-  enquiryId         String              @db.Uuid
-  tradeGroupId      String              @db.Uuid
-  tradeGroup        TradeGroup          @relation(fields: [tradeGroupId], references: [id])
+  id                String      @id @default(uuid(7)) @db.Uuid
+  runId             String      @db.Uuid
+  run               ResearchRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  enquiryId         String      @db.Uuid
+  tradeGroupId      String      @db.Uuid
+  tradeGroup        TradeGroup  @relation(fields: [tradeGroupId], references: [id])
   /// uae | gcc | india | oem_authorised | china
   region            String
   /// queued | running | done | stopped | budget_reached | failed | skipped_cached
-  status            String              @default("queued")
-  subCapUsd         Decimal             @db.Decimal(12, 6)
-  costUsd           Decimal             @default(0) @db.Decimal(12, 6)
-  turns             Int                 @default(0)
+  status            String      @default("queued")
+  subCapUsd         Decimal     @db.Decimal(12, 6)
+  costUsd           Decimal     @default(0) @db.Decimal(12, 6)
+  turns             Int         @default(0)
   currentSearchText String?
   /// The queries and fetch URLs that actually ran: [{ kind: search|fetch, text, at }].
-  queries           Json                @default("[]")
-  candidatesFound   Int                 @default(0)
+  queries           Json        @default("[]")
+  candidatesFound   Int         @default(0)
   signature         String?
   error             String?
-  startedAt         DateTime?           @db.Timestamptz(3)
-  endedAt           DateTime?           @db.Timestamptz(3)
+  startedAt         DateTime?   @db.Timestamptz(3)
+  endedAt           DateTime?   @db.Timestamptz(3)
 
   candidates ResearchCandidate[]
 
@@ -5097,106 +5106,108 @@ model Deviation {
 // ═════════════════════════════════════════════════════════════════════════════
 
 model Quotation {
-  id                   String                   @id @default(uuid(7)) @db.Uuid
-  enquiryId            String                   @db.Uuid
-  enquiry              Enquiry                  @relation(fields: [enquiryId], references: [id])
-  clientId             String?                  @db.Uuid
-  client               Company?                 @relation("QuotationClient", fields: [clientId], references: [id])
-  attentionId          String?                  @db.Uuid
-  attention            Contact?                 @relation(fields: [attentionId], references: [id])
+  id                       String                   @id @default(uuid(7)) @db.Uuid
+  enquiryId                String                   @db.Uuid
+  enquiry                  Enquiry                  @relation(fields: [enquiryId], references: [id])
+  clientId                 String?                  @db.Uuid
+  client                   Company?                 @relation("QuotationClient", fields: [clientId], references: [id])
+  attentionId              String?                  @db.Uuid
+  attention                Contact?                 @relation(fields: [attentionId], references: [id])
   /// Numeric part of INDUS/Q26941; null until allocated at approval.
-  baseNumber           Int?
+  baseNumber               Int?
   /// 1 = no suffix; 2 = -R2.
-  revision             Int                      @default(1)
+  revision                 Int                      @default(1)
   /// INDUS/Q26941-R2. Null while a draft.
-  number               String?                  @unique
-  kind                 QuotationKind            @default(standard)
-  supersedesId         String?                  @unique @db.Uuid
-  supersedes           Quotation?               @relation("QuotationRevision", fields: [supersedesId], references: [id])
-  supersededBy         Quotation?               @relation("QuotationRevision")
-  supplementaryOfId    String?                  @db.Uuid
-  supplementaryOf      Quotation?               @relation("QuotationSupplementary", fields: [supplementaryOfId], references: [id])
-  supplementaries      Quotation[]              @relation("QuotationSupplementary")
-  status               QuotationStatus          @default(draft)
-  clientStatus         QuotationClientStatus?
-  quotationDate        DateTime?                @db.Date
-  clientRef            String?
-  currency             String                   @db.Char(3)
-  incoterm             String?
-  incotermPlace        String?
-  validityDays         Int                      @default(30)
-  validUntil           DateTime?                @db.Date
-  vatTreatment         VatTreatment
-  vatNoteLine          Boolean                  @default(false)
-  fxRateToAed          Decimal?                 @db.Decimal(20, 10)
-  termsPresetId        String?                  @db.Uuid
-  termsPreset          TermsPreset?             @relation(fields: [termsPresetId], references: [id])
-  notes                String?
-  subtotal             Decimal                  @default(0) @db.Decimal(18, 4)
-  vatAmount            Decimal                  @default(0) @db.Decimal(18, 4)
-  vatAmountAed         Decimal?                 @db.Decimal(18, 4)
-  total                Decimal                  @default(0) @db.Decimal(18, 4)
+  number                   String?                  @unique
+  kind                     QuotationKind            @default(standard)
+  supersedesId             String?                  @unique @db.Uuid
+  supersedes               Quotation?               @relation("QuotationRevision", fields: [supersedesId], references: [id])
+  supersededBy             Quotation?               @relation("QuotationRevision")
+  supplementaryOfId        String?                  @db.Uuid
+  supplementaryOf          Quotation?               @relation("QuotationSupplementary", fields: [supplementaryOfId], references: [id])
+  supplementaries          Quotation[]              @relation("QuotationSupplementary")
+  status                   QuotationStatus          @default(draft)
+  clientStatus             QuotationClientStatus?
+  quotationDate            DateTime?                @db.Date
+  clientRef                String?
+  currency                 String                   @db.Char(3)
+  incoterm                 String?
+  incotermPlace            String?
+  validityDays             Int                      @default(30)
+  validUntil               DateTime?                @db.Date
+  vatTreatment             VatTreatment
+  vatNoteLine              Boolean                  @default(false)
+  fxRateToAed              Decimal?                 @db.Decimal(20, 10)
+  termsPresetId            String?                  @db.Uuid
+  termsPreset              TermsPreset?             @relation(fields: [termsPresetId], references: [id])
+  notes                    String?
+  subtotal                 Decimal                  @default(0) @db.Decimal(18, 4)
+  vatAmount                Decimal                  @default(0) @db.Decimal(18, 4)
+  vatAmountAed             Decimal?                 @db.Decimal(18, 4)
+  total                    Decimal                  @default(0) @db.Decimal(18, 4)
   // Internal economics — never rendered on client documents or for a Helper without canSeeMargins
-  landedTotalAed       Decimal?                 @db.Decimal(18, 4)
-  sellTotalAed         Decimal?                 @db.Decimal(18, 4)
-  grossProfitAed       Decimal?                 @db.Decimal(18, 4)
-  marginPct            Decimal?                 @db.Decimal(9, 4)
-  markupPct            Decimal?                 @db.Decimal(9, 4)
-  cashNeedAed          Decimal?                 @db.Decimal(18, 4)
-  priceGuard           Json?
-  approvedWithWarnings Boolean                  @default(false)
+  landedTotalAed           Decimal?                 @db.Decimal(18, 4)
+  sellTotalAed             Decimal?                 @db.Decimal(18, 4)
+  grossProfitAed           Decimal?                 @db.Decimal(18, 4)
+  marginPct                Decimal?                 @db.Decimal(9, 4)
+  markupPct                Decimal?                 @db.Decimal(9, 4)
+  cashNeedAed              Decimal?                 @db.Decimal(18, 4)
+  priceGuard               Json?
+  approvedWithWarnings     Boolean                  @default(false)
   // Revision
-  revisionReason       RevisionReason?
-  revisionNote         String?
-  printChangesNote     Boolean                  @default(false)
+  revisionReason           RevisionReason?
+  revisionNote             String?
+  printChangesNote         Boolean                  @default(false)
   // Pipeline
-  probabilityPct       Int?
-  expectedPoAt         DateTime?                @db.Date
-  nextTouchAt          DateTime?                @db.Date
-  nextTouchNote        String?
-  remindersPausedUntil DateTime?                @db.Date
-  targetPrice          Decimal?                 @db.Decimal(18, 4)
+  probabilityPct           Int?
+  expectedPoAt             DateTime?                @db.Date
+  nextTouchAt              DateTime?                @db.Date
+  nextTouchNote            String?
+  remindersPausedUntil     DateTime?                @db.Date
+  targetPrice              Decimal?                 @db.Decimal(18, 4)
   // Approval and send
-  approvalActionId     String?                  @db.Uuid
-  approvedById         String?                  @db.Uuid
-  approvedBy           User?                    @relation("QuotationApprovedBy", fields: [approvedById], references: [id])
-  approvedAt           DateTime?                @db.Timestamptz(3)
-  sentAt               DateTime?                @db.Timestamptz(3)
-  sentOutboundId       String?                  @db.Uuid
-  documentId           String?                  @unique @db.Uuid
-  zohoEstimateId       String?                  @unique
-  origin               RecordOrigin             @default(ops)
-  wonAt                DateTime?                @db.Timestamptz(3)
-  lostAt               DateTime?                @db.Timestamptz(3)
-  version              Int                      @default(0)
-  createdById          String?                  @db.Uuid
-  createdAt            DateTime                 @default(now()) @db.Timestamptz(3)
-  updatedAt            DateTime                 @updatedAt @db.Timestamptz(3)
+  approvalActionId         String?                  @db.Uuid
+  approvedById             String?                  @db.Uuid
+  approvedBy               User?                    @relation("QuotationApprovedBy", fields: [approvedById], references: [id])
+  approvedAt               DateTime?                @db.Timestamptz(3)
+  sentAt                   DateTime?                @db.Timestamptz(3)
+  sentOutboundId           String?                  @db.Uuid
+  documentId               String?                  @unique @db.Uuid
+  zohoEstimateId           String?                  @unique
+  origin                   RecordOrigin             @default(ops)
+  wonAt                    DateTime?                @db.Timestamptz(3)
+  lostAt                   DateTime?                @db.Timestamptz(3)
+  version                  Int                      @default(0)
+  createdById              String?                  @db.Uuid
+  createdAt                DateTime                 @default(now()) @db.Timestamptz(3)
+  updatedAt                DateTime                 @updatedAt @db.Timestamptz(3)
   /// A supplier quote behind one of its lines was revised (board 145).
-  supplierRevisedAt    DateTime?                @db.Timestamptz(3)
-  searchTsv            Unsupported("tsvector")?
+  supplierRevisedAt        DateTime?                @db.Timestamptz(3)
+  searchTsv                Unsupported("tsvector")?
   // S17 pricing (actor columns: ops.user(id) through SQL foreign keys, not Prisma relations)
   /// {rates: {CCY: aedPerUnit}, rateDate, source} the quotation was priced on.
   fxSnapshot               Json?
   roundingRule             Json?
-  globalMarginPct          Decimal?  @db.Decimal(9, 4)
+  globalMarginPct          Decimal?                 @db.Decimal(9, 4)
   /// 'stamp' | 'no_stamp' (CHECK).
-  stampMode                String    @default("stamp")
-  creditHoldAckById        String?   @db.Uuid
-  creditHoldAckAt          DateTime? @db.Timestamptz(3)
-  validityRiskAckById      String?   @db.Uuid
-  validityRiskAckAt        DateTime? @db.Timestamptz(3)
-  approvedWithWarningsById String?   @db.Uuid
-  approvedWithWarningsAt   DateTime? @db.Timestamptz(3)
+  stampMode                String                   @default("stamp")
+  creditHoldAckById        String?                  @db.Uuid
+  creditHoldAckAt          DateTime?                @db.Timestamptz(3)
+  validityRiskAckById      String?                  @db.Uuid
+  validityRiskAckAt        DateTime?                @db.Timestamptz(3)
+  approvedWithWarningsById String?                  @db.Uuid
+  approvedWithWarningsAt   DateTime?                @db.Timestamptz(3)
   basisHash                String?
   termsDiffer              Json?
-  priceGuardRunAt          DateTime? @db.Timestamptz(3)
+  priceGuardRunAt          DateTime?                @db.Timestamptz(3)
 
   lines      QuotationLine[]
   deviations QuotationDeviation[]
   terms      QuotationTerm[]
   followUps  FollowUpEntry[]
   orders     Order[]
+
+  poChecks PoCheck[]
 
   @@unique([baseNumber, revision])
   @@index([enquiryId])
@@ -5382,6 +5393,8 @@ model Order {
   clientInvoices ClientInvoice[]
   shareLinks     ShareLink[]
 
+  poCheckRecords PoCheck[] @relation("PoCheckOrder")
+
   @@index([enquiryId])
   @@index([stage])
   @@index([clientId])
@@ -5420,8 +5433,14 @@ model OrderLine {
 /// Client PO checked line by line against the quotation (69).
 model PoCheckItem {
   id             String          @id @default(uuid(7)) @db.Uuid
-  orderId        String          @db.Uuid
-  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId        String?         @db.Uuid
+  order          Order?          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// S22: the check the difference belongs to (before the order exists).
+  poCheckId      String?         @db.Uuid
+  poCheck        PoCheck?        @relation(fields: [poCheckId], references: [id], onDelete: Cascade)
+  /// S22: an owner decision sent to Review as a judgement call.
+  reviewActionId String?         @db.Uuid
+  createdAt      DateTime        @default(now()) @db.Timestamptz(3)
   lineNo         Int?
   field          PoCheckField
   quotationValue String?
@@ -5432,7 +5451,45 @@ model PoCheckItem {
   decidedAt      DateTime?       @db.Timestamptz(3)
 
   @@index([orderId])
+  @@index([poCheckId])
   @@map("po_check_item")
+  @@schema("ops")
+}
+
+/// S22 (board 69): a client PO checked against the quotation before the order exists.
+model PoCheck {
+  id                 String       @id @default(uuid(7)) @db.Uuid
+  enquiryId          String       @db.Uuid
+  enquiry            Enquiry      @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  quotationId        String?      @db.Uuid
+  quotation          Quotation?   @relation(fields: [quotationId], references: [id])
+  clientPoDocumentId String?      @db.Uuid
+  clientPoDocument   Document?    @relation("PoCheckDocument", fields: [clientPoDocumentId], references: [id])
+  mailMessageId      String?      @db.Uuid
+  mailMessage        MailMessage? @relation(fields: [mailMessageId], references: [id])
+  clientPoNumber     String?
+  clientPoDate       DateTime?    @db.Date
+  /// open | ready | order_created | abandoned (CHECK)
+  status             String       @default("open")
+  /// references_superseded, repeat_order, above_guardrail …
+  flags              String[]     @default([])
+  /// What the capture read: { lines, terms, authoriser, spans }.
+  extracted          Json         @default("{}")
+  marginAsQuotedPct  Decimal?     @db.Decimal(9, 4)
+  marginAsOrderedPct Decimal?     @db.Decimal(9, 4)
+  marginWorstPct     Decimal?     @db.Decimal(9, 4)
+  cashEffect         Json?
+  orderId            String?      @db.Uuid
+  order              Order?       @relation("PoCheckOrder", fields: [orderId], references: [id])
+  actionId           String?      @db.Uuid
+  version            Int          @default(0)
+  createdAt          DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime     @default(now()) @updatedAt @db.Timestamptz(3)
+
+  items PoCheckItem[]
+
+  @@index([enquiryId, createdAt])
+  @@map("po_check")
   @@schema("ops")
 }
 
@@ -5940,6 +5997,8 @@ model Document {
   versions   DocumentVersion[]
   shareLinks ShareLink[]
 
+  poChecks PoCheck[] @relation("PoCheckDocument")
+
   @@unique([kind, number, revision])
   @@index([enquiryId])
   @@index([orderId])
@@ -5993,32 +6052,32 @@ model DocumentText {
 
 /// Signed client link: opens one document (or the order status page) only.
 model ShareLink {
-  id                String    @id @default(uuid(7)) @db.Uuid
-  documentId        String?   @db.Uuid
-  document          Document? @relation(fields: [documentId], references: [id])
-  orderId           String?   @db.Uuid
-  order             Order?    @relation(fields: [orderId], references: [id])
+  id                   String          @id @default(uuid(7)) @db.Uuid
+  documentId           String?         @db.Uuid
+  document             Document?       @relation(fields: [documentId], references: [id])
+  orderId              String?         @db.Uuid
+  order                Order?          @relation(fields: [orderId], references: [id])
   /// sha256 of the random token; the token itself is only in the URL.
-  tokenHash         String    @unique
+  tokenHash            String          @unique
   /// S18: the random link id the signed token carries (16 bytes, base64url). tokenHash = sha256(lid).
-  lid               String    @unique
-  status            ShareLinkStatus @default(active)
-  documentKind      DocumentKind?
+  lid                  String          @unique
+  status               ShareLinkStatus @default(active)
+  documentKind         DocumentKind?
   /// "/q" quotation, "/d" order documents, "/s" order status (ADR-16).
-  pathPrefix        String
-  expiresAt         DateTime  @db.Timestamptz(3)
-  revokedAt         DateTime? @db.Timestamptz(3)
-  regeneratedFromId String?   @db.Uuid
+  pathPrefix           String
+  expiresAt            DateTime        @db.Timestamptz(3)
+  revokedAt            DateTime?       @db.Timestamptz(3)
+  regeneratedFromId    String?         @db.Uuid
   /// Replaced: the revision that took this document's place (R2). FK only, no relation field.
-  replacedByDocumentId String? @db.Uuid
-  withdrawnAt       DateTime? @db.Timestamptz(3)
-  withdrawnById     String?   @db.Uuid
-  withdrawnReason   String?
-  openCount         Int       @default(0)
-  downloadCount     Int       @default(0)
-  lastOpenedAt      DateTime? @db.Timestamptz(3)
-  createdById       String?   @db.Uuid
-  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
+  replacedByDocumentId String?         @db.Uuid
+  withdrawnAt          DateTime?       @db.Timestamptz(3)
+  withdrawnById        String?         @db.Uuid
+  withdrawnReason      String?
+  openCount            Int             @default(0)
+  downloadCount        Int             @default(0)
+  lastOpenedAt         DateTime?       @db.Timestamptz(3)
+  createdById          String?         @db.Uuid
+  createdAt            DateTime        @default(now()) @db.Timestamptz(3)
 
   events      ShareLinkEvent[]
   submissions ClientPortalSubmission[]
@@ -6524,32 +6583,32 @@ model SearchDocument {
 // ═════════════════════════════════════════════════════════════════════════════
 
 model ImportJob {
-  id          String          @id @default(uuid(7)) @db.Uuid
-  sources     ImportSource[]
-  monthsBack  Int             @default(24)
-  exclusions  Json            @default("{}")
-  budgetUsd   Decimal         @db.Decimal(12, 6)
-  costUsd     Decimal         @default(0) @db.Decimal(12, 6)
-  status      ImportJobStatus @default(draft)
-  counters    Json            @default("{}")
-  startedById String?         @db.Uuid
-  startedAt   DateTime?       @db.Timestamptz(3)
-  pausedAt    DateTime?       @db.Timestamptz(3)
-  finishedAt  DateTime?       @db.Timestamptz(3)
-  undoneAt    DateTime?       @db.Timestamptz(3)
-  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  id               String          @id @default(uuid(7)) @db.Uuid
+  sources          ImportSource[]
+  monthsBack       Int             @default(24)
+  exclusions       Json            @default("{}")
+  budgetUsd        Decimal         @db.Decimal(12, 6)
+  costUsd          Decimal         @default(0) @db.Decimal(12, 6)
+  status           ImportJobStatus @default(draft)
+  counters         Json            @default("{}")
+  startedById      String?         @db.Uuid
+  startedAt        DateTime?       @db.Timestamptz(3)
+  pausedAt         DateTime?       @db.Timestamptz(3)
+  finishedAt       DateTime?       @db.Timestamptz(3)
+  undoneAt         DateTime?       @db.Timestamptz(3)
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
   /// S20: full | incremental | legacy_delta.
-  kind             String     @default("full")
-  parentJobId      String?    @db.Uuid
-  parent           ImportJob? @relation("ImportJobRerun", fields: [parentJobId], references: [id])
-  reruns           ImportJob[] @relation("ImportJobRerun")
+  kind             String          @default("full")
+  parentJobId      String?         @db.Uuid
+  parent           ImportJob?      @relation("ImportJobRerun", fields: [parentJobId], references: [id])
+  reruns           ImportJob[]     @relation("ImportJobRerun")
   /// person | budget | mailbox | zoho | pooler
   pausedReason     String?
   /// The one-time budget's open reservations (Batches submitted, not yet settled).
-  reservedUsd      Decimal    @default(0) @db.Decimal(12, 6)
-  createdById      String?    @db.Uuid
+  reservedUsd      Decimal         @default(0) @db.Decimal(12, 6)
+  createdById      String?         @db.Uuid
   /// The "no storefront deploy or IndexNow submission in the last hour" tick on board 116.
-  startConfirmedAt DateTime?  @db.Timestamptz(3)
+  startConfirmedAt DateTime?       @db.Timestamptz(3)
   /// Idempotent start (board 116's draft id).
   draftKey         String?
 
@@ -6610,18 +6669,18 @@ model ImportCandidate {
 /// Provenance for undo and idempotent re-runs: one row per live record an
 /// import (or the cutover) created.
 model ImportedRecord {
-  id           String       @id @default(uuid(7)) @db.Uuid
-  jobId        String?      @db.Uuid
-  job          ImportJob?   @relation(fields: [jobId], references: [id])
-  sourceSystem ImportSource
+  id            String       @id @default(uuid(7)) @db.Uuid
+  jobId         String?      @db.Uuid
+  job           ImportJob?   @relation(fields: [jobId], references: [id])
+  sourceSystem  ImportSource
   /// e.g. "public.quotes:5b1e…", "zoho.estimate:4600000123", "gmail:sales:18c…"
-  sourceKey    String
-  recordType   RecordType
-  recordId     String       @db.Uuid
-  createdAt    DateTime     @default(now()) @db.Timestamptz(3)
-  undoneAt     DateTime?    @db.Timestamptz(3)
+  sourceKey     String
+  recordType    RecordType
+  recordId      String       @db.Uuid
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  undoneAt      DateTime?    @db.Timestamptz(3)
   /// S20: set when a person or a non-import action changed or used the record; undo keeps it.
-  touchedAt     DateTime?   @db.Timestamptz(3)
+  touchedAt     DateTime?    @db.Timestamptz(3)
   touchedReason String?
 
   @@unique([sourceSystem, sourceKey, recordType])
@@ -6633,25 +6692,25 @@ model ImportedRecord {
 
 /// Setup wizard (78–83), cutover checklist (237), first hour (224).
 model ChecklistItem {
-  id           String              @id @default(uuid(7)) @db.Uuid
-  checklist    ChecklistKind
-  key          String
-  label        String
-  position     Int
-  ownerOnly    Boolean             @default(false)
-  status       ChecklistItemStatus @default(todo)
-  detail       Json?
-  rollbackNote String?
-  doneById     String?             @db.Uuid
-  doneAt       DateTime?           @db.Timestamptz(3)
+  id            String              @id @default(uuid(7)) @db.Uuid
+  checklist     ChecklistKind
+  key           String
+  label         String
+  position      Int
+  ownerOnly     Boolean             @default(false)
+  status        ChecklistItemStatus @default(todo)
+  detail        Json?
+  rollbackNote  String?
+  doneById      String?             @db.Uuid
+  doneAt        DateTime?           @db.Timestamptz(3)
   /// S21 (board 237): the Owner's sign-off on an ownerOnly step (both or neither).
-  signedOffById String?            @db.Uuid
-  signedOffAt   DateTime?          @db.Timestamptz(3)
+  signedOffById String?             @db.Uuid
+  signedOffAt   DateTime?           @db.Timestamptz(3)
   /// S21: what the step was marked done with: { note?, links?: [{ label, href }] }.
   evidence      Json?
   /// S21: the exact rollback SQL, run by hand (steps 2 and 4); never automated.
   rollbackSql   String?
-  startedAt     DateTime?          @db.Timestamptz(3)
+  startedAt     DateTime?           @db.Timestamptz(3)
 
   @@unique([checklist, key])
   @@map("checklist_item")

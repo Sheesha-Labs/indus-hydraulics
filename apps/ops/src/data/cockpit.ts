@@ -9,6 +9,7 @@ import {
 import { cache } from 'react'
 import { env, type OpsEnv } from '../lib/env'
 import { getEnquiryCockpit } from './enquiry-cockpit'
+import { getOrderCockpit } from './order-cockpit'
 
 export type { RecordHeaderState, RecordKind }
 
@@ -19,10 +20,15 @@ export type { RecordHeaderState, RecordKind }
  * S09-T01: an enquiry or tender with a row reads the cached cockpit (data/enquiry-cockpit.ts). Without a row,
  * outside production, the neutral fixtures for ENQ-2026-0001 (enquiry or tender) and SO-0001 (order) keep the
  * shell and the route skeleton a record to render; in production that is null, which the layouts turn into
- * notFound(). Orders read their own record in S22.
+ * notFound(). Orders read their own record since S22 (data/order-cockpit.ts).
  */
 export const getRecordHeaderState = cache(
   async (kind: RecordKind, ref: string): Promise<RecordHeaderState | null> => {
+    if (kind === 'order') {
+      // S22-T06: a real order (the margin is not part of the header, so no viewer is needed here).
+      const o = await getOrderCockpit(ref, false)
+      if (o) return o.header
+    }
     if (kind !== 'order') {
       const c = await getEnquiryCockpit(ref)
       // A tender section of a record that is not a tender: the S02 sample outside production (null in

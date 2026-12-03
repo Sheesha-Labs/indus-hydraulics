@@ -65,7 +65,7 @@ export interface TermsDiffer {
 
 const DAY = 86_400_000
 
-async function quotationTerms(
+export async function quotationTerms(
   quotationId: string
 ): Promise<QuotationTermsState & { context: TermsValues }> {
   const q = await opsDb.quotation.findUniqueOrThrow({

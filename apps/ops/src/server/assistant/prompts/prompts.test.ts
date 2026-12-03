@@ -5,6 +5,7 @@ import * as classify from './classify-mail.v1'
 import * as importClassify from './import-classify.v1'
 import * as importCompany from './import-company.v1'
 import * as importEnquiry from './import-enquiry.v1'
+import * as clientPoCapture from './client-po-capture.v1'
 import * as askOpenCopy from './ask-open-copy.v1'
 import * as link from './link-mail.v1'
 import * as ooo from './ooo-facts.v1'
@@ -37,6 +38,8 @@ import * as priceQuotation from './price-quotation.v1'
  * of editing this one.
  */
 const RELEASED: Record<string, string> = {
+  // S22-T03: #24 reads a client's PO.
+  'client_po_capture@1': '7a47f34d972f8ed8e2bf8386e10a89b885da23752a64d718f49997d151fa7646',
   // S20-T02b: the history import (Message Batches).
   'import-classify@1': '4fafa833b2c214b1a77d17bf75eebca56dbd3bdf8cf72dc534ccf6941b5ca397',
   'import-company@1': '0823e21de0db7fbd69cd49b15e643d1f88be2071e6ac560238c5270cf8c8a21d',
@@ -115,6 +118,7 @@ describe('released prompts are byte-stable', () => {
     importClassify,
     importCompany,
     importEnquiry,
+    clientPoCapture,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

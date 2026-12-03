@@ -77,6 +77,7 @@ const AWAITING = [
   'history_import', // S20
   'history_import.never_import', // S20
   'zoho', // S20
+  'pipeline.probability', // S22
   'intake',
   'retention',
   'auth',

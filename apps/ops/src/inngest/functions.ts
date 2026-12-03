@@ -16,6 +16,8 @@ import { rfqDraft } from './sourcing/rfq-draft'
 import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
+import { followUpTick } from './followup/follow-up-tick'
+import { poReceived } from './orders/po-received'
 import { fxFetch } from './fx/fx-fetch'
 import { resendEvent } from './mail/resend-event'
 import { callbackAlert } from './intake/callback-alert'
@@ -86,6 +88,8 @@ export const opsFunctions = [
   rfqSent,
   researchRun,
   chaseSchedule,
+  followUpTick,
+  poReceived,
   rfqChange,
   rfqQuestion,
   fxFetch,
