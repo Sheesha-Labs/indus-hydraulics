@@ -14,7 +14,7 @@ import { AccessError, type OpsRole } from '../../lib/access-core'
  * Sign out, own), `signed_out_by_owner` (the Owner, someone else's), `signed_out_everywhere`,
  * `password_changed`, `password_reset` (reset.ts), `signed_in_again` (the browser signed in afresh).
  */
-type Db = Pick<Prisma.TransactionClient, 'userSession' | 'authEvent'>
+type Db = Pick<Prisma.TransactionClient, 'userSession' | 'authEvent' | 'pushSubscription'>
 
 export type Actor = { id: string; role: OpsRole }
 
@@ -86,6 +86,11 @@ export async function revokeSession(
   })
   if (count === 0) return 'already_ended'
   await db.authEvent.create({ data: { userId: row.userId, kind: 'session_revoked' } })
+  // S30-T02: a signed-out device stops receiving push.
+  await db.pushSubscription.updateMany({
+    where: { sessionId: row.id, revokedAt: null },
+    data: { revokedAt: input.now ?? new Date() },
+  })
   return 'revoked'
 }
 
@@ -114,6 +119,10 @@ export async function revokeAllSessions(
   if (count > 0) {
     await db.authEvent.createMany({
       data: Array.from({ length: count }, () => ({ userId, kind: 'session_revoked' as const })),
+    })
+    await db.pushSubscription.updateMany({
+      where: { sessionId: { in: live.map((s) => s.id) }, revokedAt: null },
+      data: { revokedAt: now },
     })
   }
   return count

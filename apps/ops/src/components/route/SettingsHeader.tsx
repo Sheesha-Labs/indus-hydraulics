@@ -18,6 +18,8 @@ const SLOT_PAGES = [
   '/settings/terms',
   '/settings/documents',
   '/settings/numbering',
+  // S30-T02: board 181's Save while the form is changed.
+  '/settings/notifications',
 ] as const
 
 export default function SettingsHeader() {

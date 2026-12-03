@@ -5,6 +5,7 @@ import {
   transitionCallback,
   type CallbackOutcome,
   type CallbackStatusValue,
+  sourceKeys,
   type WeekendTable,
 } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
@@ -16,13 +17,14 @@ import '../assistant/actions'
 import { requestActionQuietly } from '../assistant/request'
 import { writeTracked } from '../assistant/write-tracked'
 import { holidaysFor } from '../mail-send/slot'
-import { sendSystemEmail } from '../mail/system-email'
 import { raiseNotification } from '../notify/raise'
-import { resolveNotificationsWithPrefix } from '../notify/resolve'
+import { resolveNotifications, resolveNotificationsWithPrefix } from '../notify/resolve'
 import { getSettings } from '../settings/get'
 import { createLead } from '../lead/create'
+import { upsertGeneratedTask } from '../tasks/generate'
 import { createWebsiteEnquiry } from './process'
 import { pasteIntakeText } from './upload'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The call-back queue's services (S19-T04, board 234). The popup promises a call within one working hour; the
@@ -39,7 +41,13 @@ type Tx = Prisma.TransactionClient
 /** A call was logged (or the call-back closed): cancel ops.callback.alert and resolve its notices. */
 async function stopAlerts(id: string, why: string): Promise<void> {
   await emitEvent({ name: CALLBACK_CALLED, id: `callback-called:${id}:${why}`, data: { id } })
-  await resolveNotificationsWithPrefix(`callback:${id}:`)
+  await resolveNotificationsWithPrefix(`${notifyKey('callback', id)}:`)
+  await resolveNotifications(notifyKey('callback_requested', id))
+  // The generated call task is done once a call is logged or the call-back closed.
+  await opsDb.task.updateMany({
+    where: { sourceKey: sourceKeys.callback(id), status: 'open' },
+    data: { status: 'done', completedAt: new Date() },
+  })
 }
 type Person = { id: string }
 
@@ -322,9 +330,54 @@ const DUE_TIME = new Intl.DateTimeFormat('en-GB', {
 })
 
 /**
+ * S30-T03: a new call-back tells the Owner at once ("Call-back requested", urgent, one action: Call). The dispatcher
+ * pushes or emails it by the Owner's board 181 settings; nothing is sent from here.
+ */
+export async function announceCallback(id: string): Promise<{ raised: boolean }> {
+  const cb = await opsDb.callbackRequest.findUnique({
+    where: { id },
+    select: { status: true, name: true, phoneE164: true, dueAt: true, enquiryId: true },
+  })
+  if (!cb || !(OPEN_FOR_ALERT as readonly string[]).includes(cb.status)) return { raised: false }
+  await raiseNotification({
+    event: 'callback_requested',
+    severity: 'urgent',
+    urgent: true,
+    actionLabel: 'Call',
+    title: `Call-back requested · ${cb.name} · ${cb.phoneE164}`,
+    body: `Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time).`,
+    dedupeKey: notifyKey('callback_requested', id),
+    actionUrl: `/callbacks?item=${id}`,
+    subjectType: 'callback_request',
+    subjectId: id,
+    ...(cb.enquiryId ? { enquiryId: cb.enquiryId } : {}),
+  })
+  // S30-T05: the call on the Owner's calendar at the promised time (callback:<id>, gated by tasks.auto).
+  const owner = await opsDb.user.findFirst({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  await opsDb.$transaction((tx) =>
+    upsertGeneratedTask(tx, {
+      sourceKey: sourceKeys.callback(id),
+      title: `Call back ${cb.name} · ${cb.phoneE164}`,
+      kind: 'call',
+      dueAt: cb.dueAt,
+      durationMinutes: 15,
+      assigneeId: owner?.id ?? null,
+      enquiryId: cb.enquiryId,
+      subjectType: 'callback_request',
+      subjectId: id,
+    })
+  )
+  return { raised: true }
+}
+
+/**
  * The reminder (15 minutes before the promise: "Call-back due in 15 min") and the overdue notice at the promise,
- * in-app to the Owner (dedupe key `callback:<id>:soon|overdue`), plus an email to the Owner through Resend until
- * Web Push arrives (S30). Nothing when the call-back is no longer open (a call was logged meanwhile).
+ * to the Owner (dedupe key `callback:<id>:soon|overdue`). S30-T03: delivered like every notification, by the
+ * dispatcher (push, email, quiet hours); the S19 direct email is gone. Nothing when the call-back is no longer
+ * open (a call was logged meanwhile).
  */
 export async function remindCallback(
   id: string,
@@ -344,27 +397,16 @@ export async function remindCallback(
   await raiseNotification({
     event: 'callback_overdue',
     severity: stage === 'soon' ? 'warning' : 'urgent',
+    urgent: stage === 'overdue',
+    actionLabel: 'Call',
     title,
     body: `Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time).`,
-    dedupeKey: `callback:${id}:${stage}`,
+    dedupeKey: `${notifyKey('callback', id)}:${stage}`,
     actionUrl: `/callbacks?item=${id}`,
     subjectType: 'callback_request',
     subjectId: id,
     ...(cb.enquiryId ? { enquiryId: cb.enquiryId } : {}),
   })
   await opsDb.callbackRequest.update({ where: { id }, data: { lastAlertAt: now } })
-  const owners = await opsDb.user.findMany({
-    where: { status: 'active', role: 'owner' },
-    select: { email: true },
-  })
-  for (const o of owners)
-    await sendSystemEmail({
-      kind: 'other',
-      to: o.email,
-      subject: title,
-      text: `${title}. Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time). Open the call-back queue in Operations.`,
-      html: `<p>${title}. Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time). Open the call-back queue in Operations.</p>`,
-      idempotencyKey: `callback-alert:${id}:${stage}:${o.email}`,
-    })
   return { raised: true }
 }

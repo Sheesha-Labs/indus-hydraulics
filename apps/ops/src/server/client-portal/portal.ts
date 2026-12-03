@@ -15,6 +15,7 @@ import {
 } from '../directory/document-files'
 import { clientThread } from '../enquiry/client-thread'
 import { raiseNotification } from '../notify/raise'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * What a client does on a quotation link (S18-T03, board 229; 08 §6; ADR-21): accept with their PO, ask for changes,
@@ -410,7 +411,7 @@ export async function uploadPaymentAdvice(
     severity: 'info',
     title: `Payment advice uploaded for ${d.number ?? 'a proforma'}`,
     body: 'Unverified: check it against Zoho.',
-    dedupeKey: `payment-advice:${sub.id}`,
+    dedupeKey: notifyKey('payment_advice_uploaded', sub.id),
     actionUrl: '/today',
     subjectType: 'document',
     subjectId: d.id,

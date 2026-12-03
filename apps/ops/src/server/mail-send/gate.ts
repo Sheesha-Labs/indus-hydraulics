@@ -20,6 +20,7 @@ import { getStorage } from '../storage/storage'
 import { gateHooks } from './hooks'
 import { capDay, sentInCapDay } from './slot'
 import { moveOutbound, PENDING } from './status'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The send gate (S04-T06, ADR-07, 08-map-integrations §1.9), re-run immediately before the claim. In order:
@@ -252,7 +253,7 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       severity: 'warning',
       title: 'Find a verified address',
       body: `Not sent: ${contactProblem}. Add an address seen in real mail or on the company's own page.`,
-      dedupeKey: `contact_not_verified:${outboundId}`,
+      dedupeKey: notifyKey('contact_not_verified', outboundId),
       subjectType: row.companyId ? 'company' : 'mailbox',
       subjectId: row.companyId ?? mailbox.id,
       audience: 'all',

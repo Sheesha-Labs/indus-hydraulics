@@ -235,6 +235,7 @@ enum OutboundKind {
   visitor_callback_confirmation
   visitor_callback_missed
   morning_brief
+  notification_email
   evening_summary
   month_pack
   /// S24 (board 71): ask the client to accept a supplier's deviation.
@@ -1864,6 +1865,10 @@ enum TaskKind {
   help_request
   follow_up
   general
+  chase
+  payment_follow_up
+  inspection
+  freight_booking
 
   @@schema("ops")
 }
@@ -1917,6 +1922,8 @@ enum NotificationEvent {
   quotation_viewed
   payment_advice_uploaded
   intake_not_reaching
+  callback_requested
+  task_due
 
   @@schema("ops")
 }
@@ -2774,6 +2781,8 @@ model NotificationPreference {
   event   NotificationEvent
   channel DeliveryChannel
   locked  Boolean           @default(false)
+  /// S30 (board 181): the channels chosen for the event; `channel` is the summary.
+  channels DeliveryChannel[] @default([in_app])
 
   @@id([userId, event])
   @@map("notification_preference")
@@ -6647,6 +6656,10 @@ model Task {
   createdById       String?     @db.Uuid
   completedAt       DateTime?   @db.Timestamptz(3)
   createdAt         DateTime    @default(now()) @db.Timestamptz(3)
+  /// S30 (board 56): the calendar block, and the one generated task per source.
+  durationMinutes   Int         @default(30)
+  allDay            Boolean     @default(false)
+  sourceKey         String?
 
   @@index([assigneeId, status, dueAt])
   @@index([enquiryId])
@@ -6674,6 +6687,13 @@ model Notification {
   createdAt   DateTime             @default(now()) @db.Timestamptz(3)
   readAt      DateTime?            @db.Timestamptz(3)
   resolvedAt  DateTime?            @db.Timestamptz(3)
+  /// S30: delivery and resolution.
+  pushedAt       DateTime?        @db.Timestamptz(3)
+  emailedAt      DateTime?        @db.Timestamptz(3)
+  heldUntil      DateTime?        @db.Timestamptz(3)
+  resolvedReason String?
+  urgent         Boolean          @default(false)
+  actionLabel    String?
 
   /// Partial unique in SQL: (userId, dedupeKey) WHERE resolvedAt IS NULL.
   /// Partial in SQL: WHERE resolvedAt IS NULL (S05-T09).
@@ -7716,5 +7736,27 @@ view PartPriceHistory {
   outcome      String?
 
   @@map("part_price_history_v")
+  @@schema("ops")
+}
+
+/// S30 (board 181): one browser's Web Push endpoint.
+model PushSubscription {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @db.Uuid
+  endpoint   String    @unique(map: "push_subscription_endpoint_key")
+  p256dh     String
+  auth       String
+  label      String?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt DateTime? @db.Timestamptz(3)
+  failedAt   DateTime? @db.Timestamptz(3)
+  revokedAt  DateTime? @db.Timestamptz(3)
+  /// S30-T02: the sign-in that subscribed (revoking it revokes this), the browser, failures other than "gone".
+  sessionId   String?  @db.Uuid
+  userAgent   String?
+  failedCount Int      @default(0)
+
+  @@index([userId], map: "push_subscription_user_idx")
+  @@map("push_subscription")
   @@schema("ops")
 }

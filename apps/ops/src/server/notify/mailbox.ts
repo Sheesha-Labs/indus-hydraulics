@@ -3,13 +3,14 @@ import * as Sentry from '@sentry/nextjs'
 import { opsDb } from '@indus/ops-db'
 import { raiseNotification } from './raise'
 import { resolveNotifications } from './resolve'
+import { notifyKey } from './resolvers'
 
 /**
  * The locked "mailbox disconnected" notification (S04-T08, board 89). Raised when Google stops accepting the
  * mailbox's access (tokens.ts, the Gmail client's 401 path) and when the Owner disconnects it; resolved when it
  * reconnects. To the Owner and the mailbox's owner. One open notification per mailbox (dedupe key).
  */
-export const disconnectedKey = (mailboxId: string) => `mailbox_disconnected:${mailboxId}`
+export const disconnectedKey = (mailboxId: string) => notifyKey('mailbox_disconnected', mailboxId)
 
 const ROLE_WORDS: Record<string, string> = {
   client: 'client mail',

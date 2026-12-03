@@ -19,6 +19,7 @@ import {
   type ZohoPage,
   type ZohoPaymentRow,
 } from './types'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The Zoho Books client (S20-T01, 08-map-integrations §4.1–4.2, ADR-17, ADR-04).
@@ -179,7 +180,7 @@ export class ZohoClient {
       severity: 'critical',
       title: 'Zoho Books is disconnected',
       body: 'Zoho no longer accepts the saved access. Reconnect it in Settings › Integrations; nothing was lost.',
-      dedupeKey: 'zoho-disconnected',
+      dedupeKey: notifyKey('zoho_disconnected'),
       actionUrl: '/settings/integrations',
     })
   }

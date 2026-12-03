@@ -287,11 +287,13 @@ test.describe('overlays', () => {
     const panel = page.getByRole('dialog', { name: 'Notifications' })
     await expect(panel).toBeVisible()
     await expect(panel).toHaveAttribute('aria-modal', 'true')
-    await expect(panel.getByRole('tab')).toHaveText(['All', 'Needs you', 'Done for you'])
+    await expect(panel.getByRole('tab')).toHaveText([/^All/, /^Needs you/, /^Done for you/])
     await expect(panel.getByRole('button', { name: 'Mark all read' })).toBeVisible()
     await expect(panel.getByRole('link', { name: 'Notification settings →' })).toBeVisible()
     // Read through a server action; under a full parallel run it queues behind other requests.
-    await expect(panel).toContainText('No notifications yet', { timeout: 15_000 })
+    await expect(panel.getByText(/^Nothing new|^(Now|Today|Earlier)$/).first()).toBeVisible({
+      timeout: 15_000,
+    })
     // Focus is trapped: Tab never leaves the panel.
     for (let i = 0; i < 6; i++) await page.keyboard.press('Tab')
     expect(await panel.evaluate((el) => el.contains(document.activeElement))).toBe(true)

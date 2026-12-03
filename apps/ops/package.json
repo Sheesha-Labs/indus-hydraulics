@@ -49,6 +49,7 @@
     "server-only": "^0.0.1",
     "sharp": "0.34.5",
     "ua-parser-js": "~1.0.41",
+    "web-push": "3.6.7",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yauzl": "3.2.0",
     "zod": "^4.4.1"
@@ -68,6 +69,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.1",
+    "@types/web-push": "^3.6.4",
     "@types/yauzl": "2.10.3",
     "jsdom": "^25",
     "jszip": "3.10.1",

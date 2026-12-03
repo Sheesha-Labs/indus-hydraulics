@@ -10,6 +10,8 @@ import { raiseNotification } from '../../notify/raise'
 import { actionRequestEvent } from '../../assistant/request'
 import { emitEvents } from '../../../inngest/emit-batch'
 import { lineField, loadPoCheck, type PoCheckState } from './load'
+import { resolveByKey } from '../../notify/resolve'
+import { notifyKey } from '../../notify/resolvers'
 
 /**
  * Deciding the PO check's differences and creating the order (S22-T04, board 69).
@@ -259,6 +261,9 @@ export async function createOrderFromPo(
             },
           })
           await t.poCheckItem.updateMany({ where: { poCheckId }, data: { orderId: order.id } })
+          await resolveByKey(notifyKey('po_received', poCheckId), undefined, t, now)
+          await resolveByKey(notifyKey('fx_moved', s.quotationId), undefined, t, now)
+          await resolveByKey(notifyKey('quotation_viewed', s.quotationId), undefined, t, now)
           const doc = await t.poCheck.findUniqueOrThrow({
             where: { id: poCheckId },
             select: { clientPoDocumentId: true },

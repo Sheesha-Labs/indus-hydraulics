@@ -53,30 +53,7 @@ export async function searchCommand(q: string, seq: number): Promise<Result<Comm
   return read(() => ({ seq: parsed.data.seq, groups: [] }))
 }
 
-// ── Notifications (S02 surface; S30 fills it) ─────────────────────────────────────────────────────────
-
-export type NotificationTab = 'all' | 'needs-you' | 'done'
-
-export interface NotificationRow {
-  id: string
-  tone: 'bad' | 'warn' | 'ok' | 'n'
-  title: string
-  sub: string
-  /** "09:02", "Yesterday". */
-  time: string
-  href: string
-  unread: boolean
-}
-
-export interface NotificationFeed {
-  rows: NotificationRow[]
-  counts: Record<NotificationTab, number>
-}
-
-/** The bell's panel. S02: empty. S30 reads `notification` rows for the user (two safety events always on). */
-export async function getNotifications(): Promise<Result<NotificationFeed>> {
-  return read(() => ({ rows: [], counts: { all: 0, 'needs-you': 0, done: 0 } }))
-}
+// Notifications moved to ../notifications.ts (S30-T01).
 
 // The Assistant panel's read moved to ../assistant-panel.ts (S06-T08).
 

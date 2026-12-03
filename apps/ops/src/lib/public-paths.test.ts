@@ -30,6 +30,10 @@ const CASES: Array<[string, PathKind]> = [
   ['/api/health/live', 'public-api'],
   // Static.
   ['/robots.txt', 'static'],
+  ['/sw.js', 'static'],
+  ['/manifest.webmanifest', 'static'],
+  ['/icon.svg', 'static'],
+  ['/sw.js/x', 'protected-page'],
   ['/favicon.ico', 'static'],
   ['/_next/static/chunks/main.js', 'static'],
   ['/_next/image', 'static'],

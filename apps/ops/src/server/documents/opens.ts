@@ -5,6 +5,7 @@ import { opsDb, type $Enums } from '@indus/ops-db'
 import { isBotUserAgent } from '../../lib/bot-user-agent'
 import { env } from '../../lib/env'
 import { raiseNotification } from '../notify/raise'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * Opens and downloads of client links (S18-T02, C39): the only engagement signal Indus has, recorded on the server
@@ -138,7 +139,7 @@ export async function recordOpen(
           severity: 'info',
           title: `${doc.number ?? 'Quotation'} opened online`,
           body: `${deviceLabel(f.userAgent)}${f.city ? ` · ${f.city}` : ''}`,
-          dedupeKey: `quotation_viewed:${doc.subjectId}`,
+          dedupeKey: notifyKey('quotation_viewed', doc.subjectId),
           actionUrl: `/documents/${link.documentId}/share`,
           subjectType: 'quotation',
           subjectId: doc.subjectId,

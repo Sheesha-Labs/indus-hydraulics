@@ -6,6 +6,7 @@ import {
   planPaymentReminders,
   TransitionRefused,
   type ClientInvoiceStatus,
+  sourceKeys,
 } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
@@ -13,6 +14,7 @@ import { TX_OPTIONS } from '../../lib/tx-options'
 import { requestAction } from '../assistant/request'
 import { setActor, writeTracked } from '../assistant/write-tracked'
 import { getSettings } from '../settings/get'
+import { upsertGeneratedTask } from '../tasks/generate'
 import { zohoInvoiceGate } from './invoices'
 
 /**
@@ -289,17 +291,16 @@ export async function requestDuePaymentReminders(
         ? Math.floor((Date.parse(`${today}T00:00:00Z`) - c.dueAt.getTime()) / 86_400_000)
         : 0
       await opsDb.$transaction(async (tx) => {
-        await tx.task.create({
-          data: {
-            title: `Call ${c.client.name.split(/\s+/)[0]} about ${c.number ?? 'the invoice'} (${c.currency} ${c.amountDue.sub(c.amountPaid).toFixed(2)}, ${days} days overdue)`,
-            kind: 'call',
-            source: 'assistant',
-            dueAt: new Date(),
-            assigneeId: owner?.id ?? null,
-            enquiryId: c.order.enquiryId,
-            subjectType: 'client_invoice',
-            subjectId: s.subjectId,
-          },
+        // S30-T05: a generated task, one per invoice (payfollow:<invoiceId>:call), gated by tasks.auto.
+        await upsertGeneratedTask(tx, {
+          sourceKey: sourceKeys.paymentFollowUp(s.subjectId, 'call'),
+          title: `Call ${c.client.name.split(/\s+/)[0]} about ${c.number ?? 'the invoice'} (${c.currency} ${c.amountDue.sub(c.amountPaid).toFixed(2)}, ${days} days overdue)`,
+          kind: 'payment_follow_up',
+          dueAt: new Date(),
+          assigneeId: owner?.id ?? null,
+          enquiryId: c.order.enquiryId,
+          subjectType: 'client_invoice',
+          subjectId: s.subjectId,
         })
         await tx.reminderStep.update({ where: { id: s.id }, data: { status: 'sent' } })
       }, TX_OPTIONS)

@@ -3,6 +3,7 @@ import { opsDb } from '@indus/ops-db'
 import type { ClientCallContext } from '../../lib/define-client-action'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { raiseNotification } from '../notify/raise'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * "Request a fresh link" (S18-T05, board 231): from an expired or regenerated link only, its signature verified.
@@ -39,7 +40,7 @@ export async function requestFreshLink(
     severity: 'info',
     title: `Fresh link asked for ${what}`,
     body: email ? `Asked by ${email}` : 'The visitor left no email',
-    dedupeKey: `fresh_link:${sub.id}`,
+    dedupeKey: notifyKey('fresh_link_requested', sub.id),
     actionUrl: link.documentId ? `/documents/${link.documentId}/share` : '/today',
     ...(document ? { subjectType: 'document' as const, subjectId: document.id } : {}),
     ...(document?.enquiryId ? { enquiryId: document.enquiryId } : {}),

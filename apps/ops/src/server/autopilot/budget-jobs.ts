@@ -3,6 +3,7 @@ import { budgetState, monthKey, type BudgetMode } from '@indus/ops-ai'
 import { opsDb } from '@indus/ops-db'
 import { releaseStaleReservations } from '../assistant/ai-ledger'
 import { raiseNotification } from '../notify/raise'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The AI budget's housekeeping (S07-T04, C14):
@@ -53,7 +54,7 @@ export async function budgetThresholds(
             : state === 'research_paused'
               ? `Monthly AI budget reached: supplier research is paused (${label})`
               : `Monthly AI budget reached (${label})`,
-        dedupeKey: `budget100:${month}`,
+        dedupeKey: notifyKey('budget_100', month),
         audience: 'owners',
         actionUrl: '/assistant/cost',
       })
@@ -69,7 +70,7 @@ export async function budgetThresholds(
         event: 'budget_threshold',
         severity: 'warning',
         title: `80% of the monthly AI budget used (${label})`,
-        dedupeKey: `budget80:${month}`,
+        dedupeKey: notifyKey('budget_80', month),
         audience: 'owners',
         actionUrl: '/assistant/cost',
       })
