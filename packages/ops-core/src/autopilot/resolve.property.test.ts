@@ -59,6 +59,7 @@ const inputArb: fc.Arbitrary<ResolveInput> = fc.record({
     paused: fc.boolean(),
     budget: fc.constantFrom('ok', 'warn80', 'research_paused', 'hard_stop' as const),
     mailboxLive: fc.boolean(),
+    subjectImported: fc.boolean(),
   }),
 })
 

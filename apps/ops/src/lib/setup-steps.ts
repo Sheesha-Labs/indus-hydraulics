@@ -34,7 +34,7 @@ export const SETUP_STEP_META: Readonly<Record<SetupStep, SetupStepMeta>> = {
     title: 'Bring in your history',
     minutes: '2 min to choose',
     nextLabel: 'history',
-    build: 'later',
+    build: 'built',
   },
   money: {
     title: 'Money defaults',

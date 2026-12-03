@@ -1688,6 +1688,8 @@ enum SyncStatus {
   error
   retrying
   skipped
+  /// S20: a Zoho push built and validated but not sent (zoho.push_mode = dry_run).
+  dry_run
 
   @@schema("ops")
 }
@@ -1964,6 +1966,8 @@ enum ImportSource {
   gmail_purchase
   zoho_books
   legacy_admin
+  /// S20: folders of old quotation PDFs and trackers dropped on board 116.
+  uploaded_files
 
   @@schema("ops")
 }
@@ -2776,6 +2780,15 @@ model IntegrationConnection {
   connectedAt   DateTime?           @db.Timestamptz(3)
   connectedById String?             @db.Uuid
   updatedAt     DateTime            @updatedAt @db.Timestamptz(3)
+  /// S20 (Zoho, 08 §4.1): from the multi-DC callback and the token response; never hard-coded.
+  apiDomain      String?
+  accountsServer String?
+  dataCentre     String?
+  /// The pinned organisation's name (its id is externalOrg).
+  orgName        String?
+  scopes         String[]           @default([])
+  /// True until write scopes are granted (S21).
+  readOnly       Boolean            @default(true)
 
   @@map("integration_connection")
   @@schema("ops")
@@ -2846,6 +2859,10 @@ model OauthState {
   expiresAt       DateTime    @db.Timestamptz(3)
   usedAt          DateTime?   @db.Timestamptz(3)
   createdAt       DateTime    @default(now()) @db.Timestamptz(3)
+  /// S20: google | zoho. Zoho rows carry a fixed role/address marker.
+  provider        String      @default("google")
+  /// S20 (Zoho): read_only | write.
+  mode            String?
 
   @@index([expiresAt])
   @@map("oauth_state")
@@ -3141,6 +3158,40 @@ model ZohoMapping {
   @@schema("ops")
 }
 
+/// S20: one row per pulled Zoho module (08 §4.4): how far the poll has read.
+model ZohoSyncCursor {
+  module           String    @id
+  lastModifiedTime DateTime? @db.Timestamptz(3)
+  lastRunAt        DateTime? @db.Timestamptz(3)
+  lastPage         Int       @default(0)
+  overlapMinutes   Int       @default(10)
+  updatedAt        DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@map("zoho_sync_cursor")
+  @@schema("ops")
+}
+
+/// S20: an Ops record ↔ a Zoho object (zohoModule: contacts | estimates | invoices | customerpayments).
+model ZohoObjectMap {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  opsType          RecordType?
+  opsId            String?     @db.Uuid
+  zohoModule       String
+  zohoId           String
+  zohoNumber       String?
+  zohoLastModified DateTime?   @db.Timestamptz(3)
+  opsVersionPushed Int?
+  payloadHash      String?
+  createdAt        DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@unique([zohoModule, zohoId], map: "zoho_object_map_zoho_key")
+  @@unique([opsType, opsId, zohoModule], map: "zoho_object_map_ops_key")
+  @@index([zohoModule, zohoNumber], map: "zoho_object_map_number")
+  @@map("zoho_object_map")
+  @@schema("ops")
+}
+
 model ZohoSyncLog {
   id        String        @id @default(uuid(7)) @db.Uuid
   direction SyncDirection
@@ -3153,6 +3204,9 @@ model ZohoSyncLog {
   error     String?
   attempt   Int           @default(1)
   at        DateTime      @default(now()) @db.Timestamptz(3)
+  /// S20: what a push built (dry_run rows show it) and its hash.
+  payload     Json?
+  payloadHash String?
 
   @@index([at])
   @@index([status, at])
@@ -6312,6 +6366,8 @@ model AiCall {
   cacheWrite1hTokens Int              @default(0)
   reservationId      String?          @db.Uuid
   at                 DateTime         @default(now()) @db.Timestamptz(3)
+  /// S20: a call made for a history import job (its one-time budget, never the month's).
+  importJobId        String?          @db.Uuid
 
   @@index([at])
   @@index([enquiryId, purpose])
@@ -6482,6 +6538,20 @@ model ImportJob {
   finishedAt  DateTime?       @db.Timestamptz(3)
   undoneAt    DateTime?       @db.Timestamptz(3)
   createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  /// S20: full | incremental | legacy_delta.
+  kind             String     @default("full")
+  parentJobId      String?    @db.Uuid
+  parent           ImportJob? @relation("ImportJobRerun", fields: [parentJobId], references: [id])
+  reruns           ImportJob[] @relation("ImportJobRerun")
+  /// person | budget | mailbox | zoho | pooler
+  pausedReason     String?
+  /// The one-time budget's open reservations (Batches submitted, not yet settled).
+  reservedUsd      Decimal    @default(0) @db.Decimal(12, 6)
+  createdById      String?    @db.Uuid
+  /// The "no storefront deploy or IndexNow submission in the last hour" tick on board 116.
+  startConfirmedAt DateTime?  @db.Timestamptz(3)
+  /// Idempotent start (board 116's draft id).
+  draftKey         String?
 
   stages     ImportStage[]
   candidates ImportCandidate[]
@@ -6550,6 +6620,9 @@ model ImportedRecord {
   recordId     String       @db.Uuid
   createdAt    DateTime     @default(now()) @db.Timestamptz(3)
   undoneAt     DateTime?    @db.Timestamptz(3)
+  /// S20: set when a person or a non-import action changed or used the record; undo keeps it.
+  touchedAt     DateTime?   @db.Timestamptz(3)
+  touchedReason String?
 
   @@unique([sourceSystem, sourceKey, recordType])
   @@index([jobId])

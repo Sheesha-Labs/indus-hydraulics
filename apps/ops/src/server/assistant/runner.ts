@@ -1,4 +1,5 @@
 import 'server-only'
+import { isImportedUntouched } from '../import/provenance'
 import { createHash } from 'node:crypto'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import {
@@ -133,7 +134,7 @@ export async function resolveRun(
     },
   })
   if (!row) throw new UnknownActionError(data.actionKey)
-  const [paused, budget, mailbox, mode, guard] = await Promise.all([
+  const [paused, budget, mailbox, mode, guard, subjectImported] = await Promise.all([
     isAssistantPaused(),
     currentBudgetState(now),
     def.external && data.mailboxId
@@ -141,6 +142,14 @@ export async function resolveRun(
       : Promise.resolve(null),
     currentMode(),
     guardrailContextFor(def, data, now),
+    // S20 (ADR-10): an external action about a record the import created, untouched since, never runs.
+    def.external
+      ? isImportedUntouched({
+          type: data.subjectType,
+          id: data.subjectId,
+          enquiryId: data.enquiryId ?? null,
+        })
+      : Promise.resolve(false),
   ])
   const research = def.aiPurpose === 'research'
   const resolved = resolveLevel({
@@ -157,6 +166,7 @@ export async function resolveRun(
       paused,
       budget,
       mailboxLive: mailbox ? mailboxCanSend(mailbox.status) : !def.external,
+      subjectImported,
     },
   })
   return { ...resolved, purposeResearch: research }

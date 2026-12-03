@@ -23,6 +23,12 @@ import { intakeConsume } from './intake/intake-consume'
 import { intakeHealth } from './intake/intake-health'
 import { intakeSweep } from './intake/intake-sweep'
 import { visitorMailSend } from './intake/visitor-mail'
+import { importAccept } from './import/import-accept'
+import { importBatchPoll } from './import/import-batch-poll'
+import { importHistory } from './import/import-history'
+import { importUndo } from './import/import-undo'
+import { zohoPoll } from './zoho/zoho-poll'
+import { zohoPush } from './zoho/zoho-push'
 import { landedCompute } from './quotes/landed-compute'
 import { fxRepriceCheck } from './pricing/fx-reprice-check'
 import { quoteCapture } from './quotes/quote-capture'
@@ -92,4 +98,10 @@ export const opsFunctions = [
   visitorMailSend,
   callbackAlert,
   resendEvent,
+  zohoPoll,
+  zohoPush,
+  importHistory,
+  importBatchPoll,
+  importUndo,
+  importAccept,
 ]

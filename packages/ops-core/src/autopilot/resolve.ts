@@ -21,7 +21,8 @@ import type {
  * The level an Assistant action runs at (S07-T01, ADR-10, 08-map §2.3). One pure function; every step can
  * only LOWER autonomy, never raise it (property-tested in resolve.property.test.ts):
  *
- *   1 origin      backfill / import → blocked 'origin' (history never causes an effect; S20 has its own path)
+ *   1 origin      backfill / import → blocked 'origin' (history never causes an effect); and (S20) an external
+ *                 action whose subject is an imported record nobody has touched since the import → 'origin'
  *   2 fixed       #20, #28 → Draft and ask; #32 → Never; the priced client sends (#20, #26, #27, #31) never
  *                 above Draft and ask; the row's lock and max on top (code constants, not settings)
  *   3 base        the setting's level (which reflects the mode or a custom choice), or the mode's preset
@@ -56,6 +57,8 @@ export interface ResolveInput {
     paused: boolean
     budget: BudgetState
     mailboxLive: boolean
+    /** S20: the subject (or its enquiry) came from the history import and no person has changed it since. */
+    subjectImported?: boolean
   }
 }
 
@@ -135,6 +138,10 @@ export function resolveLevel(input: ResolveInput): ResolvedLevel {
   // 1 origin
   if (state.origin !== 'live' && state.origin !== 'manual') {
     reasons.push(`Origin ${state.origin}: no effect from history`)
+    block('origin')
+  }
+  if (input.external && state.subjectImported) {
+    reasons.push('Imported record nobody has changed since: no effect from history')
     block('origin')
   }
 

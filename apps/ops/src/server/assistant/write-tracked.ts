@@ -84,6 +84,24 @@ export async function writeTracked<T>(
         revertsEventId: c.revertsEventId ?? null,
       })),
     })
+    // S20 (ADR-11): a record the history import created is someone's once anyone but the import changes it, so
+    // undoing the import keeps it. Matches nothing for a record that was never imported.
+    if (write.actor.kind !== 'import')
+      await tx.importedRecord.updateMany({
+        where: {
+          recordType: write.subjectType,
+          recordId: write.subjectId,
+          touchedAt: null,
+          undoneAt: null,
+        },
+        data: {
+          touchedAt: new Date(),
+          touchedReason:
+            write.actor.kind === 'user'
+              ? 'changed by a person'
+              : `changed by the ${write.actor.kind}`,
+        },
+      })
   }
   return result
 }

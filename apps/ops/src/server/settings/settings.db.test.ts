@@ -74,6 +74,9 @@ const AWAITING = [
   'intake.sources', // S19
   'intake.visitor', // S19
   'visitor.sender', // S19
+  'history_import', // S20
+  'history_import.never_import', // S20
+  'zoho', // S20
   'intake',
   'retention',
   'auth',
