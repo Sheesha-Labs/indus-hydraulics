@@ -1,5 +1,6 @@
 import 'server-only'
 import {
+  createClientSafeOrderDoc,
   createClientSafeQuotation,
   createSupplierSafeRfq,
   docDate,
@@ -10,7 +11,7 @@ import {
   type SupplierSafePo,
   type SupplierSafeRfq,
 } from '@indus/ops-core'
-import { opsDb } from '@indus/ops-db'
+import { opsDb, Prisma } from '@indus/ops-db'
 
 /**
  * The only place ClientSafe* / SupplierSafe* builder inputs are made from database rows (S11-T04, ADR-13). Each
@@ -186,9 +187,105 @@ export async function toSupplierSafePo(_poId: string): Promise<SupplierSafePo> {
   throw new MapperNotBuilt('toSupplierSafePo', 'S24')
 }
 
+/**
+ * S24-T02: the order acknowledgement and the advance proforma, from the order's lines (the client's prices) and
+ * the quotation's VAT treatment; never a supplier, cost or margin field. Invoices, credit notes and shipping
+ * documents follow in S26–S27.
+ */
 export async function toClientSafeOrderDoc(
-  _kind: OrderDocInput['kind'],
-  _orderId: string
+  kind: OrderDocInput['kind'],
+  orderId: string,
+  opts: { number?: string | null; previewNumber?: string; date?: string } = {}
 ): Promise<ClientSafeOrderDoc> {
-  throw new MapperNotBuilt('toClientSafeOrderDoc', 'S24–S27')
+  if (kind !== 'oa' && kind !== 'pi')
+    throw new MapperNotBuilt(`toClientSafeOrderDoc(${kind})`, 'S26–S27')
+  const o = await opsDb.order.findUniqueOrThrow({
+    where: { id: orderId },
+    select: {
+      clientPoNumber: true,
+      clientPoDate: true,
+      currency: true,
+      incoterm: true,
+      deliveryPoint: true,
+      requiredDeliveryDate: true,
+      advancePct: true,
+      client: { select: { name: true, legalName: true, city: true, country: true } },
+      contact: { select: { name: true } },
+      quotation: { select: { number: true, fxRateToAed: true } },
+      lines: {
+        where: { cancelledQty: { equals: 0 } },
+        orderBy: { lineNo: 'asc' },
+        select: {
+          lineNo: true,
+          description: true,
+          clientPartNo: true,
+          qty: true,
+          uom: true,
+          rate: true,
+          readyDate: true,
+          quotationLine: { select: { taxPct: true } },
+        },
+      },
+    },
+  })
+  const date = opts.date ?? new Date().toISOString().slice(0, 10)
+  const vatApplies = o.lines.some(
+    (l) => l.quotationLine?.taxPct && !l.quotationLine.taxPct.isZero()
+  )
+  const base = {
+    number: opts.number ?? null,
+    ...(opts.previewNumber ? { previewNumber: opts.previewNumber } : {}),
+    date,
+    currency: o.currency,
+    billTo: {
+      label: 'Bill to',
+      name: o.client.legalName || o.client.name,
+      lines: [
+        ...(o.contact?.name ? [`Attn: ${o.contact.name}`] : []),
+        [o.client.city, o.client.country].filter(Boolean).join(', '),
+      ].filter(Boolean),
+    },
+    clientPo: `${o.clientPoNumber}${o.clientPoDate ? ` of ${docDate(o.clientPoDate.toISOString().slice(0, 10))}` : ''}`,
+    lines: o.lines.map((l) => ({
+      lineNo: l.lineNo,
+      description: l.description,
+      ...(l.clientPartNo ? { clientPartNumber: l.clientPartNo } : {}),
+      qty: l.qty.toDecimalPlaces(4).toString(),
+      uom: l.uom,
+      rate: l.rate.toDecimalPlaces(4).toString(),
+      ...(l.readyDate ? { delivery: docDate(l.readyDate.toISOString().slice(0, 10)) } : {}),
+      vat:
+        l.quotationLine?.taxPct && !l.quotationLine.taxPct.isZero()
+          ? ('standard' as const)
+          : ('zero_rated' as const),
+      state: 'priced' as const,
+    })),
+    ...(vatApplies && o.currency !== 'AED' && o.quotation?.fxRateToAed
+      ? { aedRate: o.quotation.fxRateToAed.toDecimalPlaces(4).toString() }
+      : {}),
+  }
+  const place = [o.incoterm, o.deliveryPoint].filter(Boolean).join(' ')
+  if (kind === 'oa')
+    return createClientSafeOrderDoc({
+      ...base,
+      kind: 'oa',
+      ...(o.quotation?.number ? { quotationRef: o.quotation.number } : {}),
+      ...(place || o.requiredDeliveryDate
+        ? {
+            delivery: [
+              place,
+              o.requiredDeliveryDate
+                ? `by ${docDate(o.requiredDeliveryDate.toISOString().slice(0, 10))}`
+                : null,
+            ]
+              .filter(Boolean)
+              .join(' · '),
+          }
+        : {}),
+    })
+  return createClientSafeOrderDoc({
+    ...base,
+    kind: 'pi',
+    advancePct: (o.advancePct ?? new Prisma.Decimal(0)).toDecimalPlaces(2).toString(),
+  })
 }

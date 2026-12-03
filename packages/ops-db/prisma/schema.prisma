@@ -237,6 +237,8 @@ enum OutboundKind {
   morning_brief
   evening_summary
   month_pack
+  /// S24 (board 71): ask the client to accept a supplier's deviation.
+  client_deviation_request
   other
   /// S03-T01 (system email, channel 'system').
   auth_password_reset
@@ -5387,6 +5389,10 @@ model Order {
   estimateAed                 Json?
   profitFinalAt               DateTime?                @db.Timestamptz(3)
   carryingCostRatePct         Decimal?                 @db.Decimal(9, 4)
+  /// S24: the terms as acknowledged (board 38), and the planned freight and inspection days.
+  termsSnapshot               Json?
+  plannedFreightDays          Int?
+  plannedInspectionDays       Int?
   cancelledAt                 DateTime?                @db.Timestamptz(3)
   closedAt                    DateTime?                @db.Timestamptz(3)
   version                     Int                      @default(0)
@@ -5616,6 +5622,24 @@ model SupplierPoLine {
 }
 
 /// Supplier order matching: client PO → RFQ → offer → our PO → ack → proforma → invoice (71, 200).
+/// S24: one planned step of a reminder sequence (advance day 0 / 7 / 14 …).
+model ReminderStep {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  sequence    String
+  subjectType RecordType
+  subjectId   String     @db.Uuid
+  step        String
+  dueOn       DateTime   @db.Date
+  status      String     @default("planned")
+  actionId    String?    @db.Uuid
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@unique([sequence, subjectId, step])
+  @@index([status, dueOn])
+  @@map("reminder_step")
+  @@schema("ops")
+}
+
 model OrderMatchIssue {
   id               String           @id @default(uuid(7)) @db.Uuid
   supplierPoId     String           @db.Uuid
@@ -5631,6 +5655,9 @@ model OrderMatchIssue {
   resolution       String?
   decidedById      String?          @db.Uuid
   decidedAt        DateTime?        @db.Timestamptz(3)
+  /// S24 (board 71): the resolutions offered, and the document-chain cell it belongs to.
+  options          Json?
+  chainCell        String?
   createdAt        DateTime         @default(now()) @db.Timestamptz(3)
 
   @@index([supplierPoId, status])

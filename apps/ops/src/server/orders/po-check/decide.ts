@@ -312,7 +312,18 @@ export async function createOrderFromPo(
         sourceVersion: created.orderRef,
       })
     )
+    // S24-T02: #26 drafts the order acknowledgement (and the advance proforma) at once.
+    const ack = actionRequestEvent({
+      actionKey: 'order_ack_proforma',
+      subjectType: 'order',
+      subjectId: created.orderId,
+      enquiryId: s.enquiryId,
+      trigger: 'order.created',
+      origin: 'live',
+      sourceVersion: 'ack:v0',
+    })
     await emitEvents([
+      { name: ack.name, id: ack.id, data: JSON.parse(JSON.stringify(ack.data)) },
       {
         name: 'ops/order.created',
         id: `order-created:${created.orderId}`,

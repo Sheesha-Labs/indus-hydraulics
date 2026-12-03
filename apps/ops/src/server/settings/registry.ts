@@ -355,6 +355,14 @@ const supplierHold = z.strictObject({
   reminderWorkingDays: wholeNumber(1, 10, 'days'),
   watchDaysAfterSend: wholeNumber(1, 60, 'days'),
 })
+/** S24: advance reminders (working days after the proforma), the release threshold, the supplier's
+ * acknowledgement window and what approve-all on the won bundle leaves out (§9.3: supplier POs). */
+const orders = z.strictObject({
+  advanceReminderDays: z.array(z.number().int().min(0).max(90)).min(1).max(6),
+  advanceReleasePct: z.number().min(50).max(100),
+  supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
+  bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -929,6 +937,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'Never import (history)',
     section: 'data',
+  }),
+  orders: def({
+    schema: orders,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Orders: advance reminders, release and acknowledgements',
+    section: 'money',
   }),
   'quotation.to_follow': def({
     schema: quotationToFollow,
