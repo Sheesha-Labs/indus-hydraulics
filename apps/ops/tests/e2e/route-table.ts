@@ -59,7 +59,9 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     'profit',
   ].map((s) => [`${SO}/${s}`, 'Orders', 'T2'] as const),
   [`${SO}/review`, 'Orders', 'T4'],
-  [`${SO}/exceptions/failed-inspection`, 'Orders', 'X1'],
+  ...['collection', 'failed-inspection', 'cannot-deliver'].map(
+    (k) => [`${SO}/exceptions/${k}`, 'Orders', 'X1'] as const
+  ),
   ['/money', 'Money', 'T8'],
   ['/money/invoices/INV10001', 'Money', 'X1'],
   [`/money/payments/${ID}`, 'Money', 'T4'],

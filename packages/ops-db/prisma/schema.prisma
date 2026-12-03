@@ -4078,8 +4078,6 @@ model EnquiryLine {
   clientPartNo           String?
   clientItemCode         String?
   description            String
-  /// S28 (board 199): CL-<ref>-NN.
-  number                 String?             @unique
   qty                    Decimal            @db.Decimal(18, 4)
   uom                    String             @default("pcs")
   specNotes              String?
@@ -5653,6 +5651,9 @@ model SupplierPoLine {
   ackUnitPrice   Decimal?        @db.Decimal(18, 4)
   ackDescription String?
   matchStatus    LineMatchStatus @default(pending)
+  /// S28 (197): the quantity cancelled on this PO (a -C cancellation or a partial re-source).
+  cancelledQty   Decimal         @default(0) @db.Decimal(18, 4)
+  cancelledAt    DateTime?       @db.Timestamptz(3)
 
   @@unique([supplierPoId, position])
   @@map("supplier_po_line")
@@ -5974,6 +5975,8 @@ model ShippingDocRequirement {
 
 model Claim {
   id                     String              @id @default(uuid(7)) @db.Uuid
+  /// S28 (199): CL-<order short ref>-<nn>, allocated with the claim.
+  number                 String?             @unique
   orderId                String              @db.Uuid
   order                  Order               @relation(fields: [orderId], references: [id])
   shipmentId             String?             @db.Uuid
