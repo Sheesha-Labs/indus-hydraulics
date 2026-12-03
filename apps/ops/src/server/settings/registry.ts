@@ -376,6 +376,8 @@ const freight = z.strictObject({
   requestReplyWorkingDays: wholeNumber(1, 10, 'days'),
   defaultTransitDays: z.record(z.string().min(1).max(30), z.number().int().min(0).max(120)),
   bookingMayNameConsignee: z.boolean(),
+  /** Board 72: a further shipment costs this share of the chosen freight until a forwarder quotes it. */
+  extraShipmentPct: z.number().min(0).max(200),
 })
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({

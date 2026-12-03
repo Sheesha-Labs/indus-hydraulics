@@ -586,6 +586,14 @@ export async function bookFreight(
   const q = v.quotes.find((x) => x.id === i.quoteId)
   if (!q) throw new SafeError('That quote was not found.')
   if (v.pausedReason) throw new SafeError(`Freight booking is paused: ${v.pausedReason}.`)
+  if (
+    await opsDb.shipment.count({
+      where: { orderId: v.orderId, status: 'planned', clientConsent: 'pending' },
+    })
+  )
+    throw new SafeError(
+      'The client has not accepted the part shipment yet: shipment A waits for their answer.'
+    )
   if (q.bookedAt) throw new SafeError('This quote is already booked.')
   if (q.expired)
     throw new SafeError(

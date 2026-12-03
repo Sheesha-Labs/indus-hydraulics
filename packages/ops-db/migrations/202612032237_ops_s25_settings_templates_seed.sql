@@ -55,7 +55,7 @@ ON CONFLICT ("key") DO NOTHING;
 INSERT INTO "ops"."settings_entry" ("key", "value", "version", "ownerOnly", "signoffStatus", "updatedAt")
 VALUES
   ('production', '{"statusWeekday":"TUE","slipAskDays":3,"unansweredChasesBeforeCall":2,"atRiskBufferDays":7}', 0, true, 'awaiting', now()),
-  ('freight', '{"missingInsurancePct":0.3,"requestReplyWorkingDays":2,"defaultTransitDays":{"sea_lcl":30,"sea_fcl":28,"air_consolidation":7,"air_express":3,"road":5,"courier":4},"bookingMayNameConsignee":true}', 0, true, 'awaiting', now())
+  ('freight', '{"missingInsurancePct":0.3,"requestReplyWorkingDays":2,"defaultTransitDays":{"sea_lcl":30,"sea_fcl":28,"air_consolidation":7,"air_express":3,"road":5,"courier":4},"bookingMayNameConsignee":true,"extraShipmentPct":50}', 0, true, 'awaiting', now())
 ON CONFLICT ("key") DO NOTHING;
 
 COMMIT;

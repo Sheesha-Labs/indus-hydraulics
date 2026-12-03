@@ -109,6 +109,7 @@ export const SYSTEM_KEYS = [
   'inspection_certificate_query',
   'client_tpi_notice',
   'book_freight',
+  'client_split_consent',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -187,6 +188,7 @@ export const SENDS_EXTERNALLY = [
   'inspection_certificate_query',
   'client_tpi_notice',
   'book_freight',
+  'client_split_consent',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]

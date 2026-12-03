@@ -50,6 +50,15 @@ export default function FreightView({
     v.quotes.length > 0 && v.quotes.every((q) => q.spareDays !== null && q.spareDays < 0)
   return (
     <div data-built="order-freight" className="flex flex-col gap-4 px-6 py-5">
+      <nav aria-label="Freight views" className="flex gap-3 text-[12.5px]">
+        <span className="font-medium">Freight quotes</span>
+        <a
+          href={`/orders/${v.ref}/freight?view=split`}
+          className="io-focus rounded-io-tag text-io-ink-2 underline"
+        >
+          Split shipment
+        </a>
+      </nav>
       {v.pausedReason ? (
         <output className="bg-io-warn-tint border-io-line rounded-io-card block border px-4 py-2.5 text-[12.5px]">
           Freight booking is paused: {v.pausedReason}. It resumes when the inspection is released.
