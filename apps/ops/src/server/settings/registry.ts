@@ -379,6 +379,19 @@ const freight = z.strictObject({
   /** Board 72: a further shipment costs this share of the chosen freight until a forwarder quotes it. */
   extraShipmentPct: z.number().min(0).max(200),
 })
+/** S26 (board 44): may a maker's own certificate in the client pack carry the maker's name. */
+const documentsClientPack = z.strictObject({
+  certificateMakerNames: z.enum(['allow_maker', 'block_all']),
+})
+/** S26 (board 46): how the advance shows on the tax invoice, and the Zoho scopes invoicing asks for. */
+const invoices = z.strictObject({
+  advanceDeduction: z.enum(['negative_line', 'zoho_retainer']),
+  zohoScopes: z.array(z.string().min(3).max(80)).min(1).max(6),
+})
+/** S26 (board 73): the cost of money tied up in the order, per year. */
+const profit = z.strictObject({
+  carryingCostPct: z.number().min(0).max(30),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -966,6 +979,27 @@ export const SETTINGS = {
     ownerOnly: true,
     signoff: true,
     label: 'Freight quotes and forwarders',
+    section: 'money',
+  }),
+  'documents.client_pack': def({
+    schema: documentsClientPack,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Client pack: maker names on certificates',
+    section: 'money',
+  }),
+  invoices: def({
+    schema: invoices,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tax invoices: advance deduction and Zoho access',
+    section: 'money',
+  }),
+  profit: def({
+    schema: profit,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Order profit: carrying cost',
     section: 'money',
   }),
   orders: def({

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { TransitionRefused } from './enquiry'
 import { ORDER_STAGES } from './labels'
 import {
+  orderStageFromShipments,
   canOrderTransition,
   orderEdges,
   orderTransition,
@@ -111,5 +112,93 @@ describe('order state machine', () => {
       after: 'delivered',
     })
     expect(() => orderTransition('closed', 'paid')).toThrow(TransitionRefused)
+  })
+})
+
+describe('S26 late stages and orderStageFromShipments', () => {
+  it('each late move refuses with its reason and passes when the context says so', () => {
+    expect(canOrderTransition('shipped', 'delivered', { allDelivered: false }).ok).toBe(false)
+    expect(canOrderTransition('delivered', 'invoiced', { allInvoiced: false }).ok).toBe(false)
+    expect(canOrderTransition('invoiced', 'paid', { allPaid: false }).ok).toBe(false)
+    expect(canOrderTransition('paid', 'closed', { profitFinal: false })).toEqual({
+      ok: false,
+      reason: 'Finalise the order profit first',
+    })
+    for (const [a, b] of [
+      ['shipped', 'delivered'],
+      ['delivered', 'invoiced'],
+      ['invoiced', 'paid'],
+      ['paid', 'closed'],
+    ] as const)
+      expect(
+        canOrderTransition(a, b, {
+          allDelivered: true,
+          allInvoiced: true,
+          allPaid: true,
+          profitFinal: true,
+        })
+      ).toEqual({ ok: true })
+  })
+
+  const s = (id: string, status: string, pod: string | null = null) => ({
+    id,
+    status,
+    podDocumentId: pod,
+  })
+  it('the least advanced open shipment decides; cancelled ones are ignored', () => {
+    expect(orderStageFromShipments({ shipments: [], invoices: [] })).toBeNull()
+    expect(orderStageFromShipments({ shipments: [s('a', 'booked')], invoices: [] })).toBe('freight')
+    expect(
+      orderStageFromShipments({
+        shipments: [s('a', 'delivered', 'd1'), s('b', 'in_transit')],
+        invoices: [],
+      })
+    ).toBe('shipped')
+    expect(
+      orderStageFromShipments({
+        shipments: [s('a', 'delivered', 'd1'), s('b', 'cancelled')],
+        invoices: [],
+      })
+    ).toBe('delivered')
+    expect(orderStageFromShipments({ shipments: [s('a', 'delivered')], invoices: [] })).toBe(
+      'shipped'
+    )
+    expect(
+      orderStageFromShipments({
+        shipments: [s('a', 'partially_delivered', 'd1'), s('b', 'planned')],
+        invoices: [],
+      })
+    ).toBe('freight')
+  })
+  it('a sent tax invoice per shipment (or for the whole order) invoices it; all paid pays it', () => {
+    const ships = [s('a', 'delivered', 'd1'), s('b', 'delivered_with_remarks', 'd2')]
+    expect(
+      orderStageFromShipments({
+        shipments: ships,
+        invoices: [{ kind: 'tax_invoice', status: 'sent', shipmentId: 'a' }],
+      })
+    ).toBe('delivered')
+    expect(
+      orderStageFromShipments({
+        shipments: ships,
+        invoices: [
+          { kind: 'tax_invoice', status: 'paid', shipmentId: 'a' },
+          { kind: 'tax_invoice', status: 'overdue', shipmentId: 'b' },
+          { kind: 'proforma_advance', status: 'paid', shipmentId: null },
+        ],
+      })
+    ).toBe('invoiced')
+    expect(
+      orderStageFromShipments({
+        shipments: ships,
+        invoices: [{ kind: 'tax_invoice', status: 'paid', shipmentId: null }],
+      })
+    ).toBe('paid')
+    expect(
+      orderStageFromShipments({
+        shipments: ships,
+        invoices: [{ kind: 'tax_invoice', status: 'void', shipmentId: null }],
+      })
+    ).toBe('delivered')
   })
 })

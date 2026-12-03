@@ -16,6 +16,7 @@ import { textToHtml } from '../quotation/send'
 import { getSetting } from '../settings/get'
 import { orderDocument, orderTerms } from './documents'
 import { changeOrderStage } from './stage'
+import { changeDocumentStatus, changeDocumentStatuses } from '../documents/status'
 
 /**
  * #26 order acknowledgement and proforma (S24-T02, board 38; max Draft and ask: it carries client prices, and only
@@ -442,7 +443,7 @@ export async function undoOrderAck(actionId: string, now = new Date()): Promise<
         await release(tx, d.kind === 'order_acknowledgement' ? 'order_ack' : 'proforma', d.number, {
           outboundStatus: out?.status ?? null,
         })
-      await tx.document.update({ where: { id: d.id }, data: { status: 'void' } })
+      await changeDocumentStatus(tx, { documentId: d.id, to: 'void', ctx: { withinUndo: true } })
     }
     await writeTracked(
       tx,
@@ -484,14 +485,16 @@ export async function onOrderAckSettled(
     where: { id: orderId },
     select: { stage: true, advanceAmount: true },
   })
-  await tx.document.updateMany({
-    where: {
-      orderId,
-      kind: { in: ['order_acknowledgement', 'proforma_invoice'] },
-      status: { in: ['draft', 'approved'] },
+  const ackDocs = {
+    orderId,
+    kind: {
+      in: ['order_acknowledgement', 'proforma_invoice'] as Array<
+        'order_acknowledgement' | 'proforma_invoice'
+      >,
     },
-    data: { status: 'sent' },
-  })
+  }
+  await changeDocumentStatuses(tx, { ...ackDocs, status: 'draft' }, 'approved')
+  await changeDocumentStatuses(tx, { ...ackDocs, status: 'approved' }, 'sent')
   await tx.clientInvoice.updateMany({
     where: { orderId, kind: 'proforma_advance', status: 'draft' },
     data: { status: 'sent' },

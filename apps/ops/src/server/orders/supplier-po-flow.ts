@@ -28,6 +28,7 @@ import { allocate, peek, release } from '../numbering/allocate'
 import { textToHtml } from '../quotation/send'
 import { getSetting, getSettings } from '../settings/get'
 import { changeSupplierPoStatus } from './supplier-pos'
+import { changeDocumentStatus } from '../documents/status'
 
 /**
  * #28 supplier purchase orders (S24-T04, board 70; locked Draft and ask: only the Owner approves, also enforced by the
@@ -571,7 +572,11 @@ export async function undoPoSend(actionId: string, now = new Date()): Promise<vo
     if (po.status !== 'approved' || !po.number) return
     await release(tx, 'supplier_po', po.number, { outboundStatus: 'cancelled' })
     if (po.documentId)
-      await tx.document.update({ where: { id: po.documentId }, data: { status: 'void' } })
+      await changeDocumentStatus(tx, {
+        documentId: po.documentId,
+        to: 'void',
+        ctx: { withinUndo: true },
+      })
     await changeSupplierPoStatus(tx, {
       poId,
       to: 'draft',
@@ -633,8 +638,7 @@ export async function onPoSettled(
       ...(due ? { ackRequestedBy: new Date(Date.UTC(due.year, due.month - 1, due.day)) } : {}),
     },
   })
-  if (po.documentId)
-    await tx.document.update({ where: { id: po.documentId }, data: { status: 'sent' } })
+  if (po.documentId) await changeDocumentStatus(tx, { documentId: po.documentId, to: 'sent' })
 }
 
 /** The supplier's calendar, read before the settling transaction (never a pool read inside it). */

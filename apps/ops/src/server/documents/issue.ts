@@ -9,6 +9,7 @@ import { pdfPageCount, sha256OfBytes } from './hash'
 import { documentKey, downloadName } from './keys'
 import { mailboxRoleFor, RECORD_KIND } from './kinds'
 import { getActiveTemplate } from './templates'
+import { changeDocumentStatus } from './status'
 
 /**
  * Issuing a document (S11-T04, ADR-14): render once, store the PDF immutably with its SHA-256, and from then on
@@ -256,9 +257,10 @@ export async function issueVersion(
         ...actorCols(i.actor),
       },
     })
-    await tx.document.update({
-      where: { id: documentId },
-      data: { status: 'approved', currentVersion: version, issuedAt: now },
+    await changeDocumentStatus(tx, {
+      documentId,
+      to: 'approved',
+      data: { currentVersion: version, issuedAt: now },
     })
     if (extra?.inTransaction) await extra.inTransaction(tx, documentId)
     return { documentId, fileId, sha256, key }
