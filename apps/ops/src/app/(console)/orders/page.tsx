@@ -47,12 +47,13 @@ export default async function OrdersPage({
 }) {
   const user = await requireOpsUser().catch(signInFor('/orders'))
   const sp = await searchParams
-  const params = orderListParams.parse({ view: one(sp.view), cursor: one(sp.cursor) })
+  const params = orderListParams.parse({ view: one(sp.view), q: one(sp.q), cursor: one(sp.cursor) })
   const margins = user.role === 'owner' || user.canSeeMargins
   const list = await listOrders(params, margins)
   const href = (v: OrderView, c?: string) => {
     const p = new URLSearchParams()
     if (v !== 'open') p.set('view', v)
+    if (params.q) p.set('q', params.q)
     if (c) p.set('cursor', c)
     const q = p.toString()
     return q ? `/orders?${q}` : '/orders'
@@ -61,9 +62,18 @@ export default async function OrdersPage({
     {
       key: 'ref',
       label: 'Order',
-      type: 'ref',
-      value: (r) => r.ref,
-      href: (r) => `/orders/${r.ref}/confirmation`,
+      type: 'text',
+      value: (r) => (
+        <span className="flex flex-col">
+          <Link
+            href={`/orders/${r.ref}/confirmation` as Route}
+            className="io-focus rounded-io-tag font-medium hover:underline"
+          >
+            {r.ref}
+          </Link>
+          <span className="text-io-ink-3 text-[11.5px]">{r.clientPo}</span>
+        </span>
+      ),
     },
     { key: 'client', label: 'Client', type: 'text', value: (r) => r.client },
     {
@@ -85,6 +95,12 @@ export default async function OrdersPage({
       label: 'Stage',
       type: 'text',
       value: (r) => <Chip tone={TONE[r.stage] ?? 'acc'} label={r.stageWord} />,
+    },
+    {
+      key: 'advance',
+      label: 'Advance',
+      type: 'text',
+      value: (r) => <Chip tone={r.advanceTone} label={r.advance} />,
     },
     {
       key: 'delivery',
@@ -113,16 +129,31 @@ export default async function OrdersPage({
           crumb="Work"
           title="Orders"
           filters={
-            <Choices
-              aria-label="Stage"
-              value={params.view}
-              options={ORDER_VIEWS.map((v) => ({
-                value: v,
-                label: LABEL[v],
-                count: list.counts[v],
-              }))}
-              hrefFor={(v) => href(v)}
-            />
+            <span className="flex flex-wrap items-center gap-3">
+              <form action="/orders" role="search" className="flex items-center gap-2">
+                {params.view !== 'open' ? (
+                  <input type="hidden" name="view" value={params.view} />
+                ) : null}
+                <input
+                  type="search"
+                  name="q"
+                  defaultValue={params.q ?? ''}
+                  aria-label="Search orders by SO, client PO or client"
+                  placeholder="SO, client PO or client"
+                  className="border-io-stroke rounded-io-ctl bg-io-card io-focus-field h-8 w-[220px] border px-3 text-[12.5px]"
+                />
+              </form>
+              <Choices
+                aria-label="Stage"
+                value={params.view}
+                options={ORDER_VIEWS.map((v) => ({
+                  value: v,
+                  label: LABEL[v],
+                  count: list.counts[v],
+                }))}
+                hrefFor={(v) => href(v)}
+              />
+            </span>
           }
         />
       }
@@ -133,8 +164,8 @@ export default async function OrdersPage({
             caption="Orders"
             gridClass={
               margins
-                ? 'grid-cols-[110px_minmax(0,1.4fr)_130px_120px_140px_120px_minmax(0,1fr)_80px]'
-                : 'grid-cols-[110px_minmax(0,1.4fr)_130px_120px_140px_120px_minmax(0,1fr)]'
+                ? 'grid-cols-[130px_minmax(0,1.3fr)_130px_120px_130px_130px_110px_minmax(0,1fr)_80px]'
+                : 'grid-cols-[130px_minmax(0,1.3fr)_130px_120px_130px_130px_110px_minmax(0,1fr)]'
             }
             columns={columns}
             rows={list.rows}

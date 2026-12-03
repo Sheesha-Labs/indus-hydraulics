@@ -25,6 +25,8 @@ const VIEW_STAGES: Record<OrderView, readonly OrderStage[]> = {
 
 export const orderListParams = z.object({
   view: z.enum(ORDER_VIEWS).catch('open'),
+  /** S24-T06: SO ref, client PO or client name. */
+  q: z.string().trim().max(80).optional().catch(undefined),
   cursor: z.string().max(400).optional().catch(undefined),
 })
 
@@ -56,6 +58,10 @@ export type OrderRow = {
   late: boolean
   nextStep: string
   margin: string | null
+  clientPo: string
+  /** Not required · Not requested · Requested 4 Dec · Part-paid 40% · Received 9 Dec */
+  advance: string
+  advanceTone: 'n' | 'warn' | 'ok' | 'acc'
 }
 
 export async function listOrders(
@@ -64,8 +70,18 @@ export async function listOrders(
   now: Date = new Date()
 ): Promise<{ rows: OrderRow[]; nextCursor: string | null; counts: Record<OrderView, number> }> {
   const cursor = decodeCursor(params.cursor ?? null, 'createdAt', 'date')
+  const q = params.q?.trim()
   const where: Prisma.OrderWhereInput = {
     stage: { in: [...VIEW_STAGES[params.view]] },
+    ...(q
+      ? {
+          OR: [
+            { ref: { contains: q, mode: 'insensitive' } },
+            { clientPoNumber: { contains: q, mode: 'insensitive' } },
+            { client: { name: { contains: q, mode: 'insensitive' } } },
+          ],
+        }
+      : {}),
     ...keysetWhere('createdAt', 'desc', cursor),
   }
   const [rows, grouped] = await Promise.all([
@@ -85,6 +101,15 @@ export async function listOrders(
         client: { select: { id: true, name: true } },
         enquiry: { select: { ref: true } },
         quotation: { select: { marginPct: true } },
+        clientPoNumber: true,
+        advanceAmount: true,
+        advanceReceivedAt: true,
+        clientInvoices: {
+          where: { kind: 'proforma_advance', status: { not: 'void' } },
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+          select: { issuedAt: true, total: true, amountPaid: true },
+        },
       },
     }),
     opsDb.order.groupBy({ by: ['stage'], _count: { _all: true } }),
@@ -114,7 +139,28 @@ export async function listOrders(
         late,
         nextStep: NEXT_STEP[o.stage],
         margin: canSeeMargins && margin != null ? `${Number(margin).toFixed(1)}%` : null,
+        clientPo: o.clientPoNumber,
+        ...advanceOf(o),
       }
     }),
   }
+}
+
+/** The orders list's Advance column (board 202). */
+function advanceOf(o: {
+  advanceAmount: Prisma.Decimal | null
+  advanceReceivedAt: Date | null
+  clientInvoices: Array<{ issuedAt: Date | null; total: Prisma.Decimal; amountPaid: Prisma.Decimal }>
+}): { advance: string; advanceTone: 'n' | 'warn' | 'ok' | 'acc' } {
+  if (!o.advanceAmount || Number(o.advanceAmount) <= 0) return { advance: 'Not required', advanceTone: 'n' }
+  if (o.advanceReceivedAt) return { advance: `Received ${fmtDay(o.advanceReceivedAt)}`, advanceTone: 'ok' }
+  const pi = o.clientInvoices[0]
+  if (!pi?.issuedAt) return { advance: 'Not requested', advanceTone: 'warn' }
+  const paid = Number(pi.amountPaid)
+  if (paid > 0)
+    return {
+      advance: `Part-paid ${Math.floor((paid / Number(pi.total)) * 100)}%`,
+      advanceTone: 'acc',
+    }
+  return { advance: `Requested ${fmtDay(pi.issuedAt)}`, advanceTone: 'warn' }
 }
