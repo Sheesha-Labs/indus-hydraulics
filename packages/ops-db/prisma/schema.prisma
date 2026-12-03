@@ -7751,6 +7751,10 @@ model PushSubscription {
   lastUsedAt DateTime? @db.Timestamptz(3)
   failedAt   DateTime? @db.Timestamptz(3)
   revokedAt  DateTime? @db.Timestamptz(3)
+  /// S30-T02: the sign-in that subscribed (revoking it revokes this), the browser, failures other than "gone".
+  sessionId   String?  @db.Uuid
+  userAgent   String?
+  failedCount Int      @default(0)
 
   @@index([userId], map: "push_subscription_user_idx")
   @@map("push_subscription")

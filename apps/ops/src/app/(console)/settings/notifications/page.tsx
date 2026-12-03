@@ -1,9 +1,13 @@
-import Arrives from '../../../../components/skeleton/Arrives'
+import PreferencesForm from '../../../../components/notifications/PreferencesForm'
+import { preferencesPage } from '../../../../data/notification-preferences'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 
-/** Settings › notifications (T7 body; the layout draws the header and sub-nav). S30 builds it. */
+/**
+ * Board 181 · Settings › Notifications (T7 body; the layout draws the header, whose actions slot carries Save
+ * while the form is changed). What reaches this person, how and when, and their phones.
+ */
 export default async function SettingsNotificationsPage() {
-  await requireOpsUser().catch(signInFor(`/settings/notifications`))
-  return <Arrives sprint="S30" what="Board 181: what reaches you, how and when." />
+  const user = await requireOpsUser().catch(signInFor('/settings/notifications'))
+  return <PreferencesForm page={await preferencesPage(user.id)} />
 }

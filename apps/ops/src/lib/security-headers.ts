@@ -52,6 +52,9 @@ export function buildCsp(nonce: string, kind: HeaderKind, env: HeaderEnv = {}): 
     `img-src ${img.join(' ')}`,
     `connect-src ${connect.join(' ')}`,
     "frame-src 'self' blob:",
+    // S30-T02: the push service worker and the manifest, same origin only.
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'none'",
     "form-action 'self' https://accounts.google.com",

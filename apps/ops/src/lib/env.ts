@@ -57,6 +57,14 @@ const schema = z.object({
   // HMAC secret shared with the website project. Optional: without them suggestions are prepared but never sent.
   OPS_WEBSITE_SUGGEST_URL: z.url({ protocol: /^https?$/ }).optional(),
   OPS_WEBSITE_SIGNING_SECRET: z.string().min(32).optional(),
+  // S30-T02 (C43): Web Push. The Owner generates the VAPID pair once (`npx web-push generate-vapid-keys`) and sets
+  // all three in Vercel. Optional: without them no browser can subscribe and urgent alerts go by email instead.
+  VAPID_PUBLIC_KEY: z.string().min(80).max(100).optional(),
+  VAPID_PRIVATE_KEY: z.string().min(40).max(50).optional(),
+  VAPID_SUBJECT: z
+    .string()
+    .regex(/^(mailto:|https:\/\/)/)
+    .optional(),
   // S19-T05: the Resend webhook's signing secret (whsec_…), for the delivery log. Optional: without it the
   // webhook answers 503 and nothing is recorded.
   RESEND_OPS_WEBHOOK_SECRET: z.string().min(1).optional(),
