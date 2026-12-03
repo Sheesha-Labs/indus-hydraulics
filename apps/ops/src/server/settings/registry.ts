@@ -363,6 +363,22 @@ const orders = z.strictObject({
   supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
   bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
 })
+/** S30 (boards 179-181): the brief, quiet hours, weekends and the high-value line (P17; KB signs off). */
+const notify = z.strictObject({
+  briefTime: hhmm,
+  eveningSummary: z.boolean(),
+  quietHoursStart: hhmm,
+  quietHoursEnd: hhmm,
+  weekendMode: z.enum(['same_as_weekdays', 'urgent_only', 'off']),
+  highValueAed: z.number().min(0).max(100_000_000),
+  briefFrom: z.enum(['system']),
+})
+/** S30 (board 56): the tasks the console makes by itself. */
+const tasksAuto = z.strictObject({
+  supplierChase: z.boolean(),
+  callback: z.boolean(),
+  paymentFollowUp: z.boolean(),
+})
 /** S29 (board 166): when a part is suggested to the website catalogue (P14; KB signs off). */
 const partsCatalogueSuggest = z.strictObject({
   minAsks: wholeNumber(1, 100, 'asks'),
@@ -1055,6 +1071,20 @@ export const SETTINGS = {
     signoff: true,
     label: 'Order profit: carrying cost',
     section: 'money',
+  }),
+  notify: def({
+    schema: notify,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Notifications: the brief, quiet hours, weekends and high value',
+    section: 'assistant',
+  }),
+  'tasks.auto': def({
+    schema: tasksAuto,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tasks the console makes by itself',
+    section: 'assistant',
   }),
   'parts.catalogue_suggest': def({
     schema: partsCatalogueSuggest,

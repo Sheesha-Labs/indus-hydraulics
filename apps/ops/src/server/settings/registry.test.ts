@@ -66,6 +66,8 @@ const AWAITING: readonly SettingKey[] = [
   'exceptions', // S28
   'parts.catalogue_suggest', // S29
   'catalogue.match', // S29
+  'notify', // S30
+  'tasks.auto', // S30
   'intake',
   'retention',
   'auth',
@@ -118,7 +120,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(76)
+    expect(SETTING_KEYS).toHaveLength(78)
   })
 
   it('every seeded value parses with its schema', () => {

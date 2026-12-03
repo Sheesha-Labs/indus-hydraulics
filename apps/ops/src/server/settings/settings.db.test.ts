@@ -91,6 +91,8 @@ const AWAITING = [
   'exceptions', // S28
   'parts.catalogue_suggest', // S29
   'catalogue.match', // S29
+  'notify', // S30
+  'tasks.auto', // S30
   'intake',
   'retention',
   'auth',
