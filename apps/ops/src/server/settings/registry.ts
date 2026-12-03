@@ -315,6 +315,29 @@ const intakeSources = z.strictObject({
     .max(5),
   alertSenders: z.array(z.string().trim().toLowerCase().email()).max(5),
 })
+/** S20 (P07): the history import's default range and its one-time AI budget (outside the monthly cap). */
+const historyImport = z.strictObject({
+  monthsDefault: z.union([z.literal(12), z.literal(24)]),
+  budgetUsd: positiveAmount.max(1_000),
+})
+/** S20: never read, store, count by address or show in review (family and personal threads). Owner only. */
+const historyNeverImport = z.strictObject({
+  addresses: z.array(z.email().transform((v) => v.toLowerCase())).max(500),
+  domains: z
+    .array(
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .regex(/^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/, 'Use a domain such as example.com.')
+    )
+    .max(500),
+})
+/** S20 (ADR-17): Zoho push mode (dry_run until S21) and the daily call allowance of the Zoho plan. */
+const zoho = z.strictObject({
+  pushMode: z.enum(['dry_run', 'live']),
+  dailyCallLimit: wholeNumber(100, 100_000, 'calls'),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -875,6 +898,27 @@ export const SETTINGS = {
     signoff: true,
     label: 'Website enquiries and call-backs',
     section: 'enquiries',
+  }),
+  history_import: def({
+    schema: historyImport,
+    ownerOnly: true,
+    signoff: true,
+    label: 'History import range and one-time budget',
+    section: 'data',
+  }),
+  'history_import.never_import': def({
+    schema: historyNeverImport,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Never import (history)',
+    section: 'data',
+  }),
+  zoho: def({
+    schema: zoho,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Zoho Books push mode and daily calls',
+    section: 'data',
   }),
   retention: def({
     schema: retention,

@@ -49,6 +49,9 @@ const AWAITING: readonly SettingKey[] = [
   'intake.sources', // S19
   'intake.visitor', // S19
   'visitor.sender', // S19
+  'history_import', // S20
+  'history_import.never_import', // S20
+  'zoho', // S20
   'intake',
   'retention',
   'auth',
@@ -101,7 +104,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(59)
+    expect(SETTING_KEYS).toHaveLength(62)
   })
 
   it('every seeded value parses with its schema', () => {

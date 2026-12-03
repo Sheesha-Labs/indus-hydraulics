@@ -56,6 +56,14 @@ const schema = z.object({
   // S19-T05: the Resend webhook's signing secret (whsec_…), for the delivery log. Optional: without it the
   // webhook answers 503 and nothing is recorded.
   RESEND_OPS_WEBHOOK_SECRET: z.string().min(1).optional(),
+  // S20 (ADR-17): the Zoho Books server-based OAuth client, registered in the API console of the organisation's data
+  // centre with the redirect <NEXT_PUBLIC_OPS_BASE_URL>/api/zoho/oauth/callback. Optional: without them the Zoho card
+  // says Zoho is not configured.
+  ZOHO_CLIENT_ID: z.string().min(1).optional(),
+  ZOHO_CLIENT_SECRET: z.string().min(1).optional(),
+  // S20 (temporary, removed in S21-T02): role ops_import through the transaction pooler with
+  // pgbouncer=true&connection_limit=1&pool_timeout=20. Read only by src/server/import/legacy/db.ts.
+  OPS_IMPORT_DATABASE_URL: z.string().min(1).optional(),
   // S05-T01: the Assistant's Messages API key (ADR-08), from the Anthropic Console workspace
   // "indus-operations" with its own spend limit. Optional so production boots before the key exists: without
   // it every model call fails as "not configured" and /api/health says so. Preview gets none.

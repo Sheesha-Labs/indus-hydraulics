@@ -48,6 +48,9 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.visitor.mail.send': 'wait',
   'ops.callback.alert': 'exempt',
   'ops.resend.event': 'exempt',
+  // S20: the Zoho read poll records only; a push is an external effect and waits.
+  'ops.zoho.poll': 'exempt',
+  'ops.zoho.push': 'wait',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

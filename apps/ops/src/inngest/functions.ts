@@ -23,6 +23,8 @@ import { intakeConsume } from './intake/intake-consume'
 import { intakeHealth } from './intake/intake-health'
 import { intakeSweep } from './intake/intake-sweep'
 import { visitorMailSend } from './intake/visitor-mail'
+import { zohoPoll } from './zoho/zoho-poll'
+import { zohoPush } from './zoho/zoho-push'
 import { landedCompute } from './quotes/landed-compute'
 import { fxRepriceCheck } from './pricing/fx-reprice-check'
 import { quoteCapture } from './quotes/quote-capture'
@@ -92,4 +94,6 @@ export const opsFunctions = [
   visitorMailSend,
   callbackAlert,
   resendEvent,
+  zohoPoll,
+  zohoPush,
 ]

@@ -416,6 +416,8 @@ function ships.
 | `ops.visitor.mail.send` | `ops/visitor.mail.requested` (ack_website's effect; cancelOn `ops/visitor.mail.cancelled`): sleeps the 5-minute window, re-checks the action and the route, sends once through Resend with key `visitor:<actionId>` | live | **0** | wait | S19 |
 | `ops.callback.alert` | `ops/callback.created` (cancelOn `ops/callback.called` by `data.id`): sleeps to the reminder (promise less 15 working minutes) and to the promise; each raises callback_overdue in-app and emails the Owner until Web Push (S30), only while the call-back is open | house + id · 1 | 2 | exempt | S19 |
 | `ops.resend.event` | `ops/resend.event` (the Resend webhook, verified, enqueues `{ type, emailId }` only): the outbound_email row's deliveryStatus, forward only; a bounce or complaint marks the contact (bouncedAt, tracked) | house | 3 | exempt | S19 |
+| `ops.zoho.poll` | cron `TZ=Asia/Dubai */15 8-17 * * 1-5`, hourly outside working hours and at weekends (two more crons); the handler checks the work calendar (contacts, estimates, invoices, customer payments newest change first to the cursor less 10 min; zoho_object_map upserts and INDUS/Q observations; never creates a company, quotation or payment) | house + "zoho-org" · 1 | 3 | exempt | S20 |
+| `ops.zoho.push` | `ops/zoho.push.requested` (idempotency type:id:version): check before create, then dry_run (log the payload, call nothing that writes) or live (refused while read-only) | house + "zoho-org" · 1 | 3 | wait | S20 |
 
 ## 17. Assistant actions
 
