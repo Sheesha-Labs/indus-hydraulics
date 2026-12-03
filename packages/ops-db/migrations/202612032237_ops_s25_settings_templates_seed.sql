@@ -3,7 +3,7 @@
 --
 --   email_template   production_status_ask (#29 weekly), production_chase (#29 after no reply),
 --                    forwarder_request (no client name, PO, quotation number or price), forwarder_booking,
---                    client_split_consent, client_tpi_notice
+--                    client_split_consent, client_tpi_notice, inspection_certificate_query
 --   settings_entry   production: status ask on Tuesdays, ask on a slip over 3 days, call after 2 unanswered
 --                    chases, at risk within 7 days of the latest ready date;
 --                    freight: missing insurance priced at 0.3%, forwarders reply within 2 working days, the
@@ -44,6 +44,11 @@ VALUES
    'RE: {original_subject}',
    E'Dear {contact_first_name},\n\nThe inspection for your order {client_po} is on hold while the manufacturer completes {items}. We will confirm the new inspection date.\n\nKind regards,\n{owner_name}',
    ARRAY['contact_first_name', 'original_subject', 'client_po', 'items', 'owner_name'],
+   'awaiting', now()),
+  ('inspection_certificate_query', 'Supplier · corrected certificates (inspection hold)', 'supplier',
+   '{original_subject}',
+   E'Dear {contact_first_name},\n\nThe inspection of our purchase order {po_number} is on hold because of the certificates:\n\n{issues}\n\nPlease send corrected certificates, and confirm when the goods can be presented again.\n\nKind regards,\n{owner_name}',
+   ARRAY['contact_first_name', 'original_subject', 'po_number', 'issues', 'owner_name'],
    'awaiting', now())
 ON CONFLICT ("key") DO NOTHING;
 
