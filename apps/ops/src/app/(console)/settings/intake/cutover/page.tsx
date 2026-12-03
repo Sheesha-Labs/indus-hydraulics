@@ -1,6 +1,7 @@
 import CutoverChecklist, {
   stateChip,
 } from '../../../../../components/settings/cutover/CutoverChecklist'
+import IntakeSwitchControls from '../../../../../components/settings/cutover/IntakeSwitchControls'
 import { getCutoverChecklist } from '../../../../../data/cutover'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -21,7 +22,18 @@ export default async function CutoverPage() {
         </span>
         {stateChip(data.state)}
       </p>
-      <CutoverChecklist data={data} />
+      <CutoverChecklist
+        data={data}
+        extras={{
+          intake_switch: (
+            <IntakeSwitchControls
+              route={data.route}
+              since={data.steps.find((x) => x.key === 'intake_switch')?.startedAt ?? null}
+              primary={data.steps.find((x) => x.status !== 'done')?.key === 'intake_switch'}
+            />
+          ),
+        }}
+      />
     </div>
   )
 }

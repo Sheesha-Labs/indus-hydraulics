@@ -9,6 +9,7 @@ import {
   setCutoverStepStatus,
   signOffCutoverStep,
 } from '../../../../../server/settings/cutover'
+import { switchIntake, verifyLiveTest } from '../../../../../server/intake/switch'
 
 /**
  * Board 237 (S21-T01): the cutover checklist. The Owner or the Helper runs the steps; only the Owner signs off
@@ -92,3 +93,28 @@ function stripUndefined(e: z.output<typeof evidence>): {
 } {
   return { ...(e.note ? { note: e.note } : {}), ...(e.links?.length ? { links: e.links } : {}) }
 }
+
+/** S21-T04: switch website intake to Operations (preconditions listed when any fails). */
+export const switchIntakeToOpsAction = defineAction({
+  name: 'cutover.switch_intake',
+  schema: z.object({}),
+  roles: ['owner', 'helper'],
+  handler: async (_i, ctx) => {
+    const out = await switchIntake(ctx.user, { to: 'ops' })
+    revalidatePath(PATH)
+    revalidatePath('/settings/intake')
+    return out
+  },
+})
+
+/** S21-T04: has the TEST INTAKE submission arrived, and did it round-trip? Read-mostly; a pass marks step 4. */
+export const verifyIntakeTestAction = defineAction({
+  name: 'cutover.verify_intake_test',
+  schema: z.object({ since: z.iso.datetime() }),
+  roles: ['owner', 'helper'],
+  handler: async (i, ctx) => {
+    const out = await verifyLiveTest(ctx.user, { since: i.since })
+    if (out.state === 'checked' && out.passed) revalidatePath(PATH)
+    return out
+  },
+})
