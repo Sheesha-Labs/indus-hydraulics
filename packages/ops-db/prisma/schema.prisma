@@ -1952,6 +1952,8 @@ enum SearchKind {
   attachment
   document
   tender
+  /// S31: claims (CL-2402-01).
+  claim
 
   @@schema("ops")
 }
@@ -1993,6 +1995,8 @@ enum RecordType {
 
   /// S28: an order exception.
   order_exception
+  /// S31: a link, move or merge (board 210).
+  record_operation
   @@schema("ops")
 }
 
