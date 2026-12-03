@@ -4,6 +4,7 @@ import type { Route } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import ProfileHeader from '../../../../components/directory/ProfileHeader'
+import ForwarderToggle from '../../../../components/directory/ForwarderToggle'
 import SupplierTabs from '../../../../components/directory/SupplierTabs'
 import { sendRfqHref } from '../../../../data/research-supplier'
 import { supplierProfileOnce, TIER_TONE, TIER_WORD } from '../../../../data/suppliers'
@@ -73,6 +74,7 @@ export default async function SupplierLayout({
                 Usually <b className="text-io-ink font-medium">{h.usually}</b>
               </span>
             ) : null}
+            <ForwarderToggle companyId={h.id} on={h.isForwarder} />
           </span>
         }
         actions={

@@ -105,6 +105,11 @@ export const SYSTEM_KEYS = [
   'supplier_not_chosen_notice',
   // S24 (board 40: a client payment that names no proforma is suggested to a person, never recorded alone)
   'match_payment',
+  // S25 (board 42: an inspection hold drafts the supplier's certificate request and the client's notice)
+  'inspection_certificate_query',
+  'client_tpi_notice',
+  'book_freight',
+  'client_split_consent',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -179,6 +184,11 @@ export const SENDS_EXTERNALLY = [
   'bank_change_warning',
   // S22 (board 69, board 29: the not-chosen note to each supplier)
   'supplier_not_chosen_notice',
+  // S25 (board 42)
+  'inspection_certificate_query',
+  'client_tpi_notice',
+  'book_freight',
+  'client_split_consent',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]

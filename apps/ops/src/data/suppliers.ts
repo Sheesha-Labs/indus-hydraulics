@@ -84,7 +84,7 @@ const suppliersSchema = z.object({
   trade: opt(z.uuid()),
   fast: opt(z.enum(['1'])),
   never: opt(z.enum(['1'])),
-  view: z.enum(['all', 'proposed']).default('all').catch('all'),
+  view: z.enum(['all', 'proposed', 'forwarders']).default('all').catch('all'),
   selected: opt(z.uuid()),
   cursor: opt(z.string().max(300)),
 })
@@ -156,6 +156,13 @@ export async function listSuppliers(params: SuppliersSearch): Promise<SupplierLi
 
   const base: Prisma.SupplierListRowWhereInput[] = []
   if (params.view === 'proposed') base.push({ onboardingStatus: { in: [...NOT_SELECTABLE] } })
+  // S25-T03: the directory's forwarders (company.isForwarder; the list view has no such column).
+  if (params.view === 'forwarders')
+    base.push({
+      companyId: {
+        in: (await opsDb.company.findMany({ where: { isForwarder: true, archivedAt: null }, take: 500, select: { id: true } })).map((c) => c.id),
+      },
+    })
   if (params.tier) base.push({ tier: params.tier })
   if (params.type) base.push({ type: params.type })
   if (params.region) base.push({ country: { in: REGIONS[params.region]!.countries } })
@@ -259,6 +266,8 @@ export interface SupplierHeader {
   blocked: { reason: string; note: string | null; at: string | null } | null
   trial: { used: number; limit: number; maxUsd: string } | null
   bankChangeAccountId: string | null
+  /** S25-T03: the company also moves goods (Freight tab requests go to it). */
+  isForwarder: boolean
   version: number
 }
 
@@ -332,6 +341,7 @@ export async function getSupplierProfile(
       primaryDomain: true,
       aliases: true,
       isSupplier: true,
+      isForwarder: true,
       mergedFrom: { select: { name: true, updatedAt: true } },
       supplierProfile: true,
       contacts: {
@@ -414,6 +424,7 @@ export async function getSupplierProfile(
           ? { used: p.trialPosUsed, limit: p.trialPoLimit, maxUsd: `${p.trialPoMaxCurrency} ${Number(p.trialPoMaxAmount).toLocaleString('en-US')}` }
           : null,
       bankChangeAccountId: pending?.id ?? null,
+      isForwarder: c.isForwarder,
       version: p.version,
     },
     carry,

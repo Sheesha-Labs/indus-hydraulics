@@ -56,6 +56,8 @@ const AWAITING: readonly SettingKey[] = [
   'quotation.to_follow', // S23
   'supplier_hold', // S23
   'orders', // S24
+  'production', // S25
+  'freight', // S25
   'intake',
   'retention',
   'auth',
@@ -108,7 +110,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(66)
+    expect(SETTING_KEYS).toHaveLength(68)
   })
 
   it('every seeded value parses with its schema', () => {

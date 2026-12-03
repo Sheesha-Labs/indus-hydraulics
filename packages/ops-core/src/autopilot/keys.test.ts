@@ -13,11 +13,11 @@ import { LOCKED_LEVELS, MAX_LEVELS } from './levels'
 import { validateLevel } from './presets'
 
 describe('action keys', () => {
-  it('seeds 32 catalogue keys and 48 system keys (S05 added two, S06 three, S08 two, S09 two, S10 three, S11 one, S22 one, S24 one), each once', () => {
+  it('seeds 32 catalogue keys and 52 system keys (S05 added two, S06 three, S08 two, S09 two, S10 three, S11 one, S22 one, S24 one, S25 four), each once', () => {
     expect(CATALOGUE_KEYS).toHaveLength(32)
-    expect(SYSTEM_KEYS).toHaveLength(49)
-    expect(ACTION_KEYS).toHaveLength(81)
-    expect(new Set(ACTION_KEYS).size).toBe(81)
+    expect(SYSTEM_KEYS).toHaveLength(53)
+    expect(ACTION_KEYS).toHaveLength(85)
+    expect(new Set(ACTION_KEYS).size).toBe(85)
   })
 
   it('uses snake_case keys', () => {
@@ -42,7 +42,10 @@ describe('action keys', () => {
     expect(actionPosition('import_terms')).toBe(147)
     expect(actionPosition('supplier_not_chosen_notice')).toBe(148)
     expect(actionPosition('match_payment')).toBe(149)
-    expect(new Set(ACTION_KEYS.map(actionPosition)).size).toBe(81)
+    expect(actionPosition('client_tpi_notice')).toBe(151)
+    expect(actionPosition('book_freight')).toBe(152)
+    expect(actionPosition('client_split_consent')).toBe(153)
+    expect(new Set(ACTION_KEYS.map(actionPosition)).size).toBe(85)
   })
 
   it('recognises only seeded keys', () => {
