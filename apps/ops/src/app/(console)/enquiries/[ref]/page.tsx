@@ -16,6 +16,8 @@ import {
   type LineFilter,
 } from '../../../../components/enquiry/OverviewParts'
 import { activeOwners, getEnquiryOverview } from '../../../../data/enquiry-overview'
+import { getCoverage } from '../../../../data/partial'
+import ToFollowPanel from '../../../../components/quotation/partial/ToFollowPanel'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../lib/route-params'
@@ -92,6 +94,8 @@ export default async function EnquiryOverviewPage({
         )}
       </div>
     )
+  // S23-T03 (board 170): lines sent "Price to follow" and their clocks.
+  const follow = await getCoverage(o.ref)
   const owners = await activeOwners()
   const owner = owners.find((x) => x.id === o.ownerId)
   return (
@@ -118,6 +122,7 @@ export default async function EnquiryOverviewPage({
             .
           </p>
         ) : null}
+        {follow ? <ToFollowPanel v={follow} enquiryId={o.id} /> : null}
         <LineTable
           o={o}
           filter={filter}

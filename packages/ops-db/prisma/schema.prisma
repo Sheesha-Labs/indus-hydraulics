@@ -4069,6 +4069,8 @@ model EnquiryLine {
   /// "To follow": promised-by date and give-up date (10 working days default).
   followBy               DateTime?          @db.Date
   giveUpAt               DateTime?          @db.Date
+  /// S23-T03: "5 more working days" taken on this line.
+  giveUpExtensions       Int                @default(0)
   tradeGroupId           String?            @db.Uuid
   tradeGroup             TradeGroup?        @relation(fields: [tradeGroupId], references: [id])
   quotedByCount          Int                @default(0)
@@ -4819,6 +4821,12 @@ model SupplierQuote {
   fxRateToAed      Decimal?              @db.Decimal(20, 10)
   fxLockedAt       DateTime?             @db.Timestamptz(3)
   fxRateDate       DateTime?             @db.Date
+  /// S23-T05 (#23): price holds. validUntilOriginal is kept when a hold extends validUntil.
+  validUntilOriginal DateTime?             @db.Date
+  holdStatus         String                @default("none")
+  holdRequestedAt    DateTime?             @db.Timestamptz(3)
+  holdRequestedUntil DateTime?             @db.Date
+  maxValidityDays    Int?
   /// Confirmed by the Assistant on its own: no flags, every line Sure, a level that allows it (S15-T03).
   autoConfirmed    Boolean               @default(false)
   /// The capture prompt version that read it.
@@ -4850,6 +4858,7 @@ model SupplierQuote {
   @@unique([supplierId, supplierRef, version])
   @@index([enquiryId])
   @@index([rfqId])
+  @@index([status, validUntil])
   @@index([status])
   @@index([fileHash])
   @@index([contentSha256])
@@ -5195,6 +5204,9 @@ model Quotation {
   creditHoldAckAt          DateTime?                @db.Timestamptz(3)
   validityRiskAckById      String?                  @db.Uuid
   validityRiskAckAt        DateTime?                @db.Timestamptz(3)
+  /// S23-T05 (board 65): single · per_line · shortened; the note with the Owner's send-as-is.
+  validityMode             String                   @default("single")
+  validityRiskNote         String?
   approvedWithWarningsById String?                  @db.Uuid
   approvedWithWarningsAt   DateTime?                @db.Timestamptz(3)
   basisHash                String?
@@ -5260,6 +5272,8 @@ model QuotationLine {
   roundedFrom        Decimal?            @db.Decimal(18, 4)
   lastPriceToClient  Json?
   suggestionEvidence Json?
+  /// S23-T05: the line's own validity when the quotation prints validity per line.
+  validUntil         DateTime?           @db.Date
 
   orderLines OrderLine[]
 

@@ -1,4 +1,5 @@
 import 'server-only'
+import { requestHolds } from '../quotation/validity'
 import {
   canTransition,
   CLIENT_STATUS_LABEL,
@@ -203,20 +204,6 @@ export async function logFollowUp(
               },
             })
         }
-        if (i.options.holdPrices)
-          await t.task.create({
-            data: {
-              title: `Ask suppliers to hold prices on ${ref.ref} to ${i.options.holdPrices}`,
-              kind: 'general',
-              source: 'manual',
-              dueAt: now,
-              assigneeId: actor.id,
-              enquiryId: i.enquiryId,
-              subjectType: 'quotation',
-              subjectId: i.quotationId,
-              createdById: actor.id,
-            },
-          })
         if (i.options.splitQuotation)
           await t.task.create({
             data: {
@@ -268,6 +255,14 @@ export async function logFollowUp(
     }
     return { entryId: entry.id }
   })
+  // S23-T05: "Ask suppliers to hold prices to <date>" asks #23 for each supplier whose price lapses first (Draft
+  // and ask, after the commit); it never writes to the client.
+  if (i.options.holdPrices)
+    await requestHolds(i.quotationId, {
+      until: i.options.holdPrices,
+      requestedById: actor.id,
+      trigger: 'follow_up.log',
+    })
   const base = `/enquiries/${ref.ref}`
   return {
     entryId: out.entryId,
