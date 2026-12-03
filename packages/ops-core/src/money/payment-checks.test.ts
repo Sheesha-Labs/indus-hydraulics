@@ -26,6 +26,18 @@ const status = (i: PaymentCheckInput) =>
   Object.fromEntries(runPaymentChecks(i).map((c) => [c.key, c.status]))
 
 describe('runPaymentChecks', () => {
+  it('a supplier invoice mismatch holds every payment on the PO (S28 board 200)', () => {
+    for (const kind of ['balance', 'advance'] as const) {
+      const c = runPaymentChecks({ ...base, kind, invoiceMismatch: '+EUR 1,100' })
+      expect(c.find((x) => x.key === 'proforma_or_invoice_match')).toEqual({
+        key: 'proforma_or_invoice_match',
+        status: 'fail',
+        detail: 'Supplier invoice mismatch · +EUR 1,100 not on the PO',
+      })
+      expect(paymentReadiness(c)).toBe('blocked')
+    }
+    expect(paymentReadiness(runPaymentChecks({ ...base, invoiceMismatch: null }))).toBe('ready')
+  })
   it('every check passes: ready for the Owner', () => {
     expect(paymentReadiness(runPaymentChecks(base))).toBe('ready')
   })

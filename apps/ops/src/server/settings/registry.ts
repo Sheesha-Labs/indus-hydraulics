@@ -363,6 +363,16 @@ const orders = z.strictObject({
   supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
   bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
 })
+/** S28 (boards 196-200): order exception defaults (P20; KB signs off). */
+const exceptions = z.strictObject({
+  reinspectionCostDefault: z.enum(['charge_supplier', 'indus_absorbs']),
+  reinspectionLeadWorkingDays: wholeNumber(0, 20, 'days'),
+  supplierSilentWorkingDays: wholeNumber(1, 30, 'days'),
+  claimAckWorkingDays: wholeNumber(1, 15, 'days'),
+  cargoInsurancePct: z.number().min(100).max(150),
+  cargoInsuranceExcessAed: z.number().min(0).max(1_000_000).nullable(),
+  holdPaymentOnDocumentMismatch: z.boolean(),
+})
 /** S25: production chasing (board 41). */
 const production = z.strictObject({
   statusWeekday: z.enum(['MON', 'TUE', 'WED', 'THU', 'FRI']),
@@ -1034,6 +1044,13 @@ export const SETTINGS = {
     ownerOnly: true,
     signoff: true,
     label: 'Order profit: carrying cost',
+    section: 'money',
+  }),
+  exceptions: def({
+    schema: exceptions,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Order exceptions: re-inspection, silence, claims and documents',
     section: 'money',
   }),
   orders: def({

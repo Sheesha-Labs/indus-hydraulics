@@ -35,7 +35,8 @@ interface Out {
 }
 
 async function gather(exceptionId: string, version: string): Promise<Input> {
-  const purpose = version.split(':')[0] ?? ''
+  // sourceVersion is `<purpose>:<ts>`; a purpose may itself hold a colon (amend:<po id>, claim:forwarder).
+  const purpose = version.includes(':') ? version.slice(0, version.lastIndexOf(':')) : version
   const e = await opsDb.orderException.findUniqueOrThrow({
     where: { id: exceptionId },
     select: { status: true, effects: true, enquiryId: true, orderId: true },

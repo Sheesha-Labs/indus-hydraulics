@@ -1,9 +1,11 @@
+import { EXCEPTION_KINDS } from '@indus/ops-core'
 import { Card, type KVPair } from '@indus/ops-ui/card'
 import type { OrderCockpit } from '../../data/order-cockpit'
 
 /**
  * The order cockpit's 330 rail (S22-T06): order value, advance, client delivery and margin from the one cockpit
- * read (the margin is already null for a viewer without margins), and what waits in Review for this order.
+ * read (the margin is already null for a viewer without margins), and what waits in Review for this order. S28: the
+ * order's exceptions (boards 195-201), one link each.
  */
 export default function OrderRail({ c }: { c: OrderCockpit }) {
   const r = c.rail
@@ -53,6 +55,15 @@ export default function OrderRail({ c }: { c: OrderCockpit }) {
               },
             }
           : {})}
+      />
+      <Card
+        eyebrow="Exceptions"
+        items={EXCEPTION_KINDS.map((k) => ({
+          key: k.slug,
+          mark: null,
+          title: k.label,
+          right: { label: 'Open', href: `/orders/${c.ref}/exceptions/${k.slug}` },
+        }))}
       />
     </div>
   )

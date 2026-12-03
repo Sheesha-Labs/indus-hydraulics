@@ -6,6 +6,11 @@ import type { ChainView } from '../../../server/orders/matching'
  * Board 71 · the document chain (T6 grid): our PO against the supplier's acknowledgement or proforma, line by line,
  * then the price basis and the charges. Each cell prints its text and its state, so colour is never the only signal.
  */
+const INVOICE: Record<ChainView['supplierInvoice'], { tone: Tone; label: string }> = {
+  matched: { tone: 'ok', label: '✓ Matched' },
+  mismatch: { tone: 'bad', label: 'Mismatch' },
+  awaited: { tone: 'n', label: 'Awaited' },
+}
 const TONE: Record<string, { tone: Tone; label: string }> = {
   in_balance: { tone: 'ok', label: 'In balance' },
   mismatch: { tone: 'bad', label: 'Mismatch' },
@@ -31,6 +36,7 @@ export default function ChainGrid({ v }: { v: ChainView }) {
             <th className="px-2 py-2.5 font-medium">Our PO</th>
             <th className="px-2 py-2.5 font-medium">Supplier acknowledgement</th>
             <th className="px-4 py-2.5 font-medium">State</th>
+            <th className="px-4 py-2.5 font-medium">Supplier invoice</th>
           </tr>
         </thead>
         <tbody>
@@ -60,6 +66,12 @@ export default function ChainGrid({ v }: { v: ChainView }) {
               <td className="px-4 py-2.5">
                 <Chip tone={TONE[l.tone]!.tone} label={TONE[l.tone]!.label} />
               </td>
+              <td className="px-4 py-2.5">
+                <Chip
+                  tone={INVOICE[v.supplierInvoice].tone}
+                  label={INVOICE[v.supplierInvoice].label}
+                />
+              </td>
             </tr>
           ))}
           <tr className="border-io-line border-t">
@@ -81,6 +93,7 @@ export default function ChainGrid({ v }: { v: ChainView }) {
                 <span className="text-io-ink-3">Not recorded yet</span>
               )}
             </td>
+            <td className="px-4 py-2.5" />
             <td className="px-4 py-2.5" />
           </tr>
         </tbody>

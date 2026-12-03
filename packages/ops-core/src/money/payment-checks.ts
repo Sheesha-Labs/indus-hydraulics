@@ -30,6 +30,11 @@ export interface PaymentCheckInput {
   matchingGateOpen: boolean
   /** The supplier invoice state, for a balance: matched / mismatch / missing. */
   supplierInvoice: 'matched' | 'mismatch' | 'missing' | null
+  /**
+   * S28 (board 200): a supplier invoice on this PO does not match it ("+EUR 1,100"); every payment on the PO is held
+   * until the variance is queried away or accepted.
+   */
+  invoiceMismatch?: string | null
   advancePaid: boolean | null
   trigger: { kind: string; met: boolean; detail: string }
   inspection: { required: boolean; released: boolean }
@@ -61,23 +66,33 @@ export function runPaymentChecks(i: PaymentCheckInput): PaymentCheck[] {
           status: 'fail',
           detail: `More than the PO leaves (${toDecimalString(room, 2)})`,
         },
-    i.kind === 'balance'
-      ? i.supplierInvoice === 'matched'
-        ? { key: 'proforma_or_invoice_match', status: 'pass', detail: 'Supplier invoice matched' }
-        : i.supplierInvoice === 'mismatch'
-          ? { key: 'proforma_or_invoice_match', status: 'fail', detail: 'Invoice mismatch hold' }
+    i.invoiceMismatch
+      ? {
+          key: 'proforma_or_invoice_match',
+          status: 'fail',
+          detail: `Supplier invoice mismatch · ${i.invoiceMismatch} not on the PO`,
+        }
+      : i.kind === 'balance'
+        ? i.supplierInvoice === 'matched'
+          ? { key: 'proforma_or_invoice_match', status: 'pass', detail: 'Supplier invoice matched' }
+          : i.supplierInvoice === 'mismatch'
+            ? { key: 'proforma_or_invoice_match', status: 'fail', detail: 'Invoice mismatch hold' }
+            : {
+                key: 'proforma_or_invoice_match',
+                status: 'pending',
+                detail: 'Supplier invoice not received',
+              }
+        : i.matchingGateOpen
+          ? {
+              key: 'proforma_or_invoice_match',
+              status: 'pass',
+              detail: 'Proforma matched to the PO',
+            }
           : {
               key: 'proforma_or_invoice_match',
               status: 'pending',
-              detail: 'Supplier invoice not received',
-            }
-      : i.matchingGateOpen
-        ? { key: 'proforma_or_invoice_match', status: 'pass', detail: 'Proforma matched to the PO' }
-        : {
-            key: 'proforma_or_invoice_match',
-            status: 'pending',
-            detail: 'Match the supplier’s proforma first',
-          },
+              detail: 'Match the supplier’s proforma first',
+            },
     i.kind === 'balance'
       ? i.advancePaid === false
         ? { key: 'advance_paid', status: 'fail', detail: 'The advance has not been paid' }

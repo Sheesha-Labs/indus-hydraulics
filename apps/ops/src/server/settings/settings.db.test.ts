@@ -88,6 +88,7 @@ const AWAITING = [
   'profit', // S26
   'money', // S27
   'zoho.write', // S27
+  'exceptions', // S28
   'intake',
   'retention',
   'auth',

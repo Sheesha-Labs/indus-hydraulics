@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { dayAfter, isFxPublishingDay, pickLockRate, type RateRow } from './lock'
 import { pageDate, parseCbuaeTable } from './parse-cbuae'
-import { rateDiv, rateTrim } from './rate-decimal'
+import { amountAtRate, amountOverRate, rateDiv, rateTrim } from './rate-decimal'
 import { checkRates } from './sanity'
 import { validityCoverage, validUntilOf } from './validity'
 
@@ -145,5 +145,14 @@ describe('coverage (board 146)', () => {
   it('validity days from the quote date', () => {
     expect(validUntilOf('2026-11-14', 30)).toBe('2026-12-14')
     expect(validUntilOf(null, 30)).toBeNull()
+  })
+})
+
+describe('amountAtRate / amountOverRate (S28)', () => {
+  it('takes 10-place rates', () => {
+    expect(amountAtRate('1620', '4.0845060000')).toBe('6616.8997')
+    expect(amountAtRate('-10', '3.6725')).toBe('-36.7250')
+    expect(amountOverRate('990', '3.6725000000')).toBe('269.5711')
+    expect(() => amountOverRate('1', '0')).toThrow(/zero rate/)
   })
 })

@@ -145,19 +145,44 @@ export async function decideException(
 ): Promise<void> {
   await opsDb.$transaction(async (tx) => {
     await setActor(tx, { kind: 'user', id: by.id })
-    await move(
-      tx,
-      i.exceptionId,
-      'decided',
-      { kind: 'user', id: by.id },
-      {
-        decision: { optionKey: i.optionKey, inputs: i.inputs } as Prisma.InputJsonValue,
-        ...(i.effects ? { effects: i.effects as Prisma.InputJsonValue } : {}),
-        decidedById: by.id,
-        decidedAt: new Date(),
-      }
-    )
+    await decideInTx(tx, by, i)
   }, TX_OPTIONS)
+}
+
+/** decideException inside a caller's transaction; stored effects are merged, never dropped (drafts live there). */
+export async function decideInTx(
+  tx: Tx,
+  by: { id: string },
+  i: {
+    exceptionId: string
+    optionKey: string
+    inputs: Record<string, unknown>
+    effects: Record<string, unknown> | null
+  }
+): Promise<void> {
+  const cur = await tx.orderException.findUniqueOrThrow({
+    where: { id: i.exceptionId },
+    select: { effects: true },
+  })
+  await move(
+    tx,
+    i.exceptionId,
+    'decided',
+    { kind: 'user', id: by.id },
+    {
+      decision: { optionKey: i.optionKey, inputs: i.inputs } as Prisma.InputJsonValue,
+      ...(i.effects
+        ? {
+            effects: {
+              ...((cur.effects ?? {}) as Record<string, unknown>),
+              ...i.effects,
+            } as Prisma.InputJsonValue,
+          }
+        : {}),
+      decidedById: by.id,
+      decidedAt: new Date(),
+    }
+  )
 }
 
 export async function resolveException(tx: Tx, exceptionId: string, actor: Actor): Promise<void> {
@@ -179,6 +204,16 @@ export async function cancelException(
       { reason: i.reason }
     )
   }, TX_OPTIONS)
+}
+
+/** cancelException inside a caller's transaction (a reissue undone, S28-T07). */
+export async function cancelInTx(
+  tx: Tx,
+  exceptionId: string,
+  actor: Actor,
+  reason: string
+): Promise<void> {
+  await move(tx, exceptionId, 'cancelled', actor, {}, { reason })
 }
 
 /** Store a drafted email on the exception and ask order_exception_email (Draft and ask) to propose it. */

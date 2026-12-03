@@ -5651,6 +5651,9 @@ model SupplierPoLine {
   ackUnitPrice   Decimal?        @db.Decimal(18, 4)
   ackDescription String?
   matchStatus    LineMatchStatus @default(pending)
+  /// S28 (197): the quantity cancelled on this PO (a -C cancellation or a partial re-source).
+  cancelledQty   Decimal         @default(0) @db.Decimal(18, 4)
+  cancelledAt    DateTime?       @db.Timestamptz(3)
 
   @@unique([supplierPoId, position])
   @@map("supplier_po_line")

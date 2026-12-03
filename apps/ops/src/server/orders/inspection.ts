@@ -17,6 +17,7 @@ import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { requestAction } from '../assistant/request'
 import { setActor, writeTracked } from '../assistant/write-tracked'
+import { openFromInspection, resolveOnInspectionReleased } from './exceptions/inspection'
 import { changeOrderStage } from './stage'
 import { changeSupplierPoStatus } from './supplier-pos'
 
@@ -664,6 +665,8 @@ export async function recordInspectionDecision(
         enquiryId,
         reason ?? 'Inspection on hold'
       )
+      // Board 196: the hold opens the failed-inspection exception (a re-inspection's hold joins the first one).
+      await openFromInspection(tx, insp.id, { kind: 'user', id: by.id })
       return { status, hold: true, enquiryId }
     }
     if (d.decision === 'release') {
@@ -684,6 +687,7 @@ export async function recordInspectionDecision(
       })
     }
     await releasePo(tx, insp.supplierPoId, insp.supplierPo.status as SupplierPoStatus, by, reason)
+    await resolveOnInspectionReleased(tx, insp.id, { kind: 'user', id: by.id })
     await resumeFreightBooking(tx, insp.supplierPo.orderId, enquiryId)
     await advanceOrderIfAllInspected(tx, insp.supplierPo.orderId, by)
     return { status, hold: false, enquiryId }
