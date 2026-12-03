@@ -29,16 +29,52 @@ export type LineEdit =
       partId?: string | null
     }
 
-export async function changeEnquiryLines(input: {
+export interface ChangeLinesInput {
   enquiryId: string
   edits: readonly LineEdit[]
   actor: { kind: 'user'; id: string } | { kind: 'assistant' } | { kind: 'system' }
   cause?: { type: 'mail_message' | 'enquiry'; id: string } | null
-}): Promise<{ changes: LineChange[]; version: string }> {
+}
+
+export async function changeEnquiryLines(
+  input: ChangeLinesInput
+): Promise<{ changes: LineChange[]; version: string }> {
   if (!input.edits.length) throw new SafeError('Nothing to change.')
-  const changes: LineChange[] = []
+  let changes: LineChange[] = []
   await opsDb.$transaction(async (tx) => {
     await setActor(tx, input.actor)
+    changes = await applyLineEditsTx(tx, input)
+  }, TX_OPTIONS)
+  return { changes, version: await emitLinesChanged(input, changes) }
+}
+
+/** After the commit: the one event the RFQ change follow-up reads. */
+export async function emitLinesChanged(
+  input: Pick<ChangeLinesInput, 'enquiryId' | 'cause'>,
+  changes: readonly LineChange[]
+): Promise<string> {
+  const version = String(Date.now())
+  await emitEventOrThrow({
+    name: LINES_CHANGED,
+    id: `lines:${input.enquiryId}:${version}`,
+    data: {
+      enquiryId: input.enquiryId,
+      changes: changes as unknown as string,
+      causeType: input.cause?.type ?? null,
+      causeId: input.cause?.id ?? null,
+      version,
+    },
+  } as never)
+  return version
+}
+
+/** The edits inside the caller's transaction (S23's revision apply commits them with the revision). */
+export async function applyLineEditsTx(
+  tx: Prisma.TransactionClient,
+  input: ChangeLinesInput
+): Promise<LineChange[]> {
+  const changes: LineChange[] = []
+  {
     for (const e of input.edits) {
       if (e.kind === 'add_lines') {
         const g = await tx.tradeGroup.findFirst({
@@ -191,18 +227,6 @@ export async function changeEnquiryLines(input: {
         })
       }
     }
-  }, TX_OPTIONS)
-  const version = String(Date.now())
-  await emitEventOrThrow({
-    name: LINES_CHANGED,
-    id: `lines:${input.enquiryId}:${version}`,
-    data: {
-      enquiryId: input.enquiryId,
-      changes: changes as unknown as string,
-      causeType: input.cause?.type ?? null,
-      causeId: input.cause?.id ?? null,
-      version,
-    },
-  } as never)
-  return { changes, version }
+  }
+  return changes
 }

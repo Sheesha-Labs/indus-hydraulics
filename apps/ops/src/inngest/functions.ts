@@ -18,6 +18,7 @@ import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
 import { followUpTick } from './followup/follow-up-tick'
 import { poReceived } from './orders/po-received'
+import { revisionReady } from './quotes/revision-ready'
 import { fxFetch } from './fx/fx-fetch'
 import { resendEvent } from './mail/resend-event'
 import { callbackAlert } from './intake/callback-alert'
@@ -90,6 +91,7 @@ export const opsFunctions = [
   chaseSchedule,
   followUpTick,
   poReceived,
+  revisionReady,
   rfqChange,
   rfqQuestion,
   fxFetch,

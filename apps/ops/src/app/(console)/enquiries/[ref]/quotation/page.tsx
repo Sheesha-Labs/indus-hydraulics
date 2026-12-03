@@ -7,11 +7,15 @@ import { T5Document } from '@indus/ops-ui/templates'
 import QuotationSide from '../../../../../components/quotation/QuotationSide'
 import QuotationStateBanner from '../../../../../components/quotation/QuotationStateBanner'
 import PoCheckView from '../../../../../components/enquiry/po-check/PoCheckView'
+import RevisionForm from '../../../../../components/enquiry/revision/RevisionForm'
+import RevisionImpact from '../../../../../components/enquiry/revision/RevisionImpact'
 import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
+import { getRevisionForm } from '../../../../../data/revision'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { loadPoCheck } from '../../../../../server/orders/po-check/load'
+import { loadRevision } from '../../../../../server/enquiry/revision/service'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
 
 /**
@@ -29,8 +33,31 @@ export default async function EnquiriesRefQuotationPage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/enquiries/${ref}/quotation`))
   const r = routeParam(enquiryRef, ref)
+  const sp = await searchParams
+  // S23-T01 (board 24): ?revision=new records the client's revision; ?revision=R<n> shows its impact.
+  const revision = typeof sp.revision === 'string' ? sp.revision : null
+  if (revision === 'new') {
+    const f = await getRevisionForm(r)
+    if (!f) notFound()
+    return (
+      <div data-built="revision-form" className="mx-auto w-full max-w-[920px] px-6 py-5">
+        <RevisionForm
+          enquiryRef={f.enquiryRef}
+          enquiryId={f.enquiryId}
+          quotationNumber={f.quotationNumber}
+          lines={f.lines}
+          groups={f.groups}
+        />
+      </div>
+    )
+  }
+  if (revision && /^R\d{1,3}$/.test(revision)) {
+    const v = await loadRevision(r, revision)
+    if (!v) notFound()
+    return <RevisionImpact v={v} showUnchanged={sp.all === '1'} />
+  }
   // S22-T04 (board 69): ?po=<poCheckId> is the PO check of a client PO against this quotation.
-  const po = (await searchParams).po
+  const po = sp.po
   const poId = typeof po === 'string' && /^[0-9a-f-]{36}$/i.test(po) ? po : null
   if (poId) {
     const check = await loadPoCheck(poId)
@@ -91,6 +118,21 @@ export default async function EnquiriesRefQuotationPage({
               version={v.version}
             />
             <SendPanel enquiryRef={v.enquiryRef} sendCard={v.sendCard} />
+            {['sent', 'viewed', 'evaluating'].includes(v.status) ? (
+              <Card
+                eyebrow="Client changes"
+                text="The client changed quantities or lines? Record their revision to see who must re-quote."
+              >
+                <div>
+                  <ButtonLink
+                    variant="secondary"
+                    href={`/enquiries/${v.enquiryRef}/quotation?revision=new` as Route}
+                  >
+                    Record client revision
+                  </ButtonLink>
+                </div>
+              </Card>
+            ) : null}
             <QuotationSide v={v} side={v.side} />
           </div>
         ) : (

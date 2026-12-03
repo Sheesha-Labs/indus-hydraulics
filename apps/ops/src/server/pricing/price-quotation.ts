@@ -199,7 +199,13 @@ export async function enquiryIdOf(enquiryRef: string): Promise<string> {
 
 export async function openQuotationOf(enquiryId: string) {
   return opsDb.quotation.findFirst({
-    where: { enquiryId, status: { in: [...OPEN] }, kind: 'standard', number: null },
+    where: {
+      enquiryId,
+      status: { in: [...OPEN] },
+      // S23: a revision draft (R2) is the enquiry's open quotation until it is sent; a supplementary is priced apart.
+      kind: { in: ['standard', 'revision'] },
+      number: null,
+    },
     orderBy: { createdAt: 'desc' },
     select: quotationSelect,
   })
