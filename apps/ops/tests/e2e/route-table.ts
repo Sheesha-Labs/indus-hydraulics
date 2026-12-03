@@ -101,6 +101,8 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     '/numbering',
     '/intake',
     '/intake/visitor-emails',
+    // S21-T01 (board 237).
+    '/intake/cutover',
     '/integrations',
     '/accounting',
     '/privacy',

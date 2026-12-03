@@ -23,14 +23,17 @@ test('board-214 · the series, INDUS/Q waiting for the cutover, and seeding the 
   )
   await expect(table.getByRole('row', { name: /Order acknowledgement/ })).toBeVisible()
 
-  // INDUS/Q: no seed form, only the explanation.
+  // INDUS/Q (S21-T03): no plain seed form; the Owner's "Confirm next number" opens the evidence dialog.
   await page.goto('/settings/numbering?key=quotation')
-  await expect(
-    page
-      .getByRole('region', { name: 'Quotation' })
-      .getByText(/INDUS\/Q is seeded in the cutover batch from the highest number/)
-  ).toBeVisible()
+  const quotation = page.getByRole('region', { name: 'Quotation' })
+  await expect(quotation.getByText(/Not seeded · drafts preview “next free”/)).toBeVisible()
   await expect(page.getByRole('form', { name: 'Seed Quotation' })).toHaveCount(0)
+  await quotation.getByRole('button', { name: 'Confirm next number' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Confirm the next INDUS/Q' })
+  await expect(dialog.getByRole('rowheader', { name: 'Website admin' })).toBeVisible()
+  await expect(dialog.getByText(/Proposed INDUS\/Q\d+, one above everything seen/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toBeHidden()
 
   // The OA series: seed or move it to the proposed next number.
   await page.goto('/settings/numbering?key=order_ack')

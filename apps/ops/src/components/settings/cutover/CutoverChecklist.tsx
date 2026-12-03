@@ -43,7 +43,7 @@ export default function CutoverChecklist({
                 key={s.key}
                 step={s}
                 isOwner={data.isOwner}
-                primary={s.key === current}
+                primary={s.key === current && s.key !== 'intake_switch'}
                 {...(extra[s.key] && s.status !== 'done' ? { extra: extra[s.key] } : {})}
               />
             ))}
