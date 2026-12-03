@@ -215,4 +215,35 @@ describe.skipIf(!DB_URL)('mail pipeline switch · local database', () => {
     // A backfilled message never counts.
     expect(await latency.recordLatency(await msg(2, { origin: 'backfill' }))).toBeNull()
   })
+
+  it('a website alert email in the backlog is offered to the alert link first; a linked one is not classified', async () => {
+    setPipeline(true)
+    const linkedId = await msg(20, { headerFlags: { xIndusIntake: randomUUID() } })
+    const unlinkedId = await msg(19, { headerFlags: { xIndusIntake: randomUUID() } })
+    const plainId = await msg(18)
+    const offered: string[] = []
+    h.emitted.length = 0
+    let cursor: Awaited<ReturnType<typeof sw.requestBacklogBatch>>['next'] = null
+    let linked = 0
+    for (let n = 0; n < 20; n += 1) {
+      const out = await sw.requestBacklogBatch(cursor, {
+        mailboxId: world.purchaseId,
+        linkAlert: async (id) => {
+          offered.push(id)
+          return { linked: id === linkedId }
+        },
+      })
+      linked += out.linked
+      if (!out.next) break
+      cursor = out.next
+    }
+    // Only messages with the header are offered; a plain one goes straight to #1.
+    expect(offered).toEqual([linkedId, unlinkedId])
+    expect(linked).toBe(1)
+    const asked = h.emitted.map((e) => String(e.data.subjectId))
+    expect(asked).not.toContain(linkedId)
+    expect(asked).toContain(unlinkedId)
+    expect(asked).toContain(plainId)
+    setPipeline(false)
+  })
 })

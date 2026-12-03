@@ -54,20 +54,31 @@ export interface BacklogCursor {
 /**
  * One backlog batch: the oldest unclassified live inbound messages (no classification started: confidence
  * null) after `cursor`, each requested for #1 with the same idempotency key the router would use.
+ *
+ * The router's S19-T07 pre-step runs here too: a message carrying `X-Indus-Intake` (the website's own alert
+ * email, stored while the switch was off) is first offered to linkWebsiteAlert, and one it links is not
+ * classified. Without this, switching the pipeline on after a dark run would let #4 make a second enquiry
+ * from every website alert email in the backlog.
  */
 export async function requestBacklogBatch(
   cursor: BacklogCursor | null,
   deps: {
     emit?: typeof emitEvents
     enabled?: () => Promise<boolean>
+    linkAlert?: (messageId: string) => Promise<{ linked: boolean }>
     /** Test seams: a smaller batch, one mailbox. */
     size?: number
     mailboxId?: string
   } = {}
-): Promise<{ requested: number; next: BacklogCursor | null; stopped?: 'off' }> {
+): Promise<{
+  requested: number
+  linked: number
+  next: BacklogCursor | null
+  stopped?: 'off'
+}> {
   const size = deps.size ?? BACKLOG_BATCH
   if (!(await (deps.enabled ?? isMailPipelineEnabled)()))
-    return { requested: 0, next: null, stopped: 'off' }
+    return { requested: 0, linked: 0, next: null, stopped: 'off' }
   const rows = await opsDb.mailMessage.findMany({
     where: {
       direction: 'inbound',
@@ -86,11 +97,22 @@ export async function requestBacklogBatch(
     },
     orderBy: [{ receivedAt: 'asc' }, { id: 'asc' }],
     take: size,
-    select: { id: true, receivedAt: true, bodyTextHash: true },
+    select: { id: true, receivedAt: true, bodyTextHash: true, headerFlags: true },
   })
-  if (rows.length) {
+  const linkAlert =
+    deps.linkAlert ??
+    (async (id: string) => (await import('../intake/alert-link')).linkWebsiteAlert(id))
+  const classify: typeof rows = []
+  let linked = 0
+  for (const m of rows) {
+    const header = (m.headerFlags as { xIndusIntake?: unknown } | null)?.xIndusIntake
+    // One at a time: each link is its own short transaction (ADR-04 connection budget).
+    if (typeof header === 'string' && header && (await linkAlert(m.id)).linked) linked += 1
+    else classify.push(m)
+  }
+  if (classify.length) {
     await (deps.emit ?? emitEvents)(
-      rows.map((m) => {
+      classify.map((m) => {
         const ev = actionRequestEvent({
           actionKey: 'classify_mail',
           subjectType: 'mail_message',
@@ -105,7 +127,8 @@ export async function requestBacklogBatch(
   }
   const last = rows.at(-1)
   return {
-    requested: rows.length,
+    requested: classify.length,
+    linked,
     next:
       rows.length === size && last
         ? { receivedAt: last.receivedAt.toISOString(), id: last.id }
