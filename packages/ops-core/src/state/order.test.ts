@@ -55,6 +55,11 @@ for (let m = 0; m < 16; m++)
     needsInspection: !!(m & 2),
     isCollection: !!(m & 4),
     allShipped: !!(m & 8),
+    // S26: the late-stage guards pass here; their refusals are tested below.
+    allDelivered: true,
+    allInvoiced: true,
+    allPaid: true,
+    profitFinal: true,
   })
 
 describe('order state machine', () => {
