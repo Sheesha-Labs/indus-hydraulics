@@ -1,4 +1,5 @@
 import type { $Enums } from '@indus/ops-db'
+import '../../server/import/materialise'
 import { acceptCandidates } from '../../server/import/candidates'
 import { defineOpsFunction } from '../define'
 

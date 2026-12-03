@@ -104,7 +104,13 @@ async function materialiseOne(
   if (!fn)
     throw new SafeError(`Accepting ${c.entity.replace('_', ' ')} records is not available yet.`)
   const records = await fn(tx, c, { jobId: c.jobId, userId, choice })
-  await recordImported(tx, c.jobId, c.sourceSystem, c.sourceKey, records)
+  await recordImported(
+    tx,
+    c.jobId,
+    c.sourceSystem,
+    c.sourceKey,
+    records.filter((r) => !r.existing)
+  )
   const first = records[0]
   await tx.importCandidate.update({
     where: { id: c.id },

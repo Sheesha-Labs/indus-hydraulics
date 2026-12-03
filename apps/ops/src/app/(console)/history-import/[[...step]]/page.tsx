@@ -1,7 +1,14 @@
 import { notFound, redirect } from 'next/navigation'
 import { z } from 'zod'
 import { PageHeader } from '@indus/ops-ui/shell'
+import Link from 'next/link'
+import { LinkTabs } from '@indus/ops-ui/controls'
+import { Check } from '@indus/ops-ui/status'
+import AcceptSureButton from '../../../../components/history-import/AcceptSureButton'
 import ImportProgress, { PauseButton } from '../../../../components/history-import/ImportProgress'
+import ReviewCompanies from '../../../../components/history-import/ReviewCompanies'
+import ReviewEnquiries from '../../../../components/history-import/ReviewEnquiries'
+import { getReviewCompanies, getReviewEnquiries } from '../../../../data/history-import-review'
 import ImportSetup from '../../../../components/history-import/ImportSetup'
 import WizardSkeleton from '../../../../components/skeleton/WizardSkeleton'
 import { getImportProgress, getImportSetup } from '../../../../data/history-import'
@@ -26,12 +33,27 @@ const segments = z.union([
   z.tuple([z.uuid(), z.literal('summary')]),
 ])
 
+const SOURCE_WORD: Record<string, string> = {
+  gmail_sent: 'sales@ Sent',
+  zoho: 'Zoho',
+  legacy_admin: 'old admin',
+  history_import: 'dropped files',
+}
+const DAY = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'Asia/Dubai',
+})
+
 export default async function HistoryImportPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ step?: string[] }>
+  searchParams: Promise<{ tab?: string }>
 }) {
   const { step } = await params
+  const { tab } = await searchParams
   const user = await requireOpsUser().catch(
     signInFor(`/history-import${step?.length ? `/${step.join('/')}` : ''}`)
   )
@@ -68,6 +90,90 @@ export default async function HistoryImportPage({
           actions={<PauseButton p={p} />}
         />
         <ImportProgress p={p} />
+      </div>
+    )
+  }
+  if (seg.length === 3 && seg[2] === 'companies') {
+    const t = tab === 'suppliers' ? 'suppliers' : tab === 'merge' ? 'merge' : 'clients'
+    const d = await getReviewCompanies(seg[0], t)
+    const base = `/history-import/${seg[0]}/review/companies`
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader
+          crumb="Settings / Data / History import"
+          title="Review companies"
+          meta={`${d.counts.proposed.toLocaleString('en-US')} proposed · ${d.counts.sure.toLocaleString('en-US')} Sure · ${d.counts.toCheck.toLocaleString('en-US')} to check`}
+          actions={<AcceptSureButton jobId={seg[0]} entity="company" count={d.counts.sure} />}
+          tabs={
+            <LinkTabs
+              aria-label="Company kind"
+              tabsStyle="pane"
+              active={t}
+              items={[
+                {
+                  key: 'clients',
+                  label: 'Clients',
+                  count: d.tabs.clients,
+                  href: `${base}?tab=clients`,
+                },
+                {
+                  key: 'suppliers',
+                  label: 'Suppliers',
+                  count: d.tabs.suppliers,
+                  href: `${base}?tab=suppliers`,
+                },
+                {
+                  key: 'merge',
+                  label: 'Merge pairs',
+                  count: d.tabs.merge,
+                  href: `${base}?tab=merge`,
+                },
+              ]}
+            />
+          }
+        />
+        <ReviewCompanies
+          jobId={seg[0]}
+          rows={d.rows}
+          pairs={d.pairs}
+          notACompany={d.notACompany}
+          companies={d.companies}
+        />
+      </div>
+    )
+  }
+  if (seg.length === 3 && seg[2] === 'enquiries') {
+    const d = await getReviewEnquiries(seg[0])
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader
+          crumb="Settings / Data / History import"
+          title="Review enquiries and quotations"
+          actions={<AcceptSureButton jobId={seg[0]} entity="enquiry" count={d.sure} />}
+        />
+        {d.numbering ? (
+          <p
+            className="border-io-line m-0 flex items-center gap-2.5 border-b px-7 py-3 text-[13px]"
+            role="status"
+          >
+            <Check mark="ok" label="Evidence" />
+            Highest INDUS/Q found:{' '}
+            <span className="font-medium tabular-nums">{d.numbering.max}</span> (
+            {SOURCE_WORD[d.numbering.source] ?? d.numbering.source}
+            {d.numbering.at ? `, ${DAY.format(new Date(d.numbering.at))}` : ''}) → next{' '}
+            <span className="font-medium tabular-nums">{d.numbering.max + 1}</span>
+            <Link className="io-focus text-io-accent ml-auto" href="/settings/numbering">
+              Settings → Numbering ↗
+            </Link>
+          </p>
+        ) : null}
+        {d.companiesWaiting ? (
+          <p className="text-io-ink-2 m-0 px-7 pt-3 text-[12.5px]">
+            {d.companiesWaiting} Sure companies are still to accept; enquiries reference their
+            clients.
+          </p>
+        ) : null}
+        <ReviewEnquiries jobId={seg[0]} rows={d.rows} />
       </div>
     )
   }

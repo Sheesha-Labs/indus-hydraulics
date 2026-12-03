@@ -62,6 +62,8 @@ export interface MaterialisedRecord {
   recordId: string
   /** The source key the record is recorded under (defaults to the candidate's). */
   sourceKey?: string
+  /** The record already existed (linked, merged into): it is the candidate's target but never undone. */
+  existing?: true
 }
 
 export interface MaterialiseContext {
