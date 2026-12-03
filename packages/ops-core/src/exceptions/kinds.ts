@@ -8,15 +8,15 @@ export const EXCEPTION_KINDS = [
   { kind: 'supplier_documents', slug: 'supplier-documents', label: 'Supplier documents', board: 200 },
   { kind: 'reissue', slug: 'reissue', label: 'Cancel and reissue a document', board: 201 },
 ] as const
-export type ExceptionKind = (typeof EXCEPTION_KINDS)[number]['kind']
+export type OrderExceptionKind = (typeof EXCEPTION_KINDS)[number]['kind']
 export type ExceptionSlug = (typeof EXCEPTION_KINDS)[number]['slug']
 
-export function kindFromSlug(slug: string): ExceptionKind | null {
+export function kindFromSlug(slug: string): OrderExceptionKind | null {
   return EXCEPTION_KINDS.find((k) => k.slug === slug)?.kind ?? null
 }
-export function slugFromKind(kind: ExceptionKind): ExceptionSlug {
+export function slugFromKind(kind: OrderExceptionKind): ExceptionSlug {
   return EXCEPTION_KINDS.find((k) => k.kind === kind)!.slug
 }
-export function exceptionLabel(kind: ExceptionKind): string {
+export function exceptionLabel(kind: OrderExceptionKind): string {
   return EXCEPTION_KINDS.find((k) => k.kind === kind)!.label
 }
