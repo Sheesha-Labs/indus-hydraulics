@@ -19,8 +19,8 @@ import { noteRegistrationRequest } from '../sourcing/rfq-states'
  *                        protected; an out-of-office reply → ooo_facts; a bounce → handleBounce (S05-T07).
  *                        Not business and phishing are handled where they stand.
  *
- * Downstream hooks by class: create the enquiry (S08), the supplier question (S14), capture the quote (S15); the
- * PO (S22) attaches here when its sprint lands.
+ * Downstream hooks by class: create the enquiry (S08), the supplier question (S14), capture the quote (S15), read
+ * the client's PO (S22, #24).
  */
 const NO_LINK = new Set(['not_business', 'auto_reply', 'bounce', 'phishing', 'unclassified'])
 
@@ -97,6 +97,16 @@ export async function routeClassified(data: {
       name: 'ops/quote.capture.requested',
       id: `quote-capture:${data.messageId}`,
       data: { messageId: data.messageId, key: data.messageId },
+    })
+  // S22-T03 (#24): a client's PO is read and matched to its quotation; never an enquiry (no intake above).
+  if (cls === 'client_po')
+    await requestActionQuietly({
+      actionKey: 'recognise_client_po',
+      subjectType: 'mail_message',
+      subjectId: data.messageId,
+      trigger: 'mail.classified',
+      origin: 'live',
+      sourceVersion: `mail:${data.messageId}`,
     })
   // S14-T04 (board 141): a supplier asking for portal registration or an NDA on an RFQ → a task for the Owner.
   if (cls.startsWith('supplier_')) await noteRegistrationRequest(data.messageId).catch(() => null)

@@ -6,6 +6,8 @@ import {
 } from '../../client-portal/cards'
 import { registerAction } from '../registry'
 import type { ActionDefinition, ActionRequest, Check, ProposalDraft } from '../types'
+import { mailHalf, type PoMailOut } from './recognise-client-po-mail'
+import type { PoMailInput } from '../../orders/po-check/gather'
 
 /**
  * Action #24 recognise client PO (catalogue key `recognise_client_po`). S18-T03 builds its client-portal half, two
@@ -18,8 +20,9 @@ import type { ActionDefinition, ActionRequest, Check, ProposalDraft } from '../t
  *                                  files), shown in the client's thread as a reply (#2's family, kept here because
  *                                  #2 lands in the Unsure pile, not Review)
  *
- * S22 adds the mail half (a PO arriving by email). A person always sees these cards whatever the level: a client's
- * online acceptance is not an order until a person has checked the PO.
+ * S22-T03 adds the mail half (recognise-client-po-mail.ts): a PO arriving by email, read, matched to its quotation,
+ * the PO check opened. A person always sees these cards whatever the level: a PO is not an order until a person
+ * has checked it.
  */
 type Mode = 'accept' | 'changes'
 
@@ -52,7 +55,7 @@ function hrefOf(f: PortalCardFacts): string {
   return f.enquiryRef ? `/enquiries/${f.enquiryRef}/quotation` : '/review'
 }
 
-const definition: ActionDefinition<PortalCardFacts, PortalCardFacts> = {
+const portal: ActionDefinition<PortalCardFacts, PortalCardFacts> = {
   key: 'recognise_client_po',
   group: 'orders',
   aiPurpose: 'other',
@@ -183,6 +186,72 @@ const definition: ActionDefinition<PortalCardFacts, PortalCardFacts> = {
     const { submissionId } = modeOf(request.sourceVersion)
     const f = await portalCardFacts(submissionId, request.subjectId)
     return { submission: submissionId, status: f.status === 'received' ? 'received' : f.status }
+  },
+}
+
+/** S22-T03: the request decides the half: portal-…:<id> (S18) or mail:<messageId> (S22). */
+const isMail = (sv: ActionRequest['sourceVersion']) => String(sv).startsWith('mail:')
+type In = { half: 'portal'; facts: PortalCardFacts } | { half: 'mail'; mail: PoMailInput }
+type Out = { half: 'portal'; facts: PortalCardFacts } | { half: 'mail'; out: PoMailOut }
+
+const definition: ActionDefinition<In, Out> = {
+  key: 'recognise_client_po',
+  group: 'orders',
+  aiPurpose: 'extract',
+  external: false,
+  concurrencyGroup: 'orders',
+  surface: 'review',
+  alwaysAsk: portal.alwaysAsk!,
+
+  estimate: (i) => (i.half === 'mail' ? mailHalf.estimate(i.mail) : { chars: 0, maxTokens: 0 }),
+
+  async gather(ctx) {
+    if (isMail(ctx.request.sourceVersion)) {
+      const g = await mailHalf.gather(ctx)
+      return { input: { half: 'mail', mail: g.input }, versions: g.versions }
+    }
+    const g = await portal.gather(ctx)
+    return { input: { half: 'portal', facts: g.input }, versions: g.versions }
+  },
+
+  async currentVersions(request) {
+    return isMail(request.sourceVersion)
+      ? mailHalf.currentVersions!(request)
+      : portal.currentVersions!(request)
+  },
+
+  async propose(i, ai) {
+    if (i.half === 'portal') {
+      const r = await portal.propose(i.facts, ai)
+      return r.ok ? { ...r, out: { half: 'portal', facts: r.out } } : r
+    }
+    const r = await mailHalf.propose(i.mail, ai)
+    return r.ok ? { ...r, out: { half: 'mail', out: r.out } } : r
+  },
+
+  async verify(out, i) {
+    if (out.half === 'portal' && i.half === 'portal') {
+      const v = await portal.verify(out.facts, i.facts)
+      return { ...v, out: { half: 'portal', facts: v.out } }
+    }
+    if (out.half === 'mail' && i.half === 'mail') {
+      const v = await mailHalf.verify(out.out, i.mail)
+      return { ...v, out: { half: 'mail', out: v.out } }
+    }
+    throw new Error('recognise_client_po: the halves do not match')
+  },
+
+  toProposal(v, i) {
+    if (v.out.half === 'portal' && i.half === 'portal')
+      return portal.toProposal({ ...v, out: v.out.facts }, i.facts)
+    if (v.out.half === 'mail' && i.half === 'mail')
+      return mailHalf.toProposal({ ...v, out: v.out.out }, i.mail)
+    throw new Error('recognise_client_po: the halves do not match')
+  },
+
+  async effect(tx, v, ctx) {
+    if (v.out.half === 'portal') return portal.effect(tx, { ...v, out: v.out.facts }, ctx)
+    return mailHalf.effect(tx, { ...v, out: v.out.out }, ctx)
   },
 }
 
