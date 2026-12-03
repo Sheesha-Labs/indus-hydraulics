@@ -1,7 +1,10 @@
 import 'server-only'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import { parseIndusQ } from '@indus/ops-core'
+import type { OpsUser } from '../../lib/access-core'
 import { SafeError } from '../../lib/safe-message'
+import { getSetting } from '../settings/get'
+import { updateSetting } from '../settings/update'
 import { zohoRevokeUrl } from './dc'
 import { openTokens } from './tokens'
 
@@ -75,4 +78,44 @@ export async function findPushTarget(type: 'estimate' | 'contact', ref: string):
         : 'No company with that name.'
     )
   return hits[0]!.id
+}
+
+/**
+ * S21-T03: the Owner switches Zoho pushes between dry run and live (a settings row, not a deploy). Live needs a
+ * connection with write access and the Owner's confirmation that Zoho's own estimate numbering is manual, so Zoho
+ * never issues an INDUS/Q itself.
+ */
+export async function setZohoPushMode(
+  user: OpsUser,
+  input: { mode: 'dry_run' | 'live'; manualNumbering: boolean; version: number },
+  now = new Date()
+): Promise<{ mode: 'dry_run' | 'live' }> {
+  if (user.role !== 'owner')
+    throw new SafeError('Only the Owner changes how Operations writes to Zoho.')
+  const current = await getSetting('zoho')
+  if (input.mode === 'live') {
+    const conn = await opsDb.integrationConnection.findUnique({
+      where: { provider: 'zoho_books' },
+      select: { status: true, readOnly: true, externalOrg: true },
+    })
+    if (conn?.status !== 'connected' || !conn.externalOrg)
+      throw new SafeError('Connect Zoho Books and pick the organisation first.')
+    if (conn.readOnly)
+      throw new SafeError('Allow Operations to create estimates and contacts in Zoho first.')
+    if (!input.manualNumbering && !current.estimateNumberingManualAt)
+      throw new SafeError('Confirm that Zoho’s estimate numbering is set to manual first.')
+  }
+  await updateSetting(
+    'zoho',
+    {
+      ...current,
+      pushMode: input.mode,
+      estimateNumberingManualAt: input.manualNumbering
+        ? (current.estimateNumberingManualAt ?? now.toISOString())
+        : (current.estimateNumberingManualAt ?? null),
+    },
+    input.version,
+    user
+  )
+  return { mode: input.mode }
 }

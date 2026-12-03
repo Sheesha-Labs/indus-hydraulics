@@ -23,7 +23,10 @@ export interface QuotationChecks {
 }
 
 export const NUMBERING_UNSEEDED =
-  'Quotation numbers start at the cutover. Ops continues the INDUS/Q sequence once it is seeded in Settings › Numbering.'
+  'Numbering is not set up yet: confirm the next INDUS/Q in Settings › Numbering.'
+/** S21-T03: the nightly continuity check found INDUS/Q used outside Operations at or above the next number. */
+export const NUMBERING_OUT_OF_STEP =
+  'INDUS/Q is out of step: a number at or above the next one was used outside Operations. Resolve it in Settings › Numbering first.'
 export const WAITING_FOR_SALES =
   'Waiting for sales@: connect the mailbox before a client quotation can go.'
 
@@ -86,7 +89,7 @@ export async function runQuotationChecks(
       },
     },
   })
-  const [[defaults], deny, bank, seeded, sales, approvers] = [
+  const [[defaults], deny, bank, seeded, sales, approvers, sequence] = [
     await getSettings(['pricing.defaults'] as const),
     await enquiryDenyList(q.enquiryId),
     await bankGateFor('quotation', q.currency),
@@ -97,6 +100,10 @@ export async function runQuotationChecks(
       select: { status: true, address: true },
     }),
     await opsDb.user.findMany({ where: { role: 'owner' }, select: { id: true, initials: true } }),
+    await opsDb.numberSequence.findUnique({
+      where: { key: 'quotation' },
+      select: { continuityStatus: true },
+    }),
   ]
   const checks: QuotationChecks['checks'] = []
   const blocks: QuotationChecks['blocks'] = []
@@ -265,6 +272,9 @@ export async function runQuotationChecks(
   if (!seeded) {
     add('numbering', 'Quotation number', 'fail', 'Not seeded yet')
     block('numbering', NUMBERING_UNSEEDED)
+  } else if (!q.number && sequence?.continuityStatus === 'out_of_step') {
+    add('numbering', 'Quotation number', 'fail', 'Out of step')
+    block('numbering', NUMBERING_OUT_OF_STEP)
   } else
     add(
       'numbering',

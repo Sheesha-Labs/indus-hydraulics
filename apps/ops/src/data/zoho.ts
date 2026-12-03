@@ -19,6 +19,9 @@ export type ZohoCardData = {
   lastSyncAt: string | null
   lastError: string | null
   pushMode: 'dry_run' | 'live'
+  /** S21-T03: the settings row's version (for the push-mode switch) and the manual-numbering confirmation. */
+  settingVersion: number
+  estimateNumberingManualAt: string | null
   isOwner: boolean
   recent: Array<{
     id: string
@@ -52,7 +55,7 @@ export async function getZohoCard(user: OpsUser): Promise<ZohoCardData> {
       take: 6,
       select: { id: true, at: true, object: true, status: true, summary: true, payload: true },
     }),
-    opsDb.settingsEntry.findUnique({ where: { key: 'zoho' }, select: { value: true } }),
+    opsDb.settingsEntry.findUnique({ where: { key: 'zoho' }, select: { value: true, version: true } }),
   ])
   const isOwner = user.role === 'owner'
   const orgs = ((conn?.cursor as { organisations?: unknown } | null)?.organisations ?? []) as Array<{
@@ -71,6 +74,9 @@ export async function getZohoCard(user: OpsUser): Promise<ZohoCardData> {
     lastSyncAt: conn?.lastSyncAt?.toISOString() ?? null,
     lastError: conn?.lastError ?? null,
     pushMode: (setting?.value as { pushMode?: string } | null)?.pushMode === 'live' ? 'live' : 'dry_run',
+    settingVersion: setting?.version ?? 0,
+    estimateNumberingManualAt:
+      (setting?.value as { estimateNumberingManualAt?: string | null } | null)?.estimateNumberingManualAt ?? null,
     isOwner,
     recent: recent.map((r) => ({
       id: r.id,

@@ -337,6 +337,8 @@ const historyNeverImport = z.strictObject({
 const zoho = z.strictObject({
   pushMode: z.enum(['dry_run', 'live']),
   dailyCallLimit: wholeNumber(100, 100_000, 'calls'),
+  /** S21-T03: when the Owner confirmed Zoho's own estimate auto-numbering is manual (live needs it). */
+  estimateNumberingManualAt: z.iso.datetime().nullable().optional(),
 })
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({

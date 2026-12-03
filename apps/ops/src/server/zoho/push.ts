@@ -109,7 +109,7 @@ async function pushEstimate(
   mode: 'dry_run' | 'live',
   client: ZohoClient | null
 ): Promise<PushOutcome> {
-  const meta = await estimateContextFor(quotationId)
+  let meta = await estimateContextFor(quotationId)
   const fail = async (summary: string, payload?: ZohoEstimatePayload) => ({
     status: 'error' as const,
     summary,
@@ -123,6 +123,13 @@ async function pushEstimate(
       ...(payload ? { payload } : {}),
     }),
   })
+  // S21-T03: a live estimate needs its Zoho customer; a client not linked yet is pushed (linked or created) first.
+  if (mode === 'live' && client && !client.readOnly && !meta.ctx.customerId && meta.clientId) {
+    const contact = await pushContact(meta.clientId, mode, client)
+    if (contact.status === 'error')
+      return fail(`The client could not be linked in Zoho first: ${contact.summary}`)
+    meta = await estimateContextFor(quotationId)
+  }
   const built = buildEstimatePayload(await quotationForZoho(quotationId), meta.ctx)
   if (!built.ok) return fail(built.error)
   const payload = built.payload

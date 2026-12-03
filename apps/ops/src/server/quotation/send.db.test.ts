@@ -165,7 +165,7 @@ describe.skipIf(!DB_URL)('Send quotation (#20) · local database', () => {
       /^Send INDUS\/Q · next free to .+ for 4 lines, AED [\d,.]+ incl\. VAT$/
     )
     await expect(decisions.approve({ actionId, version }, owner)).rejects.toThrow(
-      /Quotation numbers start at the cutover/
+      /Numbering is not set up yet/
     )
     expect(await quotation()).toMatchObject({ status: 'draft', number: null })
     expect(await opsDb.outboundEmail.count({ where: { actionId } })).toBe(0)

@@ -6,6 +6,7 @@ import EnquirySeedCard from '../../../../components/settings/EnquirySeedCard'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 import { currentEnquiryYear, proposeEnquirySeed } from '../../../../server/numbering/enquiry-seed'
+import { quotationEvidence } from '../../../../server/numbering/quotation-seed'
 import {
   listSequences,
   proposeSeed,
@@ -51,13 +52,26 @@ export default async function SettingsNumberingPage({
   const rows = await listSequences()
   const selected = rows.find((r) => r.key === sp.key) ?? null
   const year = currentEnquiryYear()
-  const [enq, proposal] = await Promise.all([
+  const [enq, proposal, quotationSeed] = await Promise.all([
     selected?.key === 'enquiry' ? proposeEnquirySeed(year) : Promise.resolve(null),
     selected &&
     selected.key !== 'enquiry' &&
     selected.key !== 'quotation' &&
     selected.scopeKind !== 'parent'
       ? proposeSeed(selected.key)
+      : Promise.resolve(null),
+    selected?.key === 'quotation' && !selected.seeded && isOwner
+      ? quotationEvidence().then((e) => ({
+          perSource: e.perSource.map((x) => ({
+            source: x.source,
+            formatted: x.formatted,
+            at: x.at,
+            ref: x.ref,
+          })),
+          proposed: e.proposed,
+          hash: e.hash,
+          frozen: e.frozen,
+        }))
       : Promise.resolve(null),
   ])
   const outOfStep = rows.filter((r) => r.continuity === 'out_of_step')
@@ -149,7 +163,12 @@ export default async function SettingsNumberingPage({
             }}
           />
         ) : (
-          <SequencePanel row={selected} proposal={proposal} isOwner={isOwner} />
+          <SequencePanel
+            row={selected}
+            proposal={proposal}
+            isOwner={isOwner}
+            quotationSeed={quotationSeed}
+          />
         )
       ) : null}
     </div>

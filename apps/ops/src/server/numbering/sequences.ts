@@ -364,7 +364,6 @@ export async function checkContinuity(
       lastSeenAt: latest?.observedAt.toISOString() ?? null,
       lastRef: latest?.sourceRef ?? null,
       clashesWithNext: maxSeen !== null && nextValue !== null && maxSeen >= nextValue,
-      ...(source === 'zoho' ? { note: 'Not connected · arrives with S20' } : {}),
     }
   })
   const status: ContinuityState = perSource.some((s) => s.clashesWithNext) ? 'out_of_step' : 'clear'

@@ -4,9 +4,11 @@ import { useState, useTransition } from 'react'
 import { Button } from '@indus/ops-ui/controls'
 import {
   connectZohoReadOnlyAction,
+  connectZohoWriteAction,
   disconnectZohoAction,
   dryRunZohoPushAction,
   pinZohoOrganisationAction,
+  setZohoPushModeAction,
 } from '../../../app/(console)/settings/integrations/actions/zoho'
 import type { ZohoCardData } from '../../../data/zoho'
 
@@ -21,6 +23,7 @@ export default function ZohoCardControls({ zoho }: { zoho: ZohoCardData }) {
   const [type, setType] = useState<'estimate' | 'contact'>('estimate')
   const [ref, setRef] = useState('')
   const [confirm, setConfirm] = useState('')
+  const [manual, setManual] = useState(!!zoho.estimateNumberingManualAt)
 
   const connected = zoho.status === 'connected'
   const run = (fn: () => Promise<string | null>) =>
@@ -49,6 +52,73 @@ export default function ZohoCardControls({ zoho }: { zoho: ZohoCardData }) {
             {zoho.status === 'disconnected' ? 'Reconnect read-only' : 'Connect read-only'}
           </Button>
         </div>
+      ) : null}
+
+      {connected && zoho.pinned ? (
+        <section
+          aria-label="Writing to Zoho"
+          className="border-io-line flex flex-col gap-2 border-t pt-3"
+        >
+          <h3 className="io-eyebrow m-0">Writing to Zoho</h3>
+          {zoho.readOnly ? (
+            <div>
+              <Button
+                variant="secondary"
+                disabled={pending}
+                onClick={() =>
+                  run(async () => {
+                    const r = await connectZohoWriteAction({})
+                    if (r.success) {
+                      window.location.assign(r.data.url)
+                      return null
+                    }
+                    return r.error
+                  })
+                }
+              >
+                Allow Ops to create estimates and contacts in Zoho
+              </Button>
+            </div>
+          ) : (
+            <>
+              <p className="text-io-ink-2 m-0 text-[12.5px] leading-[1.55]">
+                Estimates are created in Zoho with the INDUS/Q number from Operations. Turn Zoho’s
+                own estimate auto-numbering to manual, or keep it behind Operations, so Zoho never
+                issues an INDUS/Q number itself.
+              </p>
+              <label className="flex items-center gap-2 text-[12.5px]">
+                <input
+                  type="checkbox"
+                  className="io-focus"
+                  checked={manual}
+                  disabled={!!zoho.estimateNumberingManualAt}
+                  onChange={(e) => setManual(e.currentTarget.checked)}
+                />
+                Zoho estimate numbering set to manual
+              </label>
+              <div>
+                <Button
+                  variant="secondary"
+                  disabled={pending || (zoho.pushMode === 'dry_run' && !manual)}
+                  onClick={() =>
+                    run(async () => {
+                      const r = await setZohoPushModeAction({
+                        mode: zoho.pushMode === 'live' ? 'dry_run' : 'live',
+                        manualNumbering: manual,
+                        version: zoho.settingVersion,
+                      })
+                      return r.success
+                        ? `Pushes are ${r.data.mode === 'live' ? 'live' : 'a dry run'} now.`
+                        : r.error
+                    })
+                  }
+                >
+                  {zoho.pushMode === 'live' ? 'Back to dry run' : 'Switch pushes to live'}
+                </Button>
+              </div>
+            </>
+          )}
+        </section>
       ) : null}
 
       {connected && !zoho.pinned ? (
