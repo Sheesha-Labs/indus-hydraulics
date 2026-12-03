@@ -257,6 +257,18 @@ enum OutboundKind {
   supplier_not_chosen
   client_po_query
 
+  /// S28 order exceptions.
+  supplier_po_cancellation
+  /// S28 order exceptions.
+  supplier_refund_request
+  /// S28 order exceptions.
+  supplier_claim
+  /// S28 order exceptions.
+  insurer_claim
+  /// S28 order exceptions.
+  client_order_change
+  /// S28 order exceptions.
+  supplier_invoice_query
   @@schema("ops")
 }
 
@@ -1972,6 +1984,8 @@ enum RecordType {
   settings
   intake_file
 
+  /// S28: an order exception.
+  order_exception
   @@schema("ops")
 }
 
@@ -4064,6 +4078,8 @@ model EnquiryLine {
   clientPartNo           String?
   clientItemCode         String?
   description            String
+  /// S28 (board 199): CL-<ref>-NN.
+  number                 String?             @unique
   qty                    Decimal            @db.Decimal(18, 4)
   uom                    String             @default("pcs")
   specNotes              String?
@@ -5458,6 +5474,8 @@ model OrderLine {
   rate            Decimal        @db.Decimal(18, 4)
   amount          Decimal        @db.Decimal(18, 4)
   readyDate       DateTime?      @db.Date
+  /// S28: the revised date told to the client (null = order.requiredDeliveryDate).
+  promisedDeliveryDate DateTime?   @db.Date
   cancelledQty    Decimal        @default(0) @db.Decimal(18, 4)
 
   supplierPoLines SupplierPoLine[]
@@ -7526,5 +7544,94 @@ model ZohoPushItem {
   @@index([status, nextAttemptAt], map: "zoho_push_item_due_idx")
   @@index([localType, localId], map: "zoho_push_item_local_idx")
   @@map("zoho_push_item")
+  @@schema("ops")
+}
+
+enum OrderExceptionKind {
+  collection
+  inspection_failure
+  supplier_issue
+  client_change
+  claim
+  supplier_documents
+  reissue
+
+  @@schema("ops")
+}
+
+enum OrderExceptionStatus {
+  open
+  decided
+  resolved
+  cancelled
+
+  @@schema("ops")
+}
+
+enum SupplierPoAdjustmentKind {
+  deduction
+  surcharge
+  refund_request
+  cancellation_credit
+
+  @@schema("ops")
+}
+
+enum SupplierPoAdjustmentStatus {
+  proposed
+  agreed
+  applied
+  cancelled
+
+  @@schema("ops")
+}
+
+/// S28 (boards 195-201): what went wrong after a win, its decision and computed effects.
+model OrderException {
+  id              String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId         String               @db.Uuid
+  enquiryId       String               @db.Uuid
+  kind            OrderExceptionKind
+  status          OrderExceptionStatus @default(open)
+  title           String
+  /// manual | mail | inspection | slip | pod_remarks | invoice_mismatch | document_menu (CHECK)
+  trigger         String
+  subjectType     RecordType?
+  subjectId       String?              @db.Uuid
+  sourceMessageId String?              @db.Uuid
+  decision        Json?
+  effects         Json?
+  openedByKind    ActorKind
+  openedById      String?              @db.Uuid
+  decidedById     String?              @db.Uuid
+  decidedAt       DateTime?            @db.Timestamptz(3)
+  resolvedAt      DateTime?            @db.Timestamptz(3)
+  createdAt       DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime             @default(now()) @db.Timestamptz(3)
+  version         Int                  @default(0)
+
+  @@index([orderId, status], map: "order_exception_order_status_idx")
+  @@index([subjectType, subjectId], map: "order_exception_subject_idx")
+  @@map("order_exception")
+  @@schema("ops")
+}
+
+/// S28: a deduction, surcharge, refund request or cancellation credit on a supplier PO.
+model SupplierPoAdjustment {
+  id               String                     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  supplierPoId     String                     @db.Uuid
+  kind             SupplierPoAdjustmentKind
+  status           SupplierPoAdjustmentStatus @default(proposed)
+  amount           Decimal                    @db.Decimal(18, 4)
+  currency         String                     @db.Char(3)
+  reason           String
+  orderExceptionId String?                    @db.Uuid
+  agreedAt         DateTime?                  @db.Timestamptz(3)
+  appliedAt        DateTime?                  @db.Timestamptz(3)
+  createdById      String?                    @db.Uuid
+  createdAt        DateTime                   @default(now()) @db.Timestamptz(3)
+
+  @@index([supplierPoId], map: "supplier_po_adjustment_po_idx")
+  @@map("supplier_po_adjustment")
   @@schema("ops")
 }

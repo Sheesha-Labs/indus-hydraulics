@@ -112,6 +112,9 @@ export const SYSTEM_KEYS = [
   'client_split_consent',
   // S26 (board 44: a missing supplier or freight document asked for)
   'request_shipping_document',
+  // S28 (boards 195-201: exception emails; supplier documents after dispatch)
+  'order_exception_email',
+  'capture_supplier_documents',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -193,6 +196,8 @@ export const SENDS_EXTERNALLY = [
   'client_split_consent',
   // S26 (board 44: a missing supplier or freight document asked for)
   'request_shipping_document',
+  // S28
+  'order_exception_email',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]
