@@ -476,14 +476,30 @@ export function economics(
 export async function priceQuotation(
   enquiryId: string,
   by: { id: string } | null,
-  opts: { change?: PricingChange; expectedVersion?: number; now?: Date } = {}
+  opts: {
+    change?: PricingChange
+    expectedVersion?: number
+    now?: Date
+    /** S23-T03: price a supplementary quotation: that draft, only these enquiry lines. */
+    target?: { quotationId: string; lineIds: readonly string[] }
+  } = {}
 ): Promise<PricedResult> {
   const now = opts.now ?? new Date()
-  const [enq, existing, s] = [
+  const target = opts.target ?? null
+  const [loaded, existing, s] = [
     await loadEnquiry(enquiryId),
-    await openQuotationOf(enquiryId),
+    target
+      ? await opsDb.quotation.findFirst({
+          where: { id: target.quotationId, enquiryId, status: { in: [...OPEN] }, number: null },
+          select: quotationSelect,
+        })
+      : await openQuotationOf(enquiryId),
     await pricingSettings(),
   ]
+  if (target && !existing) throw new SafeError('That supplementary draft is no longer open.')
+  const enq = target
+    ? { ...loaded, lines: loaded.lines.filter((l) => target.lineIds.includes(l.id)) }
+    : loaded
   if (!existing) {
     const left = await opsDb.quotation.findFirst({
       where: {

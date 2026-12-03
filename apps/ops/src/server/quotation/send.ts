@@ -24,6 +24,7 @@ import { undoSend } from '../mail-send/undo'
 import { allocate, release } from '../numbering/allocate'
 import { allocateRevision } from '../numbering/revision'
 import { stopFollowUps } from '../followup/pause'
+import { onPartialSent } from './partial'
 import { getSetting, getSettings } from '../settings/get'
 import { ZOHO_PUSH_REQUESTED } from '../zoho/push'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
@@ -753,6 +754,8 @@ export async function onQuotationOutboundSettled(
     )
     await stopFollowUps(tx, prev.id, `superseded by ${q.number}`)
   }
+  // S23-T03: lines sent "Price to follow" start their clock; lines this quotation prices leave To follow.
+  await onPartialSent(tx, { id: q.id, enquiryId: q.enquiryId, number: q.number }, actor)
   await walkEnquiryTo(tx, {
     enquiryId: q.enquiryId,
     to: 'quoted',

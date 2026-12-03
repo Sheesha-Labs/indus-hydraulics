@@ -345,6 +345,16 @@ const pipelineProbability = z.strictObject({
   onSend: wholeNumber(0, 100, 'percent'),
   byClientStatus: z.record(z.string().min(1).max(40), z.number().int().min(0).max(100)),
 })
+/** S23 (P15): a "to follow" line gives up after N working days from the quotation, extendable by M. */
+const quotationToFollow = z.strictObject({
+  giveUpWorkingDays: wholeNumber(1, 60, 'days'),
+  extendWorkingDays: wholeNumber(1, 30, 'days'),
+})
+/** S23 (#23): ask suppliers to hold prices; one reminder after N working days; watch after send. */
+const supplierHold = z.strictObject({
+  reminderWorkingDays: wholeNumber(1, 10, 'days'),
+  watchDaysAfterSend: wholeNumber(1, 60, 'days'),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -919,6 +929,20 @@ export const SETTINGS = {
     signoff: true,
     label: 'Never import (history)',
     section: 'data',
+  }),
+  'quotation.to_follow': def({
+    schema: quotationToFollow,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Lines to follow: give-up and extension',
+    section: 'money',
+  }),
+  supplier_hold: def({
+    schema: supplierHold,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier price holds',
+    section: 'money',
   }),
   'pipeline.probability': def({
     schema: pipelineProbability,

@@ -10,9 +10,11 @@ import PoCheckView from '../../../../../components/enquiry/po-check/PoCheckView'
 import RevisionForm from '../../../../../components/enquiry/revision/RevisionForm'
 import RevisionImpact from '../../../../../components/enquiry/revision/RevisionImpact'
 import ReviseQuotationButton from '../../../../../components/quotation/revision/ReviseQuotationButton'
+import PartialPanel from '../../../../../components/quotation/partial/PartialPanel'
 import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
 import { getRevisionForm } from '../../../../../data/revision'
+import { getPartialPanel } from '../../../../../data/partial'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { loadPoCheck } from '../../../../../server/orders/po-check/load'
@@ -57,6 +59,12 @@ export default async function EnquiriesRefQuotationPage({
     if (!v) notFound()
     return <RevisionImpact v={v} showUnchanged={sp.all === '1'} />
   }
+  // S23-T03 (board 158): ?mode=partial sends the priced lines now and the rest later.
+  if (sp.mode === 'partial') {
+    const p = await getPartialPanel(r)
+    if (!p || !p.toFollow.length) notFound()
+    return <PartialPanel p={p} />
+  }
   // S22-T04 (board 69): ?po=<poCheckId> is the PO check of a client PO against this quotation.
   const po = sp.po
   const poId = typeof po === 'string' && /^[0-9a-f-]{36}$/i.test(po) ? po : null
@@ -94,6 +102,7 @@ export default async function EnquiriesRefQuotationPage({
         side={<Card eyebrow="Checks and cover email" text="Price the quotation first." />}
       />
     )
+  const toFollow = v.side?.unpriced.filter((u) => u.status === 'price_to_follow').length ?? 0
   return (
     <T5Document
       well={
@@ -130,6 +139,21 @@ export default async function EnquiriesRefQuotationPage({
                     href={`/enquiries/${v.enquiryRef}/quotation?revision=new` as Route}
                   >
                     Record client revision
+                  </ButtonLink>
+                </div>
+              </Card>
+            ) : null}
+            {v.status === 'draft' && toFollow ? (
+              <Card
+                eyebrow="Lines without a price"
+                text={`${toFollow} line${toFollow === 1 ? '' : 's'} will print “Price to follow”.`}
+              >
+                <div>
+                  <ButtonLink
+                    variant="secondary"
+                    href={`/enquiries/${v.enquiryRef}/quotation?mode=partial` as Route}
+                  >
+                    Send now, rest later
                   </ButtonLink>
                 </div>
               </Card>
