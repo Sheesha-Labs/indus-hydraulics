@@ -1,6 +1,7 @@
 import { Chip } from '@indus/ops-ui/status'
 import type { ReactNode } from 'react'
 import type { CutoverChecklistData } from '../../../data/cutover'
+import LegacyDeltaButton from './LegacyDeltaButton'
 import OldBookmarkPreview from './OldBookmarkPreview'
 import RollbackIntakeDialog from './RollbackIntakeDialog'
 import StepRow from './StepRow'
@@ -18,12 +19,16 @@ export function stateChip(state: CutoverChecklistData['state']) {
 
 export default function CutoverChecklist({
   data,
-  intakeActions,
+  extras = {},
 }: {
   data: CutoverChecklistData
-  /** Step 4's switch and test buttons (S21-T04). */
-  intakeActions?: ReactNode
+  /** Per-step buttons beyond the status actions (step 4's switch and test, S21-T04). */
+  extras?: Partial<Record<string, ReactNode>>
 }) {
+  const extra: Partial<Record<string, ReactNode>> = {
+    legacy_import: <LegacyDeltaButton />,
+    ...extras,
+  }
   const current = data.steps.find((s) => s.status !== 'done' || s.signoff === 'awaiting')?.key
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_440px] items-start gap-5">
@@ -39,7 +44,7 @@ export default function CutoverChecklist({
                 step={s}
                 isOwner={data.isOwner}
                 primary={s.key === current}
-                {...(s.key === 'intake_switch' && intakeActions ? { extra: intakeActions } : {})}
+                {...(extra[s.key] && s.status !== 'done' ? { extra: extra[s.key] } : {})}
               />
             ))}
           </ol>

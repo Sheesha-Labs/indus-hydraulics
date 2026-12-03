@@ -2,11 +2,13 @@ import 'server-only'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import {
   importExclusionsSchema,
+  legacyDeltaSince,
   IMPORT_SOURCES,
   type ImportExclusions,
   type ImportSourceKey,
 } from '@indus/ops-core'
 import { emitEvent } from '../../inngest/emit'
+import { env } from '../../lib/env'
 import { SafeError } from '../../lib/safe-message'
 import { getSetting } from '../settings/get'
 import { confirmationFresh } from './pooler-guard'
@@ -248,6 +250,53 @@ export async function rerunImportJob(parentId: string, userId: string): Promise<
     select: { id: true },
   })
   return job
+}
+
+/**
+ * The final legacy delta (S21-T02, ADR-26 step 3; checklist step 3): a draft job of kind legacy_delta reading only
+ * the old admin, chained to the last job that read it so its decisions carry over (the review shows only what is
+ * new). Its window starts a day before that job finished (`legacyDeltaSince`), recorded on the job for the screens.
+ * Refused once the old-admin connection is gone (OPS_IMPORT_DATABASE_URL is removed after the cutover).
+ */
+export async function startLegacyDeltaImport(
+  userId: string,
+  deps: { legacyUrl?: string | undefined } = {}
+): Promise<{ id: string; since: string | null }> {
+  const url = 'legacyUrl' in deps ? deps.legacyUrl : env().OPS_IMPORT_DATABASE_URL
+  if (!url)
+    throw new SafeError(
+      'The old admin connection is not set up, or was removed after the cutover. Nothing to read.'
+    )
+  const running = await opsDb.importJob.findFirst({
+    where: { status: { in: [...ACTIVE] } },
+    select: { id: true },
+  })
+  if (running)
+    throw new SafeError('Another history import is running. Open it, or wait until it finishes.')
+  const last = await opsDb.importJob.findFirst({
+    where: { sources: { has: 'legacy_admin' }, status: { in: ['reviewing', 'finished'] } },
+    orderBy: { finishedAt: 'desc' },
+    select: { id: true, finishedAt: true, monthsBack: true, exclusions: true, budgetUsd: true },
+  })
+  const since = legacyDeltaSince(last?.finishedAt ?? null)
+  const budget = last
+    ? last.budgetUsd
+    : new Prisma.Decimal((await getSetting('history_import')).budgetUsd)
+  const job = await opsDb.importJob.create({
+    data: {
+      sources: ['legacy_admin'],
+      monthsBack: last?.monthsBack ?? 24,
+      exclusions: (last?.exclusions ?? {}) as Prisma.InputJsonValue,
+      budgetUsd: budget,
+      status: 'draft',
+      kind: 'legacy_delta',
+      parentJobId: last?.id ?? null,
+      createdById: userId,
+      counters: { deltaSince: since?.toISOString() ?? null } as Prisma.InputJsonValue,
+    },
+    select: { id: true },
+  })
+  return { id: job.id, since: since?.toISOString() ?? null }
 }
 
 /** The decisions a re-run inherits: the parent chain's decided candidates by (entity, source system, source key). */
