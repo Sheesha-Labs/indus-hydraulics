@@ -102,7 +102,7 @@ function stageCta(i: EnquiryHeaderInput): EnquiryHeaderResolution['cta'] {
       return { label: 'Price', href: `${r}/pricing` }
     case 'quoted':
     case 'negotiation':
-      return { label: 'Log activity', href: '?log=1' }
+      return { label: 'Log follow-up', href: `${r}/activity?view=follow-up` }
     case 'won':
       return { label: 'Open order', href: i.orderRef ? `/orders/${i.orderRef}` : `${r}/quotation` }
     case 'lost':

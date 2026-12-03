@@ -195,3 +195,14 @@ describe('probability', () => {
     expect(probabilityFor(null, table)).toBeNull()
   })
 })
+
+describe('counter-offer margin', () => {
+  it('is (target − landed) / target in the quotation currency', async () => {
+    const { counterOfferMarginPct } = await import('./probability')
+    // Landed AED 367,250 = USD 100,000 at 3.6725; a target of USD 120,000 leaves 16.7%.
+    expect(counterOfferMarginPct(120_000, 367_250, 3.6725)).toBe(16.7)
+    expect(counterOfferMarginPct(90_000, 367_250, 3.6725)).toBe(-11.1)
+    expect(counterOfferMarginPct(0, 367_250, 3.6725)).toBeNull()
+    expect(counterOfferMarginPct(1000, null, 3.6725)).toBeNull()
+  })
+})

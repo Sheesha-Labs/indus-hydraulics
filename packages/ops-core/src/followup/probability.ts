@@ -41,3 +41,18 @@ export function probabilityFor(
   const v = table[status]
   return typeof v === 'number' ? v : null
 }
+
+/**
+ * Board 67 Counter-offer: the margin at the client's target price, (target − landed) / target, with the
+ * quotation's landed cost (AED) converted at its locked rate (AED per unit of the quotation currency). Null when
+ * either is missing or the target is not positive.
+ */
+export function counterOfferMarginPct(
+  target: number,
+  landedAed: number | null,
+  fxToAed: number | null
+): number | null {
+  if (!(target > 0) || landedAed === null || !fxToAed || !(fxToAed > 0)) return null
+  const landed = landedAed / fxToAed
+  return Math.round(((target - landed) / target) * 1000) / 10
+}
