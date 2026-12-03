@@ -9,6 +9,7 @@ import QuotationStateBanner from '../../../../../components/quotation/QuotationS
 import PoCheckView from '../../../../../components/enquiry/po-check/PoCheckView'
 import RevisionForm from '../../../../../components/enquiry/revision/RevisionForm'
 import RevisionImpact from '../../../../../components/enquiry/revision/RevisionImpact'
+import ReviseQuotationButton from '../../../../../components/quotation/revision/ReviseQuotationButton'
 import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
 import { getRevisionForm } from '../../../../../data/revision'
@@ -131,6 +132,14 @@ export default async function EnquiriesRefQuotationPage({
                     Record client revision
                   </ButtonLink>
                 </div>
+              </Card>
+            ) : null}
+            {['sent', 'viewed', 'evaluating'].includes(v.status) && user.role === 'owner' ? (
+              <Card
+                eyebrow="Revise"
+                text="A discount, an alternative or a correction: a revision keeps the number and adds -R2."
+              >
+                <ReviseQuotationButton enquiryRef={v.enquiryRef} quotationId={v.quotationId} />
               </Card>
             ) : null}
             <QuotationSide v={v} side={v.side} />

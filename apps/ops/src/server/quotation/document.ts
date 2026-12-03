@@ -15,6 +15,8 @@ import { opsDb } from '@indus/ops-db'
 import type { PdfAssets } from '@indus/ops-pdf'
 import { renderDocumentPdf } from '@indus/ops-pdf'
 import { peek } from '../numbering/allocate'
+import { revisionNumberPreview } from '../numbering/revision'
+import { revisionMetaFor } from './revise'
 import { loadLetterhead } from '../documents/assets'
 import { toClientSafeQuotation } from '../documents/mappers'
 import { getActiveTemplate } from '../documents/templates'
@@ -162,6 +164,10 @@ export async function quotationDocument(
     where: { id: quotationId },
     select: {
       number: true,
+      kind: true,
+      baseNumber: true,
+      revision: true,
+      printChangesNote: true,
       currency: true,
       enquiryId: true,
       vatNoteLine: true,
@@ -179,7 +185,12 @@ export async function quotationDocument(
     }),
     await getSettings(['vat', 'company.assets'] as const),
   ]
-  const next = q.number ? null : await peek(opsDb, 'quotation')
+  // S23-T02: a revision shows the number it will take (INDUS/Q<base>-R<n>), not the next free base.
+  const next = q.number
+    ? null
+    : q.kind === 'revision' && q.baseNumber !== null && q.revision > 1
+      ? await revisionNumberPreview(opsDb, q.baseNumber, q.revision)
+      : await peek(opsDb, 'quotation')
   const deviations = await renderDeviationList(q.enquiryId)
   const printed = await opsDb.enquiryAssumption.findMany({
     where: { enquiryId: q.enquiryId, printOnQuotation: true },
@@ -192,6 +203,7 @@ export async function quotationDocument(
     select: { answerText: true, line: { select: { no: true } } },
   })
   const t = await quotationTerms(quotationId)
+  const changes = q.kind === 'revision' ? await revisionMetaFor(quotationId) : null
   const date =
     opts.date ??
     q.quotationDate?.toISOString().slice(0, 10) ??
@@ -209,6 +221,10 @@ export async function quotationDocument(
       ? [{ label: 'Assumptions', text: assumptionsText.join(' · ') }]
       : []),
     { label: 'Validity', text: `This quotation is valid until ${docDate(until)}.` },
+    // S23-T02: "Changes from R<n-1>" when ticked (the same text in the HTML and the PDF).
+    ...(q.kind === 'revision' && q.printChangesNote && changes
+      ? [{ label: changes.noteLabel, text: changes.noteText }]
+      : []),
     ...(q.vatNoteLine ? [{ label: 'VAT', text: vat.localWording }] : []),
   ]
   const safe = await toClientSafeQuotation(quotationId, {

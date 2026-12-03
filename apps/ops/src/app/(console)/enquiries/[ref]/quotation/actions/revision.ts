@@ -8,6 +8,7 @@ import {
   recordClientRevision,
 } from '../../../../../../server/enquiry/revision/service'
 import { draftRevision } from '../../../../../../server/enquiry/revision/ready'
+import { updateRevisionSettings } from '../../../../../../server/quotation/revise'
 
 /**
  * Board 24 (S23-T01) and board 159 (S23-T02): record a client's revision, apply it once, and draft a revision of a
@@ -68,20 +69,40 @@ export const applyRevisionAction = defineAction({
   },
 })
 
+const REASONS = [
+  'discount',
+  'quantities',
+  'alternative',
+  'price_to_follow_added',
+  'correction',
+  'client_revision',
+  'other',
+] as const
+
+export const updateRevisionAction = defineAction({
+  name: 'revision.settings',
+  schema: z.object({
+    enquiryRef: ref,
+    quotationId: z.uuid(),
+    rev: z.string().regex(/^R\d{1,2}$/),
+    reason: z.enum(REASONS),
+    note: z.string().trim().max(600).nullable(),
+    printChangesNote: z.boolean(),
+  }),
+  roles: ['owner', 'helper'],
+  handler: async (i, ctx) => {
+    const out = await updateRevisionSettings(ctx.user, i)
+    revalidatePath(`/enquiries/${i.enquiryRef}/quotation/${i.rev}`)
+    return out
+  },
+})
+
 export const draftRevisionAction = defineAction({
   name: 'revision.draft',
   schema: z.object({
     enquiryRef: ref,
     quotationId: z.uuid(),
-    reason: z.enum([
-      'discount',
-      'quantities',
-      'alternative',
-      'price_to_follow_added',
-      'correction',
-      'client_revision',
-      'other',
-    ]),
+    reason: z.enum(REASONS),
     note: z.string().trim().max(600).nullable(),
   }),
   roles: ['owner', 'helper'],

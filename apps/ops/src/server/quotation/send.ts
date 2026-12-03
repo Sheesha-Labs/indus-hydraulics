@@ -22,6 +22,8 @@ import { walkEnquiryTo } from '../enquiry/transition'
 import { replySubject } from '../mail/reply'
 import { undoSend } from '../mail-send/undo'
 import { allocate, release } from '../numbering/allocate'
+import { allocateRevision } from '../numbering/revision'
+import { stopFollowUps } from '../followup/pause'
 import { getSetting, getSettings } from '../settings/get'
 import { ZOHO_PUSH_REQUESTED } from '../zoho/push'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
@@ -119,14 +121,27 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
       client: { select: { name: true } },
       enquiry: { select: { id: true, ref: true, deadline: true, title: true } },
       lines: { orderBy: { position: 'asc' }, select: { lineNo: true, status: true } },
+      kind: true,
+      supersedes: { select: { number: true } },
+      supplementaryOf: { select: { number: true } },
     },
+  })
+  // S23: a revision or a supplementary has its own one-line cover; the main cover when that is not seeded.
+  const coverKey =
+    q.kind === 'revision'
+      ? 'client_revision_cover'
+      : q.kind === 'supplementary'
+        ? 'client_supplementary_cover'
+        : 'quotation_cover'
+  const covers = await opsDb.emailTemplate.findMany({
+    where: { key: { in: [coverKey, 'quotation_cover'] } },
+    select: { key: true, subjectTemplate: true, bodyTemplate: true },
   })
   const [thread, template, owner] = [
     await clientThread(q.enquiry.id),
-    await opsDb.emailTemplate.findUnique({
-      where: { key: 'quotation_cover' },
-      select: { subjectTemplate: true, bodyTemplate: true },
-    }),
+    covers.find((c) => c.key === coverKey) ??
+      covers.find((c) => c.key === 'quotation_cover') ??
+      null,
     await opsDb.user.findFirst({
       where: { role: 'owner', status: 'active' },
       orderBy: { createdAt: 'asc' },
@@ -152,6 +167,8 @@ export async function sendInputs(quotationId: string, now = new Date()): Promise
     valid_until: fmtDay(until),
     owner_name: owner?.name ?? null,
     online_link_sentence: '',
+    supersedes_number: q.supersedes?.number ?? '',
+    supplementary_of_number: q.supplementaryOf?.number ?? '',
   }
   // contact_first_name falls back to a polite salutation; the optional sentences may be empty; the others are required.
   const missing = Object.entries(vars)
@@ -271,10 +288,14 @@ export async function scheduleQuotationSend(i: {
     select: {
       validityDays: true,
       revision: true,
+      kind: true,
+      baseNumber: true,
       enquiryId: true,
       supersedes: { select: { documentId: true } },
     },
   })
+  // S23-T02: a revision keeps its base number and takes -R<n> (ADR-15); everything else allocates a new base.
+  const asRevision = q0.kind === 'revision' && q0.baseNumber !== null && q0.revision > 1
   // S18-T07: read before the transaction (the pool holds one connection): the link's expiry and origin.
   const [expiryDays, origin] = await Promise.all([linkExpiryDays(), publicOrigin()])
   const today = i.now.toISOString().slice(0, 10)
@@ -305,7 +326,13 @@ export async function scheduleQuotationSend(i: {
         throw new SafeError('This quotation is no longer a draft.')
       if (cur.version !== inputs.version)
         throw new SafeError('The quotation changed after this card was built; redraft it.')
-      const n = await allocate(tx, 'quotation', '', { type: 'quotation', id: i.quotationId })
+      const n = asRevision
+        ? await allocateRevision(tx, {
+            base: q0.baseNumber!,
+            revision: q0.revision,
+            quotationId: i.quotationId,
+          })
+        : await allocate(tx, 'quotation', '', { type: 'quotation', id: i.quotationId })
       // The card showed the next free number, or the placeholder while unseeded: the email takes the real one.
       const swap = (s: string): string =>
         [inputs.nextNumber, PREVIEW].reduce<string>(
@@ -401,7 +428,7 @@ export async function scheduleQuotationSend(i: {
             where: { id: i.quotationId },
             data: {
               status: 'approved',
-              baseNumber: Number(n.value),
+              baseNumber: asRevision ? q0.baseNumber : Number(n.value),
               number: n.formatted,
               approvedById: i.decidedById,
               approvedAt: i.now,
@@ -586,7 +613,7 @@ export async function undoQuotationSend(
     await setActor(tx, by ? { kind: 'user', id: by.id } : { kind: 'system' })
     const q = await tx.quotation.findUniqueOrThrow({
       where: { id: quotationId },
-      select: { number: true, status: true, enquiryId: true, documentId: true },
+      select: { number: true, status: true, enquiryId: true, documentId: true, kind: true },
     })
     if (q.status !== 'approved' || !q.number) return
     const outbound = await tx.outboundEmail.findFirst({
@@ -615,7 +642,8 @@ export async function undoQuotationSend(
           data: {
             status: 'draft',
             number: null,
-            baseNumber: null,
+            // A revision keeps its base (it was set when drafted); a new quotation gives its number back.
+            ...(q.kind === 'revision' ? {} : { baseNumber: null }),
             approvedById: null,
             approvedAt: null,
             approvalActionId: null,
@@ -664,6 +692,7 @@ export async function onQuotationOutboundSettled(
       documentId: true,
       approvedById: true,
       version: true,
+      supersedes: { select: { id: true, number: true, status: true } },
       client: {
         select: { clientProfile: { select: { followUpCadence: { select: { steps: true } } } } },
       },
@@ -704,6 +733,26 @@ export async function onQuotationOutboundSettled(
         await t.document.update({ where: { id: q.documentId }, data: { status: 'sent' } })
     }
   )
+  // S23-T02: a revision supersedes the quotation it replaces once it has LEFT (not at approval): the old one is
+  // Superseded, its follow-ups stop (the cadence restarts from this send) and its online links already show
+  // "replaced" (Tx1). The previous Zoho estimate is left as it is.
+  const prev = q.supersedes
+  if (prev && !['superseded', 'won', 'lost', 'cancelled'].includes(prev.status)) {
+    await writeTracked(
+      tx,
+      {
+        actor,
+        actionId,
+        enquiryId: q.enquiryId,
+        subjectType: 'quotation',
+        subjectId: prev.id,
+        changes: [{ field: 'status', before: prev.status, after: 'superseded', kind: 'status' }],
+        note: `${prev.number ?? 'The quotation'} superseded by ${q.number}`,
+      },
+      (t) => t.quotation.update({ where: { id: prev.id }, data: { status: 'superseded' } })
+    )
+    await stopFollowUps(tx, prev.id, `superseded by ${q.number}`)
+  }
   await walkEnquiryTo(tx, {
     enquiryId: q.enquiryId,
     to: 'quoted',
