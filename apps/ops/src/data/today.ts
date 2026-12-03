@@ -111,7 +111,7 @@ export async function getTodayModel(
         ],
       }
   const since14 = new Date(now.getTime() - 15 * 86_400_000)
-  const [holidays, weekendsRow, top, total, byRecord, notifications, pause, callbacks] = await opsDb.$transaction([
+  const [holidays, weekendsRow, top, total, byRecord, notifications, pause, callbacks, importJob] = await opsDb.$transaction([
     opsDb.holiday.findMany({
       where: { country: 'AE', date: { gte: since14, lte: now } },
       select: { country: true, date: true, kind: true, hoursStart: true, hoursEnd: true },
@@ -134,6 +134,12 @@ export async function getTodayModel(
     opsDb.assistantState.findUnique({ where: { id: 1 }, select: { pausedAt: true } }),
     // S19-T04: open call-backs, for the "Call-backs · n open" row.
     openCallbacksQuery(),
+    // S20-T04: the history import, while it runs and until its summary is opened.
+    opsDb.importJob.findFirst({
+      where: { status: { in: ['running', 'paused', 'reviewing'] } },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, status: true, counters: true, _count: { select: { candidates: { where: { status: 'pending' } } } } },
+    }),
   ])
   const weekends = (weekendsRow?.value as WeekendTable | undefined) ?? DEFAULT_COUNTRY_WEEKENDS
   const rows: HolidayRow[] = holidays.map((h) => ({
@@ -189,6 +195,23 @@ export async function getTodayModel(
       approvable: false,
       href: '/callbacks',
     })
+  // S20-T04 (board 117 "You can leave"): "History import 46%" while it runs; "ready to review · n to check" after.
+  if (importJob) {
+    const pct = Number((importJob.counters as { percent?: unknown } | null)?.percent ?? 0)
+    const reviewing = importJob.status === 'reviewing'
+    items.unshift({
+      id: 'history-import',
+      ref: 'history-import',
+      version: 0,
+      tag: 'History import',
+      title: reviewing
+        ? `History import ready to review · ${importJob._count.candidates.toLocaleString('en-US')} to check`
+        : `History import ${pct}%${importJob.status === 'paused' ? ' · paused' : ''}`,
+      sub: reviewing ? 'Companies first, then enquiries and prices' : 'Runs in the background',
+      approvable: false,
+      href: reviewing ? `/history-import/${importJob.id}/review/companies` : `/history-import/${importJob.id}`,
+    })
+  }
   const doneTotal = sections.done!.reduce((n, r) => n + Number(/· (\d+)$/.exec(r.title)?.[1] ?? 0), 0)
   return {
     greeting: todayGreeting(now, user.name.split(/\s+/)[0] ?? user.name),

@@ -188,6 +188,22 @@ export async function resumeImportJob(jobId: string): Promise<void> {
   await emitEvent({ name: IMPORT_REQUESTED, id: `import:${jobId}:${Date.now()}`, data: { jobId } })
 }
 
+/** Board 117 "Retry stage": a failed or paused stage runs again from its stored cursor. */
+export async function retryImportStage(jobId: string, stageKey: string): Promise<void> {
+  await opsDb.importStage.updateMany({
+    where: { jobId, key: stageKey, status: { in: ['failed', 'paused'] } },
+    data: { status: 'running' },
+  })
+  const job = await opsDb.importJob.findUnique({ where: { id: jobId }, select: { status: true } })
+  if (job?.status === 'paused') return resumeImportJob(jobId)
+  if (job?.status === 'running')
+    await emitEvent({
+      name: IMPORT_REQUESTED,
+      id: `import:${jobId}:retry:${Date.now()}`,
+      data: { jobId },
+    })
+}
+
 /** Raise a job's one-time budget (Owner). */
 export async function raiseImportBudget(jobId: string, budgetUsd: number): Promise<void> {
   if (!(budgetUsd > 0 && budgetUsd <= 1000))

@@ -1,6 +1,13 @@
 import 'server-only'
 import { opsDb } from '@indus/ops-db'
-import { exclusionSummary, importExclusionsSchema, type ImportExclusions, type ImportSourceKey } from '@indus/ops-core'
+import {
+  ETA_WINDOW_MS,
+  estimateFinish,
+  exclusionSummary,
+  importExclusionsSchema,
+  type ImportExclusions,
+  type ImportSourceKey,
+} from '@indus/ops-core'
 import type { OpsUser } from '../lib/access-core'
 import { getSetting } from '../server/settings/get'
 import { droppedFolders } from '../server/import/uploads'
@@ -60,5 +67,75 @@ export async function getImportSetup(user: OpsUser): Promise<ImportSetupData> {
     },
     previousLegacy: prevLegacy?.finishedAt ? { at: prevLegacy.finishedAt.toISOString() } : null,
     isOwner,
+  }
+}
+
+// ── Board 117 · Import progress ─────────────────────────────────────────────────────────────────────────
+
+export type ImportProgressData = {
+  id: string
+  status: 'draft' | 'running' | 'paused' | 'reviewing' | 'finished' | 'undone' | 'failed'
+  pausedReason: string | null
+  percent: number
+  stages: Array<{ key: string; label: string; status: string; done: number; total: number | null; note: string | null }>
+  counters: { clients: number; suppliers: number; enquiries: number; quotations: number; prices: number }
+  spentUsd: number
+  budgetUsd: number
+  startedAt: string | null
+  startedBy: string | null
+  finishAt: number | null
+  workingOutTime: boolean
+  errors: Array<{ source: string; count: number; last: string }>
+  liveKey: string
+}
+
+const STAGE_NOTE: Record<string, (c: Record<string, unknown>, done: number, total: number | null) => string | null> = {
+  finding_companies: (_c, done, total) => (total ? null : `${done.toLocaleString('en-US')} threads`),
+  reading_attachments: (c) => (typeof c.filesRead === 'number' ? `${c.filesRead} files` : null),
+}
+
+export async function getImportProgress(jobId: string): Promise<ImportProgressData | null> {
+  const job = await opsDb.importJob.findUnique({
+    where: { id: jobId },
+    select: {
+      id: true,
+      status: true,
+      pausedReason: true,
+      counters: true,
+      costUsd: true,
+      budgetUsd: true,
+      startedAt: true,
+      startedById: true,
+      stages: { orderBy: { position: 'asc' }, select: { key: true, label: true, status: true, done: true, total: true } },
+    },
+  })
+  if (!job) return null
+  const c = (job.counters as Record<string, unknown> | null) ?? {}
+  const num = (k: string) => (typeof c[k] === 'number' ? (c[k] as number) : 0)
+  const samples = (c.samples as Array<{ at: number; pct: number }> | undefined) ?? []
+  const started = job.startedAt?.getTime() ?? Date.now()
+  const starter = job.startedById ? await opsDb.user.findUnique({ where: { id: job.startedById }, select: { name: true } }) : null
+  const errors = (c.errors as Record<string, { count: number; last: string }> | undefined) ?? {}
+  return {
+    id: job.id,
+    status: job.status,
+    pausedReason: job.pausedReason,
+    percent: num('percent'),
+    stages: job.stages.map((s) => ({ ...s, note: STAGE_NOTE[s.key]?.(c, s.done, s.total) ?? null })),
+    counters: {
+      clients: num('clientsFound'),
+      suppliers: num('suppliersFound'),
+      enquiries: num('enquiriesFound'),
+      quotations: num('quotationsFound'),
+      prices: num('pricesFound'),
+    },
+    spentUsd: Number(job.costUsd),
+    budgetUsd: Number(job.budgetUsd),
+    startedAt: job.startedAt?.toISOString() ?? null,
+    startedBy: starter?.name.split(/\s+/)[0] ?? null,
+    finishAt: job.status === 'running' ? estimateFinish(samples, Date.now(), started) : null,
+    workingOutTime: job.status === 'running' && Date.now() - started < ETA_WINDOW_MS,
+    errors: Object.entries(errors).map(([source, e]) => ({ source, count: e.count, last: e.last })),
+    liveKey: `record:import:${job.id}`,
   }
 }

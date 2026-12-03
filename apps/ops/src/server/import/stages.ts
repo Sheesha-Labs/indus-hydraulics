@@ -8,6 +8,7 @@ import {
   type ProgressSample,
   type StageKey,
 } from '@indus/ops-core'
+import { bumpCounters, recordCounterKey } from '../assistant/live-counter'
 import { poolerReading } from './pooler-guard'
 import type { StageHandler, StageJob, StagePageResult } from './types'
 
@@ -25,6 +26,11 @@ export function registerStageHandler(key: StageKey, handler: StageHandler): void
 
 export function stageHandler(key: StageKey): StageHandler | undefined {
   return handlers.get(key)
+}
+
+/** The live-counter key board 117 and Today follow for a job. */
+export function importLiveKey(jobId: string) {
+  return recordCounterKey(`import:${jobId}`)
 }
 
 /** Writes the job's stage rows from its plan (idempotent: an existing row keeps its cursor and counts). */
@@ -134,6 +140,8 @@ export async function runStagePage(
       data: { counters: counters as Prisma.InputJsonValue },
     })
   })
+  // Board 117 and Today follow the job through one live key.
+  await bumpCounters([importLiveKey(jobId)])
   return {
     kind: 'page',
     finished: result.finished,

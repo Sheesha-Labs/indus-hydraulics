@@ -1,9 +1,10 @@
 import { notFound, redirect } from 'next/navigation'
 import { z } from 'zod'
 import { PageHeader } from '@indus/ops-ui/shell'
+import ImportProgress, { PauseButton } from '../../../../components/history-import/ImportProgress'
 import ImportSetup from '../../../../components/history-import/ImportSetup'
 import WizardSkeleton from '../../../../components/skeleton/WizardSkeleton'
-import { getImportSetup } from '../../../../data/history-import'
+import { getImportProgress, getImportSetup } from '../../../../data/history-import'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 
@@ -44,6 +45,29 @@ export default async function HistoryImportPage({
       <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
         <PageHeader crumb="Settings / Data / History import" title="Bring in the history" />
         <ImportSetup data={data} />
+      </div>
+    )
+  }
+  if (seg.length === 1) {
+    const p = await getImportProgress(seg[0])
+    if (!p) notFound()
+    if (p.status === 'draft') redirect('/history-import')
+    const title =
+      p.status === 'running'
+        ? `Import running · ${p.percent}%`
+        : p.status === 'paused'
+          ? `Import paused · ${p.percent}%`
+          : p.status === 'undone'
+            ? 'Import undone'
+            : 'Import read · ready to review'
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader
+          crumb="Settings / Data / History import"
+          title={title}
+          actions={<PauseButton p={p} />}
+        />
+        <ImportProgress p={p} />
       </div>
     )
   }

@@ -91,3 +91,91 @@ test('@b81 setup step 3: a range is a draft import only', async ({ page, signedI
   await page.getByLabel(/Import from Zoho Books/).uncheck()
   await expect.poll(async () => db.importJob.count({ where: { draftKey: 'setup' } })).toBe(0)
 })
+
+test('@b117 history import progress: stages, counters, pause and resume, Today row', async ({
+  page,
+  signedInAs,
+}) => {
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const job = await db.importJob.create({
+    data: {
+      sources: ['gmail_sales', 'zoho_books'],
+      monthsBack: 24,
+      budgetUsd: 25,
+      costUsd: 11.4,
+      status: 'running',
+      startedAt: new Date(Date.now() - 30 * 60_000),
+      startedById: owner.id,
+      counters: {
+        percent: 46,
+        clientsFound: 742,
+        suppliersFound: 198,
+        enquiriesFound: 1066,
+        quotationsFound: 311,
+        pricesFound: 4820,
+        samples: [],
+      },
+      stages: {
+        create: [
+          {
+            key: 'reading_mail',
+            label: 'Reading mail',
+            position: 0,
+            status: 'done',
+            done: 21300,
+            total: 21300,
+          },
+          {
+            key: 'finding_companies',
+            label: 'Finding companies',
+            position: 1,
+            status: 'running',
+            done: 8412,
+            total: 13560,
+          },
+          { key: 'finding_enquiries', label: 'Finding enquiries', position: 2 },
+          { key: 'reading_attachments', label: 'Reading attachments', position: 3 },
+          { key: 'matching_zoho', label: 'Matching Zoho', position: 4 },
+          { key: 'ready_to_review', label: 'Ready to review', position: 5 },
+        ],
+      },
+    },
+    select: { id: true },
+  })
+  started.push(job.id)
+  await signedInAs('owner')
+  await page.goto('/history-import')
+  await page.waitForURL(`**/history-import/${job.id}`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Import running · 46%' })).toBeVisible()
+  const stages = page.getByRole('region', { name: 'Stages' })
+  await expect(stages).toContainText('21,300 / 21,300')
+  await expect(stages).toContainText('8,412 / 13,560 threads')
+  await expect(stages.getByText('queued').first()).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Found so far' })).toContainText('742')
+  await expect(page.getByRole('region', { name: 'Spent so far' })).toContainText(
+    'USD 11.40 of about 25'
+  )
+  await expect(page.getByRole('region', { name: 'Spent so far' })).toContainText(
+    'Working out the time…'
+  )
+  const axe = await new AxeBuilder({ page }).include('main').analyze()
+  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
+    []
+  )
+
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Import paused · 46%' })).toBeVisible()
+  await expect(page.getByText('nothing is read twice').first()).toBeVisible()
+  expect((await db.importJob.findUniqueOrThrow({ where: { id: job.id } })).pausedReason).toBe(
+    'person'
+  )
+  await page.getByRole('button', { name: 'Resume' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Import running · 46%' })).toBeVisible()
+
+  await page.goto('/today')
+  await expect(page.getByText('History import 46%')).toBeVisible()
+  await db.importJob.update({ where: { id: job.id }, data: { status: 'finished' } })
+})
