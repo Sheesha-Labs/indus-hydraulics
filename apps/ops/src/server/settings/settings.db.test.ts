@@ -89,6 +89,8 @@ const AWAITING = [
   'money', // S27
   'zoho.write', // S27
   'exceptions', // S28
+  'parts.catalogue_suggest', // S29
+  'catalogue.match', // S29
   'intake',
   'retention',
   'auth',

@@ -4565,6 +4565,8 @@ model Part {
   firstAskedEnquiryId    String?                  @db.Uuid
   notes                  String?
   archivedAt             DateTime?                @db.Timestamptz(3)
+  /// S29 (165): a spelling variant merged into another part; it drops out of the index.
+  mergedIntoId           String?                  @db.Uuid
   createdAt              DateTime                 @default(now()) @db.Timestamptz(3)
   updatedAt              DateTime                 @updatedAt @db.Timestamptz(3)
   searchTsv              Unsupported("tsvector")?
@@ -4577,6 +4579,7 @@ model Part {
   lessons          Lesson[]
   suggestion       CatalogueSuggestion?
   intakeCandidates IntakeLineCandidate[]
+  stat             PartStat?
 
   @@unique([partNoNorm, brand])
   @@index([partNoNorm])
@@ -4634,6 +4637,11 @@ model CatalogueSuggestion {
   sentAt           DateTime?                 @db.Timestamptz(3)
   publishedAt      DateTime?                 @db.Timestamptz(3)
   updatedAt        DateTime                  @updatedAt @db.Timestamptz(3)
+  /// S29 (166): the supplier-free payload sent; the hidden draft confirmed; the last error; attempts (max 3).
+  payload          Json?
+  draftedAt        DateTime?                 @db.Timestamptz(3)
+  lastError        String?
+  attempts         Int                       @default(0)
 
   @@index([status])
   @@map("catalogue_suggestion")
@@ -7636,5 +7644,77 @@ model SupplierPoAdjustment {
 
   @@index([supplierPoId], map: "supplier_po_adjustment_po_idx")
   @@map("supplier_po_adjustment")
+  @@schema("ops")
+}
+
+/// S29 (boards 162-164): one row per part, refreshed by ops.parts.stats.refresh.
+model PartStat {
+  partId                String    @id @db.Uuid
+  part                  Part      @relation(fields: [partId], references: [id], onDelete: Cascade)
+  asked12m              Int       @default(0)
+  clients12m            Int       @default(0)
+  asked6m               Int       @default(0)
+  clients6m             Int       @default(0)
+  suppliersQuoted       Int       @default(0)
+  lastSupplierPrice     Decimal?  @db.Decimal(18, 4)
+  lastSupplierCurrency  String?   @db.Char(3)
+  lastSupplierPriceAed  Decimal?  @db.Decimal(18, 4)
+  lastSupplierAt        DateTime? @db.Date
+  lastSupplierCompanyId String?   @db.Uuid
+  lastIndusPrice        Decimal?  @db.Decimal(18, 4)
+  lastIndusCurrency     String?   @db.Char(3)
+  lastIndusAt           DateTime? @db.Date
+  quotationsCount       Int       @default(0)
+  wonCount              Int       @default(0)
+  winRateByValuePct     Decimal?  @db.Decimal(9, 4)
+  priceTrendPct         Decimal?  @db.Decimal(9, 4)
+  onWebsite             Boolean   @default(false)
+  websiteUrl            String?
+  refreshedAt           DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@map("part_stat")
+  @@schema("ops")
+}
+
+/// S29 (boards 59, 166): one catalogue decision per enquiry line.
+model CatalogueMatch {
+  id                     String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  enquiryLineId          String    @unique(map: "catalogue_match_line_key") @db.Uuid
+  partId                 String?   @db.Uuid
+  catalogueProductId     String?
+  catalogueVariantPartNo String?
+  confidencePct          Decimal?  @db.Decimal(5, 2)
+  /// mpn_exact | variant_exact | cross_ref | trigram | manual | none (CHECK)
+  method                 String
+  /// matched | to_check | no_match | rejected (CHECK)
+  status                 String
+  decidedById            String?   @db.Uuid
+  decidedAt              DateTime? @db.Timestamptz(3)
+  createdAt              DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([partId], map: "catalogue_match_part_idx")
+  @@map("catalogue_match")
+  @@schema("ops")
+}
+
+/// S29 (163): every priced observation of a part (confirmed supplier quote lines; quotation lines that left).
+view PartPriceHistory {
+  source       String
+  lineId       String    @unique @db.Uuid
+  partId       String    @db.Uuid
+  observedOn   DateTime? @db.Date
+  companyId    String?   @db.Uuid
+  unitPrice    Decimal   @db.Decimal(18, 4)
+  currency     String?   @db.Char(3)
+  fxAedPerUnit Decimal?  @db.Decimal(20, 10)
+  fxRateDate   DateTime? @db.Date
+  unitPriceAed Decimal?
+  ref          String?
+  enquiryId    String    @db.Uuid
+  leadText     String?
+  marginPct    Decimal?  @db.Decimal(9, 4)
+  outcome      String?
+
+  @@map("part_price_history_v")
   @@schema("ops")
 }
