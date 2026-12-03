@@ -1,0 +1,130 @@
+'use client'
+
+import { Button } from '@indus/ops-ui/controls'
+import { useRouter } from 'next/navigation'
+import { useState, useTransition } from 'react'
+import {
+  absorbAction,
+  clearHoldAction,
+  disputeAction,
+  resolveDisputeAction,
+} from '../../app/(console)/money/invoices/[no]/actions/invoice'
+
+/** Board 203 · the invoice's controls (S27-T03). */
+type R = Promise<{ success: boolean; error?: string; data?: unknown }>
+const field =
+  'border-io-stroke rounded-io-ctl bg-io-card io-focus-field h-8 border px-2 text-[12.5px]'
+function useRun() {
+  const router = useRouter()
+  const [pending, start] = useTransition()
+  const [message, setMessage] = useState<string | null>(null)
+  const run = (p: () => R, done: string | null = null) =>
+    start(async () => {
+      setMessage(null)
+      const r = await p()
+      if (!r.success) return setMessage(r.error ?? 'That did not work.')
+      setMessage(done)
+      router.refresh()
+    })
+  return { pending, message, run }
+}
+const Msg = ({ m }: { m: string | null }) =>
+  m ? <output className="text-io-ink-2 text-[12px]">{m}</output> : null
+
+export function Dispute({ no, invoiceId }: { no: string; invoiceId: string }) {
+  const { pending, message, run } = useRun()
+  const [reason, setReason] = useState('')
+  return (
+    <div className="flex flex-col gap-2 text-[12.5px]">
+      <input
+        aria-label="What the client disputes"
+        placeholder="What the client disputes"
+        value={reason}
+        onChange={(e) => setReason(e.currentTarget.value)}
+        className={field}
+      />
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={pending || reason.trim().length < 3}
+        onClick={() =>
+          run(() => disputeAction({ no, invoiceId, reason }), 'Disputed; reminders frozen.')
+        }
+      >
+        Mark disputed
+      </Button>
+      <Msg m={message} />
+    </div>
+  )
+}
+
+export function ResolveDispute({ no, invoiceId }: { no: string; invoiceId: string }) {
+  const { pending, message, run } = useRun()
+  return (
+    <span className="flex items-center gap-2">
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={pending}
+        onClick={() =>
+          run(() => resolveDisputeAction({ no, invoiceId }), 'Resolved; reminders re-planned.')
+        }
+      >
+        Dispute resolved
+      </Button>
+      <Msg m={message} />
+    </span>
+  )
+}
+
+export function Absorb({
+  no,
+  invoiceId,
+  what,
+  label,
+}: {
+  no: string
+  invoiceId: string
+  what: 'absorb' | 'write_off'
+  label: string
+}) {
+  const { pending, message, run } = useRun()
+  return (
+    <span className="flex flex-col gap-1">
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={pending}
+        onClick={() => run(() => absorbAction({ no, invoiceId, what }))}
+      >
+        {label}
+      </Button>
+      <Msg m={message} />
+    </span>
+  )
+}
+
+export function ClearHold({ no, clientId }: { no: string; clientId: string }) {
+  const { pending, message, run } = useRun()
+  const [reason, setReason] = useState('')
+  return (
+    <div className="flex flex-col gap-2 text-[12.5px]">
+      <input
+        aria-label="Why the hold is cleared"
+        placeholder="Why the hold is cleared"
+        value={reason}
+        onChange={(e) => setReason(e.currentTarget.value)}
+        className={field}
+      />
+      <Button
+        size="sm"
+        variant="ghost"
+        disabled={pending || reason.trim().length < 3}
+        onClick={() => run(() => clearHoldAction({ no, clientId, reason }), 'Hold cleared.')}
+      >
+        Clear credit hold
+      </Button>
+      <Msg m={message} />
+    </div>
+  )
+}

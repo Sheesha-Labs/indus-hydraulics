@@ -86,6 +86,8 @@ const AWAITING = [
   'documents.client_pack', // S26
   'invoices', // S26
   'profit', // S26
+  'money', // S27
+  'zoho.write', // S27
   'intake',
   'retention',
   'auth',
