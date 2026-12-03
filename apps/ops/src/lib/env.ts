@@ -53,6 +53,10 @@ const schema = z.object({
   // S03-T01: system mail (Resend, C26). Optional everywhere: without a key every system email is
   // recorded as failed and nothing is sent, so production boots before the key exists.
   RESEND_OPS_API_KEY: z.string().min(1).optional(),
+  // S29-T05 (ADR-03): the website's signed catalogue-suggestion endpoint (shipped with the S21 cutover) and the
+  // HMAC secret shared with the website project. Optional: without them suggestions are prepared but never sent.
+  OPS_WEBSITE_SUGGEST_URL: z.url({ protocol: /^https?$/ }).optional(),
+  OPS_WEBSITE_SIGNING_SECRET: z.string().min(32).optional(),
   // S19-T05: the Resend webhook's signing secret (whsec_…), for the delivery log. Optional: without it the
   // webhook answers 503 and nothing is recorded.
   RESEND_OPS_WEBHOOK_SECRET: z.string().min(1).optional(),

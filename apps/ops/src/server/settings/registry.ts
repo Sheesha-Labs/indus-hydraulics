@@ -363,6 +363,16 @@ const orders = z.strictObject({
   supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
   bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
 })
+/** S29 (board 166): when a part is suggested to the website catalogue (P14; KB signs off). */
+const partsCatalogueSuggest = z.strictObject({
+  minAsks: wholeNumber(1, 100, 'asks'),
+  minClients: wholeNumber(1, 50, 'clients'),
+  windowMonths: wholeNumber(1, 24, 'months'),
+})
+/** S29 (board 59): a catalogue candidate at or above this confidence is proposed as matched. */
+const catalogueMatch = z.strictObject({
+  thresholdPct: z.number().min(50).max(100),
+})
 /** S28 (boards 196-200): order exception defaults (P20; KB signs off). */
 const exceptions = z.strictObject({
   reinspectionCostDefault: z.enum(['charge_supplier', 'indus_absorbs']),
@@ -1045,6 +1055,20 @@ export const SETTINGS = {
     signoff: true,
     label: 'Order profit: carrying cost',
     section: 'money',
+  }),
+  'parts.catalogue_suggest': def({
+    schema: partsCatalogueSuggest,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Parts: when a part is suggested to the website catalogue',
+    section: 'enquiries',
+  }),
+  'catalogue.match': def({
+    schema: catalogueMatch,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Catalogue: match threshold',
+    section: 'enquiries',
   }),
   exceptions: def({
     schema: exceptions,

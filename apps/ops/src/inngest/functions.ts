@@ -22,6 +22,8 @@ import { remindersAdvance } from './orders/advance'
 import { productionStatus } from './orders/production-status'
 import { shippingChecklist } from './orders/shipping-checklist'
 import { exceptionsDetect } from './orders/exceptions-detect'
+import { partsStatsRefresh } from './parts/stats-refresh'
+import { catalogueStatusSync, catalogueSuggestScan } from './parts/catalogue-suggest'
 import { paymentReminders } from './money/payment-reminders'
 import { revisionReady } from './quotes/revision-ready'
 import { validityWatch } from './quotes/validity-watch'
@@ -101,6 +103,9 @@ export const opsFunctions = [
   productionStatus,
   shippingChecklist,
   exceptionsDetect,
+  partsStatsRefresh,
+  catalogueSuggestScan,
+  catalogueStatusSync,
   paymentReminders,
   revisionReady,
   validityWatch,
