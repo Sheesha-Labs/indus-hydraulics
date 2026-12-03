@@ -204,7 +204,8 @@ export async function decideCandidate(input: {
       where: { id: c.id },
       select: { flags: true },
     })
-    const needsChoice = Array.isArray((flags?.flags as { ask?: unknown } | null)?.ask)
+    const ask = (flags?.flags as { ask?: unknown } | null)?.ask
+    const needsChoice = Array.isArray(ask) && ask.length > 0 && c.entity !== 'part'
     const choice = d.kind === 'fix' ? d.choice : (d.choice ?? null)
     if (needsChoice && !choice) throw new SafeError('Choose one of the readings first.')
     await materialiseOne(tx, c, input.userId, choice, d.kind === 'fix' ? 'fixed' : 'accepted')

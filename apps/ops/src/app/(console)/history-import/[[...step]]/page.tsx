@@ -7,8 +7,15 @@ import { Check } from '@indus/ops-ui/status'
 import AcceptSureButton from '../../../../components/history-import/AcceptSureButton'
 import ImportProgress, { PauseButton } from '../../../../components/history-import/ImportProgress'
 import ReviewCompanies from '../../../../components/history-import/ReviewCompanies'
+import ImportSummary from '../../../../components/history-import/ImportSummary'
 import ReviewEnquiries from '../../../../components/history-import/ReviewEnquiries'
-import { getReviewCompanies, getReviewEnquiries } from '../../../../data/history-import-review'
+import ReviewPrices from '../../../../components/history-import/ReviewPrices'
+import { importSummary } from '../../../../server/import/summary'
+import {
+  getReviewCompanies,
+  getReviewEnquiries,
+  getReviewPrices,
+} from '../../../../data/history-import-review'
 import ImportSetup from '../../../../components/history-import/ImportSetup'
 import WizardSkeleton from '../../../../components/skeleton/WizardSkeleton'
 import { getImportProgress, getImportSetup } from '../../../../data/history-import'
@@ -50,10 +57,10 @@ export default async function HistoryImportPage({
   searchParams,
 }: {
   params: Promise<{ step?: string[] }>
-  searchParams: Promise<{ tab?: string }>
+  searchParams: Promise<{ tab?: string; part?: string }>
 }) {
   const { step } = await params
-  const { tab } = await searchParams
+  const { tab, part } = await searchParams
   const user = await requireOpsUser().catch(
     signInFor(`/history-import${step?.length ? `/${step.join('/')}` : ''}`)
   )
@@ -174,6 +181,48 @@ export default async function HistoryImportPage({
           </p>
         ) : null}
         <ReviewEnquiries jobId={seg[0]} rows={d.rows} />
+      </div>
+    )
+  }
+  if (seg.length === 3 && seg[2] === 'prices') {
+    const d = await getReviewPrices(seg[0], part ?? null)
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader
+          crumb="Settings / Data / History import"
+          title="Review price history"
+          meta={`${d.prices.toLocaleString('en-US')} prices · ${d.partNumbers.toLocaleString('en-US')} part numbers`}
+          actions={<AcceptSureButton jobId={seg[0]} entity="part" count={d.sure} />}
+        />
+        <ReviewPrices jobId={seg[0]} parts={d.parts} selected={d.selected} />
+      </div>
+    )
+  }
+  if (seg.length === 2) {
+    const s = await importSummary(seg[0])
+    if (!s) notFound()
+    const at = s.job.finishedAt
+      ? new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Dubai',
+        }).format(new Date(s.job.finishedAt))
+      : null
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader
+          crumb="Settings / Data / History import"
+          title={s.job.status === 'undone' ? 'Import undone' : 'Import finished'}
+          chip={
+            s.job.status === 'undone'
+              ? { label: 'Undone', tone: 'n' }
+              : { label: `Done${at ? ` · ${at}` : ''}`, tone: 'ok' }
+          }
+        />
+        <ImportSummary s={s} isOwner={user.role === 'owner'} />
       </div>
     )
   }

@@ -1,3 +1,4 @@
+import { Card } from '@indus/ops-ui/card'
 import { TodayHeader } from '@indus/ops-ui/shell'
 import { T8Today } from '@indus/ops-ui/templates'
 import { redirect } from 'next/navigation'
@@ -65,6 +66,26 @@ export default async function TodayPage() {
         : {})}
       needsYou={
         <div data-built="today" className="flex flex-col gap-3.5">
+          {model.firstMorning ? (
+            <section aria-label="First morning after import" className="flex flex-col gap-3">
+              <h2 className="io-display m-0 text-[26px] leading-[1.2] font-normal">
+                Here is what we learned from your last {model.firstMorning.months} months.
+              </h2>
+              <Card
+                pairs={[
+                  { label: 'Clients', value: model.firstMorning.clients.toLocaleString('en-US') },
+                  {
+                    label: 'Suppliers',
+                    value: model.firstMorning.suppliers.toLocaleString('en-US'),
+                  },
+                  {
+                    label: 'Part numbers',
+                    value: model.firstMorning.parts.toLocaleString('en-US'),
+                  },
+                ]}
+              />
+            </section>
+          ) : null}
           {model.state === 'calm' ? <CalmState model={model} /> : <NeedsYou needs={model.needs} />}
         </div>
       }

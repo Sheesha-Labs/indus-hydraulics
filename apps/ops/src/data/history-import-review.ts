@@ -198,3 +198,45 @@ export async function getReviewEnquiries(jobId: string) {
     numbering: best ? { max: best[1].max, source: best[0], at: best[1].at } : null,
   }
 }
+
+// ── Board 120 · Review price history ────────────────────────────────────────────────────────────────────
+
+export type PriceObs = {
+  id: string
+  kind: 'supplier' | 'indus'
+  printed: string
+  currency: string | null
+  aed: number | null
+  date: string | null
+  from: string
+  confidence: 'sure' | 'likely' | 'unsure'
+  ask: string[]
+  readings: Array<{ value: string; reading: string }>
+  lookAlikeOf: string | null
+}
+
+export async function getReviewPrices(jobId: string, partNorm: string | null) {
+  const cands = await opsDb.importCandidate.findMany({
+    where: { jobId, entity: 'part', status: 'pending' },
+    orderBy: { id: 'asc' },
+    take: 5000,
+    select: { id: true, payload: true, flags: true, confidence: true },
+  })
+  const parts = new Map<string, { norm: string; partNumber: string; description: string; obs: PriceObs[] }>()
+  for (const c of cands) {
+    const p = c.payload as { norm: string; partNumber: string; description?: string; kind: 'supplier' | 'indus'; printed: string; currency?: string | null; aed?: string | null; date?: string | null; from: string }
+    const f = (c.flags as { ask?: string[]; readings?: Array<{ value: string; reading: string }>; lookAlikeOf?: string } | null) ?? {}
+    const g = parts.get(p.norm) ?? { norm: p.norm, partNumber: p.partNumber, description: p.description ?? '', obs: [] }
+    g.obs.push({ id: c.id, kind: p.kind, printed: p.printed, currency: p.currency ?? null, aed: p.aed ? Number(p.aed) : null, date: p.date ?? null, from: p.from, confidence: c.confidence, ask: f.ask ?? [], readings: f.readings ?? [], lookAlikeOf: f.lookAlikeOf ?? null })
+    parts.set(p.norm, g)
+  }
+  const list = [...parts.values()].sort((a, b) => b.obs.length - a.obs.length)
+  const selected = list.find((x) => x.norm === partNorm) ?? list.find((x) => x.obs.some((o) => o.ask.length)) ?? list[0] ?? null
+  return {
+    prices: cands.length,
+    partNumbers: list.length,
+    sure: cands.filter((c) => c.confidence === 'sure').length,
+    parts: list.slice(0, 200).map((x) => ({ norm: x.norm, partNumber: x.partNumber, description: x.description, count: x.obs.length, flagged: x.obs.some((o) => o.ask.length) })),
+    selected,
+  }
+}

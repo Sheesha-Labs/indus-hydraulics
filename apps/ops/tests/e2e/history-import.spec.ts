@@ -317,3 +317,116 @@ test('@b118 @b119 history import review: companies first, Sure in bulk, merge, e
   })
   await db.importCandidate.deleteMany({ where: { jobId: job.id } })
 })
+
+test('@b120 @b121 history import prices and summary: choose a reading, summary, undo dialog', async ({
+  page,
+  signedInAs,
+}) => {
+  const tag = `E2E${Date.now()}`
+  const owner = await db.user.findFirstOrThrow({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  const job = await db.importJob.create({
+    data: {
+      sources: ['legacy_admin'],
+      monthsBack: 24,
+      budgetUsd: 25,
+      costUsd: 3.2,
+      status: 'reviewing',
+      startedById: owner.id,
+      finishedAt: new Date(),
+    },
+    select: { id: true },
+  })
+  started.push(job.id)
+  await db.importCandidate.create({
+    data: {
+      jobId: job.id,
+      entity: 'part',
+      sourceSystem: 'legacy_admin',
+      sourceKey: `price:${tag}`,
+      confidence: 'likely',
+      payload: {
+        norm: `${tag}6316C3`,
+        partNumber: `${tag}-6316-C3`,
+        description: 'Deep groove ball bearing',
+        kind: 'supplier',
+        currency: 'EUR',
+        printed: '1.240',
+        value: '1.240',
+        date: '2025-05-02',
+        aed: null,
+        from: `x:${tag}`,
+      },
+      flags: {
+        ask: ['decimal'],
+        readings: [
+          { value: '1.240', reading: 'as printed' },
+          { value: '1240', reading: 'dot as thousands' },
+        ],
+      },
+    },
+  })
+  await signedInAs('owner')
+  await page.goto(`/history-import/${job.id}/review/prices`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Review price history' })).toBeVisible()
+  const check = page.getByRole('region', { name: 'Check decimal' })
+  await expect(check).toContainText('1.240')
+  await expect(page.getByRole('textbox')).toHaveCount(0)
+  const axe = await new AxeBuilder({ page }).include('main').analyze()
+  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
+    []
+  )
+  await check.getByLabel(/dot as thousands/).check()
+  await check.getByRole('button', { name: 'Use this reading' }).click()
+  await expect
+    .poll(
+      async () =>
+        (
+          await db.importCandidate.findFirstOrThrow({
+            where: { jobId: job.id, entity: 'part' },
+            select: { status: true },
+          })
+        ).status
+    )
+    .toBe('accepted')
+
+  await page.goto(`/history-import/${job.id}/summary`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Import finished' })).toBeVisible()
+  await expect(page.getByText('The Assistant now knows')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Cost' })).toContainText(
+    'USD 3.20 of USD 25 one-time budget'
+  )
+  await expect
+    .poll(
+      async () =>
+        (await db.importJob.findUniqueOrThrow({ where: { id: job.id }, select: { status: true } }))
+          .status
+    )
+    .toBe('finished')
+  const axe2 = await new AxeBuilder({ page }).include('main').analyze()
+  expect(axe2.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
+    []
+  )
+  await page.getByRole('button', { name: 'Undo import…' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Undo this import?' })
+  await expect(dialog).toContainText('Gmail and Zoho are not touched.')
+  await expect(dialog.getByRole('button', { name: 'Undo import' })).toBeDisabled()
+  await dialog.getByLabel('Type UNDO to confirm').fill('UNDO')
+  await dialog.getByRole('button', { name: 'Undo import' }).click()
+  await expect(page.getByText('Undoing…')).toBeVisible()
+
+  const recs = await db.importedRecord.findMany({
+    where: { jobId: job.id },
+    select: { recordType: true, recordId: true },
+  })
+  await db.importedRecord.deleteMany({ where: { jobId: job.id } })
+  await db.partAlias.deleteMany({
+    where: { partId: { in: recs.filter((r) => r.recordType === 'part').map((r) => r.recordId) } },
+  })
+  await db.part.deleteMany({
+    where: { id: { in: recs.filter((r) => r.recordType === 'part').map((r) => r.recordId) } },
+  })
+  await db.importCandidate.deleteMany({ where: { jobId: job.id } })
+})

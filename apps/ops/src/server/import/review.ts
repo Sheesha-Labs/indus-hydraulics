@@ -49,3 +49,31 @@ export async function sureCompaniesWaiting(jobId: string): Promise<number> {
     where: { jobId, entity: 'company', status: 'pending', confidence: 'sure' },
   })
 }
+
+/** Board 120 "Same part?": merge as equivalent, or keep separate (the flag is cleared either way). */
+export async function mergePartsAsEquivalent(
+  candidateId: string,
+  a: string,
+  b: string,
+  merge: boolean
+) {
+  const { mergeAsEquivalent } = await import('./materialise/part')
+  return opsDb.$transaction(async (tx) => {
+    const c = await tx.importCandidate.findUnique({
+      where: { id: candidateId },
+      select: { flags: true },
+    })
+    const flags = (c?.flags as { ask?: string[] } | null) ?? {}
+    await tx.importCandidate.update({
+      where: { id: candidateId },
+      data: {
+        flags: {
+          ...flags,
+          ask: (flags.ask ?? []).filter((x) => x !== 'same_part'),
+          samePart: merge ? 'merged' : 'separate',
+        } as Prisma.InputJsonValue,
+      },
+    })
+    return merge ? { merged: true, ...(await mergeAsEquivalent(tx, a, b)) } : { merged: false }
+  })
+}
