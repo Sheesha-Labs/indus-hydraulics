@@ -230,12 +230,14 @@ describe('route tree', () => {
     expect(private_).toEqual([])
   })
 
-  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview, the S17 quotation preview, the S18 client PDF, the S19 Resend webhook and the S20 Zoho callback', () => {
+  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview, the S17 quotation preview, the S18 client PDF, the S19 Resend webhook, the S20 Zoho callback and the S21 legacy quotation PDF', () => {
     const api = ALL.filter((d) => d.startsWith('api') && has(d, 'route.ts')).sort()
     expect(api).toEqual([
       // S06-T04: the Assistant log CSV (Owner only, session checked in the route; streams, never a page).
       'api/assistant/log/export',
       'api/auth/[...nextauth]',
+      // S21-T07: an old website quotation's stored PDF (the website's token, verify only; no session; public prefix).
+      'api/client/legacy/[code]/pdf',
       // S18-T02: a client link's ISSUED PDF (the signed link token is the credential; no session; public prefix).
       'api/client/pdf/[token]',
       // S11-T05: a template's DRAFT preview PDF of the kind's sample (session checked in the route; never stored).

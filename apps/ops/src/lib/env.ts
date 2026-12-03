@@ -99,6 +99,10 @@ const schema = z.object({
   // expired. Optional until the first link is created; a missing secret makes every client link "not valid".
   OPS_DOC_TOKEN_SECRET: stateSecret.optional(),
   OPS_DOC_TOKEN_SECRET_PREVIOUS: stateSecret.optional(),
+  // S21-T07 (ADR-16): the website's QUOTE_TOKEN_SECRET, VERIFY ONLY, for old /quote/<code>?token= links redirected
+  // to /q/legacy/<code>. Same value as the storefront's; removed from both projects 60 days after the last legacy
+  // quotation was sent. Without it every legacy link shows "This link has expired".
+  QUOTE_TOKEN_SECRET: z.string().min(16).optional(),
   // S18 (D14): set only if client pages move to a neutral host (docs.indushydraulics.com). On that host the proxy
   // serves client paths and assets only; everything else is a 404.
   OPS_DOCS_HOST: z

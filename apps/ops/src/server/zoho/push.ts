@@ -1,4 +1,5 @@
 import 'server-only'
+import { raiseNotification } from '../notify/raise'
 import { createHash } from 'node:crypto'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import {
@@ -327,4 +328,22 @@ async function pushContact(
       payload,
     }),
   }
+}
+
+/** S21-T03: a failed push never blocks or reverses the send; it is a sync error for the Owner. */
+export async function notifyPushFailed(
+  input: { type: PushType; id: string },
+  summary: string
+): Promise<void> {
+  await raiseNotification({
+    event: 'sync_error',
+    severity: 'warning',
+    title: `Zoho ${input.type === 'estimate' ? 'estimate' : 'contact'} not pushed`,
+    body: `${summary}. Settings › Integrations shows the log; push it again from there or fix it in Zoho.`,
+    dedupeKey: `zoho:push:${input.type}:${input.id}`,
+    actionUrl: '/settings/integrations',
+    ...(input.type === 'estimate'
+      ? { subjectType: 'quotation' as const, subjectId: input.id }
+      : {}),
+  })
 }

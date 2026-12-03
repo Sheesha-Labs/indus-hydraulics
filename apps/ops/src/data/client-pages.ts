@@ -1,4 +1,6 @@
 import 'server-only'
+import { findLegacyQuotation, verifyLegacyLink, type LegacyQuotation } from '../server/documents/legacy-quote'
+import { quotationDocument } from '../server/quotation/document'
 import {
   buildClientDocumentView,
   buildClientQuotationView,
@@ -288,5 +290,39 @@ export async function getPublicOrderStatus(token: string): Promise<PublicOrderSt
     ),
     contact: await clientContact(),
     record: { link: { id: r.link.id, documentId: null, openCount: r.link.openCount }, doc: null },
+  }
+}
+
+/**
+ * /q/legacy/<code> (S21-T07): an old website quotation link. Verified with the website's secret; the imported
+ * quotation rendered with the client columns only (C36), from the live record (an imported quotation has no issued
+ * snapshot), its stored PDF and whether Operations replaced it since.
+ */
+export type PublicLegacyQuotation =
+  | { state: 'expired' | 'missing'; contact: ClientContact }
+  | {
+      state: 'active' | 'replaced'
+      contact: ClientContact
+      view: ClientQuotationView
+      pdf: boolean
+      replacedBy: { number: string } | null
+      record: LegacyQuotation
+    }
+
+export async function getLegacyQuotation(code: string, token: string | null): Promise<PublicLegacyQuotation> {
+  const check = verifyLegacyLink(token, code)
+  if (!check.ok) return { state: 'expired', contact: await clientContact() }
+  const q = await findLegacyQuotation(code)
+  if (!q) return { state: 'missing', contact: await clientContact() }
+  const doc = await quotationDocument(q.quotationId, q.number ? { number: q.number } : {})
+  if (!isEstimateSnapshot(doc.data)) return { state: 'missing', contact: await clientContact() }
+  const view = buildClientQuotationView(doc.data)
+  return {
+    state: q.replacedBy ? 'replaced' : 'active',
+    contact: await clientContact(view.preparedBy || null),
+    view,
+    pdf: !!q.pdfFileId,
+    replacedBy: q.replacedBy,
+    record: q,
   }
 }
