@@ -203,7 +203,7 @@ test('@s17-unseeded the send card says so and Approve is refused with the explic
   await expect(main.getByText('Not numbered yet.')).toBeVisible({ timeout: 60_000 })
   await expect(main.getByText(/^Send INDUS\/Q · next free to /)).toBeVisible()
   await main.getByRole('button', { name: 'Approve' }).click()
-  await expect(main.getByText(/Quotation numbers start at the cutover/).first()).toBeVisible({
+  await expect(main.getByText(/Numbering is not set up yet/).first()).toBeVisible({
     timeout: 30_000,
   })
   expect((await quotation()).status).toBe('draft')

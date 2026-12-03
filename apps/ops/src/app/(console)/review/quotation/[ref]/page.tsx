@@ -50,8 +50,8 @@ export default async function ReviewSendQuotationPage({
       title="Not numbered yet."
       actions={<BannerAction href="/settings/numbering">Settings › Numbering</BannerAction>}
     >
-      Quotation numbers start at the cutover. Ops continues the INDUS/Q sequence once it is seeded
-      in Settings › Numbering.
+      Numbering is not set up yet: confirm the next INDUS/Q in Settings › Numbering. Ops continues
+      the sequence from the highest number seen anywhere.
     </Banner>
   ) : null
 

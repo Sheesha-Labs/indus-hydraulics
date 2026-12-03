@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { emitEvent } from '../../../../../inngest/emit'
 import { defineAction, SafeError } from '../../../../../lib/define-action'
 import { seedEnquirySequence } from '../../../../../server/numbering/enquiry-seed'
+import { seedQuotationSequence } from '../../../../../server/numbering/quotation-seed'
 import {
   NUMBERING_CHECK_REQUESTED,
   confirmRoundOneStyle,
@@ -47,6 +48,34 @@ export const seedSequenceAction = defineAction({
   handler: async (input, ctx) => {
     const out = await seedSequence(input.key, input.next, input.evidence, ctx.user)
     revalidatePath('/settings/numbering')
+    return out
+  },
+})
+
+/**
+ * Board 214 · Confirm next number (S21-T03, C4): the Owner seeds INDUS/Q with the evidence hash the dialog showed
+ * and the number typed again. Refused unless the old admin is frozen and every source is below it.
+ */
+export const seedQuotationAction = defineAction({
+  name: 'numbering.quotation.seed',
+  schema: z
+    .object({
+      next: z.number().int().min(1).max(2_000_000_000),
+      typed: z.string().trim(),
+      evidenceHash: z.string().min(8).max(64),
+    })
+    .refine((i) => i.typed.replace(/^INDUS\/Q/i, '').replace(/^Q/i, '') === String(i.next), {
+      message: 'Type the number exactly as shown to confirm.',
+      path: ['typed'],
+    }),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    const out = await seedQuotationSequence(ctx.user, {
+      next: i.next,
+      evidenceHash: i.evidenceHash,
+    })
+    revalidatePath('/settings/numbering')
+    revalidatePath('/settings/intake/cutover')
     return out
   },
 })

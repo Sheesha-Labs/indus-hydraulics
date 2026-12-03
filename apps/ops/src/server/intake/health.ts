@@ -1,10 +1,11 @@
 import 'server-only'
+import { deskHoursBetween, QUIET_INTAKE_DESK_HOURS } from '@indus/ops-core'
 import { opsDb } from '@indus/ops-db'
 import { raiseNotification } from '../notify/raise'
 import { resolveNotifications } from '../notify/resolve'
 import { sendSystemEmail } from '../mail/system-email'
 import { getSettings } from '../settings/get'
-import { oldestUnconsumed } from './inbox'
+import { oldestUnconsumed, readIntakeRoute } from './inbox'
 
 /**
  * Intake health (S19-T03, board 238 "form not reaching Operations"): every five minutes, the oldest unconsumed
@@ -85,4 +86,36 @@ async function emailOwner(minutes: number, since: Date): Promise<void> {
         html: `<p>${text}</p>`,
         idempotencyKey: `intake-not-reaching:${since.toISOString()}:${o.email}`,
       })
+}
+
+/**
+ * S21-T04 (board 238): once intake goes to Operations, a quiet website is worth a look. No website submission for
+ * 26 hours on desk days raises one notification (resolved when the next one arrives). Not checked on other routes.
+ */
+export const QUIET_DEDUPE = 'intake:quiet'
+
+export async function checkQuietIntake(
+  now = new Date()
+): Promise<{ quiet: boolean; hours: number | null }> {
+  if ((await readIntakeRoute()) !== 'ops') return { quiet: false, hours: null }
+  const last = await opsDb.websiteSubmission.findFirst({
+    where: { isTest: false },
+    orderBy: { receivedAt: 'desc' },
+    select: { receivedAt: true },
+  })
+  if (!last) return { quiet: false, hours: null }
+  const hours = deskHoursBetween(last.receivedAt, now)
+  if (hours < QUIET_INTAKE_DESK_HOURS) {
+    await resolveNotifications(QUIET_DEDUPE, now)
+    return { quiet: false, hours }
+  }
+  await raiseNotification({
+    event: 'intake_not_reaching',
+    severity: 'warning',
+    title: `No website submissions for ${QUIET_INTAKE_DESK_HOURS} hours`,
+    body: 'The website has sent nothing to Operations for over a desk day. Send a test submission from Settings › Intake to check the path.',
+    dedupeKey: QUIET_DEDUPE,
+    actionUrl: '/settings/intake',
+  })
+  return { quiet: true, hours }
 }

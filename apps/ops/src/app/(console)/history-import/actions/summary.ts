@@ -8,6 +8,7 @@ import {
   markSummaryOpened,
   requestUndoImport,
   rerunImportJob,
+  startLegacyDeltaImport,
 } from '../../../../server/import/service'
 
 /**
@@ -23,6 +24,17 @@ export const rerunImportAction = defineAction({
   roles: ['owner', 'helper'],
   handler: async (i, ctx) => {
     await rerunImportJob(i.jobId, ctx.user.id)
+    redirect('/history-import')
+  },
+})
+
+/** S21-T02: the final read of the old admin before its allocators are frozen (checklist step 3). */
+export const startLegacyDeltaAction = defineAction({
+  name: 'import.legacy_delta',
+  schema: z.object({}),
+  roles: ['owner', 'helper'],
+  handler: async (_i, ctx) => {
+    await startLegacyDeltaImport(ctx.user.id)
     redirect('/history-import')
   },
 })

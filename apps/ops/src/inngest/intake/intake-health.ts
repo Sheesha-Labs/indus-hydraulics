@@ -1,4 +1,4 @@
-import { checkIntakeHealth } from '../../server/intake/health'
+import { checkIntakeHealth, checkQuietIntake } from '../../server/intake/health'
 import { defineOpsFunction } from '../define'
 
 /**
@@ -10,9 +10,13 @@ import { defineOpsFunction } from '../define'
 export const intakeHealth = defineOpsFunction(
   { id: 'ops.intake.health', lane: 'house', retries: 0, pause: 'exempt' },
   { cron: '*/5 * * * *' },
-  async ({ step }) =>
-    step.run('check', async () => {
-      const h = await checkIntakeHealth()
-      return { state: h.state, since: h.since?.toISOString() ?? null, changed: h.changed }
+  async ({ step }) => {
+    const h = await step.run('check', async () => {
+      const r = await checkIntakeHealth()
+      return { state: r.state, since: r.since?.toISOString() ?? null, changed: r.changed }
     })
+    // S21-T04: on route ops, a website silent for 26 desk hours (one notification, resolved by the next submission).
+    const quiet = await step.run('quiet', () => checkQuietIntake())
+    return { ...h, quiet: quiet.quiet }
+  }
 )

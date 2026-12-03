@@ -10,6 +10,7 @@ import {
   disconnectZoho,
   findPushTarget,
   pinZohoOrganisation,
+  setZohoPushMode,
 } from '../../../../../server/zoho/admin'
 import { settingSubjectId } from '../../../../../server/settings/subject-id'
 
@@ -85,5 +86,38 @@ export const dryRunZohoPushAction = defineAction({
     const out = await runZohoPush({ type: i.type, id }, { mode: 'dry_run' })
     revalidatePath(PATH)
     return { status: out.status, summary: out.summary }
+  },
+})
+
+/** S21-T03: incremental consent for writing estimates and contacts; on success the connection is read and write. */
+export const connectZohoWriteAction = defineAction({
+  name: 'zoho.connect_write',
+  schema: z.object({}),
+  roles: ['owner'],
+  handler: async (_i, ctx) => {
+    const r = await startZohoConnect({ user: ctx.user, mode: 'write' })
+    if (!r.ok)
+      throw new SafeError(
+        r.reason === 'not_configured'
+          ? 'Zoho Books is not configured on this server yet (client id and secret).'
+          : 'Only the Owner can allow Operations to write to Zoho.'
+      )
+    return { url: r.url }
+  },
+})
+
+/** S21-T03: dry run ↔ live (a settings row; live needs write access and manual estimate numbering in Zoho). */
+export const setZohoPushModeAction = defineAction({
+  name: 'zoho.push_mode',
+  schema: z.object({
+    mode: z.enum(['dry_run', 'live']),
+    manualNumbering: z.boolean(),
+    version: z.number().int().min(0),
+  }),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    const out = await setZohoPushMode(ctx.user, i)
+    revalidatePath(PATH)
+    return out
   },
 })

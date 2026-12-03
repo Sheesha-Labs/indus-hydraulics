@@ -135,9 +135,7 @@ describe.skipIf(!DB_URL)('FX moved and quotation states · local database', () =
       stampOnFile: false,
     })
     expect(s.map((x) => x.key).slice(0, 3)).toEqual(['bank', 'numbering', 'stamp'])
-    expect(s.find((x) => x.key === 'numbering')!.text).toMatch(
-      /^Quotation numbers start at the cutover/
-    )
+    expect(s.find((x) => x.key === 'numbering')!.text).toMatch(/^Numbering is not set up yet/)
     expect(s.find((x) => x.key === 'stamp')!.action).toEqual({
       kind: 'no_stamp',
       label: 'Make without stamp',

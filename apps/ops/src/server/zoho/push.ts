@@ -1,4 +1,5 @@
 import 'server-only'
+import { raiseNotification } from '../notify/raise'
 import { createHash } from 'node:crypto'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import {
@@ -109,7 +110,7 @@ async function pushEstimate(
   mode: 'dry_run' | 'live',
   client: ZohoClient | null
 ): Promise<PushOutcome> {
-  const meta = await estimateContextFor(quotationId)
+  let meta = await estimateContextFor(quotationId)
   const fail = async (summary: string, payload?: ZohoEstimatePayload) => ({
     status: 'error' as const,
     summary,
@@ -123,6 +124,13 @@ async function pushEstimate(
       ...(payload ? { payload } : {}),
     }),
   })
+  // S21-T03: a live estimate needs its Zoho customer; a client not linked yet is pushed (linked or created) first.
+  if (mode === 'live' && client && !client.readOnly && !meta.ctx.customerId && meta.clientId) {
+    const contact = await pushContact(meta.clientId, mode, client)
+    if (contact.status === 'error')
+      return fail(`The client could not be linked in Zoho first: ${contact.summary}`)
+    meta = await estimateContextFor(quotationId)
+  }
   const built = buildEstimatePayload(await quotationForZoho(quotationId), meta.ctx)
   if (!built.ok) return fail(built.error)
   const payload = built.payload
@@ -320,4 +328,22 @@ async function pushContact(
       payload,
     }),
   }
+}
+
+/** S21-T03: a failed push never blocks or reverses the send; it is a sync error for the Owner. */
+export async function notifyPushFailed(
+  input: { type: PushType; id: string },
+  summary: string
+): Promise<void> {
+  await raiseNotification({
+    event: 'sync_error',
+    severity: 'warning',
+    title: `Zoho ${input.type === 'estimate' ? 'estimate' : 'contact'} not pushed`,
+    body: `${summary}. Settings › Integrations shows the log; push it again from there or fix it in Zoho.`,
+    dedupeKey: `zoho:push:${input.type}:${input.id}`,
+    actionUrl: '/settings/integrations',
+    ...(input.type === 'estimate'
+      ? { subjectType: 'quotation' as const, subjectId: input.id }
+      : {}),
+  })
 }

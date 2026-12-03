@@ -6644,6 +6644,14 @@ model ChecklistItem {
   rollbackNote String?
   doneById     String?             @db.Uuid
   doneAt       DateTime?           @db.Timestamptz(3)
+  /// S21 (board 237): the Owner's sign-off on an ownerOnly step (both or neither).
+  signedOffById String?            @db.Uuid
+  signedOffAt   DateTime?          @db.Timestamptz(3)
+  /// S21: what the step was marked done with: { note?, links?: [{ label, href }] }.
+  evidence      Json?
+  /// S21: the exact rollback SQL, run by hand (steps 2 and 4); never automated.
+  rollbackSql   String?
+  startedAt     DateTime?          @db.Timestamptz(3)
 
   @@unique([checklist, key])
   @@map("checklist_item")

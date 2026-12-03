@@ -93,6 +93,12 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
         href: to('/settings/privacy'),
         title: 'Data and privacy',
       },
+      // S21-T01 (board 237).
+      {
+        label: 'Cutover',
+        href: to('/settings/intake/cutover'),
+        title: 'Cutover from the website admin',
+      },
     ],
   },
 ]

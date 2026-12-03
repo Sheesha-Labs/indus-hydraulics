@@ -23,6 +23,7 @@ import { replySubject } from '../mail/reply'
 import { undoSend } from '../mail-send/undo'
 import { allocate, release } from '../numbering/allocate'
 import { getSetting, getSettings } from '../settings/get'
+import { ZOHO_PUSH_REQUESTED } from '../zoho/push'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
 import { quotationDocument, type TermsDiffer } from './document'
 
@@ -662,6 +663,7 @@ export async function onQuotationOutboundSettled(
       enquiryId: true,
       documentId: true,
       approvedById: true,
+      version: true,
       client: {
         select: { clientProfile: { select: { followUpCadence: { select: { steps: true } } } } },
       },
@@ -684,7 +686,7 @@ export async function onQuotationOutboundSettled(
       subjectType: 'quotation',
       subjectId: q.id,
       changes: [{ field: 'status', before: 'approved', after: 'sent', kind: 'status' }],
-      note: `${q.number} sent · Zoho estimate push pending until the Zoho link is enabled`,
+      note: `${q.number} sent · Zoho estimate push requested`,
     },
     async (t) => {
       await t.quotation.update({
@@ -714,6 +716,12 @@ export async function onQuotationOutboundSettled(
       name: 'ops/quotation.sent',
       id: `quotation-sent:${row.outboundId}`,
       data: { outboundId: row.outboundId },
+    },
+    // S21-T03: the estimate goes to Zoho with the same INDUS/Q (dry run until the Owner switches push mode live).
+    {
+      name: ZOHO_PUSH_REQUESTED,
+      id: `zoho-push:estimate:${q.id}:${q.version}`,
+      data: { type: 'estimate', id: q.id, version: q.version },
     },
   ]
 }

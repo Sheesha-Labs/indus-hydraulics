@@ -14,6 +14,9 @@ import {
   seedSequenceAction,
   setPatternAction,
 } from './actions/numbering'
+import SeedQuotationDialog, {
+  type SeedEvidenceView,
+} from '../../../../components/settings/numbering/SeedQuotationDialog'
 
 const SOURCE: Record<string, string> = {
   gmail_sent: 'Gmail sent mail',
@@ -139,10 +142,13 @@ export function SequencePanel({
   row,
   proposal,
   isOwner,
+  quotationSeed = null,
 }: {
   row: SequenceRow
   proposal: { next: number; formatted: string; perSource: { source: string; max: number }[] } | null
   isOwner: boolean
+  /** S21-T03: INDUS/Q's evidence while it is unseeded (the Owner's "Confirm next number"). */
+  quotationSeed?: SeedEvidenceView | null
 }) {
   const [run, busy] = useRun()
   const [pattern, setPattern] = useState(row.pattern)
@@ -215,10 +221,16 @@ export function SequencePanel({
         )}
       </dl>
       {row.key === 'quotation' ? (
-        <p className="text-io-ink-2 m-0 text-[12.5px]">
-          INDUS/Q is seeded in the cutover batch from the highest number in Zoho, sent mail and the
-          website admin, so the series continues without a gap or a clash.
-        </p>
+        row.seeded ? null : (
+          <div className="flex flex-col gap-2">
+            <p className="text-io-ink-2 m-0 text-[12.5px]">
+              Not seeded · drafts preview “next free”. INDUS/Q continues from the highest number in
+              Zoho, sent mail, the website admin and Operations, so the series has no gap and no
+              clash.
+            </p>
+            {isOwner && quotationSeed ? <SeedQuotationDialog evidence={quotationSeed} /> : null}
+          </div>
+        )
       ) : proposal && isOwner ? (
         <form
           aria-label={`Seed ${row.label}`}

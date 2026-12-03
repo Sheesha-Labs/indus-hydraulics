@@ -1,4 +1,9 @@
-import { runZohoPush, ZOHO_PUSH_REQUESTED, type PushType } from '../../server/zoho/push'
+import {
+  notifyPushFailed,
+  runZohoPush,
+  ZOHO_PUSH_REQUESTED,
+  type PushType,
+} from '../../server/zoho/push'
 import { defineOpsFunction } from '../define'
 
 /**
@@ -21,6 +26,9 @@ export const zohoPush = defineOpsFunction(
     if ((data.type !== 'estimate' && data.type !== 'contact') || typeof data.id !== 'string')
       return { skipped: 'bad_event' }
     const input = { type: data.type as PushType, id: data.id }
-    return step.run('push', () => runZohoPush(input))
+    const out = await step.run('push', () => runZohoPush(input))
+    // S21-T03: a failed push never blocks or reverses the send; it is a sync error for the Owner.
+    if (out.status === 'error') await step.run('notify', () => notifyPushFailed(input, out.summary))
+    return out
   }
 )
