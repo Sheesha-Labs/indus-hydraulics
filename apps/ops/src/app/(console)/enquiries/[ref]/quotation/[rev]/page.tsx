@@ -1,9 +1,9 @@
 import type { Route } from 'next'
-import { notFound } from 'next/navigation'
 import { Card } from '@indus/ops-ui/card'
 import { paginate } from '@indus/ops-core'
 import { ButtonLink } from '@indus/ops-ui/controls'
 import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
+import { EmptyState } from '@indus/ops-ui/states'
 import { Chip } from '@indus/ops-ui/status'
 import { T5Document } from '@indus/ops-ui/templates'
 import RevisionSettings, {
@@ -29,7 +29,16 @@ export default async function EnquiriesRefQuotationRevPage({
   const r = routeParam(enquiryRef, ref)
   const label = routeParam(quotationRev, rev)
   const v = await getRevisionPage(r, label)
-  if (!v) notFound()
+  if (!v)
+    return (
+      <div data-built="quotation-revision" className="p-6">
+        <EmptyState
+          title={`No ${label} yet`}
+          text="A revision is drafted from a sent quotation: by a client revision, or by hand on the Quotation tab."
+          align="left"
+        />
+      </div>
+    )
   const draft = v.status === 'draft' || v.status === 'awaiting_approval'
   const previous = `R${Number(v.label.slice(1)) - 1}`
   return (

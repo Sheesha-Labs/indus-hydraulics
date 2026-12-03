@@ -132,10 +132,17 @@ export default async function QuotationsPage({
               />
               <Link
                 href={href(p.view, { imported: !p.imported }) as Route}
-                aria-pressed={!!p.imported}
+                aria-label={
+                  p.imported
+                    ? 'Imported only: show Operations quotations'
+                    : 'Show imported quotations'
+                }
                 className="io-focus rounded-io-pill"
               >
-                <Chip tone={p.imported ? 'navy' : 'n'} label="Imported" />
+                <Chip
+                  tone={p.imported ? 'navy' : 'n'}
+                  label={p.imported ? 'Imported · on' : 'Imported'}
+                />
               </Link>
             </span>
           }
