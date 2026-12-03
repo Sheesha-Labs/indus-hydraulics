@@ -24,6 +24,7 @@ import { shippingChecklist } from './orders/shipping-checklist'
 import { exceptionsDetect } from './orders/exceptions-detect'
 import { partsStatsRefresh } from './parts/stats-refresh'
 import { catalogueStatusSync, catalogueSuggestScan } from './parts/catalogue-suggest'
+import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
 import { revisionReady } from './quotes/revision-ready'
@@ -108,6 +109,7 @@ export const opsFunctions = [
   catalogueSuggestScan,
   catalogueStatusSync,
   notifyResolveSweep,
+  notifyDispatch,
   paymentReminders,
   revisionReady,
   validityWatch,

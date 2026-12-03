@@ -16,9 +16,8 @@ import '../assistant/actions'
 import { requestActionQuietly } from '../assistant/request'
 import { writeTracked } from '../assistant/write-tracked'
 import { holidaysFor } from '../mail-send/slot'
-import { sendSystemEmail } from '../mail/system-email'
 import { raiseNotification } from '../notify/raise'
-import { resolveNotificationsWithPrefix } from '../notify/resolve'
+import { resolveNotifications, resolveNotificationsWithPrefix } from '../notify/resolve'
 import { getSettings } from '../settings/get'
 import { createLead } from '../lead/create'
 import { createWebsiteEnquiry } from './process'
@@ -41,6 +40,7 @@ type Tx = Prisma.TransactionClient
 async function stopAlerts(id: string, why: string): Promise<void> {
   await emitEvent({ name: CALLBACK_CALLED, id: `callback-called:${id}:${why}`, data: { id } })
   await resolveNotificationsWithPrefix(`${notifyKey('callback', id)}:`)
+  await resolveNotifications(notifyKey('callback_requested', id))
 }
 type Person = { id: string }
 
@@ -323,9 +323,36 @@ const DUE_TIME = new Intl.DateTimeFormat('en-GB', {
 })
 
 /**
+ * S30-T03: a new call-back tells the Owner at once ("Call-back requested", urgent, one action: Call). The dispatcher
+ * pushes or emails it by the Owner's board 181 settings; nothing is sent from here.
+ */
+export async function announceCallback(id: string): Promise<{ raised: boolean }> {
+  const cb = await opsDb.callbackRequest.findUnique({
+    where: { id },
+    select: { status: true, name: true, phoneE164: true, dueAt: true, enquiryId: true },
+  })
+  if (!cb || !(OPEN_FOR_ALERT as readonly string[]).includes(cb.status)) return { raised: false }
+  await raiseNotification({
+    event: 'callback_requested',
+    severity: 'urgent',
+    urgent: true,
+    actionLabel: 'Call',
+    title: `Call-back requested · ${cb.name} · ${cb.phoneE164}`,
+    body: `Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time).`,
+    dedupeKey: notifyKey('callback_requested', id),
+    actionUrl: `/callbacks?item=${id}`,
+    subjectType: 'callback_request',
+    subjectId: id,
+    ...(cb.enquiryId ? { enquiryId: cb.enquiryId } : {}),
+  })
+  return { raised: true }
+}
+
+/**
  * The reminder (15 minutes before the promise: "Call-back due in 15 min") and the overdue notice at the promise,
- * in-app to the Owner (dedupe key `callback:<id>:soon|overdue`), plus an email to the Owner through Resend until
- * Web Push arrives (S30). Nothing when the call-back is no longer open (a call was logged meanwhile).
+ * to the Owner (dedupe key `callback:<id>:soon|overdue`). S30-T03: delivered like every notification, by the
+ * dispatcher (push, email, quiet hours); the S19 direct email is gone. Nothing when the call-back is no longer
+ * open (a call was logged meanwhile).
  */
 export async function remindCallback(
   id: string,
@@ -345,6 +372,8 @@ export async function remindCallback(
   await raiseNotification({
     event: 'callback_overdue',
     severity: stage === 'soon' ? 'warning' : 'urgent',
+    urgent: stage === 'overdue',
+    actionLabel: 'Call',
     title,
     body: `Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time).`,
     dedupeKey: `${notifyKey('callback', id)}:${stage}`,
@@ -354,18 +383,5 @@ export async function remindCallback(
     ...(cb.enquiryId ? { enquiryId: cb.enquiryId } : {}),
   })
   await opsDb.callbackRequest.update({ where: { id }, data: { lastAlertAt: now } })
-  const owners = await opsDb.user.findMany({
-    where: { status: 'active', role: 'owner' },
-    select: { email: true },
-  })
-  for (const o of owners)
-    await sendSystemEmail({
-      kind: 'other',
-      to: o.email,
-      subject: title,
-      text: `${title}. Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time). Open the call-back queue in Operations.`,
-      html: `<p>${title}. Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time). Open the call-back queue in Operations.</p>`,
-      idempotencyKey: `callback-alert:${id}:${stage}:${o.email}`,
-    })
   return { raised: true }
 }

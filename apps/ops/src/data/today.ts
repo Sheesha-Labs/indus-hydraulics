@@ -130,7 +130,9 @@ export async function getTodayModel(
       orderBy: { enquiryId: 'asc' },
       _count: { _all: true },
     }),
-    opsDb.notification.count({ where: { userId: user.id, resolvedAt: null, readAt: null } }),
+    opsDb.notification.count({
+      where: { userId: user.id, resolvedAt: null, readAt: null, channels: { has: 'in_app' } },
+    }),
     opsDb.assistantState.findUnique({ where: { id: 1 }, select: { pausedAt: true } }),
     // S19-T04: open call-backs, for the "Call-backs · n open" row.
     openCallbacksQuery(),

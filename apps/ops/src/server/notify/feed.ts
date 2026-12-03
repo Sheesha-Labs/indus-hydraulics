@@ -43,10 +43,13 @@ export interface Feed {
   nextCursor: string | null
 }
 
+/** S30-T03: a row whose person chose Brief only (or Off) for its event stays out of the bell. */
+const IN_APP = { channels: { has: 'in_app' as const } }
+
 function whereFor(userId: string, tab: NotificationTabKey): Prisma.NotificationWhereInput {
-  if (tab === 'needs_you') return { userId, resolvedAt: null }
+  if (tab === 'needs_you') return { userId, resolvedAt: null, ...IN_APP }
   if (tab === 'done_for_you') return { userId, resolvedReason: DONE_BY_ASSISTANT }
-  return { userId }
+  return { userId, ...IN_APP }
 }
 
 /** `<iso>_<id>`: the last row's sort key. */
@@ -100,7 +103,7 @@ export async function notificationFeed(
     opsDb.notification.count({ where: whereFor(userId, 'all') }),
     opsDb.notification.count({ where: whereFor(userId, 'needs_you') }),
     opsDb.notification.count({ where: whereFor(userId, 'done_for_you') }),
-    opsDb.notification.count({ where: { userId, resolvedAt: null, readAt: null } }),
+    opsDb.notification.count({ where: { userId, resolvedAt: null, readAt: null, ...IN_APP } }),
   ])
   const page = rows.slice(0, limit)
   const last = rows.length > limit ? page.at(-1) : undefined
@@ -134,7 +137,7 @@ export async function notificationFeed(
 
 /** The bell: unread and open, one indexed count (notification (userId, resolvedAt, createdAt)). */
 export function unreadCount(userId: string): Promise<number> {
-  return opsDb.notification.count({ where: { userId, resolvedAt: null, readAt: null } })
+  return opsDb.notification.count({ where: { userId, resolvedAt: null, readAt: null, ...IN_APP } })
 }
 
 export async function markRead(userId: string, ids: readonly string[], now = new Date()) {

@@ -46,6 +46,8 @@ const schema = z.object({
   OPS_TOKEN_KEY_ACTIVE: z.string().min(1).optional(),
   INNGEST_EVENT_KEY: z.string().min(1).optional(),
   INNGEST_SIGNING_KEY: z.string().min(1).optional(),
+  // The Inngest dev server (local only): events go to it without an event key.
+  INNGEST_DEV: z.string().min(1).optional(),
   SENTRY_DSN: z.string().url().optional(),
   OPS_READ_ONLY: z.enum(['0', '1']).optional(),
   OPS_E2E_AUTH: z.enum(['0', '1']).optional(),

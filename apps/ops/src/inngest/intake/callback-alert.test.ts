@@ -18,6 +18,10 @@ vi.mock('../../server/intake/callbacks', () => ({
     dueAt: '2026-11-30T07:00:00.000Z',
     open: h.open,
   }),
+  announceCallback: async () => {
+    h.log.push('announce')
+    return { raised: h.open }
+  },
   remindCallback: async (_id: string, stage: string) => {
     h.log.push(
       `${new Date(h.now).toISOString().slice(11, 16)}Z ${stage}${h.open ? '' : ' (closed: nothing)'}`
@@ -56,12 +60,13 @@ afterEach(() => {
 })
 
 describe('ops.callback.alert', () => {
-  it('reminds 15 minutes before the promise and says overdue at it', async () => {
+  it('announces the call-back, reminds 15 minutes before the promise and says overdue at it', async () => {
     const out = await runCallbackAlert({
       event: { name: 'ops/callback.created', data: { id: 'cb1' } },
       step: fakeStep(),
     })
     expect(h.log).toEqual([
+      'announce',
       'sleep reminder → 06:45Z',
       '06:45Z soon',
       'sleep promise → 07:00Z',
