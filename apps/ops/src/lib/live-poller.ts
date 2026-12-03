@@ -14,11 +14,14 @@
  * drive it with fake timers.
  */
 
-export type LiveKey = 'today' | 'review' | 'mail' | `record:${string}`
+export type LiveKey = 'today' | 'review' | 'mail' | 'notifications' | `record:${string}`
 export type LiveCounts = Partial<Record<LiveKey, number>>
 
-/** The keys the read action accepts: the three badges and one record (`record:ENQ-2026-0001`). */
-export const LIVE_KEY_PATTERN = /^(?:today|review|mail|record:[A-Za-z0-9/_.-]{1,64})$/
+/**
+ * The keys the read action accepts: the three badges, the bell (`notifications`: the session user's unread open
+ * notifications, S30-T01) and one record (`record:ENQ-2026-0001`).
+ */
+export const LIVE_KEY_PATTERN = /^(?:today|review|mail|notifications|record:[A-Za-z0-9/_.-]{1,64})$/
 export const MAX_LIVE_KEYS = 24
 
 export const POLL_MS = 30_000

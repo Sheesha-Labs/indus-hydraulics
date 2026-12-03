@@ -43,7 +43,9 @@ export interface AppShellProps {
 
 /** The badge keys each role sees (Owner: Today, Review, Mail; Helper: Today, Mail). */
 function badgeKeys(role: SidebarUser['role']): LiveKey[] {
-  return role === 'owner' ? ['today', 'review', 'mail'] : ['today', 'mail']
+  return role === 'owner'
+    ? ['today', 'review', 'mail', 'notifications']
+    : ['today', 'mail', 'notifications']
 }
 
 /** Only the readings that have arrived: an absent key keeps what the server rendered. */
@@ -102,6 +104,7 @@ function ShellFrame({
     () => ({
       badges: badgesFrom(counts),
       live: counts,
+      ...(counts.notifications !== undefined ? { notifications: counts.notifications } : {}),
       openCommand: () => open('command'),
       openNotifications: () => open('notifications'),
       refresh: () => router.refresh(),

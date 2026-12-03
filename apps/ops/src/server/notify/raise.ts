@@ -1,5 +1,6 @@
 import 'server-only'
 import * as Sentry from '@sentry/nextjs'
+import { DONE_BY_ASSISTANT, type ActionLabel } from '@indus/ops-core'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import { isLockedEvent } from './locked-events'
 
@@ -10,7 +11,12 @@ import { isLockedEvent } from './locked-events'
  * repeat a no-op until the first is resolved. Recipients: every active Owner (default), everyone active
  * (`'all'`), or the listed user ids (inactive ones skipped). A person who switched the event off gets nothing,
  * except for the locked events (locked-events.ts). Never throws: a notification that cannot be written is
- * logged, and the work that raised it carries on. S30 adds channels, quiet hours and push.
+ * logged, and the work that raised it carries on.
+ *
+ * S30-T01: a repeat with new words while the first is still open BUMPS it (title, body and time refreshed,
+ * unread again); a repeat with the same words changes nothing; each row carries its one action (`actionLabel`, board 180) and `urgent`. A row for
+ * something the Assistant already finished is created resolved (`doneByAssistant`), so it lands in "Done for
+ * you" and never counts on the bell. Keys come from the registry (resolvers.ts `notifyKey`) where one exists.
  */
 export type RaiseInput = {
   event: $Enums.NotificationEvent
@@ -23,9 +29,16 @@ export type RaiseInput = {
   subjectId?: string
   enquiryId?: string
   audience?: 'owners' | 'all' | readonly string[]
+  /** Board 180's one action; defaults by event (ops-core `actionLabelOf`). */
+  actionLabel?: ActionLabel
+  urgent?: boolean
+  /** The Assistant completed it: the row is created resolved, for "Done for you". */
+  doneByAssistant?: boolean
 }
 
-export async function raiseNotification(input: RaiseInput): Promise<{ created: number }> {
+export async function raiseNotification(
+  input: RaiseInput
+): Promise<{ created: number; bumped: number }> {
   try {
     const audience = input.audience ?? 'owners'
     const users = await opsDb.user.findMany({
@@ -52,17 +65,19 @@ export async function raiseNotification(input: RaiseInput): Promise<{ created: n
     // Set-based (S05-T08): one read of who already has it open, one insert for the rest. ON CONFLICT DO
     // NOTHING (skipDuplicates) covers a concurrent raise winning the partial unique index.
     const targets = users.map((u) => u.id).filter((id) => !muted.has(id))
-    if (targets.length === 0) return { created: 0 }
-    const open = new Set(
-      (
-        await opsDb.notification.findMany({
-          where: { userId: { in: targets }, dedupeKey: input.dedupeKey, resolvedAt: null },
-          select: { userId: true },
-        })
-      ).map((n) => n.userId)
-    )
+    if (targets.length === 0) return { created: 0, bumped: 0 }
+    const openRows = await opsDb.notification.findMany({
+      where: { userId: { in: targets }, dedupeKey: input.dedupeKey, resolvedAt: null },
+      select: { userId: true, title: true, body: true },
+    })
+    const open = new Set(openRows.map((n) => n.userId))
+    // A repeat with the same words (a health check every few minutes) changes nothing; new words bump it.
+    const changed = openRows
+      .filter((n) => n.title !== input.title || (n.body ?? null) !== (input.body ?? null))
+      .map((n) => n.userId)
+    const bumped = input.doneByAssistant ? 0 : await bump(input, changed)
     const rows = targets
-      .filter((id) => !open.has(id))
+      .filter((id) => input.doneByAssistant || !open.has(id))
       .map((userId) => ({
         userId,
         event: input.event,
@@ -75,8 +90,13 @@ export async function raiseNotification(input: RaiseInput): Promise<{ created: n
         subjectId: input.subjectId ?? null,
         enquiryId: input.enquiryId ?? null,
         channels: ['in_app' as const],
+        actionLabel: input.actionLabel ?? null,
+        urgent: input.urgent ?? false,
+        ...(input.doneByAssistant
+          ? { resolvedAt: new Date(), resolvedReason: DONE_BY_ASSISTANT, readAt: new Date() }
+          : {}),
       }))
-    if (rows.length === 0) return { created: 0 }
+    if (rows.length === 0) return { created: 0, bumped }
     let created = 0
     try {
       created = (await opsDb.notification.createMany({ data: rows, skipDuplicates: true })).count
@@ -98,12 +118,30 @@ export async function raiseNotification(input: RaiseInput): Promise<{ created: n
         }
       }
     }
-    return { created }
+    return { created, bumped }
   } catch (error) {
     Sentry.captureException(error, {
       tags: { area: 'notify' },
       extra: { dedupeKey: input.dedupeKey },
     })
-    return { created: 0 }
+    return { created: 0, bumped: 0 }
   }
+}
+
+/** A repeat of an open notification with new words: refreshed in place and unread again (one statement). */
+async function bump(input: RaiseInput, userIds: string[]): Promise<number> {
+  if (userIds.length === 0) return 0
+  const { count } = await opsDb.notification.updateMany({
+    where: { userId: { in: userIds }, dedupeKey: input.dedupeKey, resolvedAt: null },
+    data: {
+      title: input.title,
+      body: input.body ?? null,
+      createdAt: new Date(),
+      readAt: null,
+      ...(input.actionUrl ? { actionUrl: input.actionUrl } : {}),
+      ...(input.severity ? { severity: input.severity } : {}),
+      ...(input.urgent !== undefined ? { urgent: input.urgent } : {}),
+    },
+  })
+  return count
 }

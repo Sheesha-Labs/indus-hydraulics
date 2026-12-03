@@ -15,9 +15,15 @@ export interface NotificationBellProps {
  * TodayHeader's bell: a 32 button, radius 6, ink-2 line icon (not an emoji), and a red count of 16 at its
  * top-right when anything is unread. The count is in the accessible name.
  */
-export default function NotificationBell({ count, onOpen, className }: NotificationBellProps) {
+export default function NotificationBell({
+  count: rendered,
+  onOpen,
+  className,
+}: NotificationBellProps) {
   const live = useShellLive()
   const open = onOpen ?? live.openNotifications
+  // The live count (polled, ADR-19) wins over the count the page rendered.
+  const count = live.notifications ?? rendered
   // The name carries the badge as drawn ("99+"), so the visible text is part of it (WCAG 2.5.3).
   const shown = count > 99 ? '99+' : String(count)
   const label = count > 0 ? `Notifications, ${shown} unread` : 'Notifications'

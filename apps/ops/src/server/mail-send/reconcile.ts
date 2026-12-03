@@ -8,6 +8,7 @@ import { gmailFor } from '../gmail/mailbox-client'
 import { raiseNotification } from '../notify/raise'
 import { countSent } from './send-once'
 import { moveOutbound } from './status'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * An ambiguous send (timeout, reset, 5xx after the body left) is looked for, never resent (S04-T06, ADR-07):
@@ -98,7 +99,7 @@ export async function reconcile(
       severity: 'urgent',
       title: UNKNOWN_TITLE,
       body: UNKNOWN_BODY,
-      dedupeKey: `outbound_unknown:${row.id}`,
+      dedupeKey: notifyKey('outbound_unknown', row.id),
       audience: 'all',
     })
     notified = created > 0

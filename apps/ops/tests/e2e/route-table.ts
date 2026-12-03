@@ -13,6 +13,8 @@ export type Template = 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6' | 'T7' | 'T8' | '
 export const CONSOLE: readonly (readonly [string, string | null, Template])[] = [
   ['/today', 'Today', 'T8'],
   ['/review', 'Review', 'T4'],
+  // S30: the notification centre's history (board 180).
+  ['/notifications', null, 'T1'],
   ['/mail/all', 'Mail', 'T3'],
   ['/mail/needs-you', 'Mail', 'T3'],
   // S05: a thread page is real now (a fixture id is not found); tests/e2e/mail.spec.ts opens real threads.

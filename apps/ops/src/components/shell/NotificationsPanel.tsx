@@ -1,80 +1,80 @@
 'use client'
 
-import { List, type ListItem } from '@indus/ops-ui/card'
+import type { NotificationTabKey } from '@indus/ops-core'
 import { Button } from '@indus/ops-ui/controls'
 import { Drawer } from '@indus/ops-ui/overlay'
 import { InlineState } from '@indus/ops-ui/states'
 import type { Route } from 'next'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
-  getNotifications,
-  type NotificationFeed,
-  type NotificationTab,
-} from '../../actions/read/shell-panels'
+  listNotifications,
+  markAllNotificationsRead,
+  markNotificationsRead,
+} from '../../actions/notifications'
+import type { Feed, FeedRow } from '../../server/notify/feed'
+import NotificationList from '../notifications/NotificationList'
 import { useShell } from './Providers'
 import { useReturnFocus } from './use-return-focus'
 
-/** Board 181: per-event settings; the two safety events cannot be turned off there. */
+/** Board 181: per-event settings; the safety events cannot be turned off there. */
 export const NOTIFICATION_SETTINGS_HREF = '/settings/notifications'
 
-const TABS: ReadonlyArray<{ key: NotificationTab; label: string }> = [
+const TABS: ReadonlyArray<{ key: NotificationTabKey; label: string }> = [
   { key: 'all', label: 'All' },
-  { key: 'needs-you', label: 'Needs you' },
-  { key: 'done', label: 'Done for you' },
+  { key: 'needs_you', label: 'Needs you' },
+  { key: 'done_for_you', label: 'Done for you' },
 ]
 
-/** Which rows each tab shows: Needs you = bad and warn; Done for you = ok and notes. */
-function inTab(tab: NotificationTab, tone: NotificationFeed['rows'][number]['tone']): boolean {
-  if (tab === 'all') return true
-  return tab === 'needs-you' ? tone === 'bad' || tone === 'warn' : tone === 'ok' || tone === 'n'
+const EMPTY: Record<NotificationTabKey, string> = {
+  all: 'Nothing new. Notifications resolve themselves when the thing is done.',
+  needs_you: 'Nothing new. A bank-detail change or a disconnected mailbox always shows here.',
+  done_for_you: 'Nothing new.',
 }
 
 /**
- * S02 · Notifications (board S02a): the bell's modal Drawer (scrim, focus trapped, Escape closes, focus back
- * to the bell). Tabs All · Needs you · Done for you, "Mark all read", rows that open their record, and
- * "Notification settings →". Read through getNotifications(), empty until S30.
+ * S02 · Notifications (board 180 / S02a): the bell's modal Drawer (scrim, focus trapped, Escape closes, focus
+ * back to the bell). Tabs All · Needs you · Done for you with counts, rows grouped Now · Today · Earlier with
+ * one action each, "Mark all read", and "Notification settings →". Reads `listNotifications` on open and on
+ * every tab change; following a row marks it read.
  */
 export default function NotificationsPanel() {
   const shell = useShell()
   const open = shell.panels.notifications
   const opener = useReturnFocus(open)
-  const [tab, setTab] = useState<NotificationTab>('all')
-  const [feed, setFeed] = useState<NotificationFeed | null>(null)
+  const [tab, setTab] = useState<NotificationTabKey>('all')
+  const [feed, setFeed] = useState<Feed | null>(null)
   const [failed, setFailed] = useState<string | null>(null)
+
+  const apply = useCallback((r: Awaited<ReturnType<typeof listNotifications>>) => {
+    if (r.success) {
+      setFeed(r.data)
+      setFailed(null)
+    } else setFailed(r.error)
+  }, [])
 
   useEffect(() => {
     if (!open) return
     let live = true
-    void getNotifications().then((r) => {
-      if (!live) return
-      if (r.success) {
-        setFeed(r.data)
-        setFailed(null)
-      } else setFailed(r.error)
+    void listNotifications({ tab }).then((r) => {
+      if (live) apply(r)
     })
     return () => {
       live = false
     }
-  }, [open])
+  }, [open, tab, apply])
 
-  const rows = (feed?.rows ?? []).filter((r) => inTab(tab, r.tone))
-  const items: ListItem[] = rows.map((r) => ({
-    key: r.id,
-    mark: r.tone,
-    title: (
-      <Link
-        href={r.href as Route}
-        onClick={() => shell.close('notifications')}
-        className="io-focus rounded-io-tag text-io-ink hover:underline"
-      >
-        {r.title}
-      </Link>
-    ),
-    sub: r.sub,
-    right: r.time,
-  }))
-  const needs = feed?.counts['needs-you'] ?? 0
+  const follow = (row: FeedRow) => {
+    if (row.unread) void markNotificationsRead({ ids: [row.id] })
+    shell.close('notifications')
+  }
+
+  const markAll = async () => {
+    const r = await markAllNotificationsRead({})
+    if (r.success) apply(await listNotifications({ tab }))
+  }
+
+  const counts = feed?.counts
 
   return (
     <Drawer
@@ -85,18 +85,20 @@ export default function NotificationsPanel() {
       width={420}
       returnFocusRef={opener}
       actions={
-        <Button variant="ghost" size="sm" disabled={!feed || feed.rows.length === 0}>
+        <Button variant="ghost" size="sm" disabled={!feed || feed.unread === 0} onClick={markAll}>
           Mark all read
         </Button>
       }
       tabs={{
-        items: TABS.map((t) =>
-          t.key === 'needs-you' && needs > 0
-            ? { ...t, count: needs, countTone: 'bad' as const }
-            : { ...t }
-        ),
+        items: TABS.map((t) => {
+          const n = counts?.[t.key] ?? 0
+          if (t.key === 'done_for_you' || n === 0) return { ...t }
+          return t.key === 'needs_you'
+            ? { ...t, count: n, countTone: 'bad' as const }
+            : { ...t, count: n }
+        }),
         value: tab,
-        onValueChange: (k) => setTab(k as NotificationTab),
+        onValueChange: (k) => setTab(k as NotificationTabKey),
       }}
       footer={
         <Link
@@ -112,14 +114,8 @@ export default function NotificationsPanel() {
         <InlineState kind="error" text={failed} />
       ) : !feed ? (
         <InlineState kind="loading" />
-      ) : items.length === 0 ? (
-        <p className="text-io-ink-3 m-0 text-[12.5px]">
-          {tab === 'needs-you'
-            ? 'Nothing needs you. A bank-detail change or a disconnected mailbox always shows here.'
-            : 'No notifications yet. They resolve themselves when the thing is done.'}
-        </p>
       ) : (
-        <List items={items} />
+        <NotificationList rows={feed.rows} onFollow={follow} emptyText={EMPTY[tab]} />
       )}
     </Drawer>
   )

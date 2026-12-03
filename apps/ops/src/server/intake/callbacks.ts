@@ -23,6 +23,7 @@ import { getSettings } from '../settings/get'
 import { createLead } from '../lead/create'
 import { createWebsiteEnquiry } from './process'
 import { pasteIntakeText } from './upload'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The call-back queue's services (S19-T04, board 234). The popup promises a call within one working hour; the
@@ -39,7 +40,7 @@ type Tx = Prisma.TransactionClient
 /** A call was logged (or the call-back closed): cancel ops.callback.alert and resolve its notices. */
 async function stopAlerts(id: string, why: string): Promise<void> {
   await emitEvent({ name: CALLBACK_CALLED, id: `callback-called:${id}:${why}`, data: { id } })
-  await resolveNotificationsWithPrefix(`callback:${id}:`)
+  await resolveNotificationsWithPrefix(`${notifyKey('callback', id)}:`)
 }
 type Person = { id: string }
 
@@ -346,7 +347,7 @@ export async function remindCallback(
     severity: stage === 'soon' ? 'warning' : 'urgent',
     title,
     body: `Promised by ${DUE_TIME.format(cb.dueAt)} (Gulf time).`,
-    dedupeKey: `callback:${id}:${stage}`,
+    dedupeKey: `${notifyKey('callback', id)}:${stage}`,
     actionUrl: `/callbacks?item=${id}`,
     subjectType: 'callback_request',
     subjectId: id,

@@ -4,6 +4,7 @@ import { emitEvent } from '../../inngest/emit'
 import { raiseNotification } from '../notify/raise'
 import { resolveNotifications } from '../notify/resolve'
 import { settingSubjectId } from '../settings/subject-id'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * "Pause everything" (S05-T02, boards 98 and 102, 08-map-integrations §1.10). One row, `ops.assistant_state`
@@ -127,7 +128,7 @@ export async function pauseAssistant(
   return out
 }
 
-export const PAUSED_KEY = 'assistant_paused'
+export const PAUSED_KEY = notifyKey('assistant_paused')
 
 /**
  * Resume. Idempotent. Emits `ops/assistant.resumed` (event id per resume), which releases every run waiting

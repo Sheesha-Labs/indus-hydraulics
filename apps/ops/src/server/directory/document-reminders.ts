@@ -14,6 +14,7 @@ import { raiseNotification } from '../notify/raise'
 import { getSetting } from '../settings/get'
 import { createDocumentRequest } from './document-request'
 import { suspendLapsedPage } from './line-card'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * ops.reminders.documents (S10-T06/T08, C18, architecture §4.8): once a day at 08:00 Dubai, one function, steps:
@@ -195,7 +196,7 @@ export async function indusReminders(today: Date, working = true): Promise<numbe
       severity: d.threshold <= 7 ? 'warning' : 'info',
       title: `${doc.title || documentLabel(doc.kind)} expires in ${d.daysLeft} days${doc.issuer ? ` · ${doc.issuer}` : ''}`,
       body: 'Renew it before it lapses; Settings › Company documents holds the file.',
-      dedupeKey: `company-doc:${doc.id}:${d.threshold}`,
+      dedupeKey: `${notifyKey('company_document', doc.id)}:${d.threshold}`,
       audience: 'all',
     })
     const after = [
