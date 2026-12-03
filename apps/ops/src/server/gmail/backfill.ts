@@ -41,7 +41,15 @@ export type BackfillState = {
 /** Units one surviving message costs end to end: metadata read + full read. */
 export const UNITS_PER_MESSAGE = UNIT_COST['messages.get.metadata'] + UNIT_COST['messages.get.full']
 const PAGE = 500
-const METADATA_HEADERS = ['From', 'To', 'Subject', 'List-Id', 'List-Unsubscribe', 'Precedence']
+const METADATA_HEADERS = [
+  'From',
+  'To',
+  'Cc',
+  'Subject',
+  'List-Id',
+  'List-Unsubscribe',
+  'Precedence',
+]
 
 /** Calendar months back from `now`, newest first, as Gmail search epochs (UTC month edges). */
 export function monthWindows(months: number, now: Date): BackfillWindow[] {
@@ -87,14 +95,34 @@ export function backfillEta(
 }
 
 export type Exclusions = { addresses: string[]; domains: string[] }
+const NO_EXCLUSIONS: Exclusions = { addresses: [], domains: [] }
 
 /** Why a past message is not imported, or null to fetch it in full. */
 export function exclusionReason(
   headers: Record<string, string>,
   labelIds: readonly string[],
   ignoreLabelId: string | null,
-  exclusions: Exclusions
-): 'ignore_label' | 'mailing_list' | 'bulk' | 'excluded_sender' | null {
+  exclusions: Exclusions,
+  /** S20: the history import's never-import list, matched on every participant (From, To, Cc). */
+  neverImport: Exclusions = NO_EXCLUSIONS
+): 'never_import' | 'ignore_label' | 'mailing_list' | 'bulk' | 'excluded_sender' | null {
+  if (neverImport.addresses.length || neverImport.domains.length) {
+    const people = [headers.from, headers.to, headers.cc]
+      .flatMap((v) => (v ?? '').split(','))
+      .map((v) => parseAddress(v).address)
+      .filter(Boolean)
+    if (
+      people.some(
+        (p) =>
+          neverImport.addresses.includes(p) ||
+          neverImport.domains.some((d) => {
+            const dom = p.split('@')[1] ?? ''
+            return dom === d || dom.endsWith(`.${d}`)
+          })
+      )
+    )
+      return 'never_import'
+  }
   if (ignoreLabelId && labelIds.includes(ignoreLabelId)) return 'ignore_label'
   if (headers['list-id'] || headers['list-unsubscribe']) return 'mailing_list'
   if (/^(bulk|list|junk)$/i.test((headers.precedence ?? '').trim())) return 'bulk'
@@ -170,6 +198,7 @@ export type StepDeps = {
   gmail?: GmailApi
   emit?: (events: readonly OpsEvent[]) => Promise<number>
   exclusions?: Exclusions
+  neverImport?: Exclusions
   now?: () => Date
 }
 
@@ -232,6 +261,8 @@ export async function backfillStep(
     ).map((r) => r.gmailMessageId)
   )
   const exclusions = deps.exclusions ?? (await getSetting('mail.backfill_exclusions'))
+  // S20: threads with a never-import participant are never read in full, stored or counted by address.
+  const neverImport = deps.neverImport ?? (await getSetting('history_import.never_import'))
   const ignoreLabel = await opsDb.gmailLabel.findFirst({
     where: { mailboxId, name: (await getSetting('mail.label_names')).ignore },
     select: { gmailLabelId: true },
@@ -249,7 +280,13 @@ export async function backfillStep(
       (meta.payload?.headers ?? []).map((h) => [(h.name ?? '').toLowerCase(), h.value ?? ''])
     )
     if (
-      exclusionReason(headers, meta.labelIds ?? [], ignoreLabel?.gmailLabelId ?? null, exclusions)
+      exclusionReason(
+        headers,
+        meta.labelIds ?? [],
+        ignoreLabel?.gmailLabelId ?? null,
+        exclusions,
+        neverImport
+      )
     )
       skipped += 1
     else survivors.push(id)

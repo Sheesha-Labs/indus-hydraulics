@@ -47,7 +47,7 @@ export async function writeStages(
 export type PageOutcome =
   | { kind: 'paused' }
   | { kind: 'busy'; opsApp: number; total: number }
-  | { kind: 'page'; finished: boolean; waitForBatch?: string }
+  | { kind: 'page'; finished: boolean; waitForBatch?: string; waitMs?: number }
   | { kind: 'blocked'; reason: 'zoho' | 'mailbox' }
   | { kind: 'no_handler' }
 
@@ -138,6 +138,7 @@ export async function runStagePage(
     kind: 'page',
     finished: result.finished,
     ...(result.waitForBatch ? { waitForBatch: result.waitForBatch } : {}),
+    ...(result.waitMs ? { waitMs: result.waitMs } : {}),
   }
 }
 

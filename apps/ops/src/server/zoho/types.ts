@@ -57,6 +57,16 @@ export interface ZohoEstimateRow {
   last_modified_time?: string
 }
 
+export interface ZohoEstimateLine {
+  line_item_id?: string
+  name?: string
+  description?: string
+  quantity?: number
+  rate?: number
+  unit?: string
+  item_order?: number
+}
+
 export interface ZohoInvoiceRow {
   invoice_id: string
   invoice_number: string

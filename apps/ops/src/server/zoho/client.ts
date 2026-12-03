@@ -12,6 +12,7 @@ import {
   MODULE_KEYS,
   ZohoError,
   type ZohoContactRow,
+  type ZohoEstimateLine,
   type ZohoEstimateRow,
   type ZohoInvoiceRow,
   type ZohoModule,
@@ -37,6 +38,7 @@ export const ZOHO_CLIENT_METHODS = [
   'listInvoices',
   'listCustomerPayments',
   'listModule',
+  'getEstimate',
   'getEstimateByNumber',
   'searchContacts',
   'getContact',
@@ -298,6 +300,16 @@ export class ZohoClient {
   }
   listCustomerPayments(page = 1) {
     return this.listModule<ZohoPaymentRow>('customerpayments', page)
+  }
+
+  /** One estimate with its line items (the list rows carry none). */
+  async getEstimate(
+    id: string
+  ): Promise<(ZohoEstimateRow & { line_items?: ZohoEstimateLine[] }) | null> {
+    const r = await this.request<{
+      estimate?: ZohoEstimateRow & { line_items?: ZohoEstimateLine[] }
+    }>('GET', `/estimates/${encodeURIComponent(id)}`)
+    return r.estimate ?? null
   }
 
   async getEstimateByNumber(number: string): Promise<ZohoEstimateRow | null> {

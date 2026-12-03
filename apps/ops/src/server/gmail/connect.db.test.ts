@@ -375,12 +375,12 @@ describe.skipIf(!DB_URL)('mailbox connect · local database', () => {
     mailboxClient.useGmailTransportForTests(() => gmail)
     const result = await labels.ensureIndusLabels(m.id, mailboxClient.gmailFor(m.id, 'send'))
     expect(result.adopted).toEqual(['Indus/PO'])
-    // Eight S04 labels plus Indus/RFQ (S12-T05) and Indus/Withdrawn (S14-T04).
-    expect(result.created).toHaveLength(9)
+    // Eight S04 labels plus Indus/RFQ (S12-T05), Indus/Withdrawn (S14-T04) and Indus/Quotation (S17-T04).
+    expect(result.created).toHaveLength(10)
     expect(result.created).toContain('Indus/RFQ')
     expect(result.created).toContain('Indus/Withdrawn')
     const rows = await db.gmailLabel.findMany({ where: { mailboxId: m.id } })
-    expect(rows).toHaveLength(10)
+    expect(rows).toHaveLength(11)
     // Running again creates nothing.
     expect(
       (await labels.ensureIndusLabels(m.id, mailboxClient.gmailFor(m.id, 'send'))).created

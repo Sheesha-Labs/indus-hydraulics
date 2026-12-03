@@ -2,6 +2,9 @@ import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { buildSystem } from '@indus/ops-ai'
 import * as classify from './classify-mail.v1'
+import * as importClassify from './import-classify.v1'
+import * as importCompany from './import-company.v1'
+import * as importEnquiry from './import-enquiry.v1'
 import * as askOpenCopy from './ask-open-copy.v1'
 import * as link from './link-mail.v1'
 import * as ooo from './ooo-facts.v1'
@@ -34,6 +37,10 @@ import * as priceQuotation from './price-quotation.v1'
  * of editing this one.
  */
 const RELEASED: Record<string, string> = {
+  // S20-T02b: the history import (Message Batches).
+  'import-classify@1': '4fafa833b2c214b1a77d17bf75eebca56dbd3bdf8cf72dc534ccf6941b5ca397',
+  'import-company@1': '0823e21de0db7fbd69cd49b15e643d1f88be2071e6ac560238c5270cf8c8a21d',
+  'import-enquiry@1': '83e69744c458954b81a24af28112d9777983742bbb0e51d742fbbc520526d906',
   'classify-mail@1': '56f0e99312ab29590dece15960ed655d4423c6a30da72cb03c666d562edd8618',
   'link-mail@1': '76299dfff606b322cf7fd0b38c57f0b253bcb378e33a12f4129d81070ec288f6',
   'ooo-facts@1': '9b74beb51e4f893173fff814005af47da9538020aaf52f976b97b8ed649baad9',
@@ -105,6 +112,9 @@ describe('released prompts are byte-stable', () => {
     captureQuote,
     recommendSources,
     priceQuotation,
+    importClassify,
+    importCompany,
+    importEnquiry,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

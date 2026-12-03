@@ -40,6 +40,8 @@ export interface StagePageResult {
   waitForBatch?: string
   /** The stage cannot continue (Zoho disconnected, mailbox disconnected): it pauses with this reason. */
   blocked?: 'zoho' | 'mailbox'
+  /** Nothing to read yet (the mailbox backfill is still running, Zoho's daily allowance is spent): wait. */
+  waitMs?: number
 }
 
 export type StageHandler = (input: StagePageInput) => Promise<StagePageResult>

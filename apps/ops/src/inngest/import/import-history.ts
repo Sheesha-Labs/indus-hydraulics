@@ -1,6 +1,7 @@
 import type { StageKey } from '@indus/ops-core'
 import { IMPORT_BATCH_ENDED } from '../../server/import/batches'
 import { IMPORT_PAUSED, IMPORT_REQUESTED } from '../../server/import/service'
+import { finaliseImport } from '../../server/import/sources'
 import { markReadyToReview, nextStage, runStagePage } from '../../server/import/stages'
 import { defineOpsFunction } from '../define'
 
@@ -29,6 +30,7 @@ export const importHistory = defineOpsFunction(
     for (let n = 0; n < MAX_PAGES; n += 1) {
       const key = (await step.run(`next-${n}`, () => nextStage(jobId))) as StageKey | null
       if (!key) {
+        await step.run('finalise', () => finaliseImport(jobId))
         await step.run('ready', () => markReadyToReview(jobId))
         return { ready: true, pages: n }
       }
@@ -37,6 +39,10 @@ export const importHistory = defineOpsFunction(
         return { stopped: out.kind, at: key }
       if (out.kind === 'busy') {
         await step.sleep(`pooler-${n}`, '5m')
+        continue
+      }
+      if (out.waitMs) {
+        await step.sleep(`wait-${n}`, `${Math.max(60, Math.round(out.waitMs / 1000))}s`)
         continue
       }
       if (out.waitForBatch) {
