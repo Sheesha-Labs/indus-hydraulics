@@ -31,7 +31,10 @@ test.afterAll(() => {
   runStep('intake-route', 'admin')
 })
 
-test('@b233 the Website folder lists the RFQ and keeps spam collapsed', async ({ page, signedInAs }) => {
+test('@b233 the Website folder lists the RFQ and keeps spam collapsed', async ({
+  page,
+  signedInAs,
+}) => {
   await signedInAs('owner')
   await page.goto('/mail/all')
   await expect(page.getByRole('link', { name: /Website forms/ })).toBeVisible()
@@ -53,12 +56,16 @@ test('@b233 one website RFQ: the submission, its lines, what the Assistant did',
 }) => {
   await signedInAs('owner')
   await page.goto(`/mail/website/${w.submissionId}`)
-  await expect(page.getByRole('heading', { level: 1, name: 'RFQ from indushydraulics.com' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'RFQ from indushydraulics.com' })
+  ).toBeVisible()
   const open = page.getByRole('link', { name: `Open ${w.enquiryRef}` })
   await expect(open).toHaveAttribute('href', `/enquiries/${w.enquiryRef}`)
 
   const sub = page.getByRole('region', { name: 'Submission' })
-  await expect(sub).toContainText('From /products/hydraulic-hoses · market page Oman · campaign: none')
+  await expect(sub).toContainText(
+    'From /products/hydraulic-hoses · market page Oman · campaign: none'
+  )
   await expect(sub).toContainText(`buyer@${tag}.example.test`)
   await expect(sub).toContainText('Please quote the items below for a workboat refit.')
 
@@ -71,11 +78,17 @@ test('@b233 one website RFQ: the submission, its lines, what the Assistant did',
   const did = page.getByRole('region', { name: 'What the Assistant did' })
   await expect(did).toContainText(`Matched client: new · created Sample Client LLC ${tag}`)
   await expect(did).toContainText(`Created ${w.enquiryRef} · source Website`)
-  await expect(did).toContainText("Acknowledgement skipped: the website's email already acknowledged (route both)")
-  await expect(page.getByRole('region', { name: 'Next' })).toContainText('trade groups and RFQs (134)')
+  await expect(did).toContainText(
+    "Acknowledgement skipped: the website's email already acknowledged (route both)"
+  )
+  await expect(page.getByRole('region', { name: 'Next' })).toContainText(
+    'trade groups and RFQs (134)'
+  )
 
   const axe = await new AxeBuilder({ page }).analyze()
-  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual([])
+  expect(axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')).toEqual(
+    []
+  )
 })
 
 test('@b233 a spam submission says so and offers no enquiry', async ({ page, signedInAs }) => {
@@ -83,5 +96,7 @@ test('@b233 a spam submission says so and offers no enquiry', async ({ page, sig
   await page.goto(`/mail/website/${w.spamId}`)
   await expect(page.getByRole('status')).toContainText('Closed as spam, not acknowledged')
   await expect(page.getByRole('link', { name: /^Open ENQ-/ })).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'What the Assistant did' })).toContainText('Closed as spam')
+  await expect(page.getByRole('region', { name: 'What the Assistant did' })).toContainText(
+    'Closed as spam'
+  )
 })
