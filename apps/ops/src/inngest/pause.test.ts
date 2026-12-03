@@ -50,6 +50,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.brief.morning': 'skip',
   'ops.brief.evening': 'skip',
   'ops.search.reindex': 'exempt',
+  'ops.record_operation.expire': 'exempt',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',

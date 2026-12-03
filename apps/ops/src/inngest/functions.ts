@@ -26,6 +26,7 @@ import { partsStatsRefresh } from './parts/stats-refresh'
 import { catalogueStatusSync, catalogueSuggestScan } from './parts/catalogue-suggest'
 import { briefEvening, briefMorning } from './notify/brief'
 import { searchReindex } from './search/reindex'
+import { recordOperationExpire } from './record-ops/expire'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -115,6 +116,7 @@ export const opsFunctions = [
   briefMorning,
   briefEvening,
   searchReindex,
+  recordOperationExpire,
   paymentReminders,
   revisionReady,
   validityWatch,

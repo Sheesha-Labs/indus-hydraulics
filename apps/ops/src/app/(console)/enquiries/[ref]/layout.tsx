@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { Suspense, type ReactNode } from 'react'
 import CloseEnquiryModal from '../../../../components/enquiry/close/CloseEnquiryModal'
 import EnquiryRail from '../../../../components/record/EnquiryRail'
@@ -9,6 +9,7 @@ import StateRecordHeader, {
 } from '../../../../components/record/StateRecordHeader'
 import { getRecordHeaderState } from '../../../../data/cockpit'
 import { getEnquiryCockpit } from '../../../../data/enquiry-cockpit'
+import { mergedInto } from '../../../../data/link-move-merge'
 import { requireOpsUser } from '../../../../lib/access'
 import { enquiryRef, routeParam } from '../../../../lib/route-params'
 
@@ -34,6 +35,9 @@ export default async function EnquiryLayout({
 }) {
   const ref = routeParam(enquiryRef, (await params).ref)
   const viewer = await requireOpsUser().catch(() => null)
+  // S31-T04: a merged enquiry's links go to the enquiry it was merged into (308).
+  const survivor = await mergedInto(ref)
+  if (survivor) permanentRedirect(`/enquiries/${survivor}`)
   const c = await getEnquiryCockpit(ref, viewer?.role ?? 'helper', viewer?.canSeeMargins ?? false)
   if (!c) {
     const [state, tender] = [

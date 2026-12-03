@@ -7767,3 +7767,47 @@ model PushSubscription {
   @@map("push_subscription")
   @@schema("ops")
 }
+
+// ── S31-T04 · Link, move and merge (board 210) ────────────────────────────────────────────────────────
+
+enum RecordOperationKind {
+  move_message
+  move_document
+  move_line
+  merge_enquiries
+  split_enquiry
+
+  @@schema("ops")
+}
+
+enum RecordOperationStatus {
+  applied
+  undone
+  expired
+  reversed
+
+  @@schema("ops")
+}
+
+model RecordOperation {
+  id           String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind         RecordOperationKind
+  status       RecordOperationStatus @default(applied)
+  actorId      String                @db.Uuid
+  actionId     String?               @db.Uuid
+  sourceIds    String[]              @db.Uuid
+  targetIds    String[]              @db.Uuid
+  /// What the person saw before applying (board 210's sentences).
+  preview      Json
+  /// Before-state of every changed row: [{ table, id, before, after }].
+  snapshot     Json
+  createdIds   Json?
+  appliedAt    DateTime              @default(now()) @db.Timestamptz(3)
+  undoUntil    DateTime              @db.Timestamptz(3)
+  undoneAt     DateTime?             @db.Timestamptz(3)
+  reversedById String?               @db.Uuid
+
+  @@index([actorId, appliedAt(sort: Desc)], map: "record_operation_actor_idx")
+  @@map("record_operation")
+  @@schema("ops")
+}
