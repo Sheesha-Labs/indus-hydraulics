@@ -101,6 +101,8 @@ export const SYSTEM_KEYS = [
   'supplier_reliability_summary',
   // S11 (board 39: candidate clauses read from an uploaded offer, for a person to accept)
   'import_terms',
+  // S22 (board 69 step 05, board 29: the suppliers that were not chosen are told, from purchase@)
+  'supplier_not_chosen_notice',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -173,6 +175,8 @@ export const SENDS_EXTERNALLY = [
   // S10 (board 50 document request; board 132 warning to the address on file)
   'request_supplier_documents',
   'bank_change_warning',
+  // S22 (board 69, board 29: the not-chosen note to each supplier)
+  'supplier_not_chosen_notice',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]

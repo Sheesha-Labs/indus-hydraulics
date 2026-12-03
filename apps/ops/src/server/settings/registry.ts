@@ -340,6 +340,11 @@ const zoho = z.strictObject({
   /** S21-T03: when the Owner confirmed Zoho's own estimate auto-numbering is manual (live needs it). */
   estimateNumberingManualAt: z.iso.datetime().nullable().optional(),
 })
+/** S22 (P13): pipeline probability on sending and by the client's status; a typed value always wins. */
+const pipelineProbability = z.strictObject({
+  onSend: wholeNumber(0, 100, 'percent'),
+  byClientStatus: z.record(z.string().min(1).max(40), z.number().int().min(0).max(100)),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -914,6 +919,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'Never import (history)',
     section: 'data',
+  }),
+  'pipeline.probability': def({
+    schema: pipelineProbability,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Pipeline probability by client status',
+    section: 'enquiries',
   }),
   zoho: def({
     schema: zoho,
