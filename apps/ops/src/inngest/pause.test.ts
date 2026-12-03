@@ -51,6 +51,11 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   // S20: the Zoho read poll records only; a push is an external effect and waits.
   'ops.zoho.poll': 'exempt',
   'ops.zoho.push': 'wait',
+  // S20: the history import only reads and proposes; it never causes an external effect, so pause does not stop it.
+  'ops.import.history': 'exempt',
+  'ops.import.batch.poll': 'exempt',
+  'ops.import.undo': 'exempt',
+  'ops.import.accept': 'exempt',
   'ops.rfq.sent': 'exempt',
   'ops.budget.reservation.sweep': 'exempt',
   'ops.budget.thresholds': 'exempt',

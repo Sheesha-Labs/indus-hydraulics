@@ -6,6 +6,7 @@ import { settleActionForOutbound } from '../../server/assistant/decisions'
 import { registerStalenessGate } from '../../server/assistant/staleness'
 import { registerClientIdentityGate } from '../../server/identity/client-bound'
 import { registerIdentifierGate } from '../../server/identity/gate'
+import { registerImportedRecordGate } from '../../server/import/provenance'
 import { registerRecipientOpenGate } from '../../server/sourcing/chasers'
 import { defineOpsFunction } from '../define'
 
@@ -16,6 +17,8 @@ registerStalenessGate()
 registerClientIdentityGate()
 registerIdentifierGate()
 registerRecipientOpenGate()
+// S20 (ADR-10): an email about an imported record nobody has changed never leaves.
+registerImportedRecordGate()
 import { emitEvent } from '../emit'
 
 /**

@@ -13,6 +13,9 @@
 -- Import engine (ADR-08, ADR-09, ADR-10):
 --   imported_record         touchedAt, touchedReason: set when a person or a non-import action changes a record the
 --                           import created, or another record starts to use it. Undo keeps touched records.
+--   ai_call                 importJobId: a Batches call made for an import (its cost is the job's, never the month's).
+--   ops.import_undo_quotation(id)  SECURITY DEFINER: undo deletes an imported, untouched quotation, its lines and
+--                           its issued number (ops_app has no DELETE on either table).
 --   import_job              kind (full | incremental | legacy_delta), parentJobId (a re-run), pausedReason,
 --                           reservedUsd (the one-time budget: reserved before each Batches submit, settled from
 --                           results; decision: kept on the job, not in ai_budget whose month key the monthly
@@ -117,5 +120,35 @@ END $$;
 CREATE UNIQUE INDEX IF NOT EXISTS import_job_draft_key ON ops.import_job ("draftKey") WHERE "draftKey" IS NOT NULL;
 CREATE INDEX IF NOT EXISTS import_job_status_created ON ops.import_job ("status", "createdAt" DESC);
 CREATE INDEX IF NOT EXISTS import_candidate_job_entity_status ON ops.import_candidate ("jobId", "entity", "status");
+
+-- Model calls made for an import job (Batches results), so the summary's cost matches ai_call for the job. The
+-- one-time budget is the job's own; these calls never touch the monthly ai_budget.
+ALTER TABLE ops.ai_call ADD COLUMN IF NOT EXISTS "importJobId" uuid REFERENCES ops.import_job ("id");
+CREATE INDEX IF NOT EXISTS ai_call_import_job ON ops.ai_call ("importJobId") WHERE "importJobId" IS NOT NULL;
+
+-- Undo of an imported quotation (ADR-11). ops_app has no DELETE on quotation or issued_number; this function deletes
+-- one quotation, its lines and its issued number only when the quotation came from an import (origin <> 'ops') and
+-- an imported_record row for it is untouched and not yet undone. Anything else is refused (returns false).
+CREATE OR REPLACE FUNCTION ops.import_undo_quotation(p_id uuid) RETURNS boolean
+  LANGUAGE plpgsql SECURITY DEFINER SET search_path = ops, pg_temp AS $fn$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM ops.quotation q
+    WHERE q."id" = p_id AND q."origin" <> 'ops'
+      AND EXISTS (SELECT 1 FROM ops.imported_record r
+                  WHERE r."recordType" = 'quotation' AND r."recordId" = p_id
+                    AND r."touchedAt" IS NULL AND r."undoneAt" IS NULL)
+  ) THEN
+    RETURN false;
+  END IF;
+  DELETE FROM ops.quotation_line WHERE "quotationId" = p_id;
+  DELETE FROM ops.issued_number WHERE "recordType" = 'quotation' AND "recordId" = p_id;
+  DELETE FROM ops.quotation WHERE "id" = p_id;
+  RETURN true;
+END
+$fn$;
+ALTER FUNCTION ops.import_undo_quotation(uuid) OWNER TO postgres;
+REVOKE ALL ON FUNCTION ops.import_undo_quotation(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION ops.import_undo_quotation(uuid) TO ops_app;
 
 COMMIT;

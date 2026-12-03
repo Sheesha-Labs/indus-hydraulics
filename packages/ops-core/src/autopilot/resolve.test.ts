@@ -94,6 +94,10 @@ describe('resolveLevel · every key × mode × guardrail alone (S07-T01 table)',
         expect(
           resolveLevel(input(def.key, { state: { ...LIVE, origin: 'backfill' } })).blocked
         ).toBe('origin')
+        // S20: an external action on an imported record nobody has touched is blocked like history.
+        const imported = resolveLevel(input(def.key, { state: { ...LIVE, subjectImported: true } }))
+        if (external(def.key)) expect(imported.blocked).toBe('origin')
+        else expect(imported.blocked).toBe(plain.blocked)
         const hard = resolveLevel(input(def.key, { state: { ...LIVE, budget: 'hard_stop' } }))
         expect(['budget', 'never', 'off', 'escalate']).toContain(hard.blocked)
         const down = resolveLevel(input(def.key, { state: { ...LIVE, mailboxLive: false } }))

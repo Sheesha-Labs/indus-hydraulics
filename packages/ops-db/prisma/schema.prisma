@@ -6366,6 +6366,8 @@ model AiCall {
   cacheWrite1hTokens Int              @default(0)
   reservationId      String?          @db.Uuid
   at                 DateTime         @default(now()) @db.Timestamptz(3)
+  /// S20: a call made for a history import job (its one-time budget, never the month's).
+  importJobId        String?          @db.Uuid
 
   @@index([at])
   @@index([enquiryId, purpose])
