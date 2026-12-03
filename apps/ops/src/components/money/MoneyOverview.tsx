@@ -93,29 +93,25 @@ export default function MoneyOverview({ v }: { v: View }) {
       />
       <Card
         eyebrow="Supplier payments"
-        items={v.payables
-          .slice(0, 12)
-          .map((p) => ({
-            key: p.id,
-            title: `${p.supplier.split(/\s+/)[0]} · ${p.kind}`,
-            sub: p.status.replace(/_/g, ' '),
-            right: {
-              label: `${p.currency} ${Number(p.amount).toLocaleString('en-US')}`,
-              href: `/money/payments/${p.id}`,
-            },
-          }))}
+        items={v.payables.slice(0, 12).map((p) => ({
+          key: p.id,
+          title: `${p.supplier.split(/\s+/)[0]} · ${p.kind}`,
+          sub: p.status.replace(/_/g, ' '),
+          right: {
+            label: `${p.currency} ${Number(p.amount).toLocaleString('en-US')}`,
+            href: `/money/payments/${p.id}`,
+          },
+        }))}
         text={v.payables.length ? undefined : 'No supplier payments waiting.'}
       />
       <Card
         eyebrow="Exposure per order"
-        items={v.exposure
-          .slice(0, 12)
-          .map((e) => ({
-            key: e.ref,
-            title: e.ref,
-            sub: e.stage,
-            right: `in ${e.currency} ${Number(e.receivable).toLocaleString('en-US')} · out ${Number(e.payable).toLocaleString('en-US')}`,
-          }))}
+        items={v.exposure.slice(0, 12).map((e) => ({
+          key: e.ref,
+          title: e.ref,
+          sub: e.stage,
+          right: `in ${e.currency} ${Number(e.receivable).toLocaleString('en-US')} · out ${Number(e.payable).toLocaleString('en-US')}`,
+        }))}
         text={v.exposure.length ? undefined : 'No open exposure.'}
       />
     </T8Today>
