@@ -35,6 +35,8 @@ export interface EnquiryHeaderCounts {
   groupsNoSupplier?: number
   /** S14 (board 64): supplier questions not yet answered back. */
   supplierQuestionsOpen?: number
+  /** S22 (board 69): a client PO waiting to be checked against the quotation. */
+  openPoChecks?: number
 }
 
 export interface EnquiryHeaderInput {
@@ -211,7 +213,18 @@ export function resolveEnquiryHeader(i: EnquiryHeaderInput): EnquiryHeaderResolu
     cta = { label: 'Build quotation', href: `${base(i.ref)}/quotation` }
   if (i.tab === 'quotation' && ['sourcing', 'quotes_in', 'pricing'].includes(i.stage))
     cta = { label: 'Send', href: `${base(i.ref)}/quotation?send=1` }
-  const c = chip(i.counts, i.tab)
+  // S22 (board 69): with a PO waiting to be checked, the quotation tab's primary is the PO check's own
+  // "Create order" (in its footer); the header steps aside so there is one primary in view.
+  if (
+    i.tab === 'quotation' &&
+    (i.counts.openPoChecks ?? 0) > 0 &&
+    ['quoted', 'negotiation'].includes(i.stage)
+  )
+    cta = null
+  const c =
+    (i.counts.openPoChecks ?? 0) > 0 && ['quoted', 'negotiation'].includes(i.stage)
+      ? { tone: 'warn' as const, label: 'PO check open' }
+      : chip(i.counts, i.tab)
   return {
     stageLabel: ENQUIRY_STAGE_WORD[i.stage],
     stageTrack: track(i.stage),
