@@ -16,7 +16,10 @@ vi.mock('next/cache', () => ({
   revalidatePath: () => undefined,
 }))
 
+vi.mock('../lib/access', () => ({ requireOpsUser: async () => ({ id: 'u', role: 'owner' }) }))
+
 const parts = await import('./parts')
+const quick = await import('../actions/read/part-quick-look')
 const stats = await import('../server/parts/stats')
 
 describe.skipIf(!DB_URL)('parts index · local database', () => {
@@ -86,5 +89,14 @@ describe.skipIf(!DB_URL)('parts index · local database', () => {
     const csv = parts.partsCsv(r.rows)
     expect(csv.split('\n')[0]).not.toMatch(/margin/i)
     expect(csv).toContain(`${base}-C3`)
+  })
+
+  it('the quick look answers for a merged part with its survivor, and says when a part is unknown', async () => {
+    const merged = await quick.getPartQuickLook({ partId: ids.merged })
+    expect(merged.success && 'partNo' in merged.data && merged.data.partNo).toBe(`${base}-C3`)
+    const unknown = await quick.getPartQuickLook({ partId: '00000000-0000-7000-8000-00000000abcd' })
+    expect(unknown.success && 'unknown' in unknown.data).toBe(true)
+    if (merged.success && 'partNo' in merged.data)
+      expect(JSON.stringify(merged.data)).not.toMatch(/margin/i)
   })
 })

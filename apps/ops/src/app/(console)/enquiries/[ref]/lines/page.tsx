@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { cn } from '@indus/ops-ui/lib/cn'
 import { Chip } from '@indus/ops-ui/status'
 import NoSourcePanel from '../../../../../components/lines/NoSourcePanel'
+import PartNumber from '../../../../../components/parts/PartNumber'
 import { getLines } from '../../../../../data/lines'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
@@ -62,6 +63,11 @@ export default async function EnquiriesRefLinesPage({
                 {r.no}
               </span>
               <span role="cell" className="text-io-ink truncate">
+                {r.part ? (
+                  <span className="mr-2">
+                    <PartNumber partId={r.part.id} partNo={r.part.partNo} />
+                  </span>
+                ) : null}
                 {r.noSource ? (
                   <Link
                     href={`/enquiries/${ref}/lines?line=${r.no}` as Route}
