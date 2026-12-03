@@ -2,6 +2,7 @@ import 'server-only'
 import {
   createClientSafeOrderDoc,
   createClientSafeQuotation,
+  createSupplierSafePo,
   createSupplierSafeRfq,
   docDate,
   internalLineRef,
@@ -183,8 +184,73 @@ export async function toSupplierSafeRfq(
   })
 }
 
-export async function toSupplierSafePo(_poId: string): Promise<SupplierSafePo> {
-  throw new MapperNotBuilt('toSupplierSafePo', 'S24')
+/**
+ * S24-T04: a supplier PO. Lines carry our internal reference, the supplier's own part number and the description
+ * as the supplier saw it on the RFQ (cleaned of the client's identity before it was ever sent); the delivery point
+ * is Indus's, never the client's site. No client name, PO, part number, site or project can reach it.
+ */
+export async function toSupplierSafePo(
+  poId: string,
+  opts: {
+    number?: string | null
+    previewNumber?: string
+    date: string
+    fromName: string
+    fromAddress: string
+  }
+): Promise<SupplierSafePo> {
+  const po = await opsDb.supplierPo.findUniqueOrThrow({
+    where: { id: poId },
+    select: {
+      number: true,
+      currency: true,
+      incoterm: true,
+      incotermPlace: true,
+      readyDateRequested: true,
+      supplier: { select: { name: true, legalName: true, city: true, country: true } },
+      supplierQuote: { select: { supplierRef: true } },
+      order: { select: { enquiry: { select: { ref: true } } } },
+      lines: {
+        orderBy: { position: 'asc' },
+        select: {
+          position: true,
+          description: true,
+          partNo: true,
+          qty: true,
+          unitPrice: true,
+          readyDate: true,
+          orderLine: { select: { lineNo: true, uom: true } },
+        },
+      },
+    },
+  })
+  return createSupplierSafePo({
+    number: opts.number ?? po.number,
+    ...(opts.previewNumber ? { previewNumber: opts.previewNumber } : {}),
+    date: opts.date,
+    currency: po.currency,
+    supplier: {
+      label: 'To',
+      name: po.supplier.legalName || po.supplier.name,
+      lines: [[po.supplier.city, po.supplier.country].filter(Boolean).join(', ')].filter(Boolean),
+    },
+    from: { label: 'From', name: opts.fromName, lines: [opts.fromAddress] },
+    deliveryPoint: [po.incoterm, po.incotermPlace].filter(Boolean).join(' ') || 'Dubai, UAE',
+    ...(po.supplierQuote?.supplierRef ? { offerRef: po.supplierQuote.supplierRef } : {}),
+    ...(po.readyDateRequested
+      ? { deliverBy: po.readyDateRequested.toISOString().slice(0, 10) }
+      : {}),
+    lines: po.lines.map((l) => ({
+      lineNo: l.position,
+      ourRef: internalLineRef(po.order.enquiry.ref, l.orderLine.lineNo),
+      ...(l.partNo ? { partNumber: l.partNo } : {}),
+      description: l.description,
+      qty: l.qty.toDecimalPlaces(4).toString() as never,
+      uom: l.orderLine.uom,
+      rate: l.unitPrice.toDecimalPlaces(4).toString() as never,
+      ...(l.readyDate ? { targetDate: l.readyDate.toISOString().slice(0, 10) } : {}),
+    })),
+  })
 }
 
 /**
