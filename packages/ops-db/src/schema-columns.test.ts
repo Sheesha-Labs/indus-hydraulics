@@ -23,6 +23,7 @@ const URL_ = localUrl()
 
 describe.skipIf(!URL_)('schema vs database · every scalar field has its column', () => {
   const db = URL_ ? new PrismaClient({ datasources: { db: { url: URL_ } } }) : null
+
   afterAll(async () => {
     await db?.$disconnect()
   })

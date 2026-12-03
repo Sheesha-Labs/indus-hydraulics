@@ -1,3 +1,4 @@
+import { amountAtRate, amountOverRate } from '../fx/rate-decimal'
 import { add, compare, div, mul, sub, toDecimalString, type DecimalString } from '../money/decimal'
 
 /**
@@ -34,8 +35,8 @@ export function cancellationCharge(i: CancellationChargeInput): CancellationChar
       ? null
       : toDecimalString(div(mul(i.cancelledValue, String(i.clausePct)), '100'), 4)
   const cost =
-    compare(i.fxAedPerUnit, '0') > 0
-      ? toDecimalString(div(i.costToIndusAed, i.fxAedPerUnit), 4)
+    Number(i.fxAedPerUnit) > 0
+      ? amountOverRate(i.costToIndusAed, i.fxAedPerUnit)
       : toDecimalString(i.costToIndusAed, 4)
   const blocked = i.clausePct == null ? 'No cancellation clause in this client’s terms' : null
   if (i.policy === 'per_terms' && blocked) throw new RangeError(blocked)
@@ -58,7 +59,7 @@ export function clausePercent(
 ): number | null {
   for (const src of [presetValues, variables])
     for (const [k, v] of Object.entries(src))
-      if (/_pct$/.test(k) && typeof v === 'number' && v >= 0 && v <= 100) return v
+      if (k.endsWith('_pct') && typeof v === 'number' && v >= 0 && v <= 100) return v
   const m = /(\d{1,3}(?:\.\d+)?)\s*%/.exec(body)
   return m ? Number(m[1]) : null
 }
@@ -98,7 +99,7 @@ export function changeImpact(lines: readonly ChangeLineInput[]): {
   costToIndusAed: DecimalString | null
 } {
   const out = lines.map((l): ChangeLineImpact => {
-    const aed = (v: DecimalString) => toDecimalString(mul(v, l.fxAedPerUnit), 4)
+    const aed = (v: DecimalString) => amountAtRate(v, l.fxAedPerUnit)
     const base = { key: l.key, feeCurrency: l.supplierCurrency }
     if (SHIPPED.includes(l.poStatus))
       return {
