@@ -1,4 +1,5 @@
 import { expect, test } from '../signed-in'
+import { ENQ } from './route-table'
 
 /** S29 · boards 162-163: the index finds a part by any spelling and opens its page (T7, one primary, no margin leak). */
 test.describe('parts', () => {
@@ -28,5 +29,19 @@ test.describe('parts', () => {
     await first.click()
     await expect(page.locator('[data-built="part"]')).toBeVisible()
     await expect(page.getByText('Typical margin')).toHaveCount(0)
+  })
+
+  test('the catalogue match opens for an enquiry, with no stock claims', async ({
+    page,
+    signedInAs,
+  }) => {
+    await signedInAs('owner')
+    const res = await page.goto(`/parts/catalogue-match/${ENQ.split('/').pop()}`)
+    expect(res?.status()).toBe(200)
+    const main = page.locator('main#content')
+    await expect(main.locator('[data-built="catalogue-match"]')).toBeVisible()
+    await expect(main.locator('[data-template="T6"]')).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Save matches' })).toBeVisible()
+    await expect(main.getByText(/stock/i)).toHaveCount(0)
   })
 })

@@ -40,59 +40,67 @@ export default async function EnquiriesRefLinesPage({
         v.panel ? 'grid-cols-[minmax(0,1fr)_440px]' : 'grid-cols-1'
       )}
     >
-      <div className="bg-io-card border-io-line rounded-io-card overflow-hidden border">
-        <div role="table" aria-label="Lines">
-          <div
-            role="row"
-            className={`${ROW} bg-io-paper text-io-ink-3 text-[10.5px] font-medium tracking-[0.1em] uppercase`}
-          >
-            <span role="columnheader">#</span>
-            <span role="columnheader">Line</span>
-            <span role="columnheader">Qty</span>
-            <span role="columnheader">Group</span>
-            <span role="columnheader">Status</span>
-          </div>
-          {v.rows.map((r) => (
+      <div className="flex flex-col gap-2">
+        <Link
+          href={`/parts/catalogue-match/${ref}` as Route}
+          className="text-io-accent io-focus self-end text-[12.5px]"
+        >
+          Match to catalogue →
+        </Link>
+        <div className="bg-io-card border-io-line rounded-io-card overflow-hidden border">
+          <div role="table" aria-label="Lines">
             <div
-              key={r.id}
               role="row"
-              data-line={r.no}
-              className={cn(ROW, v.panel?.lineId === r.id && 'bg-io-accent-faint')}
+              className={`${ROW} bg-io-paper text-io-ink-3 text-[10.5px] font-medium tracking-[0.1em] uppercase`}
             >
-              <span role="cell" className="text-io-ink-3">
-                {r.no}
-              </span>
-              <span role="cell" className="text-io-ink truncate">
-                {r.part ? (
-                  <span className="mr-2">
-                    <PartNumber partId={r.part.id} partNo={r.part.partNo} />
-                  </span>
-                ) : null}
-                {r.noSource ? (
-                  <Link
-                    href={`/enquiries/${ref}/lines?line=${r.no}` as Route}
-                    scroll={false}
-                    className="io-focus hover:text-io-accent"
-                  >
-                    {r.description}
-                  </Link>
-                ) : (
-                  r.description
-                )}
-              </span>
-              <span role="cell" className="text-io-ink">
-                {r.qty}
-              </span>
-              <span role="cell" className="text-io-ink-2 truncate">
-                {r.group}
-              </span>
-              <span role="cell">
-                <Chip tone={r.chip.tone} label={r.chip.label} />
-              </span>
+              <span role="columnheader">#</span>
+              <span role="columnheader">Line</span>
+              <span role="columnheader">Qty</span>
+              <span role="columnheader">Group</span>
+              <span role="columnheader">Status</span>
             </div>
-          ))}
+            {v.rows.map((r) => (
+              <div
+                key={r.id}
+                role="row"
+                data-line={r.no}
+                className={cn(ROW, v.panel?.lineId === r.id && 'bg-io-accent-faint')}
+              >
+                <span role="cell" className="text-io-ink-3">
+                  {r.no}
+                </span>
+                <span role="cell" className="text-io-ink truncate">
+                  {r.part ? (
+                    <span className="mr-2">
+                      <PartNumber partId={r.part.id} partNo={r.part.partNo} />
+                    </span>
+                  ) : null}
+                  {r.noSource ? (
+                    <Link
+                      href={`/enquiries/${ref}/lines?line=${r.no}` as Route}
+                      scroll={false}
+                      className="io-focus hover:text-io-accent"
+                    >
+                      {r.description}
+                    </Link>
+                  ) : (
+                    r.description
+                  )}
+                </span>
+                <span role="cell" className="text-io-ink">
+                  {r.qty}
+                </span>
+                <span role="cell" className="text-io-ink-2 truncate">
+                  {r.group}
+                </span>
+                <span role="cell">
+                  <Chip tone={r.chip.tone} label={r.chip.label} />
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="text-io-ink-3 m-0 px-3.5 py-3 text-[12px]">{v.summary}</p>
         </div>
-        <p className="text-io-ink-3 m-0 px-3.5 py-3 text-[12px]">{v.summary}</p>
       </div>
       {v.panel ? (
         <NoSourcePanel enquiryRef={ref} p={v.panel} isOwner={user.role === 'owner'} />
