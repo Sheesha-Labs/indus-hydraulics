@@ -19,6 +19,7 @@ import { chaseSchedule } from './sourcing/chase-schedule'
 import { followUpTick } from './followup/follow-up-tick'
 import { poReceived } from './orders/po-received'
 import { remindersAdvance } from './orders/advance'
+import { productionStatus } from './orders/production-status'
 import { revisionReady } from './quotes/revision-ready'
 import { validityWatch } from './quotes/validity-watch'
 import { fxFetch } from './fx/fx-fetch'
@@ -94,6 +95,7 @@ export const opsFunctions = [
   followUpTick,
   poReceived,
   remindersAdvance,
+  productionStatus,
   revisionReady,
   validityWatch,
   rfqChange,

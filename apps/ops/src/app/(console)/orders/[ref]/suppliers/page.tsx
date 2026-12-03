@@ -7,6 +7,8 @@ import { Chip } from '@indus/ops-ui/status'
 import { T5Document } from '@indus/ops-ui/templates'
 import OrderTabEmpty from '../../../../../components/orders/OrderTabEmpty'
 import MatchingView from '../../../../../components/orders/matching/MatchingView'
+import ChasingView from '../../../../../components/orders/chasing/ChasingView'
+import { chasingView } from '../../../../../server/orders/production'
 import { getOrderMatching } from '../../../../../data/order-matching'
 import { getOrderPos } from '../../../../../data/order-suppliers'
 import { requireOpsUser } from '../../../../../lib/access'
@@ -30,6 +32,12 @@ export default async function OrdersRefSuppliersPage({
   const r = routeParam(orderRef, ref)
   const sp = await searchParams
   const poId = typeof sp.po === 'string' && /^[0-9a-f-]{36}$/i.test(sp.po) ? sp.po : null
+  // S25-T01 (board 41): ?view=chasing is the production chasing of the order's POs.
+  if (sp.view === 'chasing') {
+    const c = await chasingView(r)
+    if (!c?.pos.length) return <OrderTabEmpty tab="suppliers" />
+    return <ChasingView v={c} selected={poId} today={c.today} />
+  }
   // S24-T05 (board 71): ?view=matching is the supplier order matching of the order's sent POs.
   if (sp.view === 'matching') {
     const m = await getOrderMatching(r, poId)

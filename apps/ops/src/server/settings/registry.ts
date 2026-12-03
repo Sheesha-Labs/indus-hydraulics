@@ -363,6 +363,20 @@ const orders = z.strictObject({
   supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
   bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
 })
+/** S25: production chasing (board 41). */
+const production = z.strictObject({
+  statusWeekday: z.enum(['MON', 'TUE', 'WED', 'THU', 'FRI']),
+  slipAskDays: wholeNumber(0, 60, 'days'),
+  unansweredChasesBeforeCall: wholeNumber(1, 10, 'chases'),
+  atRiskBufferDays: wholeNumber(0, 60, 'days'),
+})
+/** S25: freight quotes (board 43) and what a forwarder may be told. */
+const freight = z.strictObject({
+  missingInsurancePct: z.number().min(0).max(5),
+  requestReplyWorkingDays: wholeNumber(1, 10, 'days'),
+  defaultTransitDays: z.record(z.string().min(1).max(30), z.number().int().min(0).max(120)),
+  bookingMayNameConsignee: z.boolean(),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -937,6 +951,20 @@ export const SETTINGS = {
     signoff: true,
     label: 'Never import (history)',
     section: 'data',
+  }),
+  production: def({
+    schema: production,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Production chasing',
+    section: 'money',
+  }),
+  freight: def({
+    schema: freight,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Freight quotes and forwarders',
+    section: 'money',
   }),
   orders: def({
     schema: orders,

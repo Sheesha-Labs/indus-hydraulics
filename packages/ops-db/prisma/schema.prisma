@@ -239,6 +239,10 @@ enum OutboundKind {
   month_pack
   /// S24 (board 71): ask the client to accept a supplier's deviation.
   client_deviation_request
+  /// S25: the client's inspector told of a hold; a forwarder booking; the client's split-shipment consent.
+  client_tpi_notice
+  forwarder_booking
+  client_split_consent
   other
   /// S03-T01 (system email, channel 'system').
   auth_password_reset
@@ -3282,6 +3286,8 @@ model Company {
   legalName     String?
   isClient      Boolean                  @default(false)
   isSupplier    Boolean                  @default(false)
+  /// S25: a freight forwarder we ask for quotes.
+  isForwarder   Boolean                  @default(false)
   country       String?                  @db.Char(2)
   city          String?
   trn           String?
@@ -5393,6 +5399,9 @@ model Order {
   termsSnapshot               Json?
   plannedFreightDays          Int?
   plannedInspectionDays       Int?
+  /// S25: an inspection on hold pauses the freight booking.
+  freightBookingPausedAt      DateTime?                @db.Timestamptz(3)
+  freightBookingPausedReason  String?
   cancelledAt                 DateTime?                @db.Timestamptz(3)
   closedAt                    DateTime?                @db.Timestamptz(3)
   version                     Int                      @default(0)
@@ -5623,6 +5632,24 @@ model SupplierPoLine {
 
 /// Supplier order matching: client PO → RFQ → offer → our PO → ack → proforma → invoice (71, 200).
 /// S24: one planned step of a reminder sequence (advance day 0 / 7 / 14 …).
+/// S25: one freight quotation request to a forwarder.
+model FreightRequest {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  orderId     String    @db.Uuid
+  shipmentId  String?   @db.Uuid
+  forwarderId String    @db.Uuid
+  contactId   String?   @db.Uuid
+  outboundId  String?   @db.Uuid
+  threadId    String?   @db.Uuid
+  replyBy     DateTime? @db.Date
+  status      String    @default("draft")
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([orderId])
+  @@map("freight_request")
+  @@schema("ops")
+}
+
 model ReminderStep {
   id          String     @id @default(uuid(7)) @db.Uuid
   sequence    String
@@ -5765,6 +5792,14 @@ model FreightQuote {
   sourceDocumentId String?            @db.Uuid
   status           FreightQuoteStatus @default(received)
   selectedById     String?            @db.Uuid
+  /// S25 (board 43): the request it answers, the FX of the day, components added to compare, the USD figure, booking.
+  requestId         String?            @db.Uuid
+  fxRateDate        DateTime?          @db.Date
+  fxAedPerUnit      Decimal?           @db.Decimal(20, 10)
+  addedComponents   Json?
+  comparableUsd     Decimal?           @db.Decimal(18, 4)
+  bookedAt          DateTime?          @db.Timestamptz(3)
+  bookingOutboundId String?            @db.Uuid
   createdAt        DateTime           @default(now()) @db.Timestamptz(3)
 
   shipments Shipment[]
@@ -5813,6 +5848,10 @@ model Shipment {
   podStampPresent    Boolean?
   deliveryCondition  DeliveryCondition?
   deliveryRemarks    Json?
+  /// S25 (board 72): until when a split shipment can be merged back; the client's consent.
+  mergeBackUntil     DateTime?           @db.Date
+  consentOutboundId  String?             @db.Uuid
+  consentRecordedAt  DateTime?           @db.Timestamptz(3)
   createdAt          DateTime            @default(now()) @db.Timestamptz(3)
   updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
 

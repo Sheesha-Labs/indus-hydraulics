@@ -81,6 +81,8 @@ const AWAITING = [
   'quotation.to_follow', // S23
   'supplier_hold', // S23
   'orders', // S24
+  'production', // S25
+  'freight', // S25
   'intake',
   'retention',
   'auth',
