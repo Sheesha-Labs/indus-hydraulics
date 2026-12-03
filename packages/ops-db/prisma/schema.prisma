@@ -5941,6 +5941,7 @@ model ShippingDocRequirement {
   requestedAt       DateTime? @db.Timestamptz(3)
   requestOutboundId String?   @db.Uuid
   sourceClause      String?
+  supplierPoId      String?   @db.Uuid
 
   @@index([orderId])
   @@map("shipping_doc_requirement")

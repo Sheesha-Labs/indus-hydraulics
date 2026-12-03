@@ -1,6 +1,8 @@
 -- S26 (boards 44, 45, 46, 73): shipping documents, proof of delivery, tax invoices and order profit.
 --   shipment                  podDocumentId, podSignedAt, podPhotoFileIds; delivered (any kind) needs the POD
---   shipping_doc_requirement  requestedAt, requestOutboundId, sourceClause (the client PO clause that asks for it)
+--   shipping_doc_requirement  requestedAt, requestOutboundId, sourceClause (the client PO clause that asks for it),
+--                             supplierPoId (a supplier document belongs to one PO); one row per (order, shipment, kind,
+--                             issuer, PO)
 --   client_invoice            vatTreatment (standard | zero_rated | mixed), fxRateDate, reminderPlan
 --   triggers                  client_invoice_never_void_after_sent: a tax invoice past draft never becomes void;
 --                             tax_invoice_never_cancelled (document) now also refuses void once a tax invoice left draft
@@ -23,7 +25,11 @@ END $$;
 ALTER TABLE ops.shipping_doc_requirement
   ADD COLUMN IF NOT EXISTS "requestedAt" timestamptz(3),
   ADD COLUMN IF NOT EXISTS "requestOutboundId" uuid,
-  ADD COLUMN IF NOT EXISTS "sourceClause" text;
+  ADD COLUMN IF NOT EXISTS "sourceClause" text,
+  ADD COLUMN IF NOT EXISTS "supplierPoId" uuid REFERENCES ops.supplier_po("id");
+CREATE UNIQUE INDEX IF NOT EXISTS shipping_doc_requirement_key ON ops.shipping_doc_requirement
+  ("orderId", COALESCE("shipmentId", '00000000-0000-0000-0000-000000000000'::uuid), "documentKind", "issuer",
+   COALESCE("supplierPoId", '00000000-0000-0000-0000-000000000000'::uuid));
 
 ALTER TABLE ops.client_invoice
   ADD COLUMN IF NOT EXISTS "vatTreatment" text,

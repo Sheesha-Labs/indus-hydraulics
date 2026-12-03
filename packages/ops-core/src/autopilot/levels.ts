@@ -97,6 +97,7 @@ export const MAX_LEVELS = {
   client_tpi_notice: 'draft_and_ask',
   book_freight: 'draft_and_ask',
   client_split_consent: 'draft_and_ask',
+  request_shipping_document: 'draft_and_ask',
   match_payment: 'suggest',
 } as const satisfies Partial<Record<ActionKey, OrderedLevel>>
 
