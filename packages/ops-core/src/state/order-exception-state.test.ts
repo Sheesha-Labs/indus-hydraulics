@@ -13,14 +13,25 @@ describe('order exception machine', () => {
   const allowed = new Set(orderExceptionEdges().map(([a, b]) => `${a}>${b}`))
   it('allows exactly the table’s edges', () => {
     for (const from of ORDER_EXCEPTION_STATUSES)
-      for (const to of ORDER_EXCEPTION_STATUSES) expect(can(from, to, { withinUndo: true, reason: 'x' }).ok, `${from} → ${to}`).toBe(allowed.has(`${from}>${to}`))
+      for (const to of ORDER_EXCEPTION_STATUSES)
+        expect(can(from, to, { withinUndo: true, reason: 'x' }).ok, `${from} → ${to}`).toBe(
+          allowed.has(`${from}>${to}`)
+        )
     expect(allowed.size).toBe(6)
   })
   it('undo needs its window; cancel needs a reason; the draft records it', () => {
-    expect(can('decided', 'open')).toEqual({ ok: false, reason: 'The decision can no longer be undone' })
-    expect(can('open', 'cancelled', { reason: ' ' })).toEqual({ ok: false, reason: 'Say why it is cancelled' })
+    expect(can('decided', 'open')).toEqual({
+      ok: false,
+      reason: 'The decision can no longer be undone',
+    })
+    expect(can('open', 'cancelled', { reason: ' ' })).toEqual({
+      ok: false,
+      reason: 'Say why it is cancelled',
+    })
     expect(can('open', 'open')).toEqual({ ok: false, reason: 'It is already open' })
-    expect(orderExceptionTransition('open', 'cancelled', { reason: 'Raised by mistake' })).toMatchObject({ after: 'cancelled', reason: 'Raised by mistake' })
+    expect(
+      orderExceptionTransition('open', 'cancelled', { reason: 'Raised by mistake' })
+    ).toMatchObject({ after: 'cancelled', reason: 'Raised by mistake' })
     expect(orderExceptionTransition('open', 'decided')).not.toHaveProperty('reason')
     expect(() => orderExceptionTransition('resolved', 'open')).toThrow(TransitionRefused)
   })

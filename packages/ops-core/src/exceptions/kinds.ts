@@ -5,7 +5,12 @@ export const EXCEPTION_KINDS = [
   { kind: 'supplier_issue', slug: 'cannot-deliver', label: 'Supplier can’t deliver', board: 197 },
   { kind: 'client_change', slug: 'client-change', label: 'Client changes or cancels', board: 198 },
   { kind: 'claim', slug: 'claim', label: 'Claim', board: 199 },
-  { kind: 'supplier_documents', slug: 'supplier-documents', label: 'Supplier documents', board: 200 },
+  {
+    kind: 'supplier_documents',
+    slug: 'supplier-documents',
+    label: 'Supplier documents',
+    board: 200,
+  },
   { kind: 'reissue', slug: 'reissue', label: 'Cancel and reissue a document', board: 201 },
 ] as const
 export type OrderExceptionKind = (typeof EXCEPTION_KINDS)[number]['kind']

@@ -16,20 +16,38 @@ export interface OrderExceptionContext {
   reason?: string | null
 }
 
-const RULES: ReadonlyArray<{ from: readonly OrderExceptionStatus[]; to: OrderExceptionStatus; guard?: (c: OrderExceptionContext) => string | null }> = [
+const RULES: ReadonlyArray<{
+  from: readonly OrderExceptionStatus[]
+  to: OrderExceptionStatus
+  guard?: (c: OrderExceptionContext) => string | null
+}> = [
   { from: ['open'], to: 'decided' },
-  { from: ['decided'], to: 'open', guard: (c) => (c.withinUndo ? null : 'The decision can no longer be undone') },
+  {
+    from: ['decided'],
+    to: 'open',
+    guard: (c) => (c.withinUndo ? null : 'The decision can no longer be undone'),
+  },
   { from: ['decided', 'open'], to: 'resolved' },
-  { from: ['open', 'decided'], to: 'cancelled', guard: (c) => (c.reason?.trim() ? null : 'Say why it is cancelled') },
+  {
+    from: ['open', 'decided'],
+    to: 'cancelled',
+    guard: (c) => (c.reason?.trim() ? null : 'Say why it is cancelled'),
+  },
 ]
 const BY = new Map<string, (typeof RULES)[number]>()
 for (const r of RULES) for (const f of r.from) BY.set(`${f}>${r.to}`, r)
 
-export function orderExceptionEdges(): ReadonlyArray<readonly [OrderExceptionStatus, OrderExceptionStatus]> {
+export function orderExceptionEdges(): ReadonlyArray<
+  readonly [OrderExceptionStatus, OrderExceptionStatus]
+> {
   return [...BY.keys()].map((k) => k.split('>') as [OrderExceptionStatus, OrderExceptionStatus])
 }
 
-export function canOrderExceptionTransition(from: OrderExceptionStatus, to: OrderExceptionStatus, ctx: OrderExceptionContext = {}): TransitionCheck {
+export function canOrderExceptionTransition(
+  from: OrderExceptionStatus,
+  to: OrderExceptionStatus,
+  ctx: OrderExceptionContext = {}
+): TransitionCheck {
   if (from === to) return { ok: false, reason: `It is already ${to}` }
   const r = BY.get(`${from}>${to}`)
   if (!r) return { ok: false, reason: `${from} cannot move to ${to}` }
@@ -37,8 +55,18 @@ export function canOrderExceptionTransition(from: OrderExceptionStatus, to: Orde
   return reason ? { ok: false, reason } : { ok: true }
 }
 
-export function orderExceptionTransition(from: OrderExceptionStatus, to: OrderExceptionStatus, ctx: OrderExceptionContext = {}): ActivityEventDraft {
+export function orderExceptionTransition(
+  from: OrderExceptionStatus,
+  to: OrderExceptionStatus,
+  ctx: OrderExceptionContext = {}
+): ActivityEventDraft {
   const c = canOrderExceptionTransition(from, to, ctx)
   if (!c.ok) throw new TransitionRefused(from, to, c.reason)
-  return { kind: 'status', field: 'status', before: from, after: to, ...(ctx.reason ? { reason: ctx.reason } : {}) }
+  return {
+    kind: 'status',
+    field: 'status',
+    before: from,
+    after: to,
+    ...(ctx.reason ? { reason: ctx.reason } : {}),
+  }
 }
