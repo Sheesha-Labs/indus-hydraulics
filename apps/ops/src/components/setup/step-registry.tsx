@@ -1,7 +1,13 @@
 import { Card } from '@indus/ops-ui/card'
 import type { ReactNode } from 'react'
 import { ToastProvider } from '@indus/ops-ui/overlay'
-import { completeAndContinue, continueFromMailboxes } from '../../actions/setup'
+import {
+  completeAndContinue,
+  continueFromHistory,
+  continueFromMailboxes,
+} from '../../actions/setup'
+import { setupHistoryChoice } from '../../server/import/setup-choice'
+import HistoryChoice from './HistoryChoice'
 import { getAssistantStep, getCompanyStep, getMoneyStep } from '../../data/setup'
 import { formatDate } from '@indus/ops-ui/format'
 import { getInviteStep } from '../../data/team'
@@ -99,6 +105,17 @@ async function CompanyStep(): Promise<StepView> {
   }
 }
 
+/** Setup 3 · Bring in your history (board 81, S20-T03): a draft import only; board 116 starts it. */
+async function HistoryStep(): Promise<StepView> {
+  const initial = await setupHistoryChoice()
+  return {
+    description:
+      'Past mail teaches the Assistant who your clients and suppliers are and what you paid.',
+    body: <HistoryChoice initial={initial} />,
+    nextAction: continueFromHistory,
+  }
+}
+
 /** Setup 4 · Money defaults (board 82, S03-T06). */
 async function MoneyStep(): Promise<StepView> {
   const data = await getMoneyStep()
@@ -158,7 +175,7 @@ async function InviteStep(): Promise<StepView> {
 export const STEP_VIEWS: Readonly<Record<SetupStep, StepRender>> = {
   company: CompanyStep,
   mailboxes: MailboxesStep,
-  history: LaterStep,
+  history: HistoryStep,
   money: MoneyStep,
   assistant: AssistantStep,
   invite: InviteStep,

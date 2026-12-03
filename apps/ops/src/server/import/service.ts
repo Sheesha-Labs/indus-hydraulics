@@ -87,6 +87,38 @@ export async function updateImportDraft(
     throw new SafeError('This import has already started; change it from the progress page.')
 }
 
+/**
+ * Board 116's exclusions. The Helper edits sender rules only; the never-import list is the Owner's and is kept as it
+ * was when a Helper saves.
+ */
+export async function updateImportExclusions(
+  jobId: string,
+  input: {
+    senderRules: ImportExclusions['senderRules']
+    neverImport?: string[]
+    neverImportDomains?: string[]
+    isOwner: boolean
+  }
+): Promise<{ rules: number; neverImport: number }> {
+  const job = await opsDb.importJob.findUnique({
+    where: { id: jobId },
+    select: { exclusions: true },
+  })
+  const current = importExclusionsSchema.parse(job?.exclusions ?? {})
+  const next = importExclusionsSchema.parse({
+    senderRules: input.senderRules,
+    neverImport: input.isOwner ? (input.neverImport ?? current.neverImport) : current.neverImport,
+    neverImportDomains: input.isOwner
+      ? (input.neverImportDomains ?? current.neverImportDomains)
+      : current.neverImportDomains,
+  })
+  await updateImportDraft(jobId, { exclusions: next })
+  return {
+    rules: next.senderRules.length,
+    neverImport: next.neverImport.length + next.neverImportDomains.length,
+  }
+}
+
 /** The tick on board 116: "No storefront deploy or IndexNow submission in the last hour". */
 export async function confirmImportWindow(jobId: string): Promise<void> {
   await opsDb.importJob.update({ where: { id: jobId }, data: { startConfirmedAt: new Date() } })

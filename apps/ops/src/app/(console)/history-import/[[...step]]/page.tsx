@@ -1,25 +1,58 @@
+import { notFound, redirect } from 'next/navigation'
+import { z } from 'zod'
+import { PageHeader } from '@indus/ops-ui/shell'
+import ImportSetup from '../../../../components/history-import/ImportSetup'
 import WizardSkeleton from '../../../../components/skeleton/WizardSkeleton'
+import { getImportSetup } from '../../../../data/history-import'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
-import { routeParam, wizardSteps } from '../../../../lib/route-params'
 
-/** Boards 116–121 · History import (T9 Wizard). S20 builds it. */
-export default async function HistoryImportStepPage({
+/**
+ * Boards 116–121 · History import (T9, S20). One dispatcher for the six P07 routes (05 §6.1):
+ *   /history-import                               116 setup (or the running job's progress)
+ *   /history-import/<jobId>                       117 progress
+ *   /history-import/<jobId>/review/companies      118
+ *   /history-import/<jobId>/review/enquiries      119
+ *   /history-import/<jobId>/review/prices         120
+ *   /history-import/<jobId>/summary               121
+ * Every page calls requireOpsUser(); Owner and Helper set up, start, pause and review; only the Owner undoes (checked
+ * in the action). Breadcrumb "Settings / Data / History import".
+ */
+const segments = z.union([
+  z.tuple([]),
+  z.tuple([z.uuid()]),
+  z.tuple([z.uuid(), z.literal('review'), z.enum(['companies', 'enquiries', 'prices'])]),
+  z.tuple([z.uuid(), z.literal('summary')]),
+])
+
+export default async function HistoryImportPage({
   params,
 }: {
   params: Promise<{ step?: string[] }>
 }) {
   const { step } = await params
-  await requireOpsUser().catch(
+  const user = await requireOpsUser().catch(
     signInFor(`/history-import${step?.length ? `/${step.join('/')}` : ''}`)
   )
-  routeParam(wizardSteps, step)
+  const parsed = segments.safeParse(step ?? [])
+  if (!parsed.success) notFound()
+  const seg = parsed.data
+  if (seg.length === 0) {
+    const data = await getImportSetup(user)
+    if (data.activeJobId) redirect(`/history-import/${data.activeJobId}`)
+    return (
+      <div data-template="T9" className="flex min-h-screen min-w-0 flex-col">
+        <PageHeader crumb="Settings / Data / History import" title="Bring in the history" />
+        <ImportSetup data={data} />
+      </div>
+    )
+  }
   return (
     <WizardSkeleton
       title="Bring in your history"
       steps={['Choose', 'Import', 'Review']}
       sprint="S20"
-      what="Boards 116 to 121: import past enquiries, quotations and prices from Zoho Books and mail."
+      what="Boards 117 to 121: progress, review and the summary."
     />
   )
 }

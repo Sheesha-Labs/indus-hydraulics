@@ -10,6 +10,7 @@ import { nextStep, SETUP_STEP_META } from '../lib/setup-steps'
 import { saveCompanyAssets, saveCompanyProfile } from '../server/setup/company'
 import { saveMoneySetting } from '../server/setup/money'
 import { markStep, markWelcomeSeen } from '../server/setup/progress'
+import { saveSetupHistoryChoice } from '../server/import/setup-choice'
 import { countConnectedWorkMailboxes } from '../server/gmail/connect'
 import { SETTINGS } from '../server/settings/registry'
 import { createUpload, verifyUploadedObject } from '../server/storage/uploads'
@@ -75,13 +76,29 @@ export async function continueFromMailboxes(): Promise<void> {
 
 const completeStep = defineAction({
   name: 'setup.complete_step',
-  schema: z.object({ step: z.enum(['money', 'assistant']) }),
+  schema: z.object({ step: z.enum(['history', 'money', 'assistant']) }),
   roles: ['owner'],
   handler: async ({ step }, ctx) => {
     await markStep(step, 'done', ctx.user.id)
     return null
   },
 })
+
+/**
+ * Setup 3 · Bring in your history (board 81, S20-T03). A range creates (or updates) a draft import only; nothing is
+ * read until the mailboxes are connected and someone presses Start import on board 116. "Start fresh" creates nothing.
+ */
+export const saveHistoryChoiceAction = defineAction({
+  name: 'setup.history_choice',
+  schema: z.object({ choice: z.enum(['12', '24', 'fresh']), zoho: z.boolean() }),
+  roles: ['owner'],
+  handler: async (i, ctx) => saveSetupHistoryChoice(ctx.user.id, i.choice, i.zoho),
+})
+
+export async function continueFromHistory(): Promise<void> {
+  await completeStep({ step: 'history' })
+  redirect('/setup/money')
+}
 
 /**
  * Next on Setup 4 and Setup 5 (S03-T06): moving on with the values shown is accepting them, so the step
