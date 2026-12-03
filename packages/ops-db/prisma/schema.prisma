@@ -2805,6 +2805,9 @@ model IntegrationConnection {
   scopes         String[]            @default([])
   /// True until write scopes are granted (S21).
   readOnly       Boolean             @default(true)
+  /// S27: the Owner paused sync.
+  pausedAt       DateTime?           @db.Timestamptz(3)
+  pausedById     String?             @db.Uuid
 
   @@map("integration_connection")
   @@schema("ops")
@@ -3200,6 +3203,9 @@ model ZohoObjectMap {
   zohoLastModified DateTime?   @db.Timestamptz(3)
   opsVersionPushed Int?
   payloadHash      String?
+  /// S27: an edit made in Zoho, flagged with what changed (never overwritten).
+  changedInZohoAt  DateTime?   @db.Timestamptz(3)
+  zohoDiff         Json?
   createdAt        DateTime    @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime    @default(now()) @db.Timestamptz(3)
 
@@ -6232,6 +6238,9 @@ model ClientInvoice {
   creditNoteFor   ClientInvoice?      @relation("CreditNote", fields: [creditNoteForId], references: [id])
   creditNotes     ClientInvoice[]     @relation("CreditNote")
   disputeReason   String?
+  /// S27 (board 203): since when it is overdue; when it was disputed.
+  overdueSince    DateTime?           @db.Date
+  disputedAt      DateTime?           @db.Timestamptz(3)
   remindersPaused Boolean             @default(false)
   writtenOffAt    DateTime?           @db.Timestamptz(3)
   writtenOffById  String?             @db.Uuid
@@ -6270,6 +6279,9 @@ model PaymentReceived {
   payeeEntity   String?
   status        PaymentAllocationStatus @default(unallocated)
   manualById    String?                 @db.Uuid
+  /// S27: why a payment is held for a person, and the task raised.
+  heldReason    String?
+  taskId        String?                 @db.Uuid
   createdAt     DateTime                @default(now()) @db.Timestamptz(3)
 
   allocations PaymentAllocation[]
@@ -6287,6 +6299,8 @@ model PaymentAllocation {
   amount            Decimal         @db.Decimal(18, 4)
   /// Short-paid difference absorbed as bank charges (≥ 95% rule).
   absorbedShortfall Decimal         @default(0) @db.Decimal(18, 4)
+  /// S27: the AED difference between the invoice rate and the bank rate.
+  fxDifferenceAed   Decimal         @default(0) @db.Decimal(18, 4)
 
   @@id([paymentId, invoiceId])
   @@map("payment_allocation")
@@ -6346,6 +6360,9 @@ model SupplierPayment {
   releasedById    String?               @db.Uuid
   bankReference   String?
   zohoPaymentId   String?               @unique
+  /// S27 (board 204): when the instruction was copied; when Zoho proposed a match.
+  instructionCopiedAt DateTime?         @db.Timestamptz(3)
+  zohoMatchProposedAt DateTime?         @db.Timestamptz(3)
   createdAt       DateTime              @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime              @updatedAt @db.Timestamptz(3)
 
@@ -7484,5 +7501,30 @@ model IntakeMonitor {
   updatedAt    DateTime  @default(now()) @db.Timestamptz(3)
 
   @@map("intake_monitor")
+  @@schema("ops")
+}
+
+/// S27 (board 205): the Zoho push outbox, one row per (object, record, version).
+model ZohoPushItem {
+  id             String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  object         ZohoObject
+  localType      RecordType
+  localId        String     @db.Uuid
+  version        Int        @default(1)
+  idempotencyKey String     @unique
+  /// queued | waiting_undo | pushing | done | error | paused | skipped (CHECK)
+  status         String     @default("queued")
+  attempts       Int        @default(0)
+  /// mapping | auth | rate_limit | validation | unknown (CHECK)
+  errorKind      String?
+  lastError      String?
+  nextAttemptAt  DateTime?  @db.Timestamptz(3)
+  zohoId         String?
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@index([status, nextAttemptAt], map: "zoho_push_item_due_idx")
+  @@index([localType, localId], map: "zoho_push_item_local_idx")
+  @@map("zoho_push_item")
   @@schema("ops")
 }

@@ -379,6 +379,26 @@ const freight = z.strictObject({
   /** Board 72: a further shipment costs this share of the chosen freight until a forwarder quotes it. */
   extraShipmentPct: z.number().min(0).max(200),
 })
+/** S27 (boards 202-206): money defaults (P21; KB signs off, the accountant for absorbMethod). */
+const money = z.strictObject({
+  shortPaidPct: z.number().min(50).max(100),
+  paymentReminderSteps: z.array(z.number().int().min(-30).max(90)).min(1).max(8),
+  callTaskAfterDays: wholeNumber(1, 120, 'days'),
+  creditHoldOverdueDays: wholeNumber(1, 180, 'days'),
+  bankChangeCoolingOffHours: wholeNumber(1, 168, 'hours'),
+  rescreenDays: wholeNumber(7, 365, 'days'),
+  accountantEmail: z.string().trim().toLowerCase().email().nullable(),
+  helperSeesBankDetails: z.enum(['masked', 'full', 'hidden']),
+  absorbMethod: z.enum(['payment_bank_charges', 'credit_note']),
+  monthPackAllowIncomplete: z.boolean(),
+})
+/** S27 (board 205): what Ops may write in Zoho, and the contact fields kept in step (never bank details). */
+const zohoWrite = z.strictObject({
+  writeScopes: z.array(z.string().min(3).max(80)).min(1).max(10),
+  contactSyncFields: z
+    .array(z.enum(['name', 'legalName', 'trn', 'email', 'phone', 'billingAddress', 'currency']))
+    .min(1),
+})
 /** S26 (board 44): may a maker's own certificate in the client pack carry the maker's name. */
 const documentsClientPack = z.strictObject({
   certificateMakerNames: z.enum(['allow_maker', 'block_all']),
@@ -980,6 +1000,20 @@ export const SETTINGS = {
     signoff: true,
     label: 'Freight quotes and forwarders',
     section: 'money',
+  }),
+  money: def({
+    schema: money,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Money: reminders, credit hold, cooling-off and the month pack',
+    section: 'money',
+  }),
+  'zoho.write': def({
+    schema: zohoWrite,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Zoho Books write access and contact sync',
+    section: 'data',
   }),
   'documents.client_pack': def({
     schema: documentsClientPack,
