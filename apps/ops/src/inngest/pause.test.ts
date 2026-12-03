@@ -47,6 +47,8 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.catalogue.status.sync': 'skip',
   'ops.notify.resolve.sweep': 'skip',
   'ops.notify.dispatch': 'exempt',
+  'ops.brief.morning': 'skip',
+  'ops.brief.evening': 'skip',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',
