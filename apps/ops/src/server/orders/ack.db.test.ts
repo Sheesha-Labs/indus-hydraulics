@@ -24,6 +24,8 @@ vi.mock('../../inngest/emit', () => ({
 const { ackInputs, onOrderAckSettled } = await import('./ack')
 const { orderDocument, orderTerms } = await import('./documents')
 const { changeOrderTerm } = await import('./terms')
+const { approveBundle } = await import('./bundle')
+const { getOrderReview } = await import('../../data/order-review')
 
 describe.skipIf(!DB_URL)('order acknowledgement (#26) · local database', () => {
   const su = new PrismaClient({ datasourceUrl: SUPER })
@@ -203,6 +205,25 @@ describe.skipIf(!DB_URL)('order acknowledgement (#26) · local database', () => 
         reason: 'because',
       })
     ).rejects.toThrow(/Write the term/)
+  })
+
+  it('the won bundle: a Helper cannot approve it; with nothing waiting there is nothing to approve', async () => {
+    const helper = {
+      id: owner.id,
+      initials: 'AB',
+      role: 'helper' as const,
+      canSendSupplierMail: true,
+      canSeeMargins: false,
+    }
+    await expect(approveBundle(ids.order, helper)).rejects.toThrow(/Only the Owner/)
+    const r = await approveBundle(ids.order, { ...helper, role: 'owner' as const })
+    expect(r).toEqual({ approved: 0, skipped: 0, errors: [] })
+    const v = await getOrderReview(
+      `SO-8${stamp}`,
+      { id: owner.id, role: 'owner', canSeeMargins: true },
+      null
+    )
+    expect(v).toMatchObject({ tabs: [], card: null, remaining: 0 })
   })
 
   it('once sent, moves the order to Advance and asks for the reminders', async () => {
