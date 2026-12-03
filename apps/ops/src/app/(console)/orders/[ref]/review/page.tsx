@@ -1,10 +1,10 @@
-import { notFound } from 'next/navigation'
 import { Card } from '@indus/ops-ui/card'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { EmptyState } from '@indus/ops-ui/states'
 import { Chip } from '@indus/ops-ui/status'
 import { T4Review } from '@indus/ops-ui/templates'
 import ApproveAllButton from '../../../../../components/orders/review/ApproveAllButton'
+import ReviewSkeleton from '../../../../../components/skeleton/ReviewSkeleton'
 import ReviewCardClient from '../../../../../components/review/ReviewCardClient'
 import { getOrderReview } from '../../../../../data/order-review'
 import { requireOpsUser } from '../../../../../lib/access'
@@ -29,7 +29,16 @@ export default async function OrdersRefReviewPage({
   const sp = await searchParams
   const tab = typeof sp.card === 'string' && /^[0-9a-f-]{36}$/i.test(sp.card) ? sp.card : null
   const v = await getOrderReview(r, user, tab)
-  if (!v) notFound()
+  if (!v)
+    return (
+      <ReviewSkeleton
+        variant="bundle"
+        crumb={`Orders / ${r}`}
+        title="Order documents"
+        sprint="S24"
+        what="Board 194: one review of every document the won quotation needs."
+      />
+    )
   const base = `/orders/${v.orderRef}/review`
   const STATE: Record<string, string> = {
     proposed: 'Asks you',

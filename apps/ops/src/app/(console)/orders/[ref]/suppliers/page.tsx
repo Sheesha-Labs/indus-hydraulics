@@ -1,5 +1,4 @@
 import type { Route } from 'next'
-import { notFound } from 'next/navigation'
 import { paginate } from '@indus/ops-core'
 import { Card } from '@indus/ops-ui/card'
 import { ButtonLink } from '@indus/ops-ui/controls'
@@ -34,15 +33,13 @@ export default async function OrdersRefSuppliersPage({
   // S24-T05 (board 71): ?view=matching is the supplier order matching of the order's sent POs.
   if (sp.view === 'matching') {
     const m = await getOrderMatching(r, poId)
-    if (!m) notFound()
-    if (!m.view) return <OrderTabEmpty tab="suppliers" />
+    if (!m?.view) return <OrderTabEmpty tab="suppliers" />
     return (
       <MatchingView orderRef={m.orderRef} pos={m.pos} v={m.view} isOwner={user.role === 'owner'} />
     )
   }
   const v = await getOrderPos(r, poId)
-  if (!v) notFound()
-  if (!v.current) return <OrderTabEmpty tab="suppliers" />
+  if (!v?.current) return <OrderTabEmpty tab="suppliers" />
   const c = v.current
   const base = `/orders/${v.orderRef}/suppliers?view=po`
   return (

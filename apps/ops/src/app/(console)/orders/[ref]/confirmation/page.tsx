@@ -1,11 +1,11 @@
 import type { Route } from 'next'
-import { notFound } from 'next/navigation'
 import { paginate } from '@indus/ops-core'
 import { Card } from '@indus/ops-ui/card'
 import { ButtonLink } from '@indus/ops-ui/controls'
 import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
 import { Chip } from '@indus/ops-ui/status'
 import { T5Document } from '@indus/ops-ui/templates'
+import OrderTabEmpty from '../../../../../components/orders/OrderTabEmpty'
 import RequestAckButton from '../../../../../components/orders/confirmation/RequestAckButton'
 import TermChange from '../../../../../components/orders/confirmation/TermChange'
 import { getConfirmation } from '../../../../../data/order-confirmation'
@@ -30,7 +30,8 @@ export default async function OrdersRefConfirmationPage({
   const r = routeParam(orderRef, ref)
   const show = (await searchParams).doc === 'pi' ? 'pi' : 'oa'
   const v = await getConfirmation(r, show)
-  if (!v) notFound()
+  // A fixture order outside production has no row: the tab's empty state (the layout 404s in production).
+  if (!v) return <OrderTabEmpty tab="confirmation" />
   const owner = user.role === 'owner'
   const base = `/orders/${v.orderRef}/confirmation`
   return (

@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation'
 import { paginate } from '@indus/ops-core'
 import { Card } from '@indus/ops-ui/card'
 import { DocumentPages, DocumentViewer } from '@indus/ops-ui/document'
@@ -37,8 +36,7 @@ export default async function OrdersRefAdvancePage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/advance`))
   const v = await getAdvance(routeParam(orderRef, ref))
-  if (!v) notFound()
-  if (!v.doc || v.pct === 0) return <OrderTabEmpty tab="advance" />
+  if (!v || !v.doc || v.pct === 0) return <OrderTabEmpty tab="advance" />
   const status = v.received
     ? `Received ${v.received}`
     : v.invoice?.status === 'part_paid'
