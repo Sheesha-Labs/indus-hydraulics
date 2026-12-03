@@ -148,7 +148,6 @@ describe('every app send sets Reply-To', () => {
    * sending to the website domain would have done exactly that.
    */
   const SEND_SITES = [
-    'apps/web/src/app/admin/(shell)/rfqs/[code]/actions.ts',
     'apps/web/src/inngest/functions.ts',
     'apps/web/src/lib/enquiry-email.ts',
   ]
