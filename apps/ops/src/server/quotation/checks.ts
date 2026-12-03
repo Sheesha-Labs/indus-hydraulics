@@ -70,6 +70,7 @@ export async function runQuotationChecks(
       priceGuard: true,
       creditHoldAckAt: true,
       validityRiskAckAt: true,
+      validityMode: true,
       client: {
         select: {
           clientProfile: {
@@ -187,8 +188,14 @@ export async function runQuotationChecks(
     add(
       `guard:${c.key}:${c.lineNo ?? ''}`,
       c.text,
-      c.key === 'supplier_validity' && q.validityRiskAckAt ? 'pass' : 'warn',
-      c.key === 'supplier_validity' && q.validityRiskAckAt ? 'Risk noted' : undefined,
+      c.key === 'supplier_validity' && (q.validityRiskAckAt || q.validityMode === 'per_line')
+        ? 'pass'
+        : 'warn',
+      c.key === 'supplier_validity' && q.validityRiskAckAt
+        ? 'Risk noted'
+        : c.key === 'supplier_validity' && q.validityMode === 'per_line'
+          ? 'Validity per line'
+          : undefined,
       true
     )
   if (guard?.warnings && !q.approvedWithWarnings)

@@ -38,6 +38,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.follow_up.tick': 'skip',
   'ops.po.received': 'exempt',
   'ops.revision.ready': 'wait',
+  'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',
   'ops.rfq.question': 'wait',
   'ops.fx.fetch': 'exempt',

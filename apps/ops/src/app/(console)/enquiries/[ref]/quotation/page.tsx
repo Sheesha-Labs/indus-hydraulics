@@ -11,6 +11,7 @@ import RevisionForm from '../../../../../components/enquiry/revision/RevisionFor
 import RevisionImpact from '../../../../../components/enquiry/revision/RevisionImpact'
 import ReviseQuotationButton from '../../../../../components/quotation/revision/ReviseQuotationButton'
 import PartialPanel from '../../../../../components/quotation/partial/PartialPanel'
+import ValidityPanel from '../../../../../components/quotation/validity/ValidityPanel'
 import SendPanel from '../../../../../components/quotation/SendPanel'
 import { getQuotationTab } from '../../../../../data/quotation-tab'
 import { getRevisionForm } from '../../../../../data/revision'
@@ -19,6 +20,7 @@ import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { loadPoCheck } from '../../../../../server/orders/po-check/load'
 import { loadRevision } from '../../../../../server/enquiry/revision/service'
+import { validityView } from '../../../../../server/quotation/validity'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
 
 /**
@@ -103,6 +105,8 @@ export default async function EnquiriesRefQuotationPage({
       />
     )
   const toFollow = v.side?.unpriced.filter((u) => u.status === 'price_to_follow').length ?? 0
+  // S23-T05 (board 65): supplier prices that lapse before ours, and FX drift (the Owner's side column).
+  const validity = v.side ? await validityView(v.quotationId) : null
   return (
     <T5Document
       well={
@@ -128,6 +132,13 @@ export default async function EnquiriesRefQuotationPage({
               version={v.version}
             />
             <SendPanel enquiryRef={v.enquiryRef} sendCard={v.sendCard} />
+            {validity ? (
+              <ValidityPanel
+                v={validity}
+                isOwner={user.role === 'owner'}
+                today={validity.today}
+              />
+            ) : null}
             {['sent', 'viewed', 'evaluating'].includes(v.status) ? (
               <Card
                 eyebrow="Client changes"

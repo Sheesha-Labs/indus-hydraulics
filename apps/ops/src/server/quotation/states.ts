@@ -52,6 +52,7 @@ export async function quotationStates(
       stampMode: true,
       creditHoldAckAt: true,
       validityRiskAckAt: true,
+      validityMode: true,
       priceGuard: true,
       enquiry: { select: { ref: true } },
       client: {
@@ -164,7 +165,8 @@ export async function quotationStates(
   const lapse = guard?.checks.find(
     (c: GuardCheck) => c.key === 'supplier_validity' && c.mark === 'warn'
   )
-  if (lapse && !q.validityRiskAckAt) {
+  // S23-T05: validity per line also answers the lapse (each line prints its supplier's date).
+  if (lapse && !q.validityRiskAckAt && q.validityMode !== 'per_line') {
     const lapsing = await opsDb.quotationLine.findMany({
       where: { quotationId, status: 'priced' },
       select: { sourceQuoteLine: { select: { quote: { select: { validUntil: true } } } } },

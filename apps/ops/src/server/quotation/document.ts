@@ -17,6 +17,7 @@ import { renderDocumentPdf } from '@indus/ops-pdf'
 import { peek } from '../numbering/allocate'
 import { revisionNumberPreview } from '../numbering/revision'
 import { revisionMetaFor } from './revise'
+import { perLineValidityNote } from './validity'
 import { loadLetterhead } from '../documents/assets'
 import { toClientSafeQuotation } from '../documents/mappers'
 import { getActiveTemplate } from '../documents/templates'
@@ -204,6 +205,7 @@ export async function quotationDocument(
   })
   const t = await quotationTerms(quotationId)
   const changes = q.kind === 'revision' ? await revisionMetaFor(quotationId) : null
+  const perLine = await perLineValidityNote(quotationId)
   const date =
     opts.date ??
     q.quotationDate?.toISOString().slice(0, 10) ??
@@ -220,7 +222,10 @@ export async function quotationDocument(
     ...(assumptionsText.length
       ? [{ label: 'Assumptions', text: assumptionsText.join(' · ') }]
       : []),
-    { label: 'Validity', text: `This quotation is valid until ${docDate(until)}.` },
+    {
+      label: 'Validity',
+      text: `This quotation is valid until ${docDate(until)}.${perLine ? ` ${perLine}` : ''}`,
+    },
     // S23-T02: "Changes from R<n-1>" when ticked (the same text in the HTML and the PDF).
     ...(q.kind === 'revision' && q.printChangesNote && changes
       ? [{ label: changes.noteLabel, text: changes.noteText }]
