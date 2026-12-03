@@ -4,3 +4,4 @@
  */
 export const INTAKE = '@indus/intake' as const
 export * from './schema'
+export * from './catalogue-suggestion'

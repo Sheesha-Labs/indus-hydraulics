@@ -38,7 +38,6 @@ const REDIRECT_STUBS = new Set([
   'seo/page.tsx',
   'seo/search/page.tsx',
   'footer/page.tsx',
-  'rfqs/page.tsx',
 ])
 
 function walk(dir: string, acc: string[] = []): string[] {

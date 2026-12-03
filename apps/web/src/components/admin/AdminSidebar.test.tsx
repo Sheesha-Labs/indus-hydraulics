@@ -107,7 +107,7 @@ describe('AdminSidebar folding groups', () => {
     pathname = '/admin/spec-templates'
     const el = render(sidebar())
     expect(sectionButton(el, 'Catalogue').getAttribute('aria-expanded')).toBe('true')
-    for (const name of ['Operations', 'Content', 'System']) {
+    for (const name of ['Content', 'System']) {
       expect(sectionButton(el, name).getAttribute('aria-expanded')).toBe('false')
     }
     expect(el.querySelector('a[aria-current="page"]')?.textContent).toBe('Spec templates')
@@ -117,28 +117,35 @@ describe('AdminSidebar folding groups', () => {
     pathname = '/admin'
     const el = render(sidebar())
     const panel = document.getElementById(
-      sectionButton(el, 'Operations').getAttribute('aria-controls')!
+      sectionButton(el, 'Content').getAttribute('aria-controls')!
     )
     expect(panel?.hasAttribute('inert')).toBe(true)
-    expect(panel?.textContent).toContain('Enquiries')
+    expect(panel?.textContent).toContain('Blog Editor')
+  })
+
+  test('there is no Operations group: it moved to Indus Operations (S21)', () => {
+    pathname = '/admin'
+    const el = render(sidebar())
+    expect(() => sectionButton(el, 'Operations')).toThrow(/no section button/)
+    expect(el.textContent).not.toContain('Enquiries')
   })
 
   test('toggling opens and closes a group and remembers it', () => {
     const el = render(sidebar())
-    const ops = sectionButton(el, 'Operations')
-    act(() => ops.click())
-    expect(ops.getAttribute('aria-expanded')).toBe('true')
-    expect(JSON.parse(window.localStorage.getItem('ih-admin-nav-open')!)).toContain('Operations')
-    act(() => ops.click())
-    expect(ops.getAttribute('aria-expanded')).toBe('false')
+    const content = sectionButton(el, 'Content')
+    act(() => content.click())
+    expect(content.getAttribute('aria-expanded')).toBe('true')
+    expect(JSON.parse(window.localStorage.getItem('ih-admin-nav-open')!)).toContain('Content')
+    act(() => content.click())
+    expect(content.getAttribute('aria-expanded')).toBe('false')
   })
 
   test('restores saved groups but never hides the current page', () => {
     window.localStorage.setItem('ih-admin-nav-open', JSON.stringify(['Content']))
-    pathname = '/admin/rfqs/RFQ-1'
+    pathname = '/admin/users/abc'
     const el = render(sidebar())
     expect(sectionButton(el, 'Content').getAttribute('aria-expanded')).toBe('true')
-    expect(sectionButton(el, 'Operations').getAttribute('aria-expanded')).toBe('true')
+    expect(sectionButton(el, 'System').getAttribute('aria-expanded')).toBe('true')
     expect(sectionButton(el, 'Catalogue').getAttribute('aria-expanded')).toBe('false')
   })
 

@@ -46,4 +46,26 @@ describe('Inngest registries never overlap', () => {
   it('never reuses the retired admin procurement or quote events', () => {
     expect([...ops.events].filter((e) => /^(procurement\/|quote\.)/.test(e))).toEqual([])
   })
+
+  // S21-T05 (ADR-22, ADR-26 step 6): after the cutover the website runs no operations job. The expected list is
+  // what the Inngest dashboard shows for the website app (7 functions).
+  it('leaves the website only its own jobs after the cutover', () => {
+    const text = readFileSync(join(REPO, 'apps/web/src/inngest/functions.ts'), 'utf8')
+    const list = text.slice(text.indexOf('export const allFunctions = ['))
+    const names = list
+      .slice(list.indexOf('[') + 1, list.indexOf(']'))
+      .split(',')
+      .map((x) => x.trim())
+      .filter(Boolean)
+    expect(names).toEqual([
+      'recomputeHealthScores',
+      'gscDailySync',
+      'purgeTrashedMedia',
+      'retryFailedEmails',
+      'scraperJobRun',
+      'productBlueprintGenerate',
+      'newsletterCampaignSend',
+    ])
+    expect([...web.ids].filter((id) => /^(quote\.|procurement\.)/.test(id))).toEqual([])
+  })
 })

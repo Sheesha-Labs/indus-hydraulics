@@ -12,9 +12,6 @@ import {
   Package,
   FolderTree,
   Image as ImageIcon,
-  Factory,
-  Inbox,
-  Users,
   FileText,
   Search,
   UserCog,
@@ -91,14 +88,8 @@ const GROUPS: { section: string; items: NavItem[] }[] = [
       { id: 'scraper', label: 'Competitor scraper', path: 'scraper', Icon: Globe },
     ],
   },
-  {
-    section: 'Operations',
-    items: [
-      { id: 'enquiries', label: 'Enquiries', path: 'enquiries', Icon: Inbox, also: ['rfqs'] },
-      { id: 'suppliers', label: 'Suppliers', path: 'suppliers', Icon: Factory },
-      { id: 'customers', label: 'Accounts', path: 'customers', Icon: Users },
-    ],
-  },
+  // The Operations group (Enquiries, RFQs, Suppliers, Accounts) moved to Indus Operations at the S21 cutover;
+  // its old URLs show "Enquiries have moved to Indus Operations →".
   {
     section: 'Content',
     items: [
