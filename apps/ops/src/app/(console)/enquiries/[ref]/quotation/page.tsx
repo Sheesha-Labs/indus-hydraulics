@@ -133,11 +133,7 @@ export default async function EnquiriesRefQuotationPage({
             />
             <SendPanel enquiryRef={v.enquiryRef} sendCard={v.sendCard} />
             {validity ? (
-              <ValidityPanel
-                v={validity}
-                isOwner={user.role === 'owner'}
-                today={validity.today}
-              />
+              <ValidityPanel v={validity} isOwner={user.role === 'owner'} today={validity.today} />
             ) : null}
             {['sent', 'viewed', 'evaluating'].includes(v.status) ? (
               <Card
