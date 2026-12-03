@@ -63,6 +63,9 @@ export default function MailCorrections({
   }
 
   const unlinkable = records.filter((r) => LINKABLE.has(r.subjectType))
+  const enquiryRef =
+    /^ENQ-\d{4}-\d+/.exec(records.find((r) => r.subjectType === 'enquiry')?.label ?? '')?.[0] ??
+    null
   return (
     <div className="flex flex-wrap gap-2" aria-busy={pending}>
       <Menu
@@ -81,6 +84,17 @@ export default function MailCorrections({
       <Button variant="secondary" onClick={() => router.push(linkHref as never, { scroll: false })}>
         Link to…
       </Button>
+      {enquiryRef ? (
+        // S31-T04 (board 210): move the email, with its quotes and questions, to another enquiry.
+        <Button
+          variant="secondary"
+          onClick={() =>
+            router.push(`/enquiries/${enquiryRef}/link?tab=move&message=${messageId}` as never)
+          }
+        >
+          Move to another enquiry
+        </Button>
+      ) : null}
       {unlinkable.length === 1 ? (
         <Button
           variant="secondary"

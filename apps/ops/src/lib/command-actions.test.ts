@@ -29,6 +29,7 @@ describe('commandActions', () => {
     expect(commandActions('owner', 'GO review').map((a) => a.id)).toEqual(['go-review'])
     expect(commandActions('owner', 'create').map((a) => a.id)).toEqual(['new-enquiry'])
     expect(commandActions('owner', 'open').map((a) => a.id)).toEqual([
+      'open-settings',
       'open-assistant',
       'open-notifications',
     ])

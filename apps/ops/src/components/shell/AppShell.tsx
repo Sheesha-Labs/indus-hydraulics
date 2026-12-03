@@ -139,7 +139,10 @@ function ShellFrame({
         </div>
         {drawer}
       </div>
-      <CommandBar role={user.role} {...(user.role === 'owner' ? { onPause: pause.pause } : {})} />
+      <CommandBar
+        role={user.role}
+        {...(user.role === 'owner' ? { onPause: pause.pause, onResume: pause.resume } : {})}
+      />
       <NotificationsPanel />
     </ShellLiveProvider>
   )
