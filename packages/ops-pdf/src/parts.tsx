@@ -165,23 +165,26 @@ export function RunningHeader({ text }: { text: string }) {
   )
 }
 
-/** "DRAFT" across previews only; an issued document never carries it. */
-export function Watermark() {
+/**
+ * A word across every page: "DRAFT" on previews (never on an issued document), "CANCELLED" on the cancelled
+ * version of a reissued one (S28-T07, board 201: the issued file itself is never touched).
+ */
+export function Watermark({ text = 'DRAFT' }: { text?: string }) {
   return (
     <Text
       fixed
       style={{
         position: 'absolute',
         top: px(480),
-        left: px(120),
+        left: px(text.length > 5 ? 60 : 120),
         fontFamily: SANS,
         fontWeight: 600,
-        ...f(150, 1),
+        ...f(text.length > 5 ? 110 : 150, 1),
         color: C['io-bad-tint'],
         transform: 'rotate(-30deg)',
       }}
     >
-      DRAFT
+      {text}
     </Text>
   )
 }

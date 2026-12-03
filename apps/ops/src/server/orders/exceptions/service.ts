@@ -206,6 +206,16 @@ export async function cancelException(
   }, TX_OPTIONS)
 }
 
+/** cancelException inside a caller's transaction (a reissue undone, S28-T07). */
+export async function cancelInTx(
+  tx: Tx,
+  exceptionId: string,
+  actor: Actor,
+  reason: string
+): Promise<void> {
+  await move(tx, exceptionId, 'cancelled', actor, {}, { reason })
+}
+
 /** Store a drafted email on the exception and ask order_exception_email (Draft and ask) to propose it. */
 export async function draftExceptionEmail(
   exceptionId: string,

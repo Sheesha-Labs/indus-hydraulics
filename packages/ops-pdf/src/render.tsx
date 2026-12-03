@@ -16,6 +16,8 @@ import type { PdfAssets } from './parts'
 export interface RenderOptions {
   /** "DRAFT" across every page: previews only, never an issued document. */
   draft?: boolean
+  /** S28-T07: "CANCELLED" across the cancelled version of a reissued document. */
+  watermark?: 'CANCELLED' | null
 }
 
 export function pdfTitle(data: DocumentData): string {
@@ -65,6 +67,7 @@ async function renderOnce(
   registerFonts()
   freshFonts()
   const draft = opts.draft ?? false
+  const watermark = opts.watermark ?? null
   // Explicit pages from the shared pagination: the screen draws the same pages (S11-T03).
   const pages =
     data.layout === 'estimate'
@@ -75,6 +78,7 @@ async function renderOnce(
             letterhead={letterhead}
             assets={assets}
             draft={draft}
+            watermark={watermark}
           />
         ))
       : paginate(data).map((p) => (
@@ -84,6 +88,7 @@ async function renderOnce(
             letterhead={letterhead}
             assets={assets}
             draft={draft}
+            watermark={watermark}
           />
         ))
   const buffer = await renderToBuffer(

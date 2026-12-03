@@ -12,6 +12,7 @@ import { DOCUMENT_STATUS_WORD, type DocumentStatus } from './labels'
  *   draft → void                          discarded before issue (the number is released)
  *   approved | sent → superseded          reissued with a reason: a new row points at it (supersedesId)
  *   approved | sent → cancelled           cancelled without a replacement
+ *   superseded → approved | sent          a reissue undone inside its window (S28-T07, board 201)
  * Received documents:
  *   received → superseded                 a newer copy arrived
  *   received → void                       misfiled
@@ -74,6 +75,16 @@ export const DOCUMENT_RULES: ReadonlyArray<{
     to: 'draft',
     guard: (c) => (c.reuseReleasedNumber ? null : 'A void document stays as it is'),
   },
+  {
+    from: ['superseded'],
+    to: 'approved',
+    guard: (c) => (c.withinUndo ? null : 'Only a reissue undone inside its window comes back'),
+  },
+  {
+    from: ['superseded'],
+    to: 'sent',
+    guard: (c) => (c.withinUndo ? null : 'Only a reissue undone inside its window comes back'),
+  },
   { from: ['received'], to: 'superseded' },
   { from: ['received'], to: 'void' },
 ]
@@ -87,7 +98,7 @@ export function documentEdges(): ReadonlyArray<
   return [...BY_EDGE.keys()].map((k) => k.split('>') as [DocumentStatusValue, DocumentStatusValue])
 }
 
-/** Statuses a document never leaves. */
+/** Statuses a document never leaves (but for an undo inside its window, or a released number reused). */
 export const DOCUMENT_FINAL: readonly DocumentStatusValue[] = ['superseded', 'cancelled', 'void']
 
 export function canTransitionDocument(
@@ -97,7 +108,8 @@ export function canTransitionDocument(
 ): TransitionCheck {
   if (
     DOCUMENT_FINAL.includes(from) &&
-    !(from === 'void' && to === 'draft' && ctx.reuseReleasedNumber)
+    !(from === 'void' && to === 'draft' && ctx.reuseReleasedNumber) &&
+    !(from === 'superseded' && (to === 'approved' || to === 'sent') && ctx.withinUndo)
   )
     return {
       ok: false,

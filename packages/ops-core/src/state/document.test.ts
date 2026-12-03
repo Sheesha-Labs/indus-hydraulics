@@ -15,6 +15,8 @@ const ALLOWED: Record<string, boolean> = {
   'received>void': true,
   'approved>void': true,
   'void>draft': true,
+  'superseded>approved': true,
+  'superseded>sent': true,
 }
 
 describe('document machine', () => {
@@ -48,6 +50,18 @@ describe('document machine', () => {
           !(from === 'approved' && to === 'void')
         expect(inv.ok).toBe(invAllowed)
       })
+
+  it('a reissue comes back only inside its undo window', () => {
+    expect(canTransitionDocument('superseded', 'sent', { kind: 'order_acknowledgement' }).ok).toBe(
+      false
+    )
+    expect(
+      canTransitionDocument('superseded', 'sent', {
+        kind: 'order_acknowledgement',
+        withinUndo: true,
+      }).ok
+    ).toBe(true)
+  })
 
   it('a sent tax invoice is corrected by a credit note; an approved one may still be reissued', () => {
     expect(canTransitionDocument('sent', 'cancelled', { kind: 'tax_invoice' })).toEqual({

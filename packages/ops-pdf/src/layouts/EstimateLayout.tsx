@@ -35,12 +35,15 @@ export default function EstimateLayout({
   letterhead,
   assets,
   draft,
+  watermark,
 }: {
   /** One page of paginate(): its slice of the document and its position. */
   page: DocPage<EstimateDocument>
   letterhead: Letterhead
   assets: PdfAssets
   draft?: boolean
+  /** S28: a word other than DRAFT (CANCELLED on a reissued document's cancelled version). */
+  watermark?: string | null
 }) {
   const data = page.data
   const no = documentNumber(data.no, data.revision)
@@ -59,7 +62,7 @@ export default function EstimateLayout({
         paddingBottom: px(64),
       }}
     >
-      {draft ? <Watermark /> : null}
+      {watermark ? <Watermark text={watermark} /> : draft ? <Watermark /> : null}
       <Footer
         left={`${letterhead.legalName} · ${no}`}
         label={estimatePageLabel(page.page, page.pageCount)}

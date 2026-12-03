@@ -3,9 +3,11 @@ import ClaimException from '../../../../../../components/orders/exceptions/Claim
 import ClientChangeException from '../../../../../../components/orders/exceptions/ClientChangeException'
 import CollectionException from '../../../../../../components/orders/exceptions/CollectionException'
 import InspectionFailureException from '../../../../../../components/orders/exceptions/InspectionFailureException'
+import ReissueException from '../../../../../../components/orders/exceptions/ReissueException'
 import SupplierDocumentsException from '../../../../../../components/orders/exceptions/SupplierDocumentsException'
 import SupplierIssueException from '../../../../../../components/orders/exceptions/SupplierIssueException'
 import ExceptionSkeleton from '../../../../../../components/skeleton/ExceptionSkeleton'
+import { reissueView } from '../../../../../../server/documents/cancel-reissue'
 import { claimView } from '../../../../../../server/orders/exceptions/claims'
 import { clientChangeView } from '../../../../../../server/orders/exceptions/client-change'
 import { collectionView } from '../../../../../../server/orders/exceptions/collection'
@@ -30,7 +32,7 @@ const TITLE: Readonly<Record<OrderException, string>> = {
 /**
  * Boards 195–201 · Order exceptions (X1). S28-T01 builds board 195 (Ex-Dubai collection), S28-T02 board 196 (failed
  * inspection), S28-T03 board 197 (supplier can't deliver), S28-T04 board 198 (client change), S28-T05
- * board 199 (claims), S28-T06 board 200 (supplier documents); the other kinds show their skeleton until they are built.
+ * board 199 (claims), S28-T06 board 200 (supplier documents) and S28-T07 board 201 (cancel and reissue); the other kinds show their skeleton until they are built.
  */
 export default async function OrdersRefExceptionsKindPage({
   params,
@@ -48,6 +50,10 @@ export default async function OrdersRefExceptionsKindPage({
   if (kindKey === 'collection') {
     const v = await collectionView(order)
     if (v) return <CollectionException v={v} />
+  }
+  if (kindKey === 'reissue') {
+    const v = await reissueView(order)
+    if (v) return <ReissueException v={v} />
   }
   if (kindKey === 'supplier_documents') {
     const v = await supplierDocumentsView(
