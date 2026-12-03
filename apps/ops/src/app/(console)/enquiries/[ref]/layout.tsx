@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
-import type { ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
+import CloseEnquiryModal from '../../../../components/enquiry/close/CloseEnquiryModal'
 import EnquiryRail from '../../../../components/record/EnquiryRail'
 import RecordCockpit from '../../../../components/record/RecordCockpit'
 import StateRecordHeader, {
@@ -88,6 +89,10 @@ export default async function EnquiryLayout({
       bareNested={['rfqs', 'suppliers', 'compare']}
     >
       {children}
+      {/* S22-T05 (board 29): ?close=won|lost on any tab. */}
+      <Suspense fallback={null}>
+        <CloseEnquiryModal enquiryRef={ref} />
+      </Suspense>
     </RecordCockpit>
   )
 }
