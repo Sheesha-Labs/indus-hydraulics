@@ -43,6 +43,8 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.reminders.payments': 'skip',
   'ops.exceptions.detect': 'skip',
   'ops.parts.stats.refresh': 'skip',
+  'ops.catalogue.suggest.scan': 'skip',
+  'ops.catalogue.status.sync': 'skip',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',
