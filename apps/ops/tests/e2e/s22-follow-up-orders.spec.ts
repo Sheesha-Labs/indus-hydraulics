@@ -234,7 +234,8 @@ test('@b69 PO check: decide the difference and create the order', async ({ page,
     alert.waitFor({ timeout: 90_000 }).then(async () => `refused: ${await alert.innerText()}`),
   ])
   expect(outcome).toBe('opened')
-  await expect(page.getByText('Nothing to confirm yet')).toBeVisible()
+  // S24: the Confirmation tab is board 38 (the OA as it will print, the terms on the order).
+  await expect(page.getByText('Terms on this order')).toBeVisible({ timeout: 30_000 })
   await axe(page)
 })
 

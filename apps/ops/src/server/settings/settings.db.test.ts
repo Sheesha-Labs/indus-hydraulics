@@ -80,6 +80,7 @@ const AWAITING = [
   'pipeline.probability', // S22
   'quotation.to_follow', // S23
   'supplier_hold', // S23
+  'orders', // S24
   'intake',
   'retention',
   'auth',

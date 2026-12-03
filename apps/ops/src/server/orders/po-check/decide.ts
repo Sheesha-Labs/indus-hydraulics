@@ -1,4 +1,5 @@
 import 'server-only'
+import { draftSupplierPos } from '../supplier-po-flow'
 import { canTransitionLine } from '@indus/ops-core'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import { SafeError } from '../../../lib/safe-message'
@@ -312,7 +313,18 @@ export async function createOrderFromPo(
         sourceVersion: created.orderRef,
       })
     )
+    // S24-T02: #26 drafts the order acknowledgement (and the advance proforma) at once.
+    const ack = actionRequestEvent({
+      actionKey: 'order_ack_proforma',
+      subjectType: 'order',
+      subjectId: created.orderId,
+      enquiryId: s.enquiryId,
+      trigger: 'order.created',
+      origin: 'live',
+      sourceVersion: 'ack:v0',
+    })
     await emitEvents([
+      { name: ack.name, id: ack.id, data: JSON.parse(JSON.stringify(ack.data)) },
       {
         name: 'ops/order.created',
         id: `order-created:${created.orderId}`,
@@ -321,6 +333,11 @@ export async function createOrderFromPo(
       ...notices.map((e) => ({ name: e.name, id: e.id, data: JSON.parse(JSON.stringify(e.data)) })),
     ]).catch((e) => console.error('[po-check] events after the order were not sent', e))
   }
+  // S24-T04: one draft PO per selected supplier quote, each with its #28 card (the Owner approves each).
+  if (created.created)
+    await draftSupplierPos(created.orderId).catch((e) =>
+      console.error('[po-check] supplier PO drafts were not made', e)
+    )
   return { orderRef: created.orderRef, created: created.created }
 }
 

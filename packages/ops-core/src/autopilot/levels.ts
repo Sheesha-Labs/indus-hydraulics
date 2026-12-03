@@ -92,6 +92,7 @@ export const MAX_LEVELS = {
   client_question_fallback: 'draft_and_ask',
   // S22: a not-chosen note to a supplier always waits for a person.
   supplier_not_chosen_notice: 'draft_and_ask',
+  match_payment: 'suggest',
 } as const satisfies Partial<Record<ActionKey, OrderedLevel>>
 
 export function fixedRule(key: string): AutopilotLevel | null {

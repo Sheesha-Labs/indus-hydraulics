@@ -91,5 +91,9 @@ describe.skipIf(!DB_URL)('orders · local database', () => {
     expect(open.counts.advance).toBeGreaterThanOrEqual(1)
     expect((await listOrders({ view: 'closed' }, true)).rows.some((r) => r.ref === ref)).toBe(false)
     expect((await listOrders({ view: 'advance' }, true)).rows.find((r) => r.ref === ref)?.margin).toBe('18.3%')
+    // S24-T06: the advance column and search by SO.
+    expect(row?.advance).toMatch(/^(Not required|Not requested|Requested |Part-paid |Received )/)
+    expect((await listOrders({ view: 'open', q: ref.toLowerCase() }, false)).rows.map((r) => r.ref)).toEqual([ref])
+    expect((await listOrders({ view: 'open', q: 'no-such-order-xyz' }, false)).rows).toEqual([])
   })
 })

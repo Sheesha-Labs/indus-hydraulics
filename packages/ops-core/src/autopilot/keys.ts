@@ -103,6 +103,8 @@ export const SYSTEM_KEYS = [
   'import_terms',
   // S22 (board 69 step 05, board 29: the suppliers that were not chosen are told, from purchase@)
   'supplier_not_chosen_notice',
+  // S24 (board 40: a client payment that names no proforma is suggested to a person, never recorded alone)
+  'match_payment',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
