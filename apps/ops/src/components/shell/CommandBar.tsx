@@ -183,6 +183,16 @@ function CommandBody({
     return () => clearTimeout(timer)
   }, [query])
   const search = answer.q === query.trim() ? answer.groups : []
+  const settled = answer.q === query.trim()
+  // Board 211 "slow": after 1.5 s without an answer, say so without blocking the input.
+  const [slowFor, setSlowFor] = useState<string | null>(null)
+  useEffect(() => {
+    const q = query.trim()
+    if (!q || settled) return
+    const t = setTimeout(() => setSlowFor(q), 1500)
+    return () => clearTimeout(t)
+  }, [query, settled])
+  const slow = !settled && slowFor === query.trim()
   const attachments = inside.q === query.trim() ? inside.groups : undefined
 
   const ask = (q: string) => {
@@ -266,6 +276,31 @@ function CommandBody({
         })),
       })
 
+    if (slow)
+      out.push({
+        key: 'slow',
+        label: 'Records',
+        rows: [{ id: 'slow', title: 'Still searching…', disabled: true }],
+      })
+    const nothing = settled && search.every((g) => g.hits.length === 0)
+    const known = refs.find((r) => r.match === 'known_format')
+    if (nothing && known)
+      out.push({
+        key: 'not-imported',
+        label: 'Not in Operations',
+        rows: [
+          {
+            id: 'not-imported',
+            title: (
+              <>
+                <b className="font-medium">{known.canonical}</b> is not in Operations yet
+              </>
+            ),
+            sub: 'Search the history import and mail',
+            href: `/search?q=${encodeURIComponent(q)}`,
+          },
+        ],
+      })
     for (const g of [...search, ...(attachments ?? [])])
       if (g.hits.length > 0)
         out.push({
@@ -332,7 +367,7 @@ function CommandBody({
           r.run = () => onChoose(go(href), false)
         }
     return out
-  }, [query, search, attachments, answered, role, onChoose])
+  }, [query, search, settled, slow, attachments, answered, role, onChoose])
 
   const rows = groups.flatMap((g) => g.rows)
   const enabled = rows.map((r, i) => (r.disabled ? -1 : i)).filter((i) => i >= 0)

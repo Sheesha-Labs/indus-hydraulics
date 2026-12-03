@@ -1,6 +1,12 @@
 import { Button } from '@indus/ops-ui/controls'
 import { cn } from '@indus/ops-ui/lib/cn'
-import { EMPTY_LISTS, EmptyState, InlineState, TableSkeleton } from '@indus/ops-ui/states'
+import {
+  EMPTY_LISTS,
+  EmptyState,
+  InlineState,
+  SearchState,
+  TableSkeleton,
+} from '@indus/ops-ui/states'
 import type { ReactNode } from 'react'
 import { ErrorDemo, OfflineDemo } from './StatesDemos'
 
@@ -136,6 +142,56 @@ export default function StatesSpecimen() {
         </Cell>
         <Cell w="w-[520px]">
           <TableSkeleton rows={3} cols={4} />
+        </Cell>
+      </Row>
+      <Row name="Search · not imported" code={'variant="not_imported"'} note="S31 board 211" full>
+        <Cell w="w-[520px]">
+          <SearchState
+            variant="not_imported"
+            title="ENQ-2025-0412 is not in Operations yet"
+            text="It may be older than the history import, or still in its review."
+          />
+        </Cell>
+      </Row>
+      <Row
+        name="Search · no results"
+        code={'variant="no_results"'}
+        note="Did you mean, with counts"
+        full
+      >
+        <Cell w="w-[520px]">
+          <SearchState
+            variant="no_results"
+            title="No results for ‘6316C4’. Did you mean 6316-C4 (3 results) or 6316-C3 (12)?"
+          />
+        </Cell>
+      </Row>
+      <Row
+        name="Search · helper restricted · slow · AI"
+        code={'variant="helper_restricted|slow|ai_unavailable"'}
+        note="Visible states; masking is server-side"
+        full
+      >
+        <Cell w="w-[520px]">
+          <SearchState
+            variant="helper_restricted"
+            title="Margin hidden"
+            text="Quotation opens with prices; margin, landed cost and gross profit are hidden."
+          />
+        </Cell>
+        <Cell w="w-[520px]">
+          <SearchState
+            variant="slow"
+            title="Looking inside attachments took too long"
+            text="Record and email results are shown."
+          />
+        </Cell>
+        <Cell w="w-[520px]">
+          <SearchState
+            variant="ai_unavailable"
+            title="The Assistant could not answer that"
+            text="The Assistant is paused; showing search results."
+          />
         </Cell>
       </Row>
     </>

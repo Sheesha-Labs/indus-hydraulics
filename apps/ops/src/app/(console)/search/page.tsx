@@ -1,6 +1,7 @@
-import { fromSearchRecord, toSearchQuery, type SearchParams } from '@indus/ops-core'
+import { fromSearchRecord, parseReference, toSearchQuery, type SearchParams } from '@indus/ops-core'
 import { Card } from '@indus/ops-ui/card'
-import { Segmented } from '@indus/ops-ui/controls'
+import { ButtonLink, Segmented } from '@indus/ops-ui/controls'
+import { SearchState } from '@indus/ops-ui/states'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
@@ -9,7 +10,7 @@ import { Suspense } from 'react'
 import SavedSearches, { SaveSearch } from '../../../components/search/SavedSearches'
 import {
   savedSearches,
-  searchAttachmentsPage,
+  searchAttachmentsOrSlow,
   searchEmailsPage,
   searchRecordsPage,
 } from '../../../data/search'
@@ -17,6 +18,12 @@ import { requireOpsUser } from '../../../lib/access'
 import type { OpsUser } from '../../../lib/access-core'
 import { signInFor } from '../../../lib/page-access'
 import { answerQuestion } from '../../../server/search/answer-question'
+import { didYouMean, noResultsSentence } from '../../../server/search/did-you-mean'
+import {
+  searchImportHistory,
+  searchMailFor,
+  zohoImportable,
+} from '../../../server/search/not-imported'
 
 const TYPES: ReadonlyArray<{ value: string; label: string; type?: SearchParams['type'] }> = [
   { value: 'all', label: 'All' },
@@ -68,6 +75,10 @@ export default async function SearchPage({
   const href = (patch: Partial<SearchParams>) =>
     `/search?${toSearchQuery({ ...p, cursor: undefined }, patch)}` as Route
   const tv = typeValue(p)
+  const helperHidden =
+    user.role !== 'owner' &&
+    !user.canSeeMargins &&
+    records.rows.some((r) => r.kind === 'quotation' || r.kind === 'order')
   const dateValue =
     p.dateFrom === yearStart() && !p.dateTo ? 'year' : p.dateFrom || p.dateTo ? 'custom' : 'any'
   return (
@@ -145,17 +156,34 @@ export default async function SearchPage({
       previewLabel="Saved searches"
     >
       <div data-built="search" className="flex flex-col gap-4">
+        {answer?.kind === 'fallback' ? (
+          <SearchState
+            variant="ai_unavailable"
+            title="The Assistant could not answer that"
+            text={answer.note}
+          />
+        ) : null}
+        {records.total === 0 && p.q ? (
+          <Missing q={p.q} mail={raw.mail === '1'} href={href} />
+        ) : null}
+        {helperHidden ? (
+          <SearchState
+            variant="helper_restricted"
+            title="Margin hidden"
+            text="Quotation opens with prices; margin, landed cost and gross profit are hidden."
+            bare
+            headingLevel={3}
+          />
+        ) : null}
         {answer?.kind === 'answer' ? (
           <Card eyebrow="Query the Assistant ran">
             <p className="text-io-ink m-0 text-[14px]">{answer.answer}</p>
             <p className="text-io-ink-3 m-0 mt-1 text-[12px]">{answer.queryText}</p>
           </Card>
-        ) : answer?.kind === 'fallback' ? (
-          <p role="status" className="text-io-ink-3 m-0 text-[12.5px]">
-            {answer.note}
-          </p>
         ) : null}
-        <RecordsTable rows={records.rows} />
+        {records.total > 0 ? (
+          <RecordsTable rows={records.rows} hiddenMargin={helperHidden} />
+        ) : null}
         {records.nextCursor ? (
           <Link
             href={href({ cursor: records.nextCursor })}
@@ -191,7 +219,13 @@ function Chip({ label, href }: { label: string; href: Route }) {
   )
 }
 
-function RecordsTable({ rows }: { rows: Awaited<ReturnType<typeof searchRecordsPage>>['rows'] }) {
+function RecordsTable({
+  rows,
+  hiddenMargin,
+}: {
+  rows: Awaited<ReturnType<typeof searchRecordsPage>>['rows']
+  hiddenMargin: boolean
+}) {
   if (rows.length === 0)
     return (
       <p className="text-io-ink-3 m-0 text-[13px]">
@@ -224,7 +258,14 @@ function RecordsTable({ rows }: { rows: Awaited<ReturnType<typeof searchRecordsP
                 </Link>
               </td>
               <td className="text-io-ink max-w-[360px] truncate px-3 py-2">{r.title}</td>
-              <td className="text-io-ink-2 px-3 py-2 whitespace-nowrap">{r.status ?? ''}</td>
+              <td className="text-io-ink-2 px-3 py-2 whitespace-nowrap">
+                {r.status ?? ''}
+                {hiddenMargin && (r.kind === 'quotation' || r.kind === 'order') ? (
+                  <span className="rounded-io-pill bg-io-fill text-io-ink-2 ml-2 px-2 text-[11px]">
+                    Margin hidden
+                  </span>
+                ) : null}
+              </td>
               <td className="text-io-ink-2 px-3 py-2 text-right whitespace-nowrap">
                 {r.value ?? ''}
               </td>
@@ -256,33 +297,28 @@ function Highlighted({ text }: { text: string }) {
 }
 
 async function MailAndFiles({ p, user: _user }: { p: SearchParams; user: OpsUser }) {
-  const [emails, files] = await Promise.all([searchEmailsPage(p), searchAttachmentsPage(p)])
+  const emails = await searchEmailsPage(p)
+  // Attachments run with a 3 s statement budget; a timeout keeps the records and emails on screen (null).
+  const files = await searchAttachmentsOrSlow(p)
+  if (files === null)
+    return (
+      <>
+        <EmailsCard emails={emails} />
+        <SearchState
+          variant="slow"
+          title="Looking inside attachments took too long"
+          text="Record and email results are shown."
+          actions={
+            <ButtonLink href={`/search?${toSearchQuery(p)}` as Route} variant="secondary" size="sm">
+              Try again
+            </ButtonLink>
+          }
+        />
+      </>
+    )
   return (
     <>
-      <Card title={`Emails · ${emails.length}`} titleAs="h2">
-        {emails.length === 0 ? (
-          <p className="text-io-ink-3 m-0 text-[12.5px]">No email matches.</p>
-        ) : (
-          <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[13px]">
-            {emails.map((m) => (
-              <li key={m.id} className="flex flex-col">
-                <Link
-                  href={m.href as Route}
-                  className="io-focus rounded-io-tag text-io-ink font-medium hover:underline"
-                >
-                  {m.subject}
-                </Link>
-                <span className="text-io-ink-3 text-[12px]">
-                  {m.from} · {m.date}
-                </span>
-                <span className="text-io-ink-2 text-[12.5px]">
-                  <Highlighted text={m.snippet} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+      <EmailsCard emails={emails} />
       <Card title={`Attachments · ${files.length}`} titleAs="h2">
         {files.length === 0 ? (
           <p className="text-io-ink-3 m-0 text-[12.5px]">No attachment matches.</p>
@@ -305,5 +341,163 @@ async function MailAndFiles({ p, user: _user }: { p: SearchParams; user: OpsUser
         )}
       </Card>
     </>
+  )
+}
+
+/** Board 211: a known reference that is not in Operations, or nothing at all with "Did you mean". */
+async function Missing({
+  q,
+  mail,
+  href,
+}: {
+  q: string
+  mail: boolean
+  href: (patch: Partial<SearchParams>) => Route
+}) {
+  const parsed = parseReference(q)
+  if (parsed && parsed.match === 'known_format') {
+    const [history, zoho, found] = await Promise.all([
+      searchImportHistory(parsed, q),
+      zohoImportable(parsed),
+      mail ? searchMailFor(parsed.canonical) : Promise.resolve(null),
+    ])
+    return (
+      <SearchState
+        variant="not_imported"
+        title={
+          zoho
+            ? `${parsed.canonical} is a Zoho estimate not imported yet.`
+            : `${parsed.canonical} is not in Operations yet`
+        }
+        text="It may be older than the history import, or still in its review."
+        actions={
+          <>
+            <ButtonLink
+              href={`/search?q=${encodeURIComponent(q)}&mail=1` as Route}
+              variant="primary"
+              size="sm"
+            >
+              Search mail
+            </ButtonLink>
+            <ButtonLink href={'/history-import' as Route} size="sm">
+              Search history import
+            </ButtonLink>
+            {zoho ? (
+              <ButtonLink
+                href={`/history-import?find=${encodeURIComponent(parsed.canonical)}` as Route}
+                size="sm"
+              >
+                Import this one
+              </ButtonLink>
+            ) : null}
+          </>
+        }
+      >
+        {history.length ? (
+          <Card title="In the history import" titleAs="h2">
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
+              {history.map((h) => (
+                <li key={h.id}>
+                  <Link href={h.href as Route} className="io-focus rounded-io-tag text-io-accent">
+                    {h.entity.replace(/_/g, ' ')} · {h.status.replace(/_/g, ' ')}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
+        {found ? (
+          <Card title={`In mail · ${found.hits.length}`} titleAs="h2">
+            {found.failed ? (
+              <p className="text-io-warn m-0 text-[12.5px]">
+                A mailbox could not be searched just now.
+              </p>
+            ) : null}
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[13px]">
+              {found.hits.map((h) => (
+                <li key={`${h.mailbox}:${h.gmailId}`} className="flex flex-col">
+                  <span className="text-io-ink font-medium">{h.subject}</span>
+                  <span className="text-io-ink-3 text-[12px]">
+                    {h.from} · {h.date} · {h.mailbox}
+                  </span>
+                  <span className="flex gap-3 text-[12.5px]">
+                    <a
+                      href={h.gmailUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="io-focus rounded-io-tag text-io-accent"
+                    >
+                      Open in Gmail ↗
+                    </a>
+                    {h.threadId ? (
+                      <Link
+                        href={`/mail/all/${h.threadId}` as Route}
+                        className="io-focus rounded-io-tag text-io-accent"
+                      >
+                        Link to…
+                      </Link>
+                    ) : (
+                      <span className="text-io-ink-3">Not synced into Operations yet</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
+      </SearchState>
+    )
+  }
+  const suggestions = await didYouMean(q)
+  return (
+    <SearchState
+      variant="no_results"
+      title={noResultsSentence(q, suggestions)}
+      actions={
+        suggestions.length ? (
+          <>
+            {suggestions.map((sg, i) => (
+              <ButtonLink
+                key={sg.text}
+                href={href({ q: sg.text })}
+                variant={i === 0 ? 'primary' : 'secondary'}
+                size="sm"
+              >
+                {sg.text}
+              </ButtonLink>
+            ))}
+          </>
+        ) : undefined
+      }
+    />
+  )
+}
+
+function EmailsCard({ emails }: { emails: Awaited<ReturnType<typeof searchEmailsPage>> }) {
+  return (
+    <Card title={`Emails · ${emails.length}`} titleAs="h2">
+      {emails.length === 0 ? (
+        <p className="text-io-ink-3 m-0 text-[12.5px]">No email matches.</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[13px]">
+          {emails.map((m) => (
+            <li key={m.id} className="flex flex-col">
+              <Link
+                href={m.href as Route}
+                className="io-focus rounded-io-tag text-io-ink font-medium hover:underline"
+              >
+                {m.subject}
+              </Link>
+              <span className="text-io-ink-3 text-[12px]">
+                {m.from} · {m.date}
+              </span>
+              <span className="text-io-ink-2 text-[12.5px]">
+                <Highlighted text={m.snippet} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   )
 }

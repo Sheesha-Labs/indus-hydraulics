@@ -1,5 +1,6 @@
 import 'server-only'
 import { groupAmount, lookupForms, parseReference, type SearchParams } from '@indus/ops-core'
+import * as Sentry from '@sentry/nextjs'
 import { opsDb, Prisma } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
 import { hrefForCard } from '../server/search/resolve-reference'
@@ -218,10 +219,13 @@ export interface AttachmentResult {
   href: string
 }
 
-export async function searchAttachmentsPage(p: SearchParams): Promise<AttachmentResult[]> {
+export async function searchAttachmentsPage(
+  p: SearchParams,
+  db: Pick<typeof opsDb, '$queryRaw'> = opsDb
+): Promise<AttachmentResult[]> {
   const q = p.q.trim()
   if (!q || (p.type?.length && !p.type.includes('attachments'))) return []
-  const rows = await opsDb.$queryRaw<
+  const rows = await db.$queryRaw<
     Array<{ id: string; filename: string; page: number; snippet: string; threadId: string | null }>
   >(Prisma.sql`
     SELECT t.id::text, f.filename, t.page,
@@ -260,4 +264,19 @@ export async function savedSearches(userId: string): Promise<SavedSearchRow[]> {
     const s = r.structured as { query?: string } | null
     return { id: r.id, name: r.name, queryText: r.queryText, href: `/search?${s?.query ?? ''}` }
   })
+}
+
+/** Board 211 "slow": null when the attachments search ran out of its 3 s budget (logged without the query). */
+export async function searchAttachmentsOrSlow(p: SearchParams): Promise<AttachmentResult[] | null> {
+  const started = Date.now()
+  try {
+    return await opsDb.$transaction(async (tx) => {
+      await tx.$executeRaw`SET LOCAL statement_timeout = '3s'`
+      return searchAttachmentsPage(p, tx)
+    })
+  } catch (e) {
+    if (!/statement timeout|canceling statement/i.test(String(e))) throw e
+    Sentry.addBreadcrumb({ category: 'search.slow', message: 'attachments', data: { ms: Date.now() - started } })
+    return null
+  }
 }

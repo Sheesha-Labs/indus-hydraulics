@@ -83,9 +83,37 @@ export async function searchCommandAttachments(
   return readAs(async () => {
     const text = parsed.data.q.trim()
     if (text.length < 3) return { seq: parsed.data.seq, groups: [] }
-    return {
-      seq: parsed.data.seq,
-      groups: [{ key: 'attachments', label: 'Attachments', hits: await searchAttachments(text) }],
+    const started = Date.now()
+    try {
+      return {
+        seq: parsed.data.seq,
+        groups: [{ key: 'attachments', label: 'Attachments', hits: await searchAttachments(text) }],
+      }
+    } catch (e) {
+      // Board 211 "slow": the 3 s budget ran out; records and emails are already on screen.
+      if (!/statement timeout|canceling statement/i.test(String(e))) throw e
+      Sentry.addBreadcrumb({
+        category: 'search.slow',
+        message: 'attachments',
+        data: { ms: Date.now() - started },
+      })
+      return {
+        seq: parsed.data.seq,
+        groups: [
+          {
+            key: 'attachments',
+            label: 'Attachments',
+            hits: [
+              {
+                id: 'attachments-slow',
+                title: 'Looking inside attachments took too long.',
+                sub: 'Record and email results are shown. Try again on the search page.',
+                href: `/search?q=${encodeURIComponent(text)}`,
+              },
+            ],
+          },
+        ],
+      }
     }
   })
 }
