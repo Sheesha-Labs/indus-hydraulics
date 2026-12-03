@@ -20,6 +20,7 @@ import { followUpTick } from './followup/follow-up-tick'
 import { poReceived } from './orders/po-received'
 import { remindersAdvance } from './orders/advance'
 import { productionStatus } from './orders/production-status'
+import { shippingChecklist } from './orders/shipping-checklist'
 import { revisionReady } from './quotes/revision-ready'
 import { validityWatch } from './quotes/validity-watch'
 import { fxFetch } from './fx/fx-fetch'
@@ -96,6 +97,7 @@ export const opsFunctions = [
   poReceived,
   remindersAdvance,
   productionStatus,
+  shippingChecklist,
   revisionReady,
   validityWatch,
   rfqChange,

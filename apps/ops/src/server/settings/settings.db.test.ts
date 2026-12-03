@@ -83,6 +83,9 @@ const AWAITING = [
   'orders', // S24
   'production', // S25
   'freight', // S25
+  'documents.client_pack', // S26
+  'invoices', // S26
+  'profit', // S26
   'intake',
   'retention',
   'auth',

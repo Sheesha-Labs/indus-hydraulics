@@ -9,6 +9,7 @@ import {
   type ClientSafeOrderDoc,
   type ClientSafeQuotation,
   type OrderDocInput,
+  type ShippingDocInput,
   type SupplierSafePo,
   type SupplierSafeRfq,
 } from '@indus/ops-core'
@@ -354,4 +355,80 @@ export async function toClientSafeOrderDoc(
     kind: 'pi',
     advancePct: (o.advancePct ?? new Prisma.Decimal(0)).toDecimalPlaces(2).toString(),
   })
+}
+
+/**
+ * S26-T01/T02: the packing list and delivery note of one shipment, client-safe (no price, no supplier field): the
+ * client's PO, the shipment's lines and quantities, the cases and gross weight when known, and the shipment's place
+ * in the order (`-01`, `-02` only when the order ships in more than one).
+ */
+export async function toClientSafeShippingDoc(
+  kind: 'pl' | 'dn',
+  orderId: string,
+  shipmentId: string,
+  opts: { number?: string | null; previewNumber?: string; date?: string } = {}
+): Promise<ClientSafeOrderDoc> {
+  const [o, ships] = await Promise.all([
+    opsDb.order.findUniqueOrThrow({
+      where: { id: orderId },
+      select: {
+        clientPoNumber: true,
+        clientPoDate: true,
+        currency: true,
+        deliveryPoint: true,
+        client: { select: { name: true, legalName: true, city: true, country: true } },
+        contact: { select: { name: true } },
+      },
+    }),
+    opsDb.shipment.findMany({
+      where: { orderId, status: { not: 'cancelled' } },
+      orderBy: { seq: 'asc' },
+      select: {
+        id: true,
+        cases: true,
+        grossKg: true,
+        lines: {
+          select: {
+            qty: true,
+            orderLine: {
+              select: { lineNo: true, description: true, clientPartNo: true, uom: true },
+            },
+          },
+        },
+      },
+    }),
+  ])
+  const s = ships.find((x) => x.id === shipmentId)
+  if (!s) throw new MapperNotBuilt('toClientSafeShippingDoc(unknown shipment)', 'S26')
+  const lines = [...s.lines].sort((a, b) => a.orderLine.lineNo - b.orderLine.lineNo)
+  const doc: ShippingDocInput = {
+    kind,
+    number: opts.number ?? null,
+    ...(opts.previewNumber ? { previewNumber: opts.previewNumber } : {}),
+    date: opts.date ?? new Date().toISOString().slice(0, 10),
+    currency: o.currency,
+    billTo: {
+      label: 'Consignee',
+      name: o.client.legalName || o.client.name,
+      lines: [
+        ...(o.contact?.name ? [`Attn: ${o.contact.name}`] : []),
+        o.deliveryPoint ?? [o.client.city, o.client.country].filter(Boolean).join(', '),
+      ].filter((x): x is string => !!x),
+    },
+    clientPo: `${o.clientPoNumber}${o.clientPoDate ? ` of ${docDate(o.clientPoDate.toISOString().slice(0, 10))}` : ''}`,
+    shipmentNo: ships.indexOf(s) + 1,
+    shipmentCount: ships.length,
+    ...(s.cases ? { packages: s.cases } : {}),
+    ...(s.grossKg ? { grossKg: s.grossKg.toDecimalPlaces(4).toString() } : {}),
+    from: { label: 'From', name: 'Indus Hydraulic Power Trading LLC', lines: ['Dubai, UAE'] },
+    lines: lines.map((l) => ({
+      lineNo: l.orderLine.lineNo,
+      description: l.orderLine.description,
+      ...(l.orderLine.clientPartNo ? { clientPartNumber: l.orderLine.clientPartNo } : {}),
+      qty: l.qty.toDecimalPlaces(4).toString(),
+      uom: l.orderLine.uom,
+      state: 'priced' as const,
+    })),
+  }
+  return createClientSafeOrderDoc(doc)
 }

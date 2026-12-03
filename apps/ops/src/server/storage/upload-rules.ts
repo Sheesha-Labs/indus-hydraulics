@@ -20,6 +20,12 @@ export const UPLOAD_KINDS = {
   logo: { bucket: OPS_BUCKETS.company, mimes: ['image/png', 'image/jpeg'], label: 'Logo' },
   stamp: { bucket: OPS_BUCKETS.company, mimes: ['image/png'], label: 'Stamp' },
   signature: { bucket: OPS_BUCKETS.company, mimes: ['image/png'], label: 'Signature' },
+  // S26 (board 45): a photo of the signed delivery note or proof of delivery.
+  pod: {
+    bucket: OPS_BUCKETS.uploads,
+    mimes: ['image/png', 'image/jpeg'],
+    label: 'Signed delivery copy',
+  },
 } as const satisfies Record<string, UploadKindSpec>
 
 export type UploadKind = keyof typeof UPLOAD_KINDS

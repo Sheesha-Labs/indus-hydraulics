@@ -27,6 +27,14 @@ export interface OrderTransitionContext {
   isCollection?: boolean
   /** Every line has shipped (a part-shipment stays in freight until the last one goes). */
   allShipped?: boolean
+  /** S26: every open shipment delivered (any delivered status, with its POD). */
+  allDelivered?: boolean
+  /** S26: a tax invoice sent for every delivered shipment. */
+  allInvoiced?: boolean
+  /** S26: every client invoice paid. */
+  allPaid?: boolean
+  /** S26: the order's profit is final (board 73). */
+  profitFinal?: boolean
 }
 
 type Guard = (ctx: OrderTransitionContext) => string | null
@@ -90,10 +98,27 @@ export const ORDER_RULES: readonly OrderRule[] = [
     to: 'delivered',
     guard: (c) => (c.isCollection ? null : 'Ship it first'),
   },
-  { from: ['shipped'], to: 'delivered' },
-  { from: ['delivered'], to: 'invoiced' },
-  { from: ['invoiced'], to: 'paid' },
-  { from: ['paid'], to: 'closed' },
+  {
+    from: ['shipped'],
+    to: 'delivered',
+    guard: (c) =>
+      c.allDelivered === false ? 'A shipment is not delivered with a signed copy yet' : null,
+  },
+  {
+    from: ['delivered'],
+    to: 'invoiced',
+    guard: (c) => (c.allInvoiced === false ? 'A delivered shipment has no tax invoice sent' : null),
+  },
+  {
+    from: ['invoiced'],
+    to: 'paid',
+    guard: (c) => (c.allPaid === false ? 'A client invoice is still unpaid' : null),
+  },
+  {
+    from: ['paid'],
+    to: 'closed',
+    guard: (c) => (c.profitFinal === false ? 'Finalise the order profit first' : null),
+  },
   { from: ORDER_CANCELLABLE_STAGES, to: 'cancelled' },
 ]
 
@@ -133,4 +158,46 @@ export function orderTransition(
   const c = canOrderTransition(from, to, ctx)
   if (!c.ok) throw new TransitionRefused(from, to, c.reason)
   return { kind: 'status', field: 'stage', before: from, after: to, ...(reason ? { reason } : {}) }
+}
+
+// ── S26: the stage of a shipped order follows its least advanced open shipment (§5.2) ──────────────────
+
+export interface StageShipment {
+  id: string
+  status: string
+  podDocumentId: string | null
+}
+export interface StageInvoice {
+  kind: string
+  status: string
+  /** null = invoiced for the whole order. */
+  shipmentId: string | null
+}
+
+const IN_TRANSIT = ['collected', 'in_transit', 'arrived', 'customs_cleared', 'out_for_delivery']
+const DELIVERED = ['delivered', 'delivered_with_remarks', 'partially_delivered']
+const SENT_INVOICE = ['sent', 'part_paid', 'short_paid', 'paid', 'disputed', 'overdue']
+const RANK: readonly OrderStage[] = ['freight', 'shipped', 'delivered', 'invoiced', 'paid']
+
+/**
+ * The order stage implied by its shipments and invoices: each open shipment (cancelled ignored) is freight (planned,
+ * booked, ready), shipped (collected and on its way), delivered (with its POD), invoiced (a tax invoice sent for it or
+ * for the whole order) or paid (every such invoice paid); the order is at the least advanced. Null with no open
+ * shipment. A balance shipment from a partial delivery is a new open shipment, so it holds the order back.
+ */
+export function orderStageFromShipments(i: {
+  shipments: readonly StageShipment[]
+  invoices: readonly StageInvoice[]
+}): OrderStage | null {
+  const open = i.shipments.filter((s) => s.status !== 'cancelled')
+  if (!open.length) return null
+  const taxes = i.invoices.filter((v) => v.kind === 'tax_invoice' && v.status !== 'void')
+  const level = (s: StageShipment): OrderStage => {
+    if (!DELIVERED.includes(s.status) || !s.podDocumentId)
+      return IN_TRANSIT.includes(s.status) || DELIVERED.includes(s.status) ? 'shipped' : 'freight'
+    const mine = taxes.filter((v) => v.shipmentId === s.id || v.shipmentId === null)
+    if (!mine.some((v) => SENT_INVOICE.includes(v.status))) return 'delivered'
+    return mine.every((v) => v.status === 'paid') ? 'paid' : 'invoiced'
+  }
+  return open.map(level).reduce((low, s) => (RANK.indexOf(s) < RANK.indexOf(low) ? s : low))
 }

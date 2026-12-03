@@ -26,6 +26,10 @@ export interface DocumentTransitionContext {
   kind: string
   /** A reissue (→ superseded) needs the reason. */
   reissueReason?: string | null
+  /** S26: an approval undone inside its window (the number released; nothing left the building). */
+  withinUndo?: boolean
+  /** S26: a voided row brought back as a draft to reuse the number it released (S17 quotation send). */
+  reuseReleasedNumber?: boolean
 }
 
 type Guard = (c: DocumentTransitionContext, from: DocumentStatusValue) => string | null
@@ -49,7 +53,27 @@ export const DOCUMENT_RULES: ReadonlyArray<{
     guard: (c, from) =>
       sentTaxInvoice(c, from) ?? (c.reissueReason ? null : 'Say why it is reissued'),
   },
-  { from: ['approved', 'sent'], to: 'cancelled', guard: sentTaxInvoice },
+  {
+    from: ['approved', 'sent'],
+    to: 'cancelled',
+    guard: (c) =>
+      c.kind === 'tax_invoice' ? 'A tax invoice is corrected by a credit note.' : null,
+  },
+  {
+    from: ['approved'],
+    to: 'void',
+    guard: (c) =>
+      c.kind === 'tax_invoice'
+        ? 'A tax invoice is corrected by a credit note.'
+        : c.withinUndo
+          ? null
+          : 'Only an approval undone inside its window is voided',
+  },
+  {
+    from: ['void'],
+    to: 'draft',
+    guard: (c) => (c.reuseReleasedNumber ? null : 'A void document stays as it is'),
+  },
   { from: ['received'], to: 'superseded' },
   { from: ['received'], to: 'void' },
 ]
@@ -71,7 +95,10 @@ export function canTransitionDocument(
   to: DocumentStatusValue,
   ctx: DocumentTransitionContext
 ): TransitionCheck {
-  if (DOCUMENT_FINAL.includes(from))
+  if (
+    DOCUMENT_FINAL.includes(from) &&
+    !(from === 'void' && to === 'draft' && ctx.reuseReleasedNumber)
+  )
     return {
       ok: false,
       reason: `A ${DOCUMENT_STATUS_WORD[from].toLowerCase()} document stays as it is`,

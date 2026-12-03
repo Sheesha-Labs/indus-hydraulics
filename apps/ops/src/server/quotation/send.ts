@@ -29,6 +29,7 @@ import { getSetting, getSettings } from '../settings/get'
 import { ZOHO_PUSH_REQUESTED } from '../zoho/push'
 import { NUMBERING_UNSEEDED, runQuotationChecks, type QuotationChecks } from './checks'
 import { quotationDocument, type TermsDiffer } from './document'
+import { changeDocumentStatus } from '../documents/status'
 
 /**
  * #20 Send quotation (S17-T04, board 157; ADR-07, ADR-11, ADR-15). Locked Draft and ask: only the Owner approves,
@@ -352,19 +353,18 @@ export async function scheduleQuotationSend(i: {
         select: { id: true },
       })
       const documentId = voided
-        ? (
-            await tx.document.update({
-              where: { id: voided.id },
-              data: {
-                status: 'draft',
-                subjectType: 'quotation',
-                subjectId: i.quotationId,
-                enquiryId: q0.enquiryId,
-                companyId: inputs.clientId,
-              },
-              select: { id: true },
-            })
-          ).id
+        ? (await changeDocumentStatus(tx, {
+            documentId: voided.id,
+            to: 'draft',
+            ctx: { reuseReleasedNumber: true },
+            data: {
+              subjectType: 'quotation',
+              subjectId: i.quotationId,
+              enquiryId: q0.enquiryId,
+              companyId: inputs.clientId,
+            },
+          }),
+          voided.id)
         : (
             await tx.document.create({
               data: {
@@ -656,7 +656,11 @@ export async function undoQuotationSend(
         await t.quotationDeviation.deleteMany({ where: { quotationId } })
         await t.quotationTerm.deleteMany({ where: { quotationId } })
         if (q.documentId)
-          await t.document.update({ where: { id: q.documentId }, data: { status: 'void' } })
+          await changeDocumentStatus(t, {
+            documentId: q.documentId,
+            to: 'void',
+            ctx: { withinUndo: true },
+          })
       }
     )
     // S18-T07: nothing left the building, so neither does the online link.
@@ -730,8 +734,7 @@ export async function onQuotationOutboundSettled(
             : {}),
         },
       })
-      if (q.documentId)
-        await t.document.update({ where: { id: q.documentId }, data: { status: 'sent' } })
+      if (q.documentId) await changeDocumentStatus(t, { documentId: q.documentId, to: 'sent' })
     }
   )
   // S23-T02: a revision supersedes the quotation it replaces once it has LEFT (not at approval): the old one is

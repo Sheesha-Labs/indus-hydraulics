@@ -110,6 +110,8 @@ export const SYSTEM_KEYS = [
   'client_tpi_notice',
   'book_freight',
   'client_split_consent',
+  // S26 (board 44: a missing supplier or freight document asked for)
+  'request_shipping_document',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -189,6 +191,8 @@ export const SENDS_EXTERNALLY = [
   'client_tpi_notice',
   'book_freight',
   'client_split_consent',
+  // S26 (board 44: a missing supplier or freight document asked for)
+  'request_shipping_document',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]
