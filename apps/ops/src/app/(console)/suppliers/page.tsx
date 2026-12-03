@@ -52,12 +52,12 @@ export default async function SuppliersPage({
   const viewHref = (v: string) =>
     v === 'all'
       ? ('/suppliers' as Route)
-      : v === 'proposed'
-        ? ('/suppliers?view=proposed' as Route)
+      : v === 'proposed' || v === 'forwarders'
+        ? (`/suppliers?view=${v}` as Route)
         : (`/suppliers?${views.find((x) => x.id === v)?.queryText ?? ''}` as Route)
   const currentView =
-    sp.view === 'proposed'
-      ? 'proposed'
+    sp.view === 'proposed' || sp.view === 'forwarders'
+      ? sp.view
       : (views.find(
           (v) =>
             v.queryText ===
@@ -104,6 +104,7 @@ export default async function SuppliersPage({
                 options={[
                   { value: 'all', label: 'All' },
                   { value: 'proposed', label: 'Proposed' },
+                  { value: 'forwarders', label: 'Forwarders' },
                   ...views.map((v) => ({ value: v.id, label: v.name })),
                 ]}
                 hrefFor={viewHref}

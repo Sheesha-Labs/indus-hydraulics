@@ -108,6 +108,7 @@ export const SYSTEM_KEYS = [
   // S25 (board 42: an inspection hold drafts the supplier's certificate request and the client's notice)
   'inspection_certificate_query',
   'client_tpi_notice',
+  'book_freight',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -185,6 +186,7 @@ export const SENDS_EXTERNALLY = [
   // S25 (board 42)
   'inspection_certificate_query',
   'client_tpi_notice',
+  'book_freight',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]

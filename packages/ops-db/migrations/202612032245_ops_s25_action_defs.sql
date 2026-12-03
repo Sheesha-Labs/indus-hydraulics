@@ -3,6 +3,8 @@
 --                                 corrected ones (no client identity: the identifier check runs)
 --   client_tpi_notice             sales@ in the client's thread: the inspection is on hold and a new date follows
 --                                 (no supplier name or reference: the reverse identifier check runs)
+--   book_freight                  (board 43) purchase@ in the forwarder's quote thread: pickups, cargo, consignee and
+--                                 delivery address (forwarder_booking mode: no client PO, quotation or price)
 -- Asserts check_certificates exists.
 
 BEGIN;
@@ -25,13 +27,18 @@ VALUES
   ('client_tpi_notice', 'orders', 'Tell the client an inspection is on hold',
    'An inspection on hold · Drafts the note to the client''s inspector from sales@ in the client''s thread',
    'Never names the supplier or its reference; always waits for a person', 151, true, NULL, 'draft_and_ask',
-   'draft_and_ask', 'draft_and_ask', 'draft_and_ask', 4, '42', 'awaiting')
+   'draft_and_ask', 'draft_and_ask', 'draft_and_ask', 4, '42', 'awaiting'),
+  ('book_freight', 'orders', 'Book freight with a forwarder',
+   'A freight quote chosen on the Freight tab · Drafts the booking from purchase@ in that forwarder''s quote thread',
+   'Never names the client PO, quotation or a price; below the margin floor only the Owner approves', 152, true, NULL, 'draft_and_ask',
+   'draft_and_ask', 'draft_and_ask', 'draft_and_ask', 5, '43', 'awaiting')
 ON CONFLICT ("key") DO NOTHING;
 
 INSERT INTO "ops"."autopilot_setting" ("actionKey", "level", "rules", "version", "updatedAt")
 VALUES
   ('inspection_certificate_query', 'draft_and_ask', '{}', 0, now()),
-  ('client_tpi_notice', 'draft_and_ask', '{}', 0, now())
+  ('client_tpi_notice', 'draft_and_ask', '{}', 0, now()),
+  ('book_freight', 'draft_and_ask', '{}', 0, now())
 ON CONFLICT ("actionKey") DO NOTHING;
 
 COMMIT;
