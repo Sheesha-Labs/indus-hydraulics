@@ -62,6 +62,7 @@ async function loadChecks(paymentId: string, db: Prisma.TransactionClient | type
           status: true,
           inspectionRequired: true,
           matchIssues: { where: { status: { in: ['open', 'in_query'] } }, select: { id: true } },
+          invoices: { select: { status: true, mismatchAmount: true, currency: true } },
           inspections: { orderBy: { createdAt: 'desc' }, take: 1, select: { status: true } },
           payments: {
             where: { status: { in: ['approved', 'paid'] } },
@@ -107,7 +108,22 @@ async function computeChecks(
     matchingGateOpen:
       p.supplierPo.matchIssues.length === 0 && ACTIVE_PO.includes(p.supplierPo.status),
     supplierInvoice:
-      p.kind === 'balance' ? (p.supplierPo.matchIssues.length ? 'mismatch' : 'matched') : null,
+      p.kind === 'balance'
+        ? p.supplierPo.matchIssues.length ||
+          p.supplierPo.invoices.some((v) => v.status === 'mismatch')
+          ? 'mismatch'
+          : 'matched'
+        : null,
+    // S28 (board 200): a supplier invoice that does not match the PO holds every payment on it.
+    invoiceMismatch: (() => {
+      const m = p.supplierPo.invoices.find((v) => v.status === 'mismatch')
+      if (!m) return null
+      const a = m.mismatchAmount ?? new Prisma.Decimal(0)
+      return `${a.isNegative() ? '−' : '+'}${m.currency ?? ''} ${a
+        .abs()
+        .toNumber()
+        .toLocaleString('en-US', { maximumFractionDigits: 2 })}`
+    })(),
     advancePaid:
       p.kind === 'balance' ? (others.some((x) => x.kind === 'advance') ? true : null) : null,
     trigger: {

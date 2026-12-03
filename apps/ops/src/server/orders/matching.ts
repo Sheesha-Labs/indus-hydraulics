@@ -156,6 +156,8 @@ export interface ChainView {
     resolution: string | null
   }>
   gate: GateState
+  /** S28 (board 200): the supplier's commercial invoice against this PO. */
+  supplierInvoice: 'matched' | 'mismatch' | 'awaited'
 }
 
 /** Match the PO against the latest acknowledgement and proforma; upsert the issues; return the grid. */
@@ -328,10 +330,15 @@ export async function chainView(poId: string): Promise<ChainView> {
     }),
     opsDb.supplierPo.findUniqueOrThrow({
       where: { id: poId },
-      select: { number: true, currency: true },
+      select: { number: true, currency: true, invoices: { select: { status: true } } },
     }),
   ])
   const gate = await gateFor(poId)
+  const invoice: ChainView['supplierInvoice'] = po.invoices.some((i) => i.status === 'mismatch')
+    ? 'mismatch'
+    : po.invoices.some((i) => i.status === 'matched' || i.status === 'accepted')
+      ? 'matched'
+      : 'awaited'
   const s = (n: Prisma.Decimal | null) => (n === null ? null : n.toDecimalPlaces(2).toString())
   return {
     poId,
@@ -373,6 +380,7 @@ export async function chainView(poId: string): Promise<ChainView> {
       resolution: i.resolution,
     })),
     gate,
+    supplierInvoice: invoice,
   }
 }
 
