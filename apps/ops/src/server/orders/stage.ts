@@ -1,6 +1,7 @@
 import 'server-only'
 import {
   canOrderTransition,
+  orderStageFromShipments,
   TransitionRefused,
   type OrderStage,
   type OrderTransitionContext,
@@ -53,4 +54,42 @@ export async function changeOrderStage(
     }
   )
   return from
+}
+
+const FORWARD: readonly OrderStage[] = ['freight', 'shipped', 'delivered', 'invoiced', 'paid']
+
+/**
+ * S26-T05: move a shipped order to the stage its shipments and invoices imply (orderStageFromShipments: the least
+ * advanced open shipment), one allowed step at a time, never backwards. Returns the stage it ends at.
+ */
+export async function syncOrderStageFromShipments(
+  tx: Prisma.TransactionClient,
+  orderId: string,
+  actor: Actor,
+  actionId: string | null = null
+): Promise<OrderStage> {
+  const o = await tx.order.findUniqueOrThrow({
+    where: { id: orderId },
+    select: {
+      stage: true,
+      shipments: { select: { id: true, status: true, podDocumentId: true } },
+      clientInvoices: { select: { kind: true, status: true, shipmentId: true } },
+    },
+  })
+  const target = orderStageFromShipments({ shipments: o.shipments, invoices: o.clientInvoices })
+  let stage = o.stage as OrderStage
+  if (!target || !FORWARD.includes(stage)) return stage
+  while (FORWARD.indexOf(stage) < FORWARD.indexOf(target)) {
+    const next = FORWARD[FORWARD.indexOf(stage) + 1]!
+    await changeOrderStage(tx, {
+      orderId,
+      to: next,
+      ctx: { allShipped: true, allDelivered: true, allInvoiced: true, allPaid: true },
+      actor,
+      actionId,
+      note: 'Follows its shipments',
+    })
+    stage = next
+  }
+  return stage
 }

@@ -2,6 +2,7 @@ import 'server-only'
 import {
   buildDocumentChecklist,
   buildSupplierDenyList,
+  buildDn,
   buildPl,
   certificatePolicy,
   checklistProgress,
@@ -311,6 +312,17 @@ export async function generatePackingList(
   orderRef: string,
   shipmentId: string
 ): Promise<string> {
+  return generateShippingDoc(by, orderRef, shipmentId, 'pl')
+}
+
+/** A packing list or delivery note of one shipment (S26-T01, T02), numbered from the order's one base per kind. */
+export async function generateShippingDoc(
+  by: Actor,
+  orderRef: string,
+  shipmentId: string,
+  kind: 'pl' | 'dn'
+): Promise<string> {
+  const recordKind = kind === 'pl' ? ('packing_list' as const) : ('delivery_note' as const)
   const o = await opsDb.order.findUnique({
     where: { ref: orderRef },
     select: { id: true, enquiryId: true, clientId: true, currency: true },
@@ -324,27 +336,29 @@ export async function generatePackingList(
   const already = await opsDb.document.findFirst({
     where: {
       orderId: o.id,
-      kind: 'packing_list',
+      kind: recordKind,
       subjectType: 'shipment',
       subjectId: s.id,
       status: { in: SENT_OR_ISSUED },
     },
     select: { id: true },
   })
-  if (already) throw new SafeError('This shipment already has its packing list.')
+  if (already)
+    throw new SafeError(
+      `This shipment already has its ${kind === 'pl' ? 'packing list' : 'delivery note'}.`
+    )
   const prior = await opsDb.document.findFirst({
-    where: { orderId: o.id, kind: 'packing_list', number: { not: null } },
+    where: { orderId: o.id, kind: recordKind, number: { not: null } },
     orderBy: { createdAt: 'asc' },
     select: { number: true },
   })
   const base = prior?.number?.replace(/-\d{2}$/, '') ?? null
   const { documentId, number } = await opsDb.$transaction(async (tx) => {
     await setActor(tx, { kind: 'user', id: by.id })
-    const n =
-      base ?? (await allocate(tx, 'packing_list', '', { type: 'order', id: o.id })).formatted
+    const n = base ?? (await allocate(tx, recordKind, '', { type: 'order', id: o.id })).formatted
     const doc = await tx.document.create({
       data: {
-        kind: 'packing_list',
+        kind: recordKind,
         direction: 'produced',
         number: `${n}#${s.label}`,
         status: 'draft',
@@ -358,10 +372,10 @@ export async function generatePackingList(
     })
     return { documentId: doc.id, number: n }
   }, TX_OPTIONS)
-  const safe = (await toClientSafeShippingDoc('pl', o.id, s.id, {
+  const safe = (await toClientSafeShippingDoc(kind, o.id, s.id, {
     number,
   })) as ClientSafeOrderDoc<ShippingDocInput>
-  const data = buildPl(safe, {
+  const data = (kind === 'pl' ? buildPl : buildDn)(safe, {
     signer: { name: 'Logistics', role: 'Logistics' },
     terms: [],
     bank: null,
@@ -369,7 +383,7 @@ export async function generatePackingList(
   await issueVersion(
     documentId,
     {
-      kind: 'pl',
+      kind,
       data,
       number: data.no ?? number,
       orderId: o.id,
@@ -384,7 +398,7 @@ export async function generatePackingList(
         await tx.shippingDocRequirement.updateMany({
           where: {
             orderId: o.id,
-            documentKind: 'packing_list',
+            documentKind: recordKind,
             issuer: 'indus',
             OR: [{ shipmentId: s.id }, { shipmentId: null }],
           },
