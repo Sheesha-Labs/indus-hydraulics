@@ -23,6 +23,7 @@ import {
   type RfqMessagesPreview,
   type SendTimingRules,
   type WeekendTable,
+  sourceKeys,
 } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
@@ -629,6 +630,13 @@ export async function createChaseTask(
     dueAt: Date
   }
 ): Promise<string> {
+  // S30-T05: the phone chase is a generated task (one per recipient, `chase:<recipientId>:call`), so a decision
+  // replayed never makes a second call task; it is a person's choice, so tasks.auto does not gate it.
+  const sourceKey = t.kind === 'call' ? sourceKeys.chase(t.recipientId, 'call') : null
+  if (sourceKey) {
+    const existing = await tx.task.findFirst({ where: { sourceKey }, select: { id: true } })
+    if (existing) return existing.id
+  }
   let id = ''
   await writeTracked(
     tx,
@@ -645,8 +653,9 @@ export async function createChaseTask(
         await x.task.create({
           data: {
             title: t.title,
-            kind: t.kind,
+            kind: sourceKey ? 'chase' : t.kind,
             source: 'assistant',
+            ...(sourceKey ? { sourceKey } : {}),
             dueAt: t.dueAt,
             assigneeId: t.ownerId,
             enquiryId: t.enquiryId,

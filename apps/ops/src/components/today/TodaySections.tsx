@@ -79,7 +79,7 @@ export function TodayRail({ model }: { model: TodayModel }) {
           ) : null}
         </dl>
       </Card>
-      <Card eyebrow="This week">
+      <Card eyebrow="This week" link={{ label: 'Tasks →', href: '/tasks' }}>
         {model.thisWeek.length ? (
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[12.5px]">
             {model.thisWeek.map((r) => (

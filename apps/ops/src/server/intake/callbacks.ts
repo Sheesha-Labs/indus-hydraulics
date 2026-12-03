@@ -5,6 +5,7 @@ import {
   transitionCallback,
   type CallbackOutcome,
   type CallbackStatusValue,
+  sourceKeys,
   type WeekendTable,
 } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
@@ -20,6 +21,7 @@ import { raiseNotification } from '../notify/raise'
 import { resolveNotifications, resolveNotificationsWithPrefix } from '../notify/resolve'
 import { getSettings } from '../settings/get'
 import { createLead } from '../lead/create'
+import { upsertGeneratedTask } from '../tasks/generate'
 import { createWebsiteEnquiry } from './process'
 import { pasteIntakeText } from './upload'
 import { notifyKey } from '../notify/resolvers'
@@ -41,6 +43,11 @@ async function stopAlerts(id: string, why: string): Promise<void> {
   await emitEvent({ name: CALLBACK_CALLED, id: `callback-called:${id}:${why}`, data: { id } })
   await resolveNotificationsWithPrefix(`${notifyKey('callback', id)}:`)
   await resolveNotifications(notifyKey('callback_requested', id))
+  // The generated call task is done once a call is logged or the call-back closed.
+  await opsDb.task.updateMany({
+    where: { sourceKey: sourceKeys.callback(id), status: 'open' },
+    data: { status: 'done', completedAt: new Date() },
+  })
 }
 type Person = { id: string }
 
@@ -345,6 +352,24 @@ export async function announceCallback(id: string): Promise<{ raised: boolean }>
     subjectId: id,
     ...(cb.enquiryId ? { enquiryId: cb.enquiryId } : {}),
   })
+  // S30-T05: the call on the Owner's calendar at the promised time (callback:<id>, gated by tasks.auto).
+  const owner = await opsDb.user.findFirst({
+    where: { role: 'owner', status: 'active' },
+    select: { id: true },
+  })
+  await opsDb.$transaction((tx) =>
+    upsertGeneratedTask(tx, {
+      sourceKey: sourceKeys.callback(id),
+      title: `Call back ${cb.name} · ${cb.phoneE164}`,
+      kind: 'call',
+      dueAt: cb.dueAt,
+      durationMinutes: 15,
+      assigneeId: owner?.id ?? null,
+      enquiryId: cb.enquiryId,
+      subjectType: 'callback_request',
+      subjectId: id,
+    })
+  )
   return { raised: true }
 }
 

@@ -375,9 +375,12 @@ describe.skipIf(!DB_URL)('chasers · local database', () => {
     )
     const tasks = await opsDb.task.findMany({
       where: { subjectId: s.recipientIds[A]! },
-      select: { kind: true, status: true, title: true },
+      select: { kind: true, status: true, title: true, sourceKey: true },
     })
-    expect(tasks.find((t) => t.kind === 'call')?.title).toMatch(/^Call /)
+    // S30-T05: the phone chase is a generated task (kind chase, one per recipient).
+    const call = tasks.find((t) => t.kind === 'chase')
+    expect(call?.title).toMatch(/^Call /)
+    expect(call?.sourceKey).toBe(`chase:${s.recipientIds[A]!}:call`)
     expect(tasks.find((t) => t.kind === 'follow_up')?.status).toBe('done')
   })
 })

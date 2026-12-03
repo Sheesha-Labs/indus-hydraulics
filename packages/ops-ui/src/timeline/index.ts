@@ -1,4 +1,4 @@
-// Timeline kit (K-08, 05 §3.8). All parts are shared (no client state).
+// Timeline kit (K-08, 05 §3.8). All parts are shared (no client state) except WeekCalendar (S30, board 56: drag).
 export {
   default as Timeline,
   TIMELINE_MARK_TEXT,
@@ -28,3 +28,9 @@ export {
 } from './Gantt'
 export { default as Diff, type DiffProps, type DiffRow } from './Diff'
 export { default as WizardSteps, type WizardStepsProps } from './WizardSteps'
+export {
+  default as WeekCalendar,
+  type WeekCalendarProps,
+  type WeekItem,
+  type WeekTone,
+} from './WeekCalendar'
