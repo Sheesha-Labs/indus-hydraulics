@@ -48,7 +48,8 @@ export default async function OrdersPage({
   const user = await requireOpsUser().catch(signInFor('/orders'))
   const sp = await searchParams
   const params = orderListParams.parse({ view: one(sp.view), cursor: one(sp.cursor) })
-  const list = await listOrders(params, user.canSeeMargins)
+  const margins = user.role === 'owner' || user.canSeeMargins
+  const list = await listOrders(params, margins)
   const href = (v: OrderView, c?: string) => {
     const p = new URLSearchParams()
     if (v !== 'open') p.set('view', v)
@@ -94,7 +95,7 @@ export default async function OrdersPage({
       ),
     },
     { key: 'next', label: 'Next step', type: 'text', value: (r) => r.nextStep },
-    ...(user.canSeeMargins
+    ...(margins
       ? [
           {
             key: 'margin',
@@ -131,7 +132,7 @@ export default async function OrdersPage({
           <DataTable
             caption="Orders"
             gridClass={
-              user.canSeeMargins
+              margins
                 ? 'grid-cols-[110px_minmax(0,1.4fr)_130px_120px_140px_120px_minmax(0,1fr)_80px]'
                 : 'grid-cols-[110px_minmax(0,1.4fr)_130px_120px_140px_120px_minmax(0,1fr)]'
             }

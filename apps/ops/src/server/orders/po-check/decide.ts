@@ -129,7 +129,7 @@ export async function createOrderFromPo(
       incoterm: true,
       incotermPlace: true,
       vatTreatment: true,
-      enquiry: { select: { contactId: true, stage: true } },
+      enquiry: { select: { contactId: true, stage: true, clientId: true } },
       lines: {
         select: { id: true, lineNo: true, enquiryLineId: true, uom: true, clientPartNo: true },
       },
@@ -142,7 +142,9 @@ export async function createOrderFromPo(
     throw new SafeError(
       `Orders above AED ${GUARDRAIL_AED.toLocaleString('en-US')} are created by the Owner.`
     )
-  if (!q.clientId) throw new SafeError('The quotation has no client.')
+  // A quotation carries its client; an older one may not, and the enquiry's client is the same company.
+  const clientId = q.clientId ?? q.enquiry.clientId
+  if (!clientId) throw new SafeError('The enquiry has no client.')
   const ref = orderRefFor(s.enquiryRef)
   const advance = Number(/(\d{1,3})\s*%\s*advance/i.exec(s.po.terms?.payment ?? '')?.[1] ?? 0)
   // Suppliers with a captured quote and nothing selected: each gets a not-chosen note (Draft and ask).
@@ -177,7 +179,7 @@ export async function createOrderFromPo(
           ref,
           enquiryId: s.enquiryId,
           quotationId: s.quotationId,
-          clientId: q.clientId!,
+          clientId,
           contactId: q.enquiry.contactId,
           clientPoNumber: s.clientPoNumber ?? 'Not stated',
           clientPoDate: s.clientPoDate ? new Date(`${s.clientPoDate}T00:00:00Z`) : null,

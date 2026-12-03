@@ -14,7 +14,8 @@ export const closeFormAction = defineAction({
   schema: z.object({ enquiryRef: ref }),
   roles: ['owner', 'helper'],
   readOnlySafe: true,
-  handler: async (i, ctx) => closeForm(i.enquiryRef, ctx.user),
+  handler: async (i, ctx) =>
+    closeForm(i.enquiryRef, { canSeeMargins: ctx.user.role === 'owner' || ctx.user.canSeeMargins }),
 })
 
 export const closeEnquiryLostAction = defineAction({

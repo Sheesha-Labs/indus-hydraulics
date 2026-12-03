@@ -30,7 +30,10 @@ export default async function OrderLayout({
   // S22-T06: a real order reads its cockpit (cached; the tabs reading it again cost nothing). The viewer is read
   // only to mask the margin; outside production SO-0001 without a row is the S02 neutral fixture.
   const viewer = await requireOpsUser().catch(() => null)
-  const c = await getOrderCockpit(ref, viewer?.canSeeMargins ?? false)
+  const c = await getOrderCockpit(
+    ref,
+    viewer ? viewer.role === 'owner' || viewer.canSeeMargins : false
+  )
   if (c)
     return (
       <RecordCockpit

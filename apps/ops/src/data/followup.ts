@@ -56,6 +56,7 @@ export type FollowUpBoard = {
 const CHANNEL: Record<string, string> = { call: 'Call', email: 'Email', meeting: 'Meeting', view: 'View', note: 'Note' }
 
 export async function getFollowUpBoard(ref: string, user: OpsUser, filter: FollowUpFilter = 'all'): Promise<FollowUpBoard | null> {
+  const margins = user.role === 'owner' || user.canSeeMargins
   const e = await opsDb.enquiry.findUnique({
     where: { ref },
     select: {
@@ -94,7 +95,7 @@ export async function getFollowUpBoard(ref: string, user: OpsUser, filter: Follo
   const statuses = CLIENT_STATUSES.map((s) => ({ value: s, label: CLIENT_STATUS_LABEL[s], probability: table[s] ?? null }))
   const contactFirstName = e.contact?.name?.split(/\s+/)[0] ?? null
   if (!q?.sentAt)
-    return { enquiryId: e.id, enquiryRef: e.ref, quotation: null, contactFirstName, items: [], touches: 0, unresponsive: false, statuses, canSeeMargins: user.canSeeMargins }
+    return { enquiryId: e.id, enquiryRef: e.ref, quotation: null, contactFirstName, items: [], touches: 0, unresponsive: false, statuses, canSeeMargins: margins }
 
   const [sent, entries, events, mail, tasks] = await Promise.all([
     q.sentOutboundId
@@ -220,14 +221,14 @@ export async function getFollowUpBoard(ref: string, user: OpsUser, filter: Follo
       nextTouchAt: q.nextTouchAt?.toISOString().slice(0, 10) ?? null,
       remindersPausedUntil: q.remindersPausedUntil?.toISOString().slice(0, 10) ?? null,
       superseded: !!q.supersededBy,
-      landedAed: user.canSeeMargins && q.landedTotalAed != null ? Number(q.landedTotalAed) : null,
-      fxToAed: user.canSeeMargins && q.fxRateToAed != null ? Number(q.fxRateToAed) : null,
+      landedAed: margins && q.landedTotalAed != null ? Number(q.landedTotalAed) : null,
+      fxToAed: margins && q.fxRateToAed != null ? Number(q.fxRateToAed) : null,
     },
     contactFirstName,
     items: items.filter(keep),
     touches: entries.length,
     unresponsive: tasks.some((t) => t.title.includes('no answer')),
     statuses,
-    canSeeMargins: user.canSeeMargins,
+    canSeeMargins: margins,
   }
 }

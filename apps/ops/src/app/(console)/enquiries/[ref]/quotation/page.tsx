@@ -36,7 +36,11 @@ export default async function EnquiriesRefQuotationPage({
     const check = await loadPoCheck(poId)
     if (!check || check.enquiryRef !== r) notFound()
     return (
-      <PoCheckView s={check} isOwner={user.role === 'owner'} canSeeMargins={user.canSeeMargins} />
+      <PoCheckView
+        s={check}
+        isOwner={user.role === 'owner'}
+        canSeeMargins={user.role === 'owner' || user.canSeeMargins}
+      />
     )
   }
   const v = await getQuotationTab(r, user)
