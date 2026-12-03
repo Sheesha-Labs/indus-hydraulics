@@ -279,6 +279,23 @@ function CommandBody({
           })),
         })
 
+    if (q.length >= 2)
+      out.push({
+        key: 'see-all',
+        label: 'Search',
+        rows: [
+          {
+            id: 'see-all',
+            title: (
+              <>
+                See all results for <b className="font-medium">“{q}”</b>
+              </>
+            ),
+            href: `/search?${new URLSearchParams(question ? { q, ask: '1' } : { q }).toString()}`,
+          },
+        ],
+      })
+
     const actions = commandActions(role, q)
     if (actions.length > 0)
       out.push({
