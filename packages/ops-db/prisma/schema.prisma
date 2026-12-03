@@ -1836,6 +1836,9 @@ enum AiPurpose {
   translate
   other
 
+  /// S31: command-bar answers (a typed query, never SQL).
+  answer_question
+
   @@schema("ops")
 }
 

@@ -13,6 +13,8 @@ export type CommandEffect =
   | { type: 'panel'; panel: ShellPanel }
   /** Owner only: pause everything (C22). The pause action itself is wired in S05. */
   | { type: 'pause' }
+  /** Owner only: resume after a pause (S31). */
+  | { type: 'resume' }
 
 export interface CommandAction {
   id: string
@@ -50,6 +52,43 @@ export const COMMAND_ACTIONS: readonly CommandAction[] = [
     roles: ['owner', 'helper'],
     effect: { type: 'go', href: '/review' },
     keywords: ['proposals', 'approve'],
+  },
+  {
+    id: 'go-today',
+    label: 'Go to Today',
+    keys: 'G T',
+    roles: BOTH,
+    effect: { type: 'go', href: '/today' },
+    keywords: ['home', 'brief'],
+  },
+  {
+    id: 'go-mail',
+    label: 'Go to Mail',
+    keys: 'G M',
+    roles: BOTH,
+    effect: { type: 'go', href: '/mail/all' },
+    keywords: ['inbox', 'email'],
+  },
+  {
+    id: 'resume-assistant',
+    label: 'Resume Assistant',
+    roles: ['owner'],
+    effect: { type: 'resume' },
+    keywords: ['start', 'continue', 'restart'],
+  },
+  {
+    id: 'open-settings',
+    label: 'Open settings',
+    roles: BOTH,
+    effect: { type: 'go', href: '/settings' },
+    keywords: ['preferences', 'configure'],
+  },
+  {
+    id: 'rebuild-search',
+    label: 'Rebuild search index',
+    roles: ['owner'],
+    effect: { type: 'go', href: '/settings/privacy' },
+    keywords: ['reindex', 'search', 'index'],
   },
   {
     id: 'open-assistant',

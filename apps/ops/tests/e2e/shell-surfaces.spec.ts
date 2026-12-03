@@ -114,18 +114,18 @@ test.describe('command-bar', () => {
       'aria-activedescendant',
       (await options.nth(1).getAttribute('id'))!
     )
-    // On into the next group (Actions match nothing here, so ↓ wraps past the disabled Ask row).
+    // On into the next group (S31: search results or the Ask row), and back.
     await page.keyboard.press('ArrowDown')
-    await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+    await expect(options.nth(1)).toHaveAttribute('aria-selected', 'false')
     await page.keyboard.press('ArrowUp')
     await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true')
     // Typing resets the active row to the first one.
     await input.press('2')
     await expect(page.getByRole('option').first()).toHaveAttribute('aria-selected', 'true')
-    // Words match actions: "open" finds the two panel actions.
+    // Words match actions: "open" finds settings and the two panel actions.
     await input.fill('open')
     const acts = page.getByRole('group', { name: 'Actions' }).getByRole('option')
-    await expect(acts).toHaveCount(2)
+    await expect(acts).toHaveCount(3)
     await page.keyboard.press('ArrowDown')
     await expect(acts.nth(1)).toHaveAttribute('aria-selected', 'true')
 

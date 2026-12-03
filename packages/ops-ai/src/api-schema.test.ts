@@ -16,4 +16,9 @@ describe('apiSchema', () => {
     expect(s).toContain('"enum":["x","y"]')
     expect(s).toContain('"additionalProperties":false')
   })
+  it('turns oneOf (a discriminated union) into anyOf', () => {
+    expect(apiSchema({ oneOf: [{ type: 'object', properties: { t: { const: 'a' } } }] })).toEqual({
+      anyOf: [{ type: 'object', properties: { t: { const: 'a' } }, additionalProperties: false }],
+    })
+  })
 })

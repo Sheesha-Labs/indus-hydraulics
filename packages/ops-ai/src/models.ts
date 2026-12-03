@@ -27,6 +27,7 @@ export const AI_PURPOSES = [
   'summarise',
   'translate',
   'other',
+  'answer_question',
 ] as const
 export type AiPurpose = (typeof AI_PURPOSES)[number]
 
@@ -41,6 +42,7 @@ export type Route =
   | 'identity'
   | 'research'
   | 'compare'
+  | 'answer'
 
 export interface RouteSpec {
   model: ModelId
@@ -63,6 +65,8 @@ export const ROUTES: Readonly<Record<Route, RouteSpec>> = {
   identity: { model: MODELS.sonnet, effort: 'medium', purpose: 'other' },
   research: { model: MODELS.opus, effort: 'high', purpose: 'research' },
   compare: { model: MODELS.opus, effort: 'high', purpose: 'compare' },
+  // S31: a command-bar question becomes one typed query (Sonnet, low effort, 1–3 s).
+  answer: { model: MODELS.sonnet, effort: 'low', purpose: 'answer_question' },
 }
 
 /**

@@ -18,7 +18,13 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
-import { searchCommand, type CommandSearch } from '../../actions/read/shell-panels'
+import {
+  askCommand,
+  searchCommand,
+  searchCommandAttachments,
+  type CommandSearch,
+} from '../../actions/read/shell-panels'
+import type { Answer } from '../../server/search/answer-question'
 import type { OpsRole } from '../../lib/access-core'
 import {
   commandActions,
@@ -34,6 +40,8 @@ export interface CommandBarProps {
   role: OpsRole
   /** Owner only: pause everything (S05 wires the action). Without it the row explains itself. */
   onPause?: () => void
+  /** Owner only: resume (S31). */
+  onResume?: () => void
 }
 
 /** How long typing settles before the search read runs (05 §7.6). */
@@ -64,7 +72,7 @@ interface Group {
  * (the searchCommand read, debounced, stale answers dropped by sequence id; empty until S31) · Actions (the
  * role-filtered registry) · Ask the Assistant (disabled until S31).
  */
-export default function CommandBar({ role, onPause }: CommandBarProps) {
+export default function CommandBar({ role, onPause, onResume }: CommandBarProps) {
   const shell = useShell()
   const open = shell.panels.command
   const opener = useReturnFocus(open)
@@ -79,6 +87,9 @@ export default function CommandBar({ role, onPause }: CommandBarProps) {
       else router.push(fx.href as Route)
     } else if (fx.type === 'panel') {
       shell.open(fx.panel satisfies ShellPanel)
+    } else if (fx.type === 'resume') {
+      if (onResume) onResume()
+      else toast({ kind: 'info', title: 'Resuming is the Owner’s.' })
     } else if (onPause) {
       onPause()
     } else {
@@ -145,43 +156,96 @@ function CommandBody({
     groups: [],
   })
   const seq = useRef(0)
+  // Attachments arrive in a second phase, after records and mail.
+  const [inside, setInside] = useState<{ q: string; groups: CommandSearch['groups'] | null }>({
+    q: '',
+    groups: null,
+  })
+  // Question mode: the Assistant's answer for one question.
+  const [asked, setAsked] = useState<{ q: string; result: Answer | null } | null>(null)
 
   // The search read: debounced, and an answer for an older query is dropped.
   useEffect(() => {
     const q = query.trim()
     const mine = ++seq.current
     if (!q) return
+    const run = async () => {
+      const r = await searchCommand(q, mine)
+      if (!(r.success && r.data.seq === seq.current)) return
+      setAnswer({ q, groups: r.data.groups })
+      setInside({ q, groups: null })
+      const a = await searchCommandAttachments(q, mine)
+      if (a.success && a.data.seq === seq.current) setInside({ q, groups: a.data.groups })
+    }
     const timer = setTimeout(() => {
-      void searchCommand(q, mine).then((r) => {
-        if (r.success && r.data.seq === seq.current) setAnswer({ q, groups: r.data.groups })
-      })
+      void run()
     }, SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(timer)
   }, [query])
   const search = answer.q === query.trim() ? answer.groups : []
+  const attachments = inside.q === query.trim() ? inside.groups : undefined
+
+  const ask = (q: string) => {
+    setAsked({ q, result: null })
+    void askCommand(q).then((r) =>
+      setAsked((cur) =>
+        cur && cur.q === q
+          ? { q, result: r.success ? r.data : { kind: 'fallback', note: r.error } }
+          : cur
+      )
+    )
+  }
+  const answered = asked && asked.q === query.trim() ? asked : null
 
   const groups = useMemo<Group[]>(() => {
     const q = query.trim()
     const out: Group[] = []
     const go = (href: string): CommandEffect => ({ type: 'go', href })
     const question = q !== '' && looksLikeQuestion(q)
-    const ask: Group = {
-      key: 'ask',
-      label: 'Ask the Assistant',
-      rows: [
-        {
-          id: 'ask',
-          title: (
-            <>
-              Ask the Assistant: <b className="font-medium">“{q}”</b>
-            </>
-          ),
-          sub: 'Arrives with search',
-          disabled: true,
-        },
-      ],
-    }
-    if (question) out.push(ask)
+    const askGroup: Group =
+      answered?.result?.kind === 'answer'
+        ? {
+            key: 'ask',
+            label: 'Assistant answer',
+            rows: [
+              {
+                id: 'answer',
+                title: answered.result.answer,
+                sub: `Query it ran: ${answered.result.queryText}`,
+                disabled: true,
+              },
+              ...answered.result.sources.map((src, i) => ({
+                id: `source-${i}`,
+                title: src.ref,
+                sub: 'Source',
+                href: src.href,
+              })),
+            ],
+          }
+        : {
+            key: 'ask',
+            label: 'Ask the Assistant',
+            rows: [
+              {
+                id: 'ask',
+                title: (
+                  <>
+                    Ask the Assistant: <b className="font-medium">“{q}”</b>
+                  </>
+                ),
+                sub: answered
+                  ? answered.result
+                    ? answered.result.kind === 'fallback'
+                      ? answered.result.note
+                      : ''
+                    : 'Working it out…'
+                  : 'Answers show the query they ran',
+                disabled: answered !== null && answered.result === null,
+                run: () => ask(q),
+              },
+            ],
+          }
+    if (question) out.push(askGroup)
 
     const refs = question ? [] : parseReferences(q)
     if (refs.length > 0)
@@ -202,7 +266,7 @@ function CommandBody({
         })),
       })
 
-    for (const g of search)
+    for (const g of [...search, ...(attachments ?? [])])
       if (g.hits.length > 0)
         out.push({
           key: g.key,
@@ -229,7 +293,20 @@ function CommandBody({
         })),
       })
 
-    if (q !== '' && !question) out.push(ask)
+    if (attachments === null && q.length >= 3 && !question)
+      out.push({
+        key: 'attachments-pending',
+        label: 'Attachments',
+        rows: [
+          {
+            id: 'attachments-pending',
+            title: 'Looking inside attachments…',
+            sub: 'Record and email results show first.',
+            disabled: true,
+          },
+        ],
+      })
+    if (q !== '' && !question) out.push(askGroup)
     // Rows with an href open through `go`, so ⌘↵ can take them to a new tab.
     for (const g of out)
       for (const r of g.rows)
@@ -238,7 +315,7 @@ function CommandBody({
           r.run = () => onChoose(go(href), false)
         }
     return out
-  }, [query, search, role, onChoose])
+  }, [query, search, attachments, answered, role, onChoose])
 
   const rows = groups.flatMap((g) => g.rows)
   const enabled = rows.map((r, i) => (r.disabled ? -1 : i)).filter((i) => i >= 0)
@@ -352,8 +429,7 @@ function CommandBody({
         ))}
         {empty ? (
           <p role="status" className="text-io-ink-3 m-0 px-[18px] pt-3 pb-2 text-[12.5px]">
-            No reference matches “{query.trim()}”. Records, mail and attachments are searched once
-            search arrives.
+            Nothing matches “{query.trim()}” in records, mail or attachments.
           </p>
         ) : null}
       </div>
