@@ -43,6 +43,13 @@ const FRAMES = [
     note: 'Local database: few decided quotations, different categories and clients; the insight notes are masked (model text or the facts fallback)',
     masks: ['[data-part="sidebar"]', '[data-part="note"]'],
   },
+  {
+    board: '55',
+    path: '/reports/pipeline',
+    limit: 0.2,
+    note: 'Local database: different stage counts, months and categories; the insight note is masked',
+    masks: ['[data-part="sidebar"]', '[data-part="note"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

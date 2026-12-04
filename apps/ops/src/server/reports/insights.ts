@@ -89,7 +89,8 @@ export async function loadReportFacts(
     }
   }
   const { pipelineFactsFor } = await import('./pipeline-facts')
-  return pipelineFactsFor(viewer, currency, now)
+  const owner = (['all', 'owner', 'helper'] as const).find((o) => o === s.periodKey) ?? 'all'
+  return pipelineFactsFor(viewer, currency, now, owner)
 }
 
 export interface GenerateResult {

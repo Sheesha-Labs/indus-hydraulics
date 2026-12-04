@@ -1,7 +1,9 @@
 import 'server-only'
 import type { Prisma } from '@indus/ops-db'
+import { z } from 'zod'
 import { periodStart, type PipelineColumn } from '@indus/ops-core'
-import { getSetting } from '../../server/settings/get'
+import { getSettings } from '../../server/settings/get'
+import type { StoredNote } from './winloss'
 import {
   displayCurrency,
   inReportTx,
@@ -23,6 +25,11 @@ import {
  */
 
 export type PipelineOwner = 'all' | 'owner' | 'helper'
+
+/** Board 55's URL state: whose pipeline (default everyone's). */
+export const pipelineParams = z.object({
+  owner: z.enum(['all', 'owner', 'helper']).catch('all'),
+})
 
 export interface PipelineEnquiry {
   enquiryId: string
@@ -61,6 +68,15 @@ export interface MarginTrade {
 
 export interface PipelineReport {
   owner: PipelineOwner
+  generatedAt: string
+  scopeKey: string
+  note: StoredNote | null
+  /** Active people for the owner switch (first names from the user rows). */
+  people: Array<{ role: 'owner' | 'helper'; name: string }>
+  floorPct: number
+  defaultMarginPct: number
+  /** reports.stage_probabilities, by pipeline column. */
+  stageProbabilities: Record<string, number>
   fx: DisplayCurrency
   marginsHidden: boolean
   enquiries: PipelineEnquiry[]
@@ -69,6 +85,8 @@ export interface PipelineReport {
 }
 
 interface EnquiryRaw {
+  note: StoredNote | null
+  people: Array<{ role: string; name: string }> | null
   fx_rate: Prisma.Decimal | null
   fx_date: Date | null
   enquiry_id: string | null
@@ -96,18 +114,33 @@ interface MarginRaw {
 
 const dateKey = (d: Date | null): string | null => (d ? d.toISOString().slice(0, 10) : null)
 
-async function load(owner: PipelineOwner, user: ReportViewer, currency: string, now: Date): Promise<PipelineReport> {
+interface Ctx {
+  currency: string
+  stageProbabilities: Record<string, number>
+  floorPct: number
+  defaultMarginPct: number
+}
+
+async function load(owner: PipelineOwner, user: ReportViewer, c: Ctx, now: Date): Promise<PipelineReport> {
+  const currency = c.currency
+  const scopeKey = maskKey(user)
   const role = owner === 'all' ? null : owner
   const showMargins = marginsVisible(user)
   const from12 = periodStart('12m', now)
   const fromQuarter = periodStart('quarter', now)
   const [rows, margin] = await inReportTx(async (tx) => {
     const r = await tx.$queryRaw<EnquiryRaw[]>`
-      SELECT fx.rate AS fx_rate, fx.rate_date AS fx_date, p.enquiry_id, p.ref, p.stage, p.pipeline_column,
+      SELECT fx.note, fx.people, fx.rate AS fx_rate, fx.rate_date AS fx_date, p.enquiry_id, p.ref, p.stage, p.pipeline_column,
              p.owner_id, p.value_aed, p.value_source, p.stage_probability_pct, p.quotation_probability_pct,
              p.effective_probability_pct, p.weighted_aed, p.expected_po_month, p.quoted_awaiting_po,
              p.margin_pct, p.gross_profit_aed
-        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date
+        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date,
+                     (SELECT json_build_object('id', n.id, 'dataHash', n."dataHash", 'insights', n.insights)
+                        FROM ops.report_insight n
+                       WHERE n.report = 'pipeline' AND n."periodKey" = ${owner} AND n."scopeKey" = ${scopeKey}
+                       ORDER BY n."createdAt" DESC LIMIT 1) AS note,
+                     (SELECT json_agg(json_build_object('role', u.role, 'name', u.name) ORDER BY u.role DESC, u."createdAt")
+                        FROM ops."user" u WHERE u.status = 'active' AND u.role IN ('owner', 'helper')) AS people
                 FROM (SELECT 1) one
                 LEFT JOIN LATERAL (SELECT "rateToAed", "rateDate" FROM ops.fx_rate
                                     WHERE currency = ${currency} AND "rateDate" <= current_date
@@ -140,6 +173,16 @@ async function load(owner: PipelineOwner, user: ReportViewer, currency: string, 
   const money = (aed: number | null | undefined) => toDisplay(aed ?? 0, fx) ?? 0
   return {
     owner,
+    generatedAt: now.toISOString(),
+    scopeKey,
+    note: rows[0]?.note ?? null,
+    people: (rows[0]?.people ?? []).map((u) => ({
+      role: u.role === 'owner' ? ('owner' as const) : ('helper' as const),
+      name: u.name.trim().split(/\s+/)[0] ?? u.name,
+    })),
+    floorPct: c.floorPct,
+    defaultMarginPct: c.defaultMarginPct,
+    stageProbabilities: c.stageProbabilities,
     fx,
     marginsHidden: !showMargins,
     enquiries: rows.flatMap((x) =>
@@ -187,11 +230,33 @@ async function load(owner: PipelineOwner, user: ReportViewer, currency: string, 
   }
 }
 
-/** Board 55's data, cached five minutes per (owner filter, role and margin visibility, currency, day). */
-export async function getPipelineReport(p: { owner: PipelineOwner; user: ReportViewer; now?: Date }): Promise<PipelineReport> {
-  const currency = (await getSetting('reports.currency')).code
+/** The settings the report reads (cached rows). */
+export async function pipelineContext(): Promise<Ctx> {
+  const [currency, pricing, probs] = await getSettings([
+    'reports.currency',
+    'pricing.defaults',
+    'reports.stage_probabilities',
+  ] as const)
+  return {
+    currency: currency.code,
+    stageProbabilities: { ...probs },
+    floorPct: pricing.floorPct,
+    defaultMarginPct: pricing.marginPct,
+  }
+}
+
+/** Board 55's data, cached five minutes per (owner filter, role and margin visibility, settings, day). */
+export async function getPipelineReport(p: {
+  owner: PipelineOwner
+  user: ReportViewer
+  now?: Date
+}): Promise<PipelineReport> {
+  const c = await pipelineContext()
   const now = p.now ?? new Date()
-  return reportCache(['ops-report-pipeline', p.owner, maskKey(p.user), currency, now.toISOString().slice(0, 10)], () => load(p.owner, p.user, currency, now))
+  return reportCache(
+    ['ops-report-pipeline', p.owner, maskKey(p.user), JSON.stringify(c), now.toISOString().slice(0, 10)],
+    () => load(p.owner, p.user, c, now)
+  )
 }
 
 /** For tests and the export: the same read without the cache. */

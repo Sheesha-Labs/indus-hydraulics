@@ -19,6 +19,7 @@ vi.mock('next/cache', () => ({
 const { loadOverdueReport, reportContext } = await import('./overdue')
 const { loadWinLossReport } = await import('./winloss')
 const { loadPipelineReport } = await import('./pipeline')
+const PCTX = { currency: 'AED', floorPct: 12, defaultMarginPct: 18, stageProbabilities: {} }
 
 const DAY = 86_400_000
 const ctx = async () => ({ ...(await reportContext()), currency: 'AED' })
@@ -171,7 +172,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
   })
 
   it('pipeline: value, effective probability and weighted value per enquiry', async () => {
-    const r = await loadPipelineReport('all', owner, 'AED', now)
+    const r = await loadPipelineReport('all', owner, PCTX, now)
     const mine = new Map(r.enquiries.filter((x) => ids.e.includes(x.enquiryId)).map((x) => [x.ref.slice(-1), x]))
     expect(mine.get('3')).toMatchObject({ column: 'quoted', value: 2000, valueSource: 'quotation', effectiveProbabilityPct: 55, weighted: 1100, quotedAwaitingPo: true, marginPct: 15, grossProfit: 300 })
     expect(mine.get('4')).toMatchObject({ column: 'sourcing', value: 200, valueSource: 'estimate', effectiveProbabilityPct: 25, weighted: 50 })
@@ -180,7 +181,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
   })
 
   it('pipeline: open value and weighted totals equal sums over the source tables', async () => {
-    const r = await loadPipelineReport('all', owner, 'AED', now)
+    const r = await loadPipelineReport('all', owner, PCTX, now)
     const total = r.enquiries.reduce((s, x) => s + x.value, 0)
     const [direct] = await su.$queryRaw<Array<{ v: Prisma.Decimal }>>`
       SELECT coalesce(sum(round(coalesce(q."sellTotalAed",
@@ -196,7 +197,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
   })
 
   it('margins: monthly sell and gross profit equal the priced lines of sent quotations', async () => {
-    const r = await loadPipelineReport('all', owner, 'AED', now)
+    const r = await loadPipelineReport('all', owner, PCTX, now)
     const sell = (r.margins?.months ?? []).reduce((s, m) => s + m.sell, 0)
     const gp = (r.margins?.months ?? []).reduce((s, m) => s + m.grossProfit, 0)
     const [direct] = await su.$queryRaw<Array<{ sell: Prisma.Decimal; gp: Prisma.Decimal }>>`
@@ -244,7 +245,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
   })
 
   it('masking: a Helper without canSeeMargins gets no margin, cost or gross profit figure', async () => {
-    const p = await loadPipelineReport('all', helper, 'AED', now)
+    const p = await loadPipelineReport('all', helper, PCTX, now)
     expect(p.marginsHidden).toBe(true)
     expect(p.margins).toBeNull()
     expect(p.enquiries.every((x) => x.marginPct === null && x.grossProfit === null)).toBe(true)
@@ -254,7 +255,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
     const o = await loadOverdueReport({ scope: 'everyone' }, helper, await ctx())
     expect(o.marginsHidden).toBe(true)
     expect(o.rows.every((x) => x.marginPct === null)).toBe(true)
-    const ownerView = await loadPipelineReport('all', owner, 'AED', now)
+    const ownerView = await loadPipelineReport('all', owner, PCTX, now)
     expect(ownerView.marginsHidden).toBe(false)
   })
 })
