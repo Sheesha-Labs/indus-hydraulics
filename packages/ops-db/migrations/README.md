@@ -253,3 +253,4 @@ Do not "fix" it by switching the views to `security_invoker`: Ops would lose the
 | `202612040839_ops_s36_unsure_audit.sql` | S36-T02 (221): `assistant_action.unsureKind` (ten kinds, CHECK) + partial index on open Unsure rows; backfill from the action key. | not applied |
 | `202612040846_ops_s36_send_failures.sql` | S36-T03 (222): `outbound_email` failureKind/failureDetail/smtpCode/attemptNo/decision/decisionById/decisionAt (CHECKs, open-failure index); table `edit_conflict` (one open per action) with RLS. | not applied |
 | `202612040854_ops_s36_job_progress.sql` | S36-T04 (223): table `job_progress` (kind, unit, done/total, ETA, status, who to notify) with a running-jobs index and RLS. | not applied |
+| `202612040901_ops_s36_drill_run.sql` | S36-T05: table `drill_run` (drill, environment, timings, observations, outcome) with RLS. | not applied |

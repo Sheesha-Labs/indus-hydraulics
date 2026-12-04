@@ -11,7 +11,12 @@
     "test:e2e": "playwright test --project=ops-e2e --project=ops-e2e-auth",
     "test:visual": "playwright test --project=ops-visual",
     "test:visual:design": "playwright test --project=ops-visual-design",
-    "eval": "bun --preload ./evals/preload.ts evals/run.ts"
+    "eval": "bun --preload ./evals/preload.ts evals/run.ts",
+    "drill:proxy": "bun scripts/drills/fault-proxy.ts",
+    "drill:anthropic": "bun scripts/drills/window.ts anthropic",
+    "drill:zoho": "bun scripts/drills/window.ts zoho",
+    "drill:pool": "bun scripts/drills/hold-connections.ts",
+    "drill:record": "bun scripts/drills/record-drill.ts"
   },
   "dependencies": {
     "@googleapis/gmail": "22.0.2",

@@ -8209,3 +8209,22 @@ model JobProgress {
   @@map("job_progress")
   @@schema("ops")
 }
+
+/// S36-T05: a failure drill run (outside production; S37's rotation and restore drills excepted).
+model DrillRun {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  drill            String
+  environment      String
+  startedAt        DateTime  @db.Timestamptz(3)
+  finishedAt       DateTime? @db.Timestamptz(3)
+  outcome          String?
+  observations     Json      @default("[]")
+  timeToDetectSec  Int?
+  timeToRecoverSec Int?
+  runById          String?   @db.Uuid
+  notes            String?
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@map("drill_run")
+  @@schema("ops")
+}

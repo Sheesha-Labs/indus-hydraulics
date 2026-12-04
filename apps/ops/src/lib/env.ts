@@ -86,6 +86,11 @@ const schema = z.object({
   OPS_TEST_RECIPIENTS: z.string().min(1).optional(),
   // Test only, refused in production: a directory where each system email is also written as JSON.
   OPS_E2E_MAIL_SINK: z.string().min(1).optional(),
+  // S36-T05 drills only, refused in production: point the Anthropic and Zoho clients at the local fault proxy,
+  // and let drill.* settings shorten thresholds so a drill takes minutes.
+  OPS_ANTHROPIC_BASE_URL: z.string().url().optional(),
+  ZOHO_API_BASE_OVERRIDE: z.string().url().optional(),
+  OPS_DRILL_MODE: z.enum(['0', '1']).optional(),
   // S03-T05: Supabase Storage for the private ops-* buckets (ADR-21, C29). Optional so production
   // boots before the key exists; without them an upload is refused with a safe sentence, and
   // outside production a local-disk stand-in is used (src/server/storage/local-storage.ts).
@@ -194,6 +199,12 @@ export function parseEnv(source: Record<string, string | undefined>): OpsEnv {
     if (env.OPS_E2E_AUTH === '1') problems.push('OPS_E2E_AUTH must not be set in production')
     if (env.OPS_KIT === '1') problems.push('OPS_KIT must not be set in production')
     if (env.OPS_E2E_MAIL_SINK) problems.push('OPS_E2E_MAIL_SINK must not be set in production')
+    // S36-T05: fault-injection points exist only outside production.
+    if (env.OPS_ANTHROPIC_BASE_URL)
+      problems.push('OPS_ANTHROPIC_BASE_URL must not be set in production')
+    if (env.ZOHO_API_BASE_OVERRIDE)
+      problems.push('ZOHO_API_BASE_OVERRIDE must not be set in production')
+    if (env.OPS_DRILL_MODE === '1') problems.push('OPS_DRILL_MODE must not be set in production')
     if (env.OPS_E2E_GOOGLE_ISSUER)
       problems.push('OPS_E2E_GOOGLE_ISSUER must not be set in production')
     if (env.OPS_SEND_ALLOWLIST) problems.push('OPS_SEND_ALLOWLIST must not be set in production')
