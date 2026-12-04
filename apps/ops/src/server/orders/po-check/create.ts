@@ -1,4 +1,5 @@
 import 'server-only'
+import { awardFromPo } from '../../tenders/addenda'
 import type { VerifiedPo } from '@indus/ops-core'
 import type { Prisma } from '@indus/ops-db'
 import { writeTracked } from '../../assistant/write-tracked'
@@ -92,6 +93,8 @@ export async function createPoCheck(
         select: { id: true },
       })
       checkId = check.id
+      // S32-T06: a PO on a tender still being evaluated means the tender was awarded.
+      await awardFromPo(t, i.enquiryId, i.po.poNumber ?? null)
       if (i.messageId)
         await t.mailLink.upsert({
           where: {

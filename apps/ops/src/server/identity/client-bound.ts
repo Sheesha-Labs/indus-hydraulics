@@ -89,6 +89,8 @@ export const CLIENT_SCANNED_KINDS = new Set([
   'client_question_reminder',
   // S14-T06 (board 108): supplier questions relayed to the client, names removed.
   'supplier_question_relay',
+  // S32-T03 (board 174): a technical query to the buyer on an email tender.
+  'tender_query',
 ])
 
 async function gate(input: { outboundId: string; kind: string }): Promise<string | null> {

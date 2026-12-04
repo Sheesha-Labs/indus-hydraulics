@@ -1,6 +1,7 @@
 // The record cockpit header (board 75, 05 §3.13): what the RecordHeader and the Assistant strip show for one
 // enquiry, order or tender. Pure data and mapping only. apps/ops/src/data/cockpit.ts builds the input from
 // the database; S09 fills resolveHeaderState() in fully (CTA per tab, chips, deadline tone).
+import type { MilestoneCell } from '../tenders/milestones'
 import { ENQUIRY_STAGE_WORD, type EnquiryStage, type OrderStage } from './labels'
 
 export type RecordKind = 'enquiry' | 'order' | 'tender'
@@ -37,8 +38,28 @@ export type HeaderCta = { label: string; href: string } | { label: string; actio
 export type HeaderStage =
   { flow: 'enquiry'; current: EnquiryTrackStage } | { flow: 'order'; current: OrderTrackStage }
 
+/**
+ * The tender header (S32-T01, board 172): the countdown chip ticks on the client from `closingAt`; the six
+ * milestone cells and their rule replace the meta row and the stage track.
+ */
+export interface TenderHeaderInfo {
+  /** ISO instant. */
+  closingAt: string
+  /** ISO instant the server read the record at (the countdown's first paint). */
+  renderedAt: string
+  /** settings `tenders.closing_day_alert_hours`. */
+  alertHours: number
+  /** "Sample Buyer Co · via procurement portal" beside the title. */
+  subtitle: string
+  milestones: readonly MilestoneCell[]
+  /** A tender past preparing shows its status word instead of the countdown ("Submitted", "Awarded"). */
+  statusChip?: { label: string; tone: HeaderChipTone }
+}
+
 export interface RecordHeaderState {
   kind: RecordKind
+  /** S32: the tender header's countdown, milestones and subtitle (tenders only). */
+  tender?: TenderHeaderInfo
   /** The route reference: ENQ-2026-0001 for an enquiry or tender, SO-0001 for an order (C11). */
   ref: string
   /**
@@ -66,6 +87,7 @@ export interface RecordHeaderState {
 
 export interface RecordHeaderInput {
   kind: RecordKind
+  tender?: TenderHeaderInfo
   ref: string
   enquiryRef?: string
   clientName: string
@@ -167,6 +189,7 @@ export function resolveHeaderState(input: RecordHeaderInput): RecordHeaderState 
         ? { need: { count: 0, ...input.needLink } }
         : {}),
     ...(input.threadHref ? { threadHref: input.threadHref } : {}),
+    ...(input.tender ? { tender: input.tender } : {}),
   }
 }
 

@@ -326,3 +326,82 @@ describe('reply-by helpers', () => {
     )
   })
 })
+
+describe('tender chasers (S32-T07)', () => {
+  const W = { default: [0, 6], byCountry: { AE: [0, 6] } }
+  const r = {
+    status: 'sent' as const,
+    replyBy: '2025-11-14',
+    promisedBy: null,
+    chasersSent: 0,
+    lastChasedAt: null,
+    outOfOfficeUntil: null,
+    escalated: false,
+    country: 'AE',
+    tz: 'Asia/Dubai',
+  }
+  const rules = {
+    firstAfterWorkingDays: 1,
+    everyWorkingDays: 2,
+    max: 3,
+    skipOutOfOffice: true,
+    noFridayAfter: null,
+  }
+  it('chaser 1 the working day before reply-by, chaser 2 on it, then escalate', () => {
+    const first = planNextChase({
+      recipient: r,
+      rules: rules as never,
+      now: new Date('2025-11-12T06:00:00Z'),
+      holidays: [],
+      weekends: W,
+      tenderOffsets: [-1, 0],
+    })
+    expect(first).toEqual({ kind: 'wait', until: '2025-11-13', reason: 'not_due' })
+    const due1 = planNextChase({
+      recipient: r,
+      rules: rules as never,
+      now: new Date('2025-11-13T06:00:00Z'),
+      holidays: [],
+      weekends: W,
+      tenderOffsets: [-1, 0],
+    })
+    expect(due1).toEqual({ kind: 'chase', n: 1, dueDate: '2025-11-13' })
+    const due2 = planNextChase({
+      recipient: { ...r, chasersSent: 1, lastChasedAt: new Date('2025-11-13T06:00:00Z') },
+      rules: rules as never,
+      now: new Date('2025-11-14T06:00:00Z'),
+      holidays: [],
+      weekends: W,
+      tenderOffsets: [-1, 0],
+    })
+    expect(due2).toEqual({ kind: 'chase', n: 2, dueDate: '2025-11-14' })
+    expect(
+      planNextChase({
+        recipient: { ...r, chasersSent: 2 },
+        rules: rules as never,
+        now: new Date('2025-11-17T06:00:00Z'),
+        holidays: [],
+        weekends: W,
+        tenderOffsets: [-1, 0],
+      })
+    ).toEqual({ kind: 'escalate' })
+  })
+  it('without tender offsets nothing changes', () => {
+    const a = planNextChase({
+      recipient: r,
+      rules: rules as never,
+      now: new Date('2025-11-13T06:00:00Z'),
+      holidays: [],
+      weekends: W,
+    })
+    const b = planNextChase({
+      recipient: r,
+      rules: rules as never,
+      now: new Date('2025-11-13T06:00:00Z'),
+      holidays: [],
+      weekends: W,
+      tenderOffsets: null,
+    })
+    expect(a).toEqual(b)
+  })
+})

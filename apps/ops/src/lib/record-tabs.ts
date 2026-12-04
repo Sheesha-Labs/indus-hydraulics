@@ -113,12 +113,13 @@ export const ORDER_TABS = [
 export const TENDER_SECTIONS = ['timeline', 'requirements', 'queries', 'vendors', 'bid'] as const
 export type TenderSection = (typeof TENDER_SECTIONS)[number]
 
+/** S32: the board's words (172–176); the C9 slugs stay as they are (open question 1 for KB). */
 const TENDER_LABEL: Readonly<Record<TenderSection, string>> = {
-  timeline: 'Timeline',
+  timeline: 'Overview',
   requirements: 'Requirements',
-  queries: 'Queries',
-  vendors: 'Vendors',
-  bid: 'Bid',
+  queries: 'TQs',
+  vendors: 'Approved makes',
+  bid: 'Bid pack',
 }
 
 /** One tender section tab. The section is a value of the `[section]` param, so one dynamic route. */

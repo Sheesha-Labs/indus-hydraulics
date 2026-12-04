@@ -225,6 +225,13 @@ interface StoredDetails {
   affected: Array<{ recipientId: string; reason: string }>
   deferred: Array<{ recipientId: string; until: string }>
   untouched: string[]
+  /** S32: a tender's plan moved the suppliers' reply-by (YYYY-MM-DD); the change carries no line. */
+  replyBy?: { before: string | null; after: string }
+}
+
+/** The sentence a reply-by move puts in the supplier's update (S32): the date only, nothing about the buyer. */
+export function replyBySentence(after: string): string {
+  return `we now need your quotation by ${longDate(`${after}T00:00:00.000Z`)}`
 }
 
 /** The emails of one change, one per supplier it reaches, in their own thread. */
@@ -247,7 +254,10 @@ export async function draftRfqChange(
   const added = all.filter((l) =>
     d.changes.some((c) => c.kind === 'add_lines' && c.lineId === l.lineId)
   )
-  const sentence = changeSentence(d.changes, (c) => pos.get(c.lineId) ?? c.lineNo)
+  const sentence =
+    d.changes.length === 0 && d.replyBy
+      ? replyBySentence(d.replyBy.after)
+      : changeSentence(d.changes, (c) => pos.get(c.lineId) ?? c.lineNo)
   const recipients = await opsDb.supplierRfqRecipient.findMany({
     where: { id: { in: ch.recipientIds } },
     select: { id: true, contact: { select: { salutation: true, firstName: true, name: true } } },
@@ -401,13 +411,20 @@ export async function rfqChangePreview(
       : null,
     undoMinutes: undo,
     allPassed: rows.length > 0 && rows.every((r) => r.passed),
-    cause: {
-      label: `Client change · ${longDate((cause?.sentAt ?? ch.createdAt).toISOString()).replace(/ (\w{3})\w*$/, ' $1')}`,
-      quote: cause
-        ? (cause.summaryEn ?? cause.bodyText?.slice(0, 300) ?? null)
-        : describeChanges(d.changes),
-      href: cause ? `/mail/all/${cause.threadId}` : null,
-    },
+    cause:
+      d.replyBy && d.changes.length === 0
+        ? {
+            label: 'Tender plan moved',
+            quote: `Supplier reply-by moves to ${longDate(`${d.replyBy.after}T00:00:00.000Z`)}.`,
+            href: null,
+          }
+        : {
+            label: `Client change · ${longDate((cause?.sentAt ?? ch.createdAt).toISOString()).replace(/ (\w{3})\w*$/, ' $1')}`,
+            quote: cause
+              ? (cause.summaryEn ?? cause.bodyText?.slice(0, 300) ?? null)
+              : describeChanges(d.changes),
+            href: cause ? `/mail/all/${cause.threadId}` : null,
+          },
     untouched: d.untouched,
     effect: [
       ...(stale.length
@@ -415,9 +432,11 @@ export async function rfqChangePreview(
             `Quotes already captured for line ${stale.map((c) => c.lineNo).join(', ')} are marked “${stale.some((c) => c.kind === 'change_quantity') ? 'quantity changed' : 'spec changed'} · awaiting revision” on Compare.`,
           ]
         : []),
-      ch.rfq.replyBy
-        ? `Reply-by stays ${longDate(ch.rfq.replyBy.toISOString()).replace(/ (\w{3})\w*$/, ' $1')}.`
-        : 'Reply-by is unchanged.',
+      d.replyBy
+        ? `Reply-by moves to ${longDate(`${d.replyBy.after}T00:00:00.000Z`).replace(/ (\w{3})\w*$/, ' $1')}.`
+        : ch.rfq.replyBy
+          ? `Reply-by stays ${longDate(ch.rfq.replyBy.toISOString()).replace(/ (\w{3})\w*$/, ' $1')}.`
+          : 'Reply-by is unchanged.',
     ],
     answer: null,
     escalation: null,
@@ -459,7 +478,22 @@ export async function settleChangeStatus(
   const pending = count(['scheduled', 'held', 'waiting_for_mailbox', 'sending'])
   const failed = count(['failed', 'unknown', 'superseded'])
   const status = pending ? null : sent && !failed ? 'sent' : sent ? 'partially_sent' : null
-  if (status) await tx.rfqChange.update({ where: { id: changeId }, data: { status } })
+  if (!status) return
+  const ch = await tx.rfqChange.update({
+    where: { id: changeId },
+    data: { status },
+    select: { rfqId: true, details: true, recipientIds: true },
+  })
+  // S32: a reply-by move takes effect once the suppliers were told.
+  const moved = (ch.details as unknown as StoredDetails).replyBy
+  if (moved) {
+    const replyBy = new Date(`${moved.after}T00:00:00.000Z`)
+    await tx.supplierRfq.update({ where: { id: ch.rfqId }, data: { replyBy } })
+    await tx.supplierRfqRecipient.updateMany({
+      where: { id: { in: ch.recipientIds } },
+      data: { replyBy },
+    })
+  }
 }
 
 /** The change follows its card (bookkeeping on the change row; the emails carry their own history). */

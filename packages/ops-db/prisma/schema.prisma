@@ -270,6 +270,10 @@ enum OutboundKind {
   client_order_change
   /// S28 order exceptions.
   supplier_invoice_query
+  /// S32: a technical query by email.
+  tender_query
+  /// S32: a bid submitted by email.
+  tender_submission
   @@schema("ops")
 }
 
@@ -847,6 +851,8 @@ enum TenderStatus {
   awarded
   not_awarded
   withdrawn
+  /// S32: closed without a submission.
+  missed
 
   @@schema("ops")
 }
@@ -2303,7 +2309,8 @@ model IssuedNumber {
   issuedById  String?            @db.Uuid
   releasedAt  DateTime?          @db.Timestamptz(3)
 
-  @@unique([sequenceKey, formatted])
+  /// S32: unique per scope, so a per-tender series (TQ-01 on every tender) fits.
+  @@unique([sequenceKey, scope, formatted])
   @@unique([sequenceKey, scope, value])
   @@index([recordType, recordId])
   @@map("issued_number")
@@ -4701,6 +4708,16 @@ model Tender {
   createdAt             DateTime          @default(now()) @db.Timestamptz(3)
   updatedAt             DateTime          @updatedAt @db.Timestamptz(3)
 
+  /// S32: the buyer as a company, its zone, portal registration, optimistic version, plan basis, missed, outcome.
+  buyerCompanyId             String?   @db.Uuid
+  buyerTimezone              String    @default("Asia/Dubai")
+  portalRegistrationRequired Boolean   @default(false)
+  version                    Int       @default(0)
+  planComputedAt             DateTime? @db.Timestamptz(3)
+  planBasisHash              String?
+  missedAt                   DateTime? @db.Timestamptz(3)
+  outcomeNote                String?
+
   planSteps     TenderPlanStep[]
   requirements  TenderRequirement[]
   queries       TenderQuery[]
@@ -4723,6 +4740,11 @@ model TenderPlanStep {
   actualAt  DateTime?      @db.Timestamptz(3)
   status    PlanStepStatus @default(planned)
   position  Int
+  /// S32: recipients past reply-by, working days late, slack to the next step.
+  lateCount        Int      @default(0)
+  lateWorkingDays  Int      @default(0)
+  slackWorkingDays Decimal? @db.Decimal(6, 2)
+  note             String?
 
   @@unique([tenderId, key])
   @@map("tender_plan_step")
@@ -4741,6 +4763,15 @@ model TenderRequirement {
   evidenceDocumentId   String?             @db.Uuid
   complianceDocumentId String?             @db.Uuid
   position             Int                 @default(0)
+  /// S32: the verbatim source, confidence, what proves it, and the person's decision.
+  sourceSpanId        String?     @db.Uuid
+  sourceQuote         String?
+  confidence          Confidence?
+  evidenceKind        String?
+  note                String?
+  decidedById         String?     @db.Uuid
+  decidedAt           DateTime?   @db.Timestamptz(3)
+  extractedByActionId String?     @db.Uuid
 
   @@index([tenderId])
   @@map("tender_requirement")
@@ -4767,6 +4798,14 @@ model TenderQuery {
   answer          String?
   answeredAt      DateTime?         @db.Timestamptz(3)
   relayedAt       DateTime?         @db.Timestamptz(3)
+  /// S32: how it goes to the buyer, the identifier check, its effect, the email, the addendum, version.
+  channel         String    @default("portal")
+  identifierCheck Json?
+  effectNote      String?
+  outboundEmailId String?   @db.Uuid
+  addendumId      String?   @db.Uuid
+  copiedAt        DateTime? @db.Timestamptz(3)
+  version         Int       @default(0)
 
   @@unique([tenderId, ref])
   @@map("tender_query")
@@ -4800,6 +4839,11 @@ model ApprovedMake {
   make      String
   sourceRef String?
   createdAt DateTime @default(now()) @db.Timestamptz(3)
+  /// S32: where the list said it, the last tender, other spellings.
+  sourcePage    Int?
+  sourceSpanId  String?  @db.Uuid
+  lastTenderRef String?
+  aliases       String[] @default([])
 
   @@unique([buyerId, commodity, make])
   @@map("approved_make")
@@ -4815,6 +4859,16 @@ model ApprovedMakeCheck {
   result              VendorCheckResult
   decidedById         String?           @db.Uuid
   createdAt           DateTime          @default(now()) @db.Timestamptz(3)
+  /// S32: the tender, supplier and commodity, and the decision (offer_approved_make | deviate | exclude).
+  tenderId         String?   @db.Uuid
+  supplierId       String?   @db.Uuid
+  commodity        String?
+  decision         String?
+  justification    String?
+  deviationId      String?   @db.Uuid
+  rfqChangeId      String?   @db.Uuid
+  decidedAt        DateTime? @db.Timestamptz(3)
+  coveredByCheckId String?   @db.Uuid
 
   @@index([lineId])
   @@map("approved_make_check")
@@ -4830,6 +4884,12 @@ model BidPackItem {
   documentIds String[]          @db.Uuid
   status      RequirementStatus @default(missing)
   position    Int
+  /// S32: the requirement it answers, its files, stale after a change, required, a note.
+  requirementId String?  @db.Uuid
+  fileIds       String[] @default([]) @db.Uuid
+  stale         Boolean  @default(false)
+  required      Boolean  @default(true)
+  note          String?
 
   @@index([tenderId])
   @@map("bid_pack_item")
@@ -7809,5 +7869,27 @@ model RecordOperation {
 
   @@index([actorId, appliedAt(sort: Desc)], map: "record_operation_actor_idx")
   @@map("record_operation")
+  @@schema("ops")
+}
+
+/// S32 (176): one row per built bid pack (PDF, ZIP, XLSX) and what was missing when it was built.
+model BidPackBuild {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenderId        String    @db.Uuid
+  version         Int
+  status          String    @default("queued")
+  pdfFileId       String?   @db.Uuid
+  zipFileId       String?   @db.Uuid
+  xlsxFileId      String?   @db.Uuid
+  missingItems    Json      @default("[]")
+  identifierCheck Json?
+  error           String?
+  requestedById   String?   @db.Uuid
+  startedAt       DateTime? @db.Timestamptz(3)
+  finishedAt      DateTime? @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenderId, version])
+  @@map("bid_pack_build")
   @@schema("ops")
 }

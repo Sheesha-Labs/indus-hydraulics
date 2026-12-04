@@ -1,4 +1,5 @@
 import 'server-only'
+import { excludedForTender } from '../tenders/approved-makes'
 import { scenarioChanges, type ScenarioKey } from '@indus/ops-core'
 import { opsDb, type $Enums, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
@@ -51,6 +52,9 @@ async function selectIn(
   if (ql.quote.status !== 'confirmed') throw new SafeError('Only a confirmed quote can be picked.')
   if (ql.quote.supplier.supplierProfile?.blockedAt)
     throw new SafeError('That supplier is blocked; its quotes cannot be picked.')
+  // S32-T04: an offer excluded on a tender's approved-make check (board 175) is not picked.
+  if (await excludedForTender(tx, input.supplierQuoteLineId))
+    throw new SafeError('That offer is excluded: its make is not on the buyer’s approved list.')
   const prev = await tx.lineSelection.findFirst({
     where: { enquiryLineId: input.enquiryLineId, isCurrent: true },
     select: { id: true, supplierQuoteLineId: true, scenario: true, selectedBy: true },

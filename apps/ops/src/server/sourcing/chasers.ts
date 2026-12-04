@@ -63,6 +63,8 @@ export interface ChaserContext {
   timing: SendTimingRules
   weekends: WeekendTable
   holidays: HolidayRow[]
+  /** S32-T07: a tender's chasers by its plan (settings tenders.chaserOffsetsWorkingDays). */
+  tenderOffsets?: readonly number[]
 }
 
 export async function chaserRules(): Promise<ChaserRules> {
@@ -84,12 +86,21 @@ export async function chaserContext(
   countries: readonly string[],
   now: Date
 ): Promise<ChaserContext> {
-  const [rules, [timing, weekends], holidays] = await Promise.all([
+  const [rules, [timing, weekends], holidays, tenders] = await Promise.all([
     chaserRules(),
     getSettings(['send.timing', 'calendar.country_weekends'] as const),
     holidaysFor([...new Set(['AE', ...countries])], now),
+    getSettings(['tenders'] as const)
+      .then(([t]) => t.chaserOffsetsWorkingDays)
+      .catch(() => [-1, 0]),
   ])
-  return { rules, timing, weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS, holidays }
+  return {
+    rules,
+    timing,
+    weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS,
+    holidays,
+    tenderOffsets: tenders,
+  }
 }
 
 const CHASE_STATUSES = [
@@ -115,6 +126,7 @@ const recipientSelect = {
   supplier: { select: { country: true } },
   contact: { select: { outOfOfficeUntil: true } },
   chasers: { select: { n: true, status: true } },
+  rfq: { select: { enquiry: { select: { isTender: true } } } },
 } satisfies Prisma.SupplierRfqRecipientSelect
 
 type RecipientRow = Prisma.SupplierRfqRecipientGetPayload<{ select: typeof recipientSelect }>
@@ -148,6 +160,7 @@ export function planFor(r: RecipientRow, ctx: ChaserContext, now: Date): ChasePl
     now,
     holidays: ctx.holidays,
     weekends: ctx.weekends,
+    tenderOffsets: r.rfq?.enquiry.isTender ? (ctx.tenderOffsets ?? null) : null,
   })
 }
 

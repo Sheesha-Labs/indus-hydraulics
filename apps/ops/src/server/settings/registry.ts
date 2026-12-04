@@ -379,6 +379,20 @@ const tasksAuto = z.strictObject({
   callback: z.boolean(),
   paymentFollowUp: z.boolean(),
 })
+/** S32 (boards 172–177): tender plan offsets, chasing and the bid-pack rule (P16; KB signs off). */
+const tenders = z.strictObject({
+  submissionLeadWorkingDays: wholeNumber(0, 10, 'working days'),
+  planOffsets: z.strictObject({
+    internal_review: wholeNumber(0, 10, 'working days'),
+    compare_and_price: wholeNumber(0, 10, 'working days'),
+    supplier_reply_by: wholeNumber(0, 10, 'working days'),
+    supplier_rfqs_out: wholeNumber(0, 20, 'working days'),
+  }),
+  noChasingBeforeAward: z.boolean(),
+  chaserOffsetsWorkingDays: z.array(z.number().int().min(-10).max(10)).max(5),
+  incompletePackRule: z.enum(['warn', 'block']),
+  closingDayAlertHours: wholeNumber(1, 168, 'hours'),
+})
 /** S29 (board 166): when a part is suggested to the website catalogue (P14; KB signs off). */
 const partsCatalogueSuggest = z.strictObject({
   minAsks: wholeNumber(1, 100, 'asks'),
@@ -1078,6 +1092,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'Notifications: the brief, quiet hours, weekends and high value',
     section: 'assistant',
+  }),
+  tenders: def({
+    schema: tenders,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tenders: plan, chasing and the bid pack',
+    section: 'enquiries',
   }),
   'tasks.auto': def({
     schema: tasksAuto,

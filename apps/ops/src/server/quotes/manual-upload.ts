@@ -67,9 +67,23 @@ export async function verifyManualObject(
   key: string,
   filename: string
 ): Promise<{ mime: string; sizeBytes: number; sha256: string }> {
-  if (!new RegExp(`^manual/${enquiryId}/${UUID}\\.[a-z0-9]{1,5}$`).test(key))
+  return verifyEnquiryUpload('manual', enquiryId, key, filename, ALLOWED)
+}
+
+/**
+ * S32: the same check for any `<prefix>/<enquiry>/<uuid>.<ext>` upload in ops-uploads (tender documents use
+ * `tender/`), against the caller's extension → sniffed-kind table.
+ */
+export async function verifyEnquiryUpload(
+  prefix: string,
+  enquiryId: string,
+  key: string,
+  filename: string,
+  allowedByExt: Readonly<Record<string, readonly SniffedKind[]>>
+): Promise<{ mime: string; sizeBytes: number; sha256: string }> {
+  if (!new RegExp(`^${prefix}/${enquiryId}/${UUID}\\.[a-z0-9]{1,5}$`).test(key))
     throw new SafeError(NOT_ARRIVED)
-  const allowed = ALLOWED[extOf(key)]
+  const allowed = allowedByExt[extOf(key)]
   if (!allowed || extOf(key) !== extOf(filename)) throw new SafeError(NOT_ARRIVED)
   const storage = getStorage()
   const stream = await storage.openRead(OPS_BUCKETS.uploads, key)

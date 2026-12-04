@@ -27,7 +27,15 @@ export default function EnquiryRail({ c }: { c: EnquiryCockpit }) {
   ]
   return (
     <div data-part="enquiry-rail" className="flex flex-col gap-3">
-      <Card eyebrow="Record facts" pairs={pairs} kvLabelWidth={110} />
+      <Card
+        eyebrow="Record facts"
+        pairs={pairs}
+        kvLabelWidth={110}
+        // S32-T01: an open enquiry can become a tender (?tender=flag opens the dialog on this tab).
+        {...(!c.isTender && !['won', 'lost', 'regretted', 'closed'].includes(c.stage)
+          ? { link: { label: 'Mark as tender', href: '?tender=flag' } }
+          : {})}
+      />
       <Card
         eyebrow="Waiting for you"
         text={

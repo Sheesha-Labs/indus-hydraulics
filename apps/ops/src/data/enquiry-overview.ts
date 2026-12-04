@@ -72,6 +72,8 @@ export interface EnquiryOverview {
   ref: string
   version: number
   stage: string
+  /** S32: a tender shows its plan link; an open enquiry offers "Mark as tender". */
+  isTender: boolean
   title: string
   clientRef: string | null
   deadline: Date | null
@@ -144,6 +146,7 @@ export async function getEnquiryOverview(
       ref: true,
       version: true,
       stage: true,
+      isTender: true,
       title: true,
       clientRef: true,
       deadline: true,
@@ -377,6 +380,7 @@ export async function getEnquiryOverview(
     ref: e.ref,
     version: e.version,
     stage: e.stage,
+    isTender: e.isTender,
     title: e.title,
     clientRef: e.clientRef,
     deadline: e.deadline,

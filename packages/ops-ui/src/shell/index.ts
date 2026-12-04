@@ -58,3 +58,5 @@ export {
   type OpsIconName,
   type OpsIconProps,
 } from '../icons/OpsIcon'
+export { default as TenderCountdown, type TenderCountdownProps } from './TenderCountdown'
+export { default as TenderMilestones, type TenderMilestonesProps } from './TenderMilestones'

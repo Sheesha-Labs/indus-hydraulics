@@ -111,7 +111,8 @@ export async function getTodayModel(
         ],
       }
   const since14 = new Date(now.getTime() - 15 * 86_400_000)
-  const [holidays, weekendsRow, top, total, byRecord, notifications, pause, callbacks, importJob] = await opsDb.$transaction([
+  const [holidays, weekendsRow, top, total, byRecord, notifications, pause, callbacks, importJob, closingTenders] =
+    await opsDb.$transaction([
     opsDb.holiday.findMany({
       where: { country: 'AE', date: { gte: since14, lte: now } },
       select: { country: true, date: true, kind: true, hoursStart: true, hoursEnd: true },
@@ -141,6 +142,13 @@ export async function getTodayModel(
       where: { status: { in: ['running', 'paused', 'reviewing'] } },
       orderBy: { createdAt: 'desc' },
       select: { id: true, status: true, counters: true, _count: { select: { candidates: { where: { status: 'pending' } } } } },
+    }),
+    // S32-T06: a tender closing with a pack item missing is pinned first.
+    opsDb.notification.findMany({
+      where: { userId: user.id, resolvedAt: null, dedupeKey: { startsWith: 'tender-closing-missing:' } },
+      orderBy: { createdAt: 'asc' },
+      take: 3,
+      select: { id: true, title: true, body: true, actionUrl: true },
     }),
   ])
   const weekends = (weekendsRow?.value as WeekendTable | undefined) ?? DEFAULT_COUNTRY_WEEKENDS
@@ -214,6 +222,18 @@ export async function getTodayModel(
       href: reviewing ? `/history-import/${importJob.id}/review/companies` : `/history-import/${importJob.id}`,
     })
   }
+  // S32-T06: pinned before everything else in Needs you, without reordering the rest.
+  for (const n of [...closingTenders].reverse())
+    items.unshift({
+      id: n.id,
+      ref: 'tender-closing',
+      version: 0,
+      tag: 'Tender closing',
+      title: n.title,
+      sub: n.body ?? 'Bid pack incomplete',
+      approvable: false,
+      href: n.actionUrl ?? '/enquiries',
+    })
   const doneTotal = sections.done!.reduce((n, r) => n + Number(/· (\d+)$/.exec(r.title)?.[1] ?? 0), 0)
   return {
     greeting: todayGreeting(now, user.name.split(/\s+/)[0] ?? user.name),

@@ -136,6 +136,12 @@ export default async function EnquiryOverviewPage({
         <ActivityRail items={o.activity} />
         <Card
           eyebrow="Record facts"
+          // S32-T01: an open enquiry can become a tender (?tender=flag opens the dialog); a tender links its plan.
+          {...(o.isTender
+            ? { link: { label: 'Tender plan', href: `/enquiries/${o.ref}/tender/timeline` } }
+            : !['won', 'lost', 'regretted', 'closed'].includes(o.stage)
+              ? { link: { label: 'Mark as tender', href: '?tender=flag' } }
+              : {})}
           pairs={[
             { label: 'Title', value: o.title },
             { label: 'Client ref', value: o.clientRef ?? '—' },
