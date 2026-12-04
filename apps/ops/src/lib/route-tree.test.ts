@@ -142,6 +142,8 @@ const TABLE: readonly string[] = [
     'integrations',
     'accounting',
     'privacy',
+    'rules',
+    'tips',
   ].map((s) => `(console)/settings/${s}`),
   '(console)/why/[evidenceId]',
   '(console)/@drawer/(.)why/[evidenceId]',

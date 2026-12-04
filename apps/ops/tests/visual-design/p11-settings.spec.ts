@@ -57,6 +57,13 @@ const FRAMES = [
     note: 'Thirteen series where the board lists eight (the internal ENQ, RFQ, SO, lead and tender-query series too); local next numbers and continuity differ from the board’s Zoho example (no out-of-step card unless one is); the header carries "Confirm numbering style" while C6 awaits sign-off; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '212',
+    path: '/settings',
+    limit: 0.2,
+    note: 'S34-T01: nine status cards as drawn; the Owner also sees "Awaiting your sign-off" (hundreds of seeded defaults locally) below them, which the board does not draw; the sign-off list and sidebar are masked',
+    masks: ['[data-part="sidebar"]', '[data-part="awaiting-signoff"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

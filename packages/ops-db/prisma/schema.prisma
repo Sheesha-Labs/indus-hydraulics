@@ -1860,6 +1860,11 @@ enum ActivityKind {
   contact
   settings
   other
+  /// S34
+  settings_signoff
+  data_export
+  retention_purge
+  key_rotation
 
   @@schema("ops")
 }
@@ -2199,6 +2204,8 @@ model Holiday {
   hoursStart    String?
   hoursEnd      String?
   signoffStatus String   @default("awaiting")
+  signedOffById String?   @db.Uuid
+  signedOffAt   DateTime? @db.Timestamptz(3)
   createdAt     DateTime @default(now()) @db.Timestamptz(3)
 
   @@unique([country, date, kind], map: "holiday_country_date_kind_key")
@@ -2429,6 +2436,11 @@ model EmailTemplate {
   updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
   /// ADR-28: 'awaiting' until the Owner confirms a seeded default (S03-T04).
   signoffStatus   SignoffStatus @default(not_required)
+  /// S34: whose signature closes mail drafted from this template.
+  signatureUserId String?   @db.Uuid
+  /// S34: when phrases were last learned from sent mail, and from how many messages.
+  learnedAt       DateTime? @db.Timestamptz(3)
+  exemplarCount   Int       @default(0)
   /// ops.user(id) through a SQL foreign key (actor-column convention, not a Prisma relation).
   signedOffById   String?       @db.Uuid
   signedOffAt     DateTime?     @db.Timestamptz(3)
@@ -3677,6 +3689,8 @@ model OwnBankAccount {
   source          String?
   sourceFileId    String?       @db.Uuid
   signoffStatus   SignoffStatus @default(awaiting)
+  signedOffById String?   @db.Uuid
+  signedOffAt   DateTime? @db.Timestamptz(3)
   /// ops.user(id) through a SQL foreign key (actor-column convention).
   confirmedById   String?       @db.Uuid
   confirmedAt     DateTime?     @db.Timestamptz(3)
@@ -7138,6 +7152,8 @@ model AiModelPrice {
   cacheWrite1hPerM Decimal  @db.Decimal(12, 4)
   webSearchPerK    Decimal  @default(10) @db.Decimal(12, 4)
   signoffStatus    String   @default("awaiting")
+  signedOffById String?   @db.Uuid
+  signedOffAt   DateTime? @db.Timestamptz(3)
   createdAt        DateTime @default(now()) @db.Timestamptz(3)
 
   @@id([model, effectiveFrom])
@@ -7157,6 +7173,8 @@ model AiBudget {
   notified80At  DateTime?       @db.Timestamptz(3)
   notified100At DateTime?       @db.Timestamptz(3)
   signoffStatus String          @default("awaiting")
+  signedOffById String?   @db.Uuid
+  signedOffAt   DateTime? @db.Timestamptz(3)
   updatedAt     DateTime        @default(now()) @db.Timestamptz(3)
   reservations  AiReservation[]
 
@@ -8035,5 +8053,41 @@ model ReportInsight {
 
   @@unique([report, periodKey, scopeKey, dataHash], map: "report_insight_key")
   @@map("report_insight")
+  @@schema("ops")
+}
+
+// ── S34 Settings ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+/// S34 (board 212): every value awaiting the Owner's sign-off, across the tables that carry signoffStatus.
+view SignoffAwaiting {
+  sourceTable  String    @map("source_table")
+  rowKey       String    @map("row_key")
+  label        String
+  valuePreview String?   @map("value_preview")
+  updatedAt    DateTime? @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([sourceTable, rowKey])
+  @@map("signoff_awaiting")
+  @@schema("ops")
+}
+
+/// S34 (board 217): one Export-everything run; one queued or running at a time.
+model DataExport {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  status         String    @default("queued")
+  requestedById  String    @db.Uuid
+  startedAt      DateTime? @db.Timestamptz(3)
+  finishedAt     DateTime? @db.Timestamptz(3)
+  sizeBytes      BigInt?
+  partFileIds    String[]  @default([]) @db.Uuid
+  manifestFileId String?   @db.Uuid
+  linkTokenHash  String?
+  linkExpiresAt  DateTime? @db.Timestamptz(3)
+  counts         Json      @default("{}")
+  error          String?
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt(sort: Desc)], map: "data_export_created_idx")
+  @@map("data_export")
   @@schema("ops")
 }

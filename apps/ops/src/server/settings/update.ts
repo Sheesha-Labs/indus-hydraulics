@@ -102,7 +102,7 @@ export async function updateSettingInTx<K extends SettingKey>(
 
   const before = await tx.settingsEntry.findUnique({
     where: { key },
-    select: { value: true, version: true, ownerOnly: true },
+    select: { value: true, version: true, ownerOnly: true, signoffStatus: true },
   })
   if (!before) throw new SafeError(SAFE_MESSAGES.gone)
   if (!mayChangeSetting(user, key, before.ownerOnly)) throw new AccessError('forbidden')
@@ -114,6 +114,11 @@ export async function updateSettingInTx<K extends SettingKey>(
       value: after as Prisma.InputJsonValue,
       version: { increment: 1 },
       updatedById: user.id,
+      // ADR-28 (S34): a default shows "awaiting sign-off" until the Owner saves it; an Owner save confirms it,
+      // even when the value is unchanged.
+      ...(user.role === 'owner' && before.signoffStatus === 'awaiting'
+        ? { signoffStatus: 'signed_off' as const, signedOffById: user.id, signedOffAt: new Date() }
+        : {}),
     },
   })
   // Someone else's update committed between our read and our write.
