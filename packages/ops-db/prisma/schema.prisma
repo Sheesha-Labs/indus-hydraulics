@@ -2094,6 +2094,8 @@ enum ImportCandidateStatus {
 enum SignoffStatus {
   awaiting
   signed_off
+  /// S37-T06: carried past launch by the Owner, with a note and a review date (signoffNote, signoffReviewOn).
+  carried
   not_required
 
   @@schema("ops")

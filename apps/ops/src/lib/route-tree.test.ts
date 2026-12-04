@@ -260,6 +260,8 @@ describe('route tree', () => {
       'api/quotations/[id]/preview',
       // S06-T06: a record's history CSV (Owner only, session checked in the route; streams, never a page).
       'api/records/[type]/[id]/history/export',
+      // S37-T06: the sign-off list as CSV (Owner).
+      'api/settings/signoff/export',
       // S19-T05: the Resend delivery webhook (verifies the Svix signature; never touches Prisma; enqueues only).
       'api/webhooks/resend',
       // S20-T01: Zoho's consent callback (Owner session; verifies a signed single-use state; the one Zoho call

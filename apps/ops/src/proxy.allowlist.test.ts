@@ -75,6 +75,7 @@ const SIGNED_IN_ROOTS = new Set([
   'api/kit',
   'api/quotations',
   'api/records',
+  'api/settings',
   'api/zoho/oauth',
 ])
 
