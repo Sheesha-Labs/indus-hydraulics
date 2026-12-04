@@ -38,7 +38,13 @@ describe.skipIf(!DB_URL)('month pack and close · local database', () => {
   const period = `20${40 + (Number(stamp) % 50)}-0${1 + (Number(stamp) % 9)}`
   const ids = { enquiry: '', order: '', invoice: '', number: `INDUS/INV8${stamp}` }
   const owner = { id: '', role: 'owner' as const }
-  const sent: Array<{ to: string; subject: string; text: string; files: string[] }> = []
+  const sent: Array<{
+    to: string
+    subject: string
+    text: string
+    files: string[]
+    invoices: string
+  }> = []
   const send = (async (m: {
     to: string
     subject: string
@@ -46,8 +52,13 @@ describe.skipIf(!DB_URL)('month pack and close · local database', () => {
     attachments?: Array<{ filename: string; content: Uint8Array }>
   }) => {
     const zip = unzipSync(m.attachments![0]!.content)
-    sent.push({ to: m.to, subject: m.subject, text: m.text, files: Object.keys(zip) })
-    expect(strFromU8(zip['invoices.csv']!)).toContain(ids.number)
+    sent.push({
+      to: m.to,
+      subject: m.subject,
+      text: m.text,
+      files: Object.keys(zip),
+      invoices: strFromU8(zip['invoices.csv']!),
+    })
     return { id: 'x', status: 'sent' as const }
   }) as never
 
@@ -154,6 +165,7 @@ describe.skipIf(!DB_URL)('month pack and close · local database', () => {
     const out = await pack.sendMonthPack(owner, period, { send })
     expect(out.sha256).toMatch(/^[0-9a-f]{64}$/)
     expect(sent[0]!.to).toBe('accounts@example.test')
+    expect(sent[0]!.invoices).toContain(ids.number)
     expect(sent[0]!.subject).toContain('Example Trading LLC')
     expect(sent[0]!.text).toContain('Still open')
     expect(sent[0]!.files).toEqual(

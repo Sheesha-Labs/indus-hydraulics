@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /** S27-T01: the Zoho webhook checks its key in constant time and only enqueues one event; it never touches the DB. */
 const sent: Array<{ name: string; id?: string; data: unknown }> = []
@@ -23,6 +23,10 @@ const req = (key: string | null, body: unknown, header = false) =>
   })
 
 describe('POST /api/zoho/webhook', () => {
+  beforeEach(() => {
+    cfg.ZOHO_WEBHOOK_SECRET = 'k'.repeat(32)
+    sent.length = 0
+  })
   it('401 on a wrong or missing key, nothing sent', async () => {
     expect((await POST(req('wrong', { module: 'invoices', id: '1' }))).status).toBe(401)
     expect((await POST(req(null, { module: 'invoices', id: '1' }))).status).toBe(401)
@@ -43,7 +47,7 @@ describe('POST /api/zoho/webhook', () => {
   it('204 without an event for a body it does not read', async () => {
     expect((await POST(req('k'.repeat(32), { module: 'journals', id: '1' }))).status).toBe(204)
     expect((await POST(req('k'.repeat(32), { module: 'invoices', id: '../x' }))).status).toBe(204)
-    expect(sent).toHaveLength(2)
+    expect(sent).toHaveLength(0)
   })
   it('503 without the secret', async () => {
     delete cfg.ZOHO_WEBHOOK_SECRET

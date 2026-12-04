@@ -102,9 +102,10 @@ async function factsFor(
 
 export async function prepareDuePayments(
   poId: string,
-  actor: PaymentActor = { kind: 'assistant' },
+  by?: PaymentActor,
   now = new Date()
 ): Promise<PrepareResult> {
+  const actor: PaymentActor = by ?? { kind: 'assistant' }
   const today = now.toISOString().slice(0, 10)
   const po = await opsDb.supplierPo.findUnique({
     where: { id: poId },
