@@ -38,6 +38,7 @@ const PUBLIC = new Set([
   '/api/gmail/push',
   '/api/inngest',
   '/api/webhooks/resend',
+  '/api/zoho/webhook',
   '/api/health/live',
 ])
 
@@ -157,7 +158,8 @@ describe('proxy allow-list against the route tree', () => {
     expect(classify('/_kit/templates', PROD)).toBe('protected-page')
     expect(classify('/api/kit/documents/oa/pdf', PROD)).toBe('protected-api')
     expect(classify('/api/health', PROD)).toBe('protected-api')
-    expect(classify('/api/zoho/webhook', PROD)).toBe('protected-api')
+    expect(classify('/api/zoho/webhook', PROD)).toBe('public-api')
+    expect(classify('/api/zoho/webhookx', PROD)).toBe('protected-api')
     // The Sentry tunnel (next.config tunnelRoute) is a rewrite, not a route file.
     expect(classify('/monitoring', PROD)).toBe('public-api')
     expect(classify('/monitoring/x', PROD)).toBe('protected-page')

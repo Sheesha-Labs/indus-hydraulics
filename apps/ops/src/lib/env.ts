@@ -75,6 +75,8 @@ const schema = z.object({
   // says Zoho is not configured.
   ZOHO_CLIENT_ID: z.string().min(1).optional(),
   ZOHO_CLIENT_SECRET: z.string().min(1).optional(),
+  /** S27-T01: the Zoho Books workflow webhook key; without it the webhook answers 503 and polling alone syncs. */
+  ZOHO_WEBHOOK_SECRET: z.string().min(16).optional(),
   // S20 (temporary, removed in S21-T02): role ops_import through the transaction pooler with
   // pgbouncer=true&connection_limit=1&pool_timeout=20. Read only by src/server/import/legacy/db.ts.
   OPS_IMPORT_DATABASE_URL: z.string().min(1).optional(),

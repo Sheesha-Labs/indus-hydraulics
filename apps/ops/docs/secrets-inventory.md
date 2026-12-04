@@ -42,6 +42,7 @@ Last rotated: filled in by Ayush when a rotation happens; "—" means never rota
 | `INNGEST_DEV` | Local dev server | L | — | — | — |
 | `RESEND_OPS_API_KEY` | System mail | P L | Resend | on suspicion | — |
 | `RESEND_OPS_WEBHOOK_SECRET` | Resend webhook signature | P L | Resend | on suspicion | — |
+| `ZOHO_WEBHOOK_SECRET` | Zoho Books workflow webhook key (S27; optional, polling still syncs without it) | P L | Ayush (`vercel env add`), same value in the Zoho workflow header | on suspicion | — |
 | `SUPABASE_URL` | Storage | P L | — | — | — |
 | `SUPABASE_SECRET_KEY` | Storage (server only) | P L | Supabase | yearly | — |
 | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Error reporting (server / browser through the tunnel) | P | Sentry project `indus-operations` | on suspicion | **not set in production (SR-09)** |

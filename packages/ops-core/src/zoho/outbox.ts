@@ -49,19 +49,22 @@ export function nextAttemptDelayMs(attempts: number, kind: ZohoErrorKind): numbe
 }
 
 export interface ZohoContent {
-  date?: string | null
-  due_date?: string | null
-  reference_number?: string | null
-  currency_code?: string | null
-  total?: number | string | null
-  notes?: string | null
-  terms?: string | null
-  line_items?: Array<{
-    description?: string | null
-    name?: string | null
-    quantity?: number | string | null
-    rate?: number | string | null
-  }> | null
+  date?: string | null | undefined
+  due_date?: string | null | undefined
+  reference_number?: string | null | undefined
+  currency_code?: string | null | undefined
+  total?: number | string | null | undefined
+  notes?: string | null | undefined
+  terms?: string | null | undefined
+  line_items?:
+    | Array<{
+        description?: string | null | undefined
+        name?: string | null | undefined
+        quantity?: number | string | null | undefined
+        rate?: number | string | null | undefined
+      }>
+    | null
+    | undefined
 }
 
 const n = (v: number | string | null | undefined) =>
