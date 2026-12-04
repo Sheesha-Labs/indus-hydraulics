@@ -1,6 +1,7 @@
 import { Note } from '@indus/ops-ui/card'
 import type { Route } from 'next'
 import Link from 'next/link'
+import { TipAnchor } from '@indus/ops-ui/overlay'
 
 export interface InsightNoteProps {
   items: ReadonlyArray<{ text: string; evidenceId: string }>
@@ -19,13 +20,15 @@ export default function InsightNote({ items, fallback }: InsightNoteProps) {
         {items.map((i) => (
           <p key={i.evidenceId} className="m-0">
             {i.text}{' '}
-            <Link
-              href={`/why/${i.evidenceId}` as Route}
-              className="text-io-accent io-focus rounded-io-tag whitespace-nowrap"
-              aria-label={`Why? ${i.text}`}
-            >
-              Why?
-            </Link>
+            <TipAnchor tipKey="why_link">
+              <Link
+                href={`/why/${i.evidenceId}` as Route}
+                className="text-io-accent io-focus rounded-io-tag whitespace-nowrap"
+                aria-label={`Why? ${i.text}`}
+              >
+                Why?
+              </Link>
+            </TipAnchor>
           </p>
         ))}
       </Note>

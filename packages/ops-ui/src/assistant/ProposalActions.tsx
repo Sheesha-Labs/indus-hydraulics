@@ -21,6 +21,7 @@ import { settle } from '../overlay/result'
 import { useToast } from '../overlay/ToastProvider'
 import { formatLaterUntil } from './age'
 import type { LaterUntil, ProposalCardProps, ProposalState, Result } from './types'
+import { TipAnchor } from '../overlay/Tips'
 
 /**
  * The reject reason chips (board 103). A reason line is still required: rejections feed learned
@@ -334,15 +335,17 @@ export default function ProposalActions({
 
   return (
     <div data-part="actions" className={row}>
-      <Button
-        variant="primary"
-        size={size}
-        onClick={c.approve}
-        disabled={card.approveDisabled === true}
-        data-verb="approve"
-      >
-        {card.approveLabel ?? 'Approve'}
-      </Button>
+      <TipAnchor tipKey="proposal_card">
+        <Button
+          variant="primary"
+          size={size}
+          onClick={c.approve}
+          disabled={card.approveDisabled === true}
+          data-verb="approve"
+        >
+          {card.approveLabel ?? 'Approve'}
+        </Button>
+      </TipAnchor>
       {!collapsed && card.actions.edit ? (
         <ButtonLink href={card.actions.edit.href} size={size} data-verb="edit">
           Edit

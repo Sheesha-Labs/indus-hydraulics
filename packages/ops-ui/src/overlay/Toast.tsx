@@ -5,6 +5,7 @@ import { useUndoCountdown } from '../lib/use-undo-countdown'
 import { settle, type ActionResult } from './result'
 import { toastAction, toastClose, type ToastKind } from './styles'
 import { CloseIcon, ToastView } from './surfaces'
+import { TipAnchor } from './Tips'
 
 export interface ToastInput {
   kind: ToastKind
@@ -138,14 +139,16 @@ function UndoButton({
   }
 
   return (
-    <button
-      type="button"
-      className={toastAction}
-      disabled={busy}
-      onClick={() => void run()}
-      {...(busy ? { 'aria-busy': true } : {})}
-    >
-      Undo <span className="tabular-nums">{label}</span>
-    </button>
+    <TipAnchor tipKey="undo_toast" side="top">
+      <button
+        type="button"
+        className={toastAction}
+        disabled={busy}
+        onClick={() => void run()}
+        {...(busy ? { 'aria-busy': true } : {})}
+      >
+        Undo <span className="tabular-nums">{label}</span>
+      </button>
+    </TipAnchor>
   )
 }

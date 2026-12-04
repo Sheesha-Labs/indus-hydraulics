@@ -1,5 +1,6 @@
 'use server'
 
+import { TIP_KEYS } from '@indus/ops-core'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { defineAction, SafeError } from '../../../../lib/define-action'
@@ -55,7 +56,11 @@ export const resetTipsAction = defineAction({
   roles: ['owner', 'helper'],
   handler: async (_input, ctx) =>
     ctx.withTx(async (tx) => {
-      const { count } = await tx.tipState.deleteMany({ where: { userId: ctx.user.id } })
+      // Only the guided tips (S35-T03): `welcome.seen` lives in the same table and must stay, or the
+      // Owner is sent back to the first-run welcome.
+      const { count } = await tx.tipState.deleteMany({
+        where: { userId: ctx.user.id, tipKey: { in: [...TIP_KEYS] } },
+      })
       await writeAudit(tx, ctx.user.id, {
         subjectType: 'user',
         subjectId: ctx.user.id,

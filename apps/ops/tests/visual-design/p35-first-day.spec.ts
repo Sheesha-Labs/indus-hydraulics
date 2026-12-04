@@ -98,3 +98,25 @@ test('board-225 · P35 empty states sheet', async ({ page }) => {
   console.log(`board-225: ${ratio.toFixed(4)}`)
   expect(ratio).toBeLessThanOrEqual(limit)
 })
+
+// S35-T03: board 226 is an overlay sheet; /_kit/tips draws the real TipBubble under sample controls.
+test('board-226 · P35 guided tips sheet', async ({ page }) => {
+  test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
+  await prepare(page)
+  await page.setViewportSize({ width: 1440, height: 940 })
+  await page.goto('/_kit/tips')
+  await settle(page)
+  await page.waitForLoadState('networkidle')
+  const { ratio, size } = await compareToBoardPng(page, '226.png', { name: 'p35-226' })
+  const limit = 0.06
+  recordParity({
+    board: '226',
+    group: 'P35 first day',
+    ratio,
+    area: `full frame ${size}`,
+    limit,
+    note: 'S35-T03: fictional group and company names; the registry fallback copy; sample controls drawn with kit parts',
+  })
+  console.log(`board-226: ${ratio.toFixed(4)}`)
+  expect(ratio).toBeLessThanOrEqual(limit)
+})

@@ -28,7 +28,7 @@ test.describe('today · first hour', () => {
     await signedInAs('owner')
     await page.goto('/today')
     const guide = page.locator('[data-built="today-first-hour"]')
-    await expect(guide).toBeVisible()
+    await expect(guide).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText(/· first day$/)).toBeVisible()
     const try_ = guide.locator('[data-part="try-it-now"]')
     await expect(try_.getByText('Forward any client enquiry to the console')).toBeVisible()

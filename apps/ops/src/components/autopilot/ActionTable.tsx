@@ -12,6 +12,7 @@ import { setLevelAction } from '../../app/(console)/assistant/autopilot/actions/
 import type { AutopilotRow } from '../../data/autopilot'
 import LevelSwitch from './LevelSwitch'
 import LevelSwitchConfirm from './LevelSwitchConfirm'
+import { TipAnchor } from '@indus/ops-ui/overlay'
 
 const WORD: Record<AutopilotLevel, string> = {
   off: 'Off',
@@ -174,14 +175,16 @@ function ActionRow({
         {row.label}
       </Link>
       {canEdit || row.locked ? (
-        <LevelSwitch
-          label={`${row.label} level`}
-          value={level}
-          allowed={row.allowed}
-          locked={row.locked}
-          disabled={!editable || busy}
-          {...(editable ? { onChange } : {})}
-        />
+        <TipAnchor tipKey="autopilot_level">
+          <LevelSwitch
+            label={`${row.label} level`}
+            value={level}
+            allowed={row.allowed}
+            locked={row.locked}
+            disabled={!editable || busy}
+            {...(editable ? { onChange } : {})}
+          />
+        </TipAnchor>
       ) : (
         <span className="text-io-ink-3 w-[400px] flex-none text-[12.5px]">
           {WORD[level]} · read only

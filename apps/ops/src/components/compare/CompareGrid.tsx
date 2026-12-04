@@ -6,6 +6,7 @@ import { Chip } from '@indus/ops-ui/status'
 import type { CompareView } from '../../data/compare'
 import AcceptPick from './AcceptPick'
 import CompareCell from './CompareCell'
+import { TipAnchor } from '@indus/ops-ui/overlay'
 
 /**
  * Board 148's grid: LINE · QTY | one column per supplier | ASSISTANT'S PICK · SPREAD · QUOTES. A table with
@@ -114,13 +115,15 @@ export default function CompareGrid({
                   <span className="text-io-ink-3">{r.pick.spread}</span>
                 ) : null}
                 {r.pick.supplier ? (
-                  <Link
-                    href={href('why', r.lineId) as Route}
-                    scroll={false}
-                    className="text-io-accent hover:text-io-accent-hover io-focus text-[11.5px]"
-                  >
-                    Why?
-                  </Link>
+                  <TipAnchor tipKey="why_link">
+                    <Link
+                      href={href('why', r.lineId) as Route}
+                      scroll={false}
+                      className="text-io-accent hover:text-io-accent-hover io-focus text-[11.5px]"
+                    >
+                      Why?
+                    </Link>
+                  </TipAnchor>
                 ) : null}
                 {canPick && r.pick.accept ? (
                   <AcceptPick

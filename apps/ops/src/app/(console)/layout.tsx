@@ -5,6 +5,7 @@ import AppShell from '../../components/shell/AppShell'
 import SkipLink from '../../components/shell/SkipLink'
 import { getShellAssistantStates, getShellBanners, getShellMailbox } from '../../data/shell'
 import { AccessError, requireOpsUser } from '../../lib/access'
+import { getShellTips } from '../../server/help/tips'
 import { signOutAction } from '../(auth)/sign-in/actions'
 
 // Every console page is per-user and per-request.
@@ -42,11 +43,12 @@ export default async function ConsoleLayout({
     if (error instanceof AccessError) return children
     throw error
   }
-  const [mailbox, banners, assistant, jar] = await Promise.all([
+  const [mailbox, banners, assistant, jar, tips] = await Promise.all([
     getShellMailbox(user.id),
     getShellBanners(user),
     getShellAssistantStates(user),
     cookies(),
+    getShellTips(user.id).catch(() => undefined),
   ])
   const helper = user.role === 'helper'
   return (
@@ -68,6 +70,7 @@ export default async function ConsoleLayout({
         signOutAction={signOutAction}
         banners={banners}
         drawer={drawer}
+        {...(tips ? { tips } : {})}
       >
         {children}
       </AppShell>

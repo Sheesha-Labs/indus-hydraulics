@@ -13,6 +13,7 @@ import {
 } from '../../app/(console)/enquiries/[ref]/compare/actions/quotes'
 import type { CapturedQuoteView as View } from '../../data/quotes'
 import QuoteSourcePane from './QuoteSourcePane'
+import { TipAnchor } from '@indus/ops-ui/overlay'
 
 /**
  * Board 142 · Captured quote (S15-T04). The supplier's original on the left with every captured value marked where it
@@ -242,7 +243,9 @@ export default function CapturedQuoteView({ view, isOwner }: { view: View; isOwn
                     <td className="py-2.5 pr-3.5">
                       <span className="flex items-center gap-1.5">
                         {l.confidence !== 'sure' ? (
-                          <Chip tone={CONF[l.confidence].tone} label={CONF[l.confidence].label} />
+                          <TipAnchor tipKey="confidence_chip">
+                            <Chip tone={CONF[l.confidence].tone} label={CONF[l.confidence].label} />
+                          </TipAnchor>
                         ) : null}
                         <span className="text-io-ink-3 text-[11.5px]">{l.notes}</span>
                       </span>
