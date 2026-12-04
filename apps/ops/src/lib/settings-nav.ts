@@ -95,6 +95,8 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
         href: to('/settings/privacy'),
         title: 'Data and privacy',
       },
+      // S35-T05: how-tos, tips and empty-state copy, edited without a deploy.
+      { label: 'Help and tips', href: to('/settings/help-content') },
       // S21-T01 (board 237).
       {
         label: 'Cutover',
