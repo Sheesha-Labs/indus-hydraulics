@@ -12,6 +12,8 @@ export type UploadPurpose =
   | { kind: 'tender_addendum' }
   | { kind: 'evidence'; requirementId: string }
   | { kind: 'renewal'; complianceDocumentId: string }
+  | { kind: 'bid_item'; itemId: string }
+  | { kind: 'receipt' }
 
 /**
  * A file for the tender (S32-T02): the browser PUTs it to a signed URL, Ops checks its bytes and records it. A
@@ -29,7 +31,7 @@ export default function TenderUploadDrop({
   purpose: UploadPurpose
   title: string
   text: string
-  onDone?: () => void
+  onDone?: (file: { name: string; fileId: string }) => void
 }) {
   const router = useRouter()
   return (
@@ -52,10 +54,17 @@ export default function TenderUploadDrop({
           filename: file.name,
           purpose,
         })
-        return done.success ? { success: true, data: { fileId: done.data.documentId } } : done
+        return done.success
+          ? {
+              success: true,
+              data: {
+                fileId: purpose.kind === 'receipt' ? done.data.storedFileId : done.data.documentId,
+              },
+            }
+          : done
       }}
-      onUploaded={() => {
-        onDone?.()
+      onUploaded={(f) => {
+        onDone?.(f)
         router.refresh()
       }}
     />

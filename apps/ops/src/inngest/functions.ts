@@ -29,6 +29,7 @@ import { searchReindex } from './search/reindex'
 import { recordOperationExpire } from './record-ops/expire'
 import { tenderPlanWatch } from './tenders/plan-watch'
 import { tenderMakesCheck } from './tenders/makes-check'
+import { tenderBidpackBuild } from './tenders/bidpack-build'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -121,6 +122,7 @@ export const opsFunctions = [
   recordOperationExpire,
   tenderPlanWatch,
   tenderMakesCheck,
+  tenderBidpackBuild,
   paymentReminders,
   revisionReady,
   validityWatch,

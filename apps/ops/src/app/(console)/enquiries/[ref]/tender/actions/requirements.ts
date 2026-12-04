@@ -39,6 +39,8 @@ const purpose = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('tender_addendum') }),
   z.object({ kind: z.literal('evidence'), requirementId: z.uuid() }),
   z.object({ kind: z.literal('renewal'), complianceDocumentId: z.uuid() }),
+  z.object({ kind: z.literal('bid_item'), itemId: z.uuid() }),
+  z.object({ kind: z.literal('receipt') }),
 ])
 
 export const confirmTenderUploadAction = defineAction({
@@ -62,7 +64,7 @@ export const confirmTenderUploadAction = defineAction({
     await ctx.withTx((tx) => writeAudit(tx, ctx.user.id, out.audit))
     if (out.read) await requestRequirementRead(enquiryId, out.read.documentId, out.read.sha256)
     revalidate(i.enquiryRef)
-    return { documentId: out.documentId, reading: !!out.read }
+    return { documentId: out.documentId, storedFileId: out.storedFileId, reading: !!out.read }
   },
 })
 

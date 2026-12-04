@@ -8,6 +8,7 @@ import type { SniffedKind } from '../intake/parse/index'
 import { manualRefusal, verifyEnquiryUpload } from '../quotes/manual-upload'
 import { OPS_BUCKETS } from '../storage/buckets'
 import { getStorage } from '../storage/storage'
+import { attachToItem } from './bid-pack'
 
 /**
  * Tender documents and requirements (S32-T02, board 173). Tender documents and addenda are dropped on the
@@ -35,6 +36,8 @@ export type TenderUploadPurpose =
   | { kind: 'tender_addendum' }
   | { kind: 'evidence'; requirementId: string }
   | { kind: 'renewal'; complianceDocumentId: string }
+  | { kind: 'bid_item'; itemId: string }
+  | { kind: 'receipt' }
 
 export async function createTenderDocSlot(
   enquiryId: string,
@@ -109,7 +112,11 @@ export async function confirmTenderUpload(input: {
                 ? 'Renewal notice'
                 : input.purpose.kind === 'evidence'
                   ? 'Evidence for a tender requirement'
-                  : null,
+                  : input.purpose.kind === 'bid_item'
+                    ? 'Bid pack file'
+                    : input.purpose.kind === 'receipt'
+                      ? 'Submission receipt'
+                      : null,
           },
         },
       },
@@ -133,6 +140,8 @@ export async function confirmTenderUpload(input: {
       audit.push(
         ...(await attachEvidence(tx, input.purpose.requirementId, { documentId: doc.id }, t.id))
       )
+    if (input.purpose.kind === 'bid_item')
+      audit.push(...(await attachToItem(tx, input.purpose.itemId, doc.id)))
     if (input.purpose.kind === 'renewal')
       audit.push(
         ...(await attachRenewalNotice(

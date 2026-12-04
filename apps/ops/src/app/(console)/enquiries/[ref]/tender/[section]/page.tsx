@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation'
 import Arrives from '../../../../../../components/skeleton/Arrives'
+import BidSection from '../../../../../../components/tender/BidSection'
 import QueriesSection from '../../../../../../components/tender/QueriesSection'
 import RequirementsSection from '../../../../../../components/tender/RequirementsSection'
 import TimelineSection from '../../../../../../components/tender/TimelineSection'
 import VendorsSection from '../../../../../../components/tender/VendorsSection'
 import { getRecordHeaderState } from '../../../../../../data/cockpit'
 import { getTenderCockpit } from '../../../../../../data/tender'
+import { getTenderBid } from '../../../../../../data/tender-bid'
 import { getTenderQueries } from '../../../../../../data/tender-queries'
 import { getTenderRequirements } from '../../../../../../data/tender-requirements'
 import { getTenderVendors } from '../../../../../../data/tender-vendors'
@@ -79,12 +81,10 @@ export default async function EnquiriesRefTenderSectionPage({
         />
       )
     }
-    default:
-      return (
-        <Arrives
-          sprint="S32"
-          what="Requirements, technical queries, approved makes and the bid pack arrive later in S32."
-        />
-      )
+    case 'bid': {
+      const v = await getTenderBid(enquiry)
+      if (!v) notFound()
+      return <BidSection v={v} isOwner={user?.role === 'owner'} />
+    }
   }
 }

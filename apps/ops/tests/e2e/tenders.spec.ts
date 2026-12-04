@@ -519,3 +519,79 @@ test.describe('tenders · vendors', () => {
       .toBe('accepted')
   })
 })
+
+/**
+ * S32-T05 · board 176, bid-pack: the derived items, the download buttons waiting for a build, the submission record
+ * (Owner) and the next state. The build job itself is tested on the database (bid-pack.db.test.ts).
+ */
+test.describe('tenders · bid-pack', () => {
+  const ref = `ENQ-2095-${stamp}5`
+  const ids = { buyer: '', enquiry: '', tender: '' }
+
+  test.beforeAll(async () => {
+    ids.buyer = (
+      await db.company.create({ data: { name: `Sample Buyer Co ${stamp}B`, isClient: true } })
+    ).id
+    ids.enquiry = (
+      await db.enquiry.create({
+        data: {
+          ref,
+          title: 'Rig spares tender',
+          clientId: ids.buyer,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          stage: 'pricing',
+          isTender: true,
+        },
+      })
+    ).id
+    ids.tender = (
+      await db.tender.create({
+        data: {
+          enquiryId: ids.enquiry,
+          tenderRef: `TND/TEST/${stamp}B`,
+          buyerCompanyId: ids.buyer,
+          closingAt: new Date(Date.now() + 9 * 86_400_000),
+          awardExpectedAt: new Date(Date.now() + 60 * 86_400_000),
+        },
+      })
+    ).id
+    await db.tenderRequirement.create({
+      data: {
+        tenderId: ids.tender,
+        category: 'form',
+        text: 'Form F-3 · Bidder declaration',
+        evidenceKind: 'signed_by_owner',
+        status: 'missing',
+        position: 1,
+      },
+    })
+  })
+
+  test('items, submission record and the next state', async ({ page, signedInAs }) => {
+    await signedInAs('owner')
+    await page.goto(`/enquiries/${ref}/tender/bid`)
+    const main = page.locator('main#content')
+    await expect(main.locator('[data-built="tender-bid"]')).toBeVisible()
+    const items = main.getByRole('region', { name: 'Bid pack' })
+    await expect(items.getByText('Compliance statement', { exact: true })).toBeVisible()
+    await expect(items.getByText('Form F-3 · Bidder declaration')).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Download merged PDF' })).toBeDisabled()
+    await expect(main.getByRole('button', { name: 'Build pack' })).toBeVisible()
+    await expect(main.getByText(/no chasing before the award date \(expected/)).toBeVisible()
+
+    const rail = main.getByRole('region', { name: 'Submission record' })
+    await rail.getByLabel('Submitted at').fill('2026-12-03T10:42')
+    await rail.getByLabel('Receipt reference').fill('RCPT-E2E')
+    await rail.getByRole('button', { name: 'Record submission' }).click()
+    await expect(rail.getByText('RCPT-E2E')).toBeVisible()
+    await expect(rail.getByText('Portal · posted by hand')).toBeVisible()
+    await expect
+      .poll(async () => (await db.tender.findUniqueOrThrow({ where: { id: ids.tender } })).status)
+      .toBe('submitted')
+    await main.getByRole('button', { name: 'Under evaluation' }).click()
+    await expect
+      .poll(async () => (await db.tender.findUniqueOrThrow({ where: { id: ids.tender } })).status)
+      .toBe('under_evaluation')
+  })
+})
