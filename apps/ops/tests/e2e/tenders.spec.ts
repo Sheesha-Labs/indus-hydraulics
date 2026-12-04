@@ -143,3 +143,140 @@ test.describe('tenders · flag-and-plan', () => {
       .toContain('+971 4 000 0000')
   })
 })
+
+/**
+ * S32-T02 · board 173, requirements: the rows with evidence, source and status; the summary line; the source link
+ * opens the Why? drawer on the quote; N/A asks why; a company document that lapses during the bid validity asks
+ * for its renewal notice. The extraction itself is the action's (tested with the model mocked); rows are seeded.
+ */
+test.describe('tenders · requirements', () => {
+  const ref = `ENQ-2095-${stamp}2`
+  const ids = { buyer: '', enquiry: '', tender: '', file: '', iso: '' }
+
+  test.beforeAll(async () => {
+    ids.buyer = (
+      await db.company.create({ data: { name: `Sample Buyer Co ${stamp}R`, isClient: true } })
+    ).id
+    ids.enquiry = (
+      await db.enquiry.create({
+        data: {
+          ref,
+          title: 'Rig spares tender',
+          clientId: ids.buyer,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          stage: 'sourcing',
+          isTender: true,
+        },
+      })
+    ).id
+    const closing = new Date(Date.now() + 10 * 86_400_000)
+    ids.tender = (
+      await db.tender.create({
+        data: {
+          enquiryId: ids.enquiry,
+          tenderRef: `TND/TEST/${stamp}R`,
+          buyerCompanyId: ids.buyer,
+          closingAt: closing,
+          bidValidityDays: 90,
+        },
+      })
+    ).id
+    ids.file = (
+      await db.storedFile.create({
+        data: {
+          bucket: 'ops-uploads',
+          path: `tender/${ids.enquiry}/e2e-${stamp}.pdf`,
+          filename: 'Tender.pdf',
+          mimeType: 'application/pdf',
+          sizeBytes: 10,
+          sha256: stamp.padEnd(64, '1'),
+          source: 'upload',
+        },
+      })
+    ).id
+    const doc = await db.document.create({
+      data: {
+        kind: 'tender_document',
+        direction: 'received',
+        status: 'received',
+        enquiryId: ids.enquiry,
+        versions: { create: { version: 1, fileId: ids.file, createdByKind: 'user' } },
+      },
+    })
+    const span = await db.sourceSpan.create({
+      data: {
+        sourceKind: 'pdf',
+        sourceId: ids.file,
+        page: 4,
+        quote: 'Bids shall remain valid for 90 days',
+        resolved: 'exact',
+      },
+    })
+    const rows = [
+      ['commercial', 'Bid validity 90 days', 'bid_pack', 'ready', span.id, 4],
+      ['technical', 'API 6A PSL 2 for wellhead parts', 'supplier_certificates', 'missing', null, 2],
+      ['form', 'Form F-7 · Local content', 'signed_by_owner', 'missing', null, 6],
+    ] as const
+    for (const [i, [category, text, evidenceKind, status, sourceSpanId, page]] of rows.entries())
+      await db.tenderRequirement.create({
+        data: {
+          tenderId: ids.tender,
+          category,
+          text,
+          evidenceKind,
+          status,
+          sourceDocumentId: doc.id,
+          sourcePage: page,
+          sourceSpanId,
+          position: i + 1,
+        },
+      })
+    ids.iso = (
+      await db.complianceDocument.create({
+        data: {
+          kind: 'iso_certificate',
+          title: `ISO 9001 certificate ${stamp}`,
+          expiresAt: new Date(Date.now() + 15 * 86_400_000),
+        },
+      })
+    ).id
+  })
+
+  test.afterAll(async () => {
+    await db.complianceDocument.update({ where: { id: ids.iso }, data: { archivedAt: new Date() } })
+  })
+
+  test('rows, source in Why?, N/A asks why, renewal notice offered', async ({
+    page,
+    signedInAs,
+  }) => {
+    await signedInAs('owner')
+    await page.goto(`/enquiries/${ref}/tender/requirements`)
+    const main = page.locator('main#content')
+    await expect(main.locator('[data-built="tender-requirements"]')).toBeVisible()
+    const table = main.getByRole('region', { name: 'Tender requirements' })
+    await expect(table.getByText('Commercial · Bid validity 90 days')).toBeVisible()
+    await expect(table.getByText('Technical · API 6A PSL 2 for wellhead parts')).toBeVisible()
+    await expect(main.getByText('3 requirements · 1 ready · 2 missing')).toBeVisible()
+    await expect(
+      main
+        .getByRole('region', { name: 'Document decision' })
+        .getByText(/valid at closing but lapses during the 90-day validity/)
+    ).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Attach renewal notice' })).toBeVisible()
+
+    await table.getByRole('link', { name: /Tender p\.4/ }).click()
+    await expect(
+      page.getByRole('dialog', { name: /Read as “Bids shall remain valid for 90 days”/ })
+    ).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    await table.getByLabel('Status: Form F-7 · Local content').selectOption('not_applicable')
+    await table.getByLabel('Why it does not apply').fill('Not asked of traders')
+    await table.getByRole('button', { name: 'Save' }).click()
+    await expect(
+      main.getByText('3 requirements · 1 ready · 1 missing · 1 not applicable')
+    ).toBeVisible()
+  })
+})
