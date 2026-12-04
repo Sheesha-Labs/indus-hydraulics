@@ -25,6 +25,10 @@ const KIND: Record<HistoryRow['kind'], { label: string; tone: 'warn' | 'acc' | '
   contact: { label: 'Contact', tone: 'n' },
   settings: { label: 'Settings', tone: 'n' },
   other: { label: 'Other', tone: 'n' },
+  settings_signoff: { label: 'Sign-off', tone: 'acc' },
+  data_export: { label: 'Export', tone: 'n' },
+  retention_purge: { label: 'Retention', tone: 'warn' },
+  key_rotation: { label: 'Keys', tone: 'n' },
 }
 
 const GRID =

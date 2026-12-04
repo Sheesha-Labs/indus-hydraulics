@@ -1,2 +1,7 @@
 export * from './normalise'
 export * from './item-signature'
+export * from './stats'
+export * from './history'
+export * from './equivalence'
+export * from './catalogue-threshold'
+export * from './match-confidence'

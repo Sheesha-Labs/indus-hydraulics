@@ -17,11 +17,15 @@ export default function ClientTable({
   list,
   nextHref,
   firstHref,
+  emptyState,
 }: {
   list: ClientList
   nextHref: string | null
   firstHref: string | null
+  /** S35-T02: the unfiltered list's empty state (board 225). */
+  emptyState?: React.ReactNode
 }) {
+  if (!list.rows.length && emptyState) return emptyState
   if (!list.rows.length)
     return (
       <EmptyState

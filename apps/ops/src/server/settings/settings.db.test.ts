@@ -77,6 +77,22 @@ const AWAITING = [
   'history_import', // S20
   'history_import.never_import', // S20
   'zoho', // S20
+  'pipeline.probability', // S22
+  'quotation.to_follow', // S23
+  'supplier_hold', // S23
+  'orders', // S24
+  'production', // S25
+  'freight', // S25
+  'documents.client_pack', // S26
+  'invoices', // S26
+  'profit', // S26
+  'money', // S27
+  'zoho.write', // S27
+  'exceptions', // S28
+  'parts.catalogue_suggest', // S29
+  'catalogue.match', // S29
+  'notify', // S30
+  'tasks.auto', // S30
   'intake',
   'retention',
   'auth',

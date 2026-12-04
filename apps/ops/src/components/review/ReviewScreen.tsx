@@ -1,6 +1,7 @@
 import { NeedsRow } from '@indus/ops-ui/card'
 import { ButtonLink, Choices, Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
+import ListEmpty from '../states/ListEmpty'
 import type { SendRfqsPanel } from '../../data/rfq-review-panel'
 import type { EquivalencePreview } from '@indus/ops-core'
 import DecideEquivalentPanel from './variants/DecideEquivalentPanel'
@@ -234,7 +235,10 @@ export default function ReviewScreen({
 
   // Board 110: all clear, or "40+ waiting" summary first, else the cards by record.
   const stream =
-    queue.total === 0 ? (
+    queue.total === 0 && done.total === 0 ? (
+      // S35-T02 (board 225): a console with nothing done yet says what fills Review.
+      <ListEmpty k="review_all_clear" />
+    ) : queue.total === 0 ? (
       <ReviewEmpty done={done.total} next={queue.nextExpected} />
     ) : queue.summary ? (
       <ReviewSummary

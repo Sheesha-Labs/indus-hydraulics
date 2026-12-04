@@ -1,6 +1,6 @@
 import path from 'node:path'
 import type { NextConfig } from 'next'
-import { withSentryConfig } from '@sentry/nextjs'
+import { withSentryConfig } from '@sentry/nextjs/config'
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Type checking is CI's job (`checks`), not the build's, as in apps/web.
   typescript: { ignoreBuildErrors: true },
   poweredByHeader: false,
+  // S37-T03: Next 16.5's dev-tools indicator injects focusable controls and inline styles into every page under
+  // `next dev` (keyboard and CSP specs then trip on it). Production never has it; errors still show in the overlay.
+  devIndicators: false,
   images: { unoptimized: true },
   // S08: the intake parsers load native or worker code that must not be bundled (pdfjs legacy build, SheetJS
   // in a worker thread, sharp's native binary, exceljs and mammoth's zip readers).
@@ -53,6 +56,8 @@ export default withSentryConfig(nextConfig, {
   authToken: sentryAuthToken,
   silent: !process.env.CI,
   widenClientFileUpload: true,
+  // S37-T01: browser events post to our own origin; the proxy lets this one path through (public-paths.ts).
+  tunnelRoute: '/monitoring',
   sourcemaps: sentryAuthToken ? { deleteSourcemapsAfterUpload: true } : { disable: true },
   release: sentryAuthToken ? { create: true } : { create: false, name: '' },
   webpack: { treeshake: { removeDebugLogging: true } },

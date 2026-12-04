@@ -83,6 +83,12 @@ describe('renderDocumentPdf', () => {
       await renderDocumentPdf(preview.data, preview.letterhead, {}, { draft: true })
     )
     expect(draft.pages.every((p) => p.includes('DRAFT'))).toBe(true)
+    // S28-T07: a reissued document's cancelled version carries CANCELLED on every page, never DRAFT.
+    const cancelled = await read(
+      await renderDocumentPdf(preview.data, preview.letterhead, {}, { watermark: 'CANCELLED' })
+    )
+    expect(cancelled.pages.every((p) => p.includes('CANCELLED'))).toBe(true)
+    expect(cancelled.pages.some((p) => p.includes('DRAFT'))).toBe(false)
   }, 30_000)
 
   it('a long table repeats its header on the next page, with the number in the running header', async () => {

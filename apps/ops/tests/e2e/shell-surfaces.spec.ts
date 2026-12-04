@@ -114,18 +114,18 @@ test.describe('command-bar', () => {
       'aria-activedescendant',
       (await options.nth(1).getAttribute('id'))!
     )
-    // On into the next group (Actions match nothing here, so ↓ wraps past the disabled Ask row).
+    // On into the next group (S31: search results or the Ask row), and back.
     await page.keyboard.press('ArrowDown')
-    await expect(options.first()).toHaveAttribute('aria-selected', 'true')
+    await expect(options.nth(1)).toHaveAttribute('aria-selected', 'false')
     await page.keyboard.press('ArrowUp')
     await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true')
     // Typing resets the active row to the first one.
     await input.press('2')
     await expect(page.getByRole('option').first()).toHaveAttribute('aria-selected', 'true')
-    // Words match actions: "open" finds the two panel actions.
+    // Words match actions: "open" finds settings and the two panel actions.
     await input.fill('open')
     const acts = page.getByRole('group', { name: 'Actions' }).getByRole('option')
-    await expect(acts).toHaveCount(2)
+    await expect(acts).toHaveCount(3)
     await page.keyboard.press('ArrowDown')
     await expect(acts.nth(1)).toHaveAttribute('aria-selected', 'true')
 
@@ -287,11 +287,13 @@ test.describe('overlays', () => {
     const panel = page.getByRole('dialog', { name: 'Notifications' })
     await expect(panel).toBeVisible()
     await expect(panel).toHaveAttribute('aria-modal', 'true')
-    await expect(panel.getByRole('tab')).toHaveText(['All', 'Needs you', 'Done for you'])
+    await expect(panel.getByRole('tab')).toHaveText([/^All/, /^Needs you/, /^Done for you/])
     await expect(panel.getByRole('button', { name: 'Mark all read' })).toBeVisible()
     await expect(panel.getByRole('link', { name: 'Notification settings →' })).toBeVisible()
     // Read through a server action; under a full parallel run it queues behind other requests.
-    await expect(panel).toContainText('No notifications yet', { timeout: 15_000 })
+    await expect(panel.getByText(/^Nothing new|^(Now|Today|Earlier)$/).first()).toBeVisible({
+      timeout: 15_000,
+    })
     // Focus is trapped: Tab never leaves the panel.
     for (let i = 0; i < 6; i++) await page.keyboard.press('Tab')
     expect(await panel.evaluate((el) => el.contains(document.activeElement))).toBe(true)

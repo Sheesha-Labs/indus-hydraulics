@@ -4,6 +4,7 @@ import { opsDb } from '@indus/ops-db'
 import { registerIdentifierHook, type GateHookInput } from '../mail-send/hooks'
 import { raiseNotification } from '../notify/raise'
 import { contentHash, runFor } from './check'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The identifier check at send time (S12-T01b, ADR-13, CLAUDE.md §10.3): the send worker's step 10. The hash is
@@ -84,7 +85,7 @@ export async function identifierGate(
     body: run
       ? 'Not sent: the check found something that identifies the other party. Open the draft, change it and run the check again.'
       : 'Not sent: this exact message was never checked (it changed after its check). Run the check again from the draft.',
-    dedupeKey: `identifier_gate:${input.outboundId}`,
+    dedupeKey: notifyKey('identifier_gate', input.outboundId),
     subjectType: row.enquiryId ? 'enquiry' : 'company',
     subjectId: row.enquiryId ?? row.companyId ?? input.outboundId,
     audience: 'all',

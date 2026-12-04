@@ -64,7 +64,8 @@ export async function getZohoCard(user: OpsUser): Promise<ZohoCardData> {
   }>
   return {
     configured: zohoClientConfig() !== null,
-    status: conn?.status ?? 'not_connected',
+    // S36: degraded (rate-limited) is still connected here; the system banner says it is slower.
+    status: conn?.status === 'degraded' ? 'connected' : (conn?.status ?? 'not_connected'),
     readOnly: conn?.readOnly ?? true,
     dataCentre: conn?.dataCentre ?? null,
     orgName: conn?.orgName ?? null,

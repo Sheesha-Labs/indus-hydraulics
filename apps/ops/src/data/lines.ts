@@ -16,6 +16,8 @@ export interface LineRowView {
   group: string
   chip: { label: string; tone: 'ok' | 'warn' | 'bad' | 'n' | 'acc' }
   noSource: boolean
+  /** S29 (164): the part behind the line, for the Quick look. */
+  part: { id: string; partNo: string } | null
 }
 
 export interface NoSourcePanelView {
@@ -63,6 +65,7 @@ export async function getLines(ref: string, selectedNo: number | null): Promise<
           qty: true,
           status: true,
           regretReason: true,
+          part: { select: { id: true, partNo: true } },
           requestedMake: true,
           clientPartNo: true,
           tradeGroupId: true,
@@ -139,6 +142,7 @@ export async function getLines(ref: string, selectedNo: number | null): Promise<
       group: l.tradeGroup?.name ?? '—',
       chip,
       noSource,
+      part: l.part,
     } }
   })
   const decided = rows.filter(

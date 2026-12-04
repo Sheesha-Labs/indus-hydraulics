@@ -1,7 +1,11 @@
 'use client'
 
 import { HotkeysProvider, useHotkeyRegistry, useHotkeys } from '@indus/ops-ui/lib/use-hotkeys'
-import { ToastProvider } from '@indus/ops-ui/overlay'
+import { TipsProvider, ToastProvider } from '@indus/ops-ui/overlay'
+import { OnlineGuardProvider } from '@indus/ops-ui/lib/online-guard'
+import { useOnline } from './SystemBanners'
+import type { TipKey } from '@indus/ops-core'
+import { dismissTipAction } from '../../actions/tips'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
@@ -68,13 +72,37 @@ function opened(s: Record<ShellPanel, boolean>, p: ShellPanel): Record<ShellPane
  *         └ CorrectionProvider  "Send a correction instead?" when an undo finds the email left (S06-T07)
  *       └ global shortcuts ⌘K, Esc, ?, ⌘Z, G T/R/M/E/Q/O/S/C/P, N, [ and ]
  */
-export default function Providers({ children }: { children: ReactNode }) {
+/** S35-T03: the guided tips' copy and this person's dismissed keys, read by the layout. */
+export interface ShellTipsProps {
+  copy: Partial<Record<TipKey, string>>
+  dismissed: TipKey[]
+}
+
+const NO_TIPS: ShellTipsProps = { copy: {}, dismissed: [] }
+
+function dismissTip(tipKey: TipKey) {
+  void dismissTipAction({ tipKey })
+}
+
+export default function Providers({
+  children,
+  tips = NO_TIPS,
+}: {
+  children: ReactNode
+  tips?: ShellTipsProps
+}) {
+  // S36-T04 (board 223): offline, approving and saving wait until you reconnect; nothing is queued.
+  const online = useOnline()
   return (
-    <HotkeysProvider>
-      <ToastProvider className="left-[calc(var(--io-sidebar)_+_24px)] in-[body:has([data-part=sidebar][data-collapsed])]:left-[calc(var(--io-sidebar-collapsed)_+_24px)]">
-        <ShellState>{children}</ShellState>
-      </ToastProvider>
-    </HotkeysProvider>
+    <OnlineGuardProvider offline={!online}>
+      <TipsProvider copy={tips.copy} dismissed={tips.dismissed} onDismiss={dismissTip}>
+        <HotkeysProvider>
+          <ToastProvider className="left-[calc(var(--io-sidebar)_+_24px)] in-[body:has([data-part=sidebar][data-collapsed])]:left-[calc(var(--io-sidebar-collapsed)_+_24px)]">
+            <ShellState>{children}</ShellState>
+          </ToastProvider>
+        </HotkeysProvider>
+      </TipsProvider>
+    </OnlineGuardProvider>
   )
 }
 

@@ -33,6 +33,8 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
       { label: 'Profile', href: to('/settings/team#profile') },
       { label: 'Devices', href: to('/settings/team#devices') },
       { label: 'Notifications', href: to('/settings/notifications') },
+      // S34: filled by S35 (first-day tips).
+      { label: 'Show tips again', href: to('/settings/tips') },
     ],
   },
   {
@@ -93,6 +95,8 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
         href: to('/settings/privacy'),
         title: 'Data and privacy',
       },
+      // S35-T05: how-tos, tips and empty-state copy, edited without a deploy.
+      { label: 'Help and tips', href: to('/settings/help-content') },
       // S21-T01 (board 237).
       {
         label: 'Cutover',
@@ -100,6 +104,11 @@ export const SETTINGS_NAV: readonly SubNavGroup[] = [
         title: 'Cutover from the website admin',
       },
     ],
+  },
+  {
+    label: 'More',
+    // S34: every typed setting without a designed page (tenders, reports, research, …).
+    items: [{ label: 'Other rules', href: to('/settings/rules') }],
   },
 ]
 

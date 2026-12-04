@@ -15,6 +15,14 @@ export {
 export type { ToastInput } from './Toast'
 export { default as Menu, type MenuEntry, type MenuProps } from './Menu'
 export { default as Popover, type PopoverAction, type PopoverProps } from './Popover'
+export {
+  TipAnchor,
+  TipBubble,
+  TipsProvider,
+  nextTip,
+  type TipAnchorProps,
+  type TipsProviderProps,
+} from './Tips'
 export { default as Tooltip, type TooltipProps } from './Tooltip'
 export { Consequences, DrawerSection } from './surfaces'
 export {
@@ -31,3 +39,8 @@ export type { ActionResult } from './result'
 export type { DrawerWidth, MenuWidth, ModalWidth, PopoverWidth, ToastKind } from './styles'
 // The layer and scrim recipes, for shell surfaces built on Radix directly (the command bar, S02-T06).
 export { LAYER, SCRIM } from './styles'
+export {
+  default as PartQuickLookCard,
+  type PartQuickLookCardProps,
+  type PartQuickLookData,
+} from './PartQuickLookCard'

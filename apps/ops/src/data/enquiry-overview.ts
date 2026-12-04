@@ -1,6 +1,5 @@
 import 'server-only'
 import {
-  C38_FALLBACK_PCT,
   estimateSnapshot,
   supplierShortCode,
   type EstimateLine,
@@ -72,6 +71,8 @@ export interface EnquiryOverview {
   ref: string
   version: number
   stage: string
+  /** S32: a tender shows its plan link; an open enquiry offers "Mark as tender". */
+  isTender: boolean
   title: string
   clientRef: string | null
   deadline: Date | null
@@ -144,6 +145,7 @@ export async function getEnquiryOverview(
       ref: true,
       version: true,
       stage: true,
+      isTender: true,
       title: true,
       clientRef: true,
       deadline: true,
@@ -342,10 +344,10 @@ export async function getEnquiryOverview(
         defaults: {
           marginPct: String(pricing.marginPct),
           landedPct: {
-            freight: String(landed.freightPct ?? C38_FALLBACK_PCT.freight),
-            insurance: String(landed.insurancePct ?? C38_FALLBACK_PCT.insurance),
-            duty: String(landed.dutyPct ?? C38_FALLBACK_PCT.duty),
-            bank: String(landed.bankPct ?? C38_FALLBACK_PCT.bank),
+            freight: String(landed.freightPct),
+            insurance: String(landed.insurancePct),
+            duty: String(landed.dutyPct),
+            bank: String(landed.bankPct),
           },
         },
       }),
@@ -377,6 +379,7 @@ export async function getEnquiryOverview(
     ref: e.ref,
     version: e.version,
     stage: e.stage,
+    isTender: e.isTender,
     title: e.title,
     clientRef: e.clientRef,
     deadline: e.deadline,

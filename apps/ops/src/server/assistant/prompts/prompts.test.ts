@@ -5,6 +5,7 @@ import * as classify from './classify-mail.v1'
 import * as importClassify from './import-classify.v1'
 import * as importCompany from './import-company.v1'
 import * as importEnquiry from './import-enquiry.v1'
+import * as clientPoCapture from './client-po-capture.v1'
 import * as askOpenCopy from './ask-open-copy.v1'
 import * as link from './link-mail.v1'
 import * as ooo from './ooo-facts.v1'
@@ -20,6 +21,7 @@ import * as supplierSummary from './supplier-reliability-summary.v1'
 import * as clientQuestions from './client-questions.v1'
 import * as matchAnswers from './match-client-answers.v1'
 import * as identifierCheck from './identifier-check.v1'
+import * as identifierCheck2 from './identifier-check.v2'
 import * as groupLines from './group-lines.v1'
 import * as rfqOpener from './rfq-opener.v1'
 import * as researchSweep from './research-sweep.v1'
@@ -30,6 +32,10 @@ import * as answerFromEnquiry from './answer-from-enquiry.v1'
 import * as relayQuestions from './relay-supplier-questions.v1'
 import * as captureQuote from './capture-supplier-quote.v1'
 import * as priceQuotation from './price-quotation.v1'
+import * as tenderRequirements from './tender-requirements.v1'
+import * as tenderQueryDraft from './tender-query-draft.v1'
+import * as approvedMakesCheck from './approved-makes-check.v1'
+import * as reportInsights from './report-insights.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -37,6 +43,8 @@ import * as priceQuotation from './price-quotation.v1'
  * of editing this one.
  */
 const RELEASED: Record<string, string> = {
+  // S22-T03: #24 reads a client's PO.
+  'client_po_capture@1': '7a47f34d972f8ed8e2bf8386e10a89b885da23752a64d718f49997d151fa7646',
   // S20-T02b: the history import (Message Batches).
   'import-classify@1': '4fafa833b2c214b1a77d17bf75eebca56dbd3bdf8cf72dc534ccf6941b5ca397',
   'import-company@1': '0823e21de0db7fbd69cd49b15e643d1f88be2071e6ac560238c5270cf8c8a21d',
@@ -65,6 +73,7 @@ const RELEASED: Record<string, string> = {
   // S12-T04: the RFQ opener, from one page of the supplier's own site, with a verbatim quote.
   'rfq_opener@1': 'bbd28c88697d1b5fa6417c97822f0760aeeb985fa2453a9e6689def640db731e',
   'identifier_check@1': '16dbe68930dea5908bf914d57e7636666108106b454699fc81618988eb53d510',
+  'identifier_check@2': '8ecf222aa9579719238587368908e91246cb0f12dbff627f2462c847590d4756',
   // S13-T01: one research sweep (Opus, web search + fetch, note_candidate) and its structured pass (Sonnet).
   'research_sweep@1': '8a7749c1fe2ec09a16da2d4f717edec7a45ceb022254e0b07972defd2362476a',
   'research_extract@1': '5158fbd116626506e9197be208e71b4b20ccfe4f9e29d6f83fbe013792952002',
@@ -82,6 +91,14 @@ const RELEASED: Record<string, string> = {
   'recommend_sources@1': 'c9ad2864dccdbc66c3e26124a45658da0f5d1a4cb46e51c5eba1206ce29b8bc4',
   // S17-T02: #19, one paragraph and a reason per line for code-computed prices; placeholders only.
   'price_quotation@1': '131af33a29ad23241d6845d37e8c953111f396444e88e3dd9abc45256d8322b9',
+  // S32-T02: tender requirements with verbatim quotes; synthetic eval 17/17, pages 100%, quotes 100%, USD 0.12.
+  // S32-T03: a TQ in the buyer's frame; the model never sees who asked. Synthetic eval 5/5, USD 0.01.
+  'tender_query_draft@1': 'f9f5f8819a29e44d6e373887f39a9f4af9c3947c17376c7e879c3397eeb8ac34',
+  // S32-T04: commodity mapping for the approved-make check (Haiku); synthetic eval 6/6, USD 0.0002.
+  'approved_makes_check@1': '8f3c43a13e6ea2dc56c8c5a963cb9c0b8615455310cac93c010a2549d94d58ba',
+  'tender_requirements@1': '48171e110fb19dc948a191e5379b6f95c475613f4e8d882d33af60187457c39d',
+  // S33-T03: narrates computed report facts with citations (Sonnet, low effort).
+  'report_insights@1': '4593bd564a1c34b1ba7bdfd567fc90d95b399a39217499ab0615eaf8dbef653f',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -101,6 +118,7 @@ describe('released prompts are byte-stable', () => {
     clientQuestions,
     matchAnswers,
     identifierCheck,
+    identifierCheck2,
     groupLines,
     rfqOpener,
     researchSweep,
@@ -115,6 +133,11 @@ describe('released prompts are byte-stable', () => {
     importClassify,
     importCompany,
     importEnquiry,
+    clientPoCapture,
+    tenderRequirements,
+    tenderQueryDraft,
+    approvedMakesCheck,
+    reportInsights,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

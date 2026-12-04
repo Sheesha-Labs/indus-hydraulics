@@ -29,6 +29,20 @@ export interface TrackedWrite {
   subjectId: string
   changes: TrackedChange[]
   note?: string | null
+  /**
+   * S36-T02 (board 221): how sure the writer is. An Assistant write marked unsure is refused — nothing unsure is
+   * written into a record — unless it is a person's choice (`source: 'unsure_choice'`).
+   */
+  confidence?: 'sure' | 'likely' | 'unsure'
+  source?: 'unsure_choice'
+}
+
+/** An Assistant write of an Unsure value, refused before anything is written. */
+export class UnsureWriteError extends Error {
+  constructor(subject: string) {
+    super(`Refused: an unsure value was about to be written to ${subject}. Ask a person instead.`)
+    this.name = 'UnsureWriteError'
+  }
 }
 
 /**
@@ -61,6 +75,12 @@ export async function writeTracked<T>(
   write: TrackedWrite,
   apply: (tx: Prisma.TransactionClient) => Promise<T>
 ): Promise<T> {
+  if (
+    write.actor.kind === 'assistant' &&
+    write.confidence === 'unsure' &&
+    write.source !== 'unsure_choice'
+  )
+    throw new UnsureWriteError(`${write.subjectType} ${write.subjectId}`)
   const result = await apply(tx)
   // A reversal is recorded even when the value happens to match: the row says what was undone.
   const changed = write.changes.filter(

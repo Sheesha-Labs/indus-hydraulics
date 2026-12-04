@@ -1,9 +1,15 @@
-import Arrives from '../../../../components/skeleton/Arrives'
+import PricingForm from '../../../../components/settings/PricingForm'
+import { getPricingSettings } from '../../../../data/settings-pricing'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 
-/** Settings › pricing (T7 body; the layout draws the header and sub-nav). S34 builds it. */
+/**
+ * Board 215 · Pricing, VAT and FX (T7 body, S34-T02): default margin, floor (C12: 12%), hard minimum, rounding,
+ * price guard and per-category margins; landed-cost fallbacks; the three VAT treatments; the FX source, lock and
+ * reprice alert with the latest rate and a manual rate. The Owner edits; a Helper reads.
+ */
 export default async function SettingsPricingPage() {
-  await requireOpsUser().catch(signInFor(`/settings/pricing`))
-  return <Arrives sprint="S34" what="Board 215: default margins, VAT treatment and FX sources." />
+  const user = await requireOpsUser().catch(signInFor('/settings/pricing'))
+  const view = await getPricingSettings()
+  return <PricingForm view={view} canEdit={user.role === 'owner'} />
 }

@@ -1,4 +1,5 @@
 import 'server-only'
+import { matchPayment, mirrorZohoPayments } from '../orders/advance'
 import { opsDb } from '@indus/ops-db'
 import { isWorkingDay, parseIndusQ, type WeekendTable } from '@indus/ops-core'
 import { holidaysFor } from '../mail-send/slot'
@@ -123,6 +124,21 @@ export async function pollPage(
         ).count
     }
   })
+  // S24-T03: a customer payment is mirrored and matched against the open advance proformas (after the commit).
+  if (module === 'customerpayments') {
+    const pays = res.items
+      .filter((r) => rows.some((x) => x.id === String(r.payment_id)))
+      .map((r) => ({
+        id: String(r.payment_id),
+        amount: Number(r.amount ?? 0),
+        currency: typeof r.currency_code === 'string' ? r.currency_code : 'AED',
+        date: typeof r.date === 'string' ? r.date : new Date().toISOString().slice(0, 10),
+        reference:
+          typeof r.reference_number === 'string' && r.reference_number ? r.reference_number : null,
+        customerId: r.customer_id != null ? String(r.customer_id) : null,
+      }))
+    for (const id of await mirrorZohoPayments(pays)) await matchPayment(id)
+  }
   return {
     module,
     page,

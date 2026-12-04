@@ -14,10 +14,18 @@ import { SETTINGS_ACTIONS_SLOT, settingsTitle } from '../../lib/settings-nav'
  */
 /** S11 pages whose client editor owns the header's actions (57, 39, 213, 214). */
 const SLOT_PAGES = [
+  // S35-T05: Save while a help article is changed.
+  '/settings/help-content',
   '/settings/document-templates',
   '/settings/terms',
   '/settings/documents',
   '/settings/numbering',
+  // S30-T02: board 181's Save while the form is changed.
+  '/settings/notifications',
+  // S34: Save while the form is changed, "Owner only" for a Helper (215, 216, 217).
+  '/settings/pricing',
+  '/settings/templates',
+  '/settings/privacy',
 ] as const
 
 export default function SettingsHeader() {

@@ -6,8 +6,11 @@ import { cn } from '../lib/cn'
 import Chip from '../status/Chip'
 import StageTrack, { type StageTrackProps } from '../status/StageTrack'
 import type { LinkSpec, Tone } from '../types'
+import type { MilestoneCell } from '@indus/ops-core'
 import type { RecordTab } from './record-tabs'
 import RecordTabs from './RecordTabs'
+import TenderCountdown from './TenderCountdown'
+import TenderMilestones from './TenderMilestones'
 
 export type RecordHeaderKind = 'enquiry' | 'order' | 'tender'
 
@@ -43,6 +46,18 @@ export interface RecordHeaderProps {
   /** "Log activity" (secondary): a record-local drawer, so a link with a search param. */
   logActivityHref?: string
   cta: RecordHeaderCta
+  /**
+   * S32 (board 172): the tender variant. The countdown chip, the subtitle beside the title and the six
+   * milestones replace the meta row and the stage track.
+   */
+  tender?: {
+    closingAt: string
+    renderedAt: string
+    alertHours: number
+    subtitle: string
+    milestones: readonly MilestoneCell[]
+    statusChip?: { label: string; tone: Tone }
+  }
   className?: string
 }
 
@@ -72,6 +87,7 @@ export default function RecordHeader({
   chip,
   logActivityHref,
   cta,
+  tender,
   className,
 }: RecordHeaderProps) {
   const tabsLabel =
@@ -107,7 +123,24 @@ export default function RecordHeader({
         </nav>
         <div className="flex flex-none items-center gap-2">
           {kind === 'tender' ? <Chip tone="navy" label="Tender" className={CHIP_24} /> : null}
-          {chip ? <Chip tone={chip.tone} label={chip.label} className={CHIP_24} /> : null}
+          {tender ? (
+            tender.statusChip ? (
+              <Chip
+                tone={tender.statusChip.tone}
+                label={tender.statusChip.label}
+                className={CHIP_24}
+              />
+            ) : (
+              <TenderCountdown
+                closingAt={tender.closingAt}
+                renderedAt={tender.renderedAt}
+                alertHours={tender.alertHours}
+                className={CHIP_24}
+              />
+            )
+          ) : chip ? (
+            <Chip tone={chip.tone} label={chip.label} className={CHIP_24} />
+          ) : null}
           {logActivityHref ? (
             <ButtonLink href={logActivityHref} className="px-3 text-[12.5px]">
               Log activity
@@ -122,28 +155,38 @@ export default function RecordHeader({
           )}
         </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-2">
-        <h1 className="io-display text-io-record">{title}</h1>
-        <div className="text-io-ink-3 flex flex-wrap items-center gap-x-[18px] gap-y-1.5 text-[12.5px]">
-          {meta.map((m) => (
-            <span key={m.label} className="whitespace-nowrap">
-              {m.label}{' '}
-              <b className={cn('font-medium', m.tone === 'bad' ? 'text-io-bad' : 'text-io-ink')}>
-                {m.value}
-              </b>
-            </span>
-          ))}
-          {threadHref ? (
-            <Link
-              href={threadHref as Route}
-              className="text-io-accent io-focus rounded-io-tag font-medium hover:underline"
-            >
-              Open thread in Mail ↗
-            </Link>
-          ) : null}
+      {tender ? (
+        <>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-3.5 gap-y-1">
+            <h1 className="io-display text-io-record">{title}</h1>
+            <span className="text-io-ink-3 text-[12.5px]">{tender.subtitle}</span>
+          </div>
+          <TenderMilestones cells={tender.milestones} />
+        </>
+      ) : (
+        <div className="flex min-w-0 flex-col gap-2">
+          <h1 className="io-display text-io-record">{title}</h1>
+          <div className="text-io-ink-3 flex flex-wrap items-center gap-x-[18px] gap-y-1.5 text-[12.5px]">
+            {meta.map((m) => (
+              <span key={m.label} className="whitespace-nowrap">
+                {m.label}{' '}
+                <b className={cn('font-medium', m.tone === 'bad' ? 'text-io-bad' : 'text-io-ink')}>
+                  {m.value}
+                </b>
+              </span>
+            ))}
+            {threadHref ? (
+              <Link
+                href={threadHref as Route}
+                className="text-io-accent io-focus rounded-io-tag font-medium hover:underline"
+              >
+                Open thread in Mail ↗
+              </Link>
+            ) : null}
+          </div>
         </div>
-      </div>
-      <StageTrack {...stage} />
+      )}
+      {tender ? null : <StageTrack {...stage} />}
       <RecordTabs
         tabs={tabs}
         aria-label={tabsLabel}

@@ -183,7 +183,7 @@ const ACTION_SELECT = {
 } as const
 
 async function loadAction(e: EvidenceRef) {
-  if (e.kind === 'span') return null
+  if (e.kind === 'span' || e.kind === 'insight') return null
   if (e.kind === 'event') {
     const ev = await opsDb.activityEvent.findUnique({ where: { id: e.eventId } })
     if (!ev) return null
@@ -600,12 +600,94 @@ async function buildSpanView(e: Extract<EvidenceRef, { kind: 'span' }>): Promise
   }
 }
 
+interface StoredFact {
+  id: string
+  text: string
+  values: Array<{ key: string; value: number; display: string }>
+  drill?: { label: string; href: string }
+}
+
+const REPORT_PAGE: Record<string, string> = {
+  winloss: '/reports/winloss',
+  pipeline: '/reports/pipeline',
+  overdue: '/reports/overdue',
+}
+
+/**
+ * `ri_<uuid>~i<n>` (S33): one insight of a stored report note. Reasons are the facts it cites (computed by code,
+ * with their figures); Sources open each fact's records; History says when it was written and with which prompt.
+ * A note made for a viewer who may see margins is not shown to one who may not.
+ */
+async function buildInsightView(
+  e: Extract<EvidenceRef, { kind: 'insight' }>,
+  viewer: Viewer
+): Promise<WhyView | null> {
+  const r = await opsDb.reportInsight.findUnique({
+    where: { id: e.insightId },
+    select: { report: true, scopeKey: true, facts: true, insights: true, promptVersion: true, createdAt: true },
+  })
+  if (!r) return null
+  const canSeeMargins = viewer.role === 'owner' || viewer.canSeeMargins
+  if (r.scopeKey.includes(':margins') && !canSeeMargins) return null
+  const insight = (r.insights as Array<{ text: string; factIds: string[] }>)[e.index - 1]
+  if (!insight) return null
+  const facts = r.facts as unknown as StoredFact[]
+  const cited = insight.factIds.flatMap((id) => facts.filter((f) => f.id === id))
+  const id = encodeEvidenceId(e)
+  const page = REPORT_PAGE[r.report] ?? '/reports'
+  return {
+    id,
+    eyebrow: 'Why? · Report insight',
+    title: insight.text,
+    initialTab: 'reasons',
+    activeSpan: null,
+    reasons: cited.map((f) => ({ text: `${f.text}.` })),
+    alternatives: [],
+    checks: [
+      { key: 'c0', mark: 'ok', text: 'Every number is in a fact computed from the records', right: '' },
+      { key: 'c1', mark: 'ok', text: 'No stock claims', right: '' },
+    ],
+    confidence: null,
+    footnote: r.promptVersion,
+    spans: cited.map((f, k) => ({
+      key: f.id,
+      reasonIndex: k,
+      sourceKind: 'report',
+      fileType: 'DOC' as const,
+      doc: f.drill?.label ?? 'Report',
+      meta: f.values.map((x) => x.display).join(' · '),
+      text: `${f.text}.`,
+      match: '',
+      location: 'Computed from the records',
+      openHref: f.drill?.href ?? page,
+      changed: false,
+      pageOnly: false,
+    })),
+    noQuote: cited.length ? null : 'The insight cites no stored fact',
+    history: [
+      {
+        key: 'generated',
+        time: TIME.format(r.createdAt),
+        who: 'Assistant',
+        field: 'insight',
+        before: '',
+        after: insight.text,
+        note: `Written with ${r.promptVersion} from ${facts.length} facts`,
+        evidenceId: id,
+      },
+    ],
+    correction: null,
+    overridden: null,
+  }
+}
+
 /** Null for a malformed or unknown id: the drawer's not-found state. */
 export const getWhy = cache(async (evidenceId: string, viewer: Viewer): Promise<WhyView | null> => {
   const e = parseEvidenceId(evidenceId)
   if (!e) return null
   if (e.kind === 'fixture') return evidenceFixture(e.id, env().APP_ENV)
   if (e.kind === 'span') return buildSpanView(e)
+  if (e.kind === 'insight') return buildInsightView(e, viewer)
   const loaded = await loadAction(e)
   if (!loaded) return null
   return build(e, loaded.action, loaded.event, viewer)

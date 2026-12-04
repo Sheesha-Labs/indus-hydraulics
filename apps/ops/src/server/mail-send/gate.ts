@@ -10,8 +10,11 @@ import {
   isPricedKind,
   mailboxCanSend,
   overCap,
+  estimateMimeBytes,
+  GMAIL_MAX_MESSAGE_BYTES,
+  tooLarge,
 } from '@indus/ops-core'
-import { opsDb } from '@indus/ops-db'
+import { opsDb, type Prisma } from '@indus/ops-db'
 import { env, type OpsEnv } from '../../lib/env'
 import { isAssistantPaused } from '../assistant/pause'
 import { raiseNotification } from '../notify/raise'
@@ -20,6 +23,7 @@ import { getStorage } from '../storage/storage'
 import { gateHooks } from './hooks'
 import { capDay, sentInCapDay } from './slot'
 import { moveOutbound, PENDING } from './status'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The send gate (S04-T06, ADR-07, 08-map-integrations §1.9), re-run immediately before the claim. In order:
@@ -37,12 +41,18 @@ import { moveOutbound, PENDING } from './status'
  *   9  person      a priced client email needs a PERSON's approval (G2)        → failed 'needs_person'
  *  10  identifier  supplier-bound rows need a passing identifier check (S12)   → failed 'identifier_check'
  *  11  extra       registered checks (guardrails, credit hold)                 → failed '<reason>'
+ *  11b variables  S34: no {template_variable} left unfilled in subject or body  → failed 'unfilled_variable:<name>'
  *  12  files       every attachment's stored file is present                   → failed 'attachment_missing'
  *  13  preview     outside production, any recipient not on OPS_SEND_ALLOWLIST → suppressed_preview, nothing sent
  *
  * A `stop` writes its terminal status here, so no row is left waiting with no run to finish it. A `go` returns a
  * held row to `scheduled` (the claim takes only `scheduled`).
  */
+/** The first `{snake_case}` placeholder left in a draft, or null. */
+export function unfilledVariable(text: string): string | null {
+  return /\{([a-z][a-z0-9_]*)\}/.exec(text)?.[1] ?? null
+}
+
 export type GateResult =
   | { kind: 'go' }
   | {
@@ -65,10 +75,17 @@ const PRICED_APPROVAL_STATES = ['approved', 'edited_approved'] as const
 
 async function stop(
   outboundId: string,
-  to: 'failed' | 'superseded' | 'suppressed_preview',
-  reason: string
+  to: 'failed' | 'superseded' | 'suppressed_preview' | 'suppressed_dry_run',
+  reason: string,
+  failure?: { kind: string; detail?: Prisma.InputJsonValue }
 ) {
-  await moveOutbound(outboundId, PENDING, to, { failureReason: reason, holdReason: null })
+  await moveOutbound(outboundId, PENDING, to, {
+    failureReason: reason,
+    holdReason: null,
+    ...(failure
+      ? { failureKind: failure.kind, ...(failure.detail ? { failureDetail: failure.detail } : {}) }
+      : {}),
+  })
   return { kind: 'stop', reason } as const
 }
 
@@ -172,6 +189,10 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       identifierCheck: true,
       contactId: true,
       companyId: true,
+      subject: true,
+      bodyText: true,
+      enquiry: { select: { isDryRun: true } },
+      bodyHtml: true,
       mailbox: {
         select: {
           id: true,
@@ -187,7 +208,9 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       attachments: {
         select: {
           documentId: true,
-          file: { select: { bucket: true, path: true, purgedAt: true } },
+          file: {
+            select: { bucket: true, path: true, purgedAt: true, sizeBytes: true, filename: true },
+          },
         },
       },
     },
@@ -196,6 +219,8 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
 
   // 1–2
   if (!PENDING.includes(row.status)) return { kind: 'stop', reason: 'not_pending' }
+  // S35: a walk-through (dry-run) enquiry's email is recorded and never sent — before any mailbox or Gmail work.
+  if (row.enquiry?.isDryRun) return stop(outboundId, 'suppressed_dry_run', 'dry_run')
   if (row.channel !== 'gmail' || !row.mailbox) return stop(outboundId, 'failed', 'wrong_channel')
   const mailbox = row.mailbox
 
@@ -252,7 +277,7 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       severity: 'warning',
       title: 'Find a verified address',
       body: `Not sent: ${contactProblem}. Add an address seen in real mail or on the company's own page.`,
-      dedupeKey: `contact_not_verified:${outboundId}`,
+      dedupeKey: notifyKey('contact_not_verified', outboundId),
       subjectType: row.companyId ? 'company' : 'mailbox',
       subjectId: row.companyId ?? mailbox.id,
       audience: 'all',
@@ -318,9 +343,34 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
     if (reason) return stop(outboundId, 'failed', `${name}:${reason}`)
   }
 
+  // 11b A template variable the record could not fill (S34-T03, board 219): never sent as "{validity_date}".
+  const unfilled = unfilledVariable(`${row.subject ?? ''}\n${row.bodyText ?? ''}`)
+  if (unfilled) return stop(outboundId, 'failed', `unfilled_variable:${unfilled}`)
+
   // 12 Attachments present.
   if (!(await filesPresent(row.attachments.map((a) => a.file)))) {
-    return stop(outboundId, 'failed', 'attachment_missing')
+    return stop(outboundId, 'failed', 'attachment_missing', { kind: 'not_dispatched' })
+  }
+
+  // 12b S36-T03 (board 222): over Gmail's 25 MB once encoded → too large, before any Google call. The card offers
+  // to send the documents as links or drop them.
+  const parts = [
+    { bytes: Buffer.byteLength(row.bodyHtml ?? ''), encoded: 'text' as const },
+    ...row.attachments.map((a) => ({ bytes: a.file?.sizeBytes ?? 0, encoded: 'base64' as const })),
+  ]
+  if (tooLarge(parts)) {
+    const largest = row.attachments
+      .map((a) => ({ name: a.file?.filename ?? 'file', bytes: a.file?.sizeBytes ?? 0 }))
+      .sort((a, b) => b.bytes - a.bytes)
+      .slice(0, 3)
+    return stop(outboundId, 'failed', 'too_large', {
+      kind: 'too_large',
+      detail: {
+        totalBytes: estimateMimeBytes(parts),
+        limitBytes: GMAIL_MAX_MESSAGE_BYTES,
+        largestAttachments: largest,
+      },
+    })
   }
 
   // 13 Outside production only allow-listed recipients get mail.

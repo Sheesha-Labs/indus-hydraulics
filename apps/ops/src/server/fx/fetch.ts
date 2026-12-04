@@ -14,6 +14,7 @@ import { opsDb, Prisma } from '@indus/ops-db'
 import { holidaysFor } from '../mail-send/slot'
 import { raiseNotification } from '../notify/raise'
 import { getSettings } from '../settings/get'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The CBUAE daily rate (S15-T02, ADR-18, C32). Fetched server-side at 06:00 GST on UAE working days with retries
@@ -101,7 +102,7 @@ async function alert(title: string, body: string, rateDate: string | null) {
     severity: 'warning',
     title,
     body,
-    dedupeKey: `fx-source:${rateDate ?? 'unknown'}`,
+    dedupeKey: notifyKey('fx_source', rateDate ?? 'unknown'),
     actionUrl: '/settings',
   })
   // No page content goes to Sentry: the title only.

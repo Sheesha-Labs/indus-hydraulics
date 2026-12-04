@@ -8,7 +8,8 @@ export interface TrendSeries {
   key: string
   label: string
   tone: ChartTone
-  values: readonly number[]
+  /** A null is a gap: the line breaks there (a month with nothing sent). */
+  values: readonly (number | null)[]
   /** A reference or guardrail line: dashed, no points. */
   dashed?: boolean
 }
@@ -31,9 +32,9 @@ const r2 = (v: number) => +v.toFixed(2)
 
 /** Line chart (kit K-12 Trend): 2px series with white points; dashed reference series. */
 export default function TrendChart({ x, series, format = String, ...frame }: TrendChartProps) {
-  const all = series.flatMap((s) => s.values)
-  const lo = Math.min(...all) * 0.85
-  const hi = Math.max(...all) * 1.08
+  const all = series.flatMap((s) => s.values.filter((v): v is number => v !== null))
+  const lo = all.length ? Math.min(...all) * 0.85 : 0
+  const hi = all.length ? Math.max(...all) * 1.08 : 1
   const span = hi - lo || 1
   const X = (i: number) => r2(X0 + i * (XW / Math.max(1, x.length - 1)))
   const Y = (v: number) => r2(Y0 - ((v - lo) / span) * YH)
@@ -43,7 +44,10 @@ export default function TrendChart({ x, series, format = String, ...frame }: Tre
       {...frame}
       table={{
         head: ['Series', ...x],
-        rows: series.map((s) => ({ key: s.key, cells: [s.label, ...s.values.map(format)] })),
+        rows: series.map((s) => ({
+          key: s.key,
+          cells: [s.label, ...s.values.map((v) => (v === null ? '—' : format(v)))],
+        })),
       }}
     >
       <svg
@@ -57,7 +61,12 @@ export default function TrendChart({ x, series, format = String, ...frame }: Tre
         {series.map((s) => (
           <g key={s.key} data-series={s.key}>
             <path
-              d={s.values.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v)}`).join(' ')}
+              d={s.values
+                .map((v, i) =>
+                  v === null ? '' : `${i && s.values[i - 1] !== null ? 'L' : 'M'}${X(i)} ${Y(v)}`
+                )
+                .filter(Boolean)
+                .join(' ')}
               fill="none"
               strokeWidth="2"
               {...(s.dashed ? { strokeDasharray: '5 4' } : {})}
@@ -65,16 +74,18 @@ export default function TrendChart({ x, series, format = String, ...frame }: Tre
             />
             {s.dashed
               ? null
-              : s.values.map((v, i) => (
-                  <circle
-                    key={i}
-                    cx={X(i)}
-                    cy={Y(v)}
-                    r="3"
-                    strokeWidth="1.5"
-                    className={cn('fill-io-card', TONE_STROKE[s.tone])}
-                  />
-                ))}
+              : s.values.map((v, i) =>
+                  v === null ? null : (
+                    <circle
+                      key={i}
+                      cx={X(i)}
+                      cy={Y(v)}
+                      r="3"
+                      strokeWidth="1.5"
+                      className={cn('fill-io-card', TONE_STROKE[s.tone])}
+                    />
+                  )
+                )}
           </g>
         ))}
         {x.map((t, i) => (

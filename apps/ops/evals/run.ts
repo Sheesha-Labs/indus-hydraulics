@@ -7,11 +7,16 @@
  *   bun run --filter @indus/ops eval -- --suite learn                       (S07-T05, learn-preferences@1)
  *   bun run --filter @indus/ops eval -- --suite extract [--model …] [--repeat 2] (S08-T02; extract_lines@2 since S09-T04)
  *   bun run --filter @indus/ops eval -- --suite qualify                     (S09-T06, qualify_enquiry@1)
- *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
+ *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b; identifier_check@2 since S37-T05; recall 100%; --only <id> --repeat n)
  *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
  *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
  *   bun run --filter @indus/ops eval -- --suite recommend [--dry-run]       (S16-T04, recommend_sources@1; dry run = no model)
  *   bun run --filter @indus/ops eval -- --suite price [--dry-run]           (S17-T02, price_quotation@1; dry run = code reasons)
+ *   bun run --filter @indus/ops eval -- --suite answer-question            (S31-T02, S35-T04 rfq_coverage: answer_question@2; 23 of 23)
+ *   bun run --filter @indus/ops eval -- --suite tender-requirements [--only <case>]  (S32-T02, tender_requirements@1)
+ *   bun run --filter @indus/ops eval -- --suite tender-query                 (S32-T03, tender_query_draft@1)
+ *   bun run --filter @indus/ops eval -- --suite approved-makes               (S32-T04, approved_makes_check@1)
+ *   bun run --filter @indus/ops eval -- --suite report-insights              (S33-T03, report_insights@1)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -53,7 +58,7 @@ import {
 } from '@indus/ops-core'
 import { judgeWithModel, type CheckContent } from '../src/server/identity/check'
 import { factLines } from '../src/server/identity/fact-lines'
-import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v1'
+import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v2'
 import { scoreIdentifier, type IdentifierCase, type IdentifierOutcome } from './scorers/identifier'
 import { scoreResearch } from './scorers/research'
 import {
@@ -64,6 +69,11 @@ import {
 } from './research-suite'
 import { runCaptureSuite } from './capture/suite'
 import { runRecommendSuite } from './recommend/suite'
+import { ANSWER_PROMPT, runAnswerSuite } from './answer-question/suite'
+import { runTenderSuite, TENDER_REQUIREMENTS_PROMPT } from './tender-requirements/suite'
+import { runTenderQuerySuite, TENDER_QUERY_PROMPT } from './tender-query/suite'
+import { APPROVED_MAKES_PROMPT, runApprovedMakesSuite } from './approved-makes/suite'
+import { REPORT_INSIGHTS_PROMPT, runReportInsightsSuite } from './report-insights/suite'
 import { runPriceSuite } from './price/suite'
 import { PROMPT_VERSION as PRICE_PROMPT } from '../src/server/assistant/prompts/price-quotation.v1'
 import { PROMPT_VERSION as RECOMMEND_PROMPT } from '../src/server/assistant/prompts/recommend-sources.v1'
@@ -107,6 +117,11 @@ type Suite =
   | 'capture'
   | 'recommend'
   | 'price'
+  | 'answer-question'
+  | 'tender-requirements'
+  | 'tender-query'
+  | 'approved-makes'
+  | 'report-insights'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -659,6 +674,67 @@ async function main(): Promise<void> {
     if (!summary.passes) process.exitCode = 1
     return
   }
+  if (suite === 'report-insights') {
+    console.log(`suite report-insights · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { failures, ...summary } = await runReportInsightsSuite(ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${REPORT_INSIGHTS_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'approved-makes') {
+    console.log(`suite approved-makes · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { failures, ...summary } = await runApprovedMakesSuite(ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${APPROVED_MAKES_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'tender-query') {
+    console.log(`suite tender-query · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { failures, ...summary } = await runTenderQuerySuite(ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${TENDER_QUERY_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'tender-requirements') {
+    console.log(`suite tender-requirements · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { score, results } = await runTenderSuite(ai, arg('only') ?? undefined)
+    const { failures, ...summary } = score
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `cases ${results.length} · calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${TENDER_REQUIREMENTS_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'answer-question') {
+    console.log(`suite answer-question · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { failures, ...summary } = await runAnswerSuite(ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${ANSWER_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
   if (suite === 'price') {
     const dry = process.argv.includes('--dry-run')
     console.log(
@@ -698,10 +774,15 @@ async function main(): Promise<void> {
     return
   }
   if (suite === 'identifier') {
-    const cases =
+    const all =
       set === 'golden'
         ? await loadGolden<IdentifierFixture>('identifier')
         : loadSynthetic<IdentifierFixture>('identifier')
+    // S37-T05: `--only <id> --repeat <n>` measures one case's miss rate (a model miss can be intermittent).
+    const onlyId = arg('only')
+    const times = Number(arg('repeat') ?? 1) || 1
+    const picked = onlyId ? all.filter((c) => (c as { id?: string }).id === onlyId) : all
+    const cases = Array.from({ length: times }, () => picked).flat()
     console.log(
       `suite identifier · set ${set} · ${cases.length} cases${process.env.OPS_ANTHROPIC_API_KEY ? '' : ' · NO KEY: deterministic only'}`
     )

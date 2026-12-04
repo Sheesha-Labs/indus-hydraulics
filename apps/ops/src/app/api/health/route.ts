@@ -1,6 +1,8 @@
-import * as Sentry from '@sentry/nextjs'
-import { CONNECTION_ALERT, getHealthReadings } from '../../../data/health'
+import { getHealthReadings } from '../../../data/health'
+import { reportConnections } from '../../../server/monitoring/connections'
 import { AccessError, requireOpsUser } from '../../../lib/access'
+import { getCircuit } from '../../../server/integrations/provider-circuit'
+import { systemStateInputs } from '../../../server/integrations/system-states'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,14 +28,9 @@ export async function GET() {
     aiCallsLastHour,
     mailLatency,
   } = await getHealthReadings()
-  const alert = opsAppConnections > CONNECTION_ALERT
-  if (alert) {
-    Sentry.captureMessage('ops_app connections above the alert line', {
-      level: 'warning',
-      tags: { job: 'health' },
-      extra: { opsAppConnections },
-    })
-  }
+  // S36-T01 (board 220): the AI circuit, Zoho and today's FX, and which system states are active.
+  const [circuit, system] = await Promise.all([getCircuit('anthropic', true), systemStateInputs()])
+  const alert = reportConnections(opsAppConnections, 'health')
   return Response.json({
     db: { opsAppConnections, alert },
     inngestHeartbeatAt,
@@ -42,6 +39,18 @@ export async function GET() {
     assistant,
     aiCallsLastHour,
     mailLatency,
+    aiCircuit: {
+      state: circuit.state,
+      openedAt: circuit.openedAt,
+      nextProbeAt: circuit.nextProbeAt,
+    },
+    zoho: system.zoho?.state ?? 'ok',
+    fx: { late: system.fxLatest !== undefined, latestRateDate: system.fxLatest ?? null },
+    activeStates: [
+      ...(system.ai ? ['ai_provider_unavailable'] : []),
+      ...(system.zoho ? [`zoho_${system.zoho.state}`] : []),
+      ...(system.fxLatest !== undefined ? ['fx_stale'] : []),
+    ],
     version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? 'local',
   })
 }

@@ -25,9 +25,10 @@ export function isAssistantConfigured(): boolean {
 }
 
 export function assistantTransport(): Transport {
-  const key = env().OPS_ANTHROPIC_API_KEY
+  const e = env()
+  const key = e.OPS_ANTHROPIC_API_KEY
   if (!key) throw new AssistantNotConfiguredError()
-  return anthropicTransport(anthropicClient(key))
+  return anthropicTransport(anthropicClient(key, e.OPS_ANTHROPIC_BASE_URL))
 }
 
 /** The Message Batches transport for the nightly learner (S07-T05); null without the key. */

@@ -7,6 +7,7 @@ import type {
   PiInput,
   ShippingDocInput,
 } from '../safe'
+import { shipmentDocNumber } from '../../numbering/shipment-suffix'
 import { amountInWords } from '../words'
 import { documentTotals, money, percentOf, qty, type DocTotals } from '../totals'
 import type { DocBlock, HouseDocument } from '../types'
@@ -204,7 +205,10 @@ export function buildShippingDoc(
   ctx: BuildContext
 ): HouseDocument {
   const base = shownNumber(d.number, d.previewNumber, ctx)
-  const no = `${base}-${String(d.shipmentNo).padStart(2, '0')}`
+  const no =
+    d.shipmentCount === undefined
+      ? `${base}-${String(d.shipmentNo).padStart(2, '0')}`
+      : shipmentDocNumber({ base, seq: d.shipmentNo, shipmentCount: d.shipmentCount })
   const isDn = d.kind === 'dn'
   return {
     layout: 'house',

@@ -1,15 +1,20 @@
 import 'server-only'
 import {
+  milestones,
   resolveEnquiryHeader,
   resolveHeaderState,
+  TENDER_STATUS_WORD,
   workingDaysBetween,
   wallTime,
   type EnquiryHeaderCounts,
   type EnquiryStage,
   type EnquiryTab,
+  type HeaderChipTone,
   type HeaderMeta,
   type HolidayRow,
   type RecordHeaderState,
+  type TenderHeaderInfo,
+  type TenderStatusValue,
 } from '@indus/ops-core'
 import { opsDb, Prisma } from '@indus/ops-db'
 import { cache } from 'react'
@@ -89,7 +94,66 @@ interface RowA {
   questionLines: number
   groupsNoSupplier: number
   supplierQuestionsOpen: number
+  openPoChecks: number
   holidays: HolidayRow[] | null
+  /** S32: the tender row as JSON (dates as ISO strings), null when the enquiry is not a tender. */
+  tender: TenderJson | null
+}
+
+interface TenderJson {
+  tenderRef: string
+  buyerName: string | null
+  submissionMethod: 'portal' | 'email' | 'hand_delivery'
+  issuedAt: string | null
+  tqDeadline: string | null
+  siteVisitAt: string | null
+  clarificationsCloseAt: string | null
+  closingAt: string
+  buyerTimezone: string
+  bidValidityDays: number | null
+  status: TenderStatusValue
+}
+
+const VIA: Readonly<Record<TenderJson['submissionMethod'], string>> = {
+  portal: 'via procurement portal',
+  email: 'by email',
+  hand_delivery: 'by hand delivery',
+}
+
+const TENDER_CHIP_TONE: Readonly<Record<TenderStatusValue, HeaderChipTone>> = {
+  preparing: 'warn',
+  submitted: 'acc',
+  under_evaluation: 'acc',
+  clarification_requested: 'warn',
+  awarded: 'ok',
+  not_awarded: 'n',
+  withdrawn: 'n',
+  missed: 'bad',
+}
+
+function tenderHeader(t: TenderJson, clientName: string | null, alertHours: number, now: Date): TenderHeaderInfo {
+  const d = (v: string | null) => (v ? new Date(v) : null)
+  return {
+    closingAt: t.closingAt,
+    renderedAt: now.toISOString(),
+    alertHours,
+    subtitle: `${t.buyerName ?? clientName ?? 'Buyer not set'} · ${VIA[t.submissionMethod]}`,
+    milestones: milestones(
+      {
+        issuedAt: d(t.issuedAt),
+        tqDeadline: d(t.tqDeadline),
+        siteVisitAt: d(t.siteVisitAt),
+        clarificationsCloseAt: d(t.clarificationsCloseAt),
+        closingAt: new Date(t.closingAt),
+        buyerTimezone: t.buyerTimezone,
+        bidValidityDays: t.bidValidityDays,
+      },
+      now
+    ),
+    ...(t.status === 'preparing'
+      ? {}
+      : { statusChip: { label: TENDER_STATUS_WORD[t.status], tone: TENDER_CHIP_TONE[t.status] } }),
+  }
 }
 
 const DAY = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', day: 'numeric', month: 'short' })
@@ -125,11 +189,20 @@ async function readA(ref: string): Promise<RowA | null> {
               JOIN ops.supplier_rfq_recipient sqr ON sqr.id = sq."recipientId"
               JOIN ops.supplier_rfq sqf ON sqf.id = sqr."rfqId"
              WHERE sqf."enquiryId" = e.id AND sq.status IN ('received', 'bundled', 'relayed')) AS "supplierQuestionsOpen",
+           (SELECT count(*)::int FROM ops.po_check pc WHERE pc."enquiryId" = e.id AND pc.status IN ('open', 'ready')) AS "openPoChecks",
            (SELECT json_agg(json_build_object('country', h.country, 'date', to_char(h.date, 'YYYY-MM-DD'),
                                               'kind', h.kind, 'hoursStart', h."hoursStart", 'hoursEnd', h."hoursEnd"))
               FROM ops.holiday h
              WHERE h.country = 'AE' AND e.deadline IS NOT NULL
-               AND h.date BETWEEN (now() - interval '2 days')::date AND (e.deadline + interval '1 day')::date) AS holidays
+               AND h.date BETWEEN (now() - interval '2 days')::date AND (e.deadline + interval '1 day')::date) AS holidays,
+           (SELECT json_build_object('tenderRef', t."tenderRef", 'buyerName', coalesce(bc.name, t."buyerName"),
+                                     'submissionMethod', t."submissionMethod", 'issuedAt', t."issuedAt",
+                                     'tqDeadline', t."tqDeadline", 'siteVisitAt', t."siteVisitAt",
+                                     'clarificationsCloseAt', t."clarificationsCloseAt", 'closingAt', t."closingAt",
+                                     'buyerTimezone', t."buyerTimezone", 'bidValidityDays', t."bidValidityDays",
+                                     'status', t.status)
+              FROM ops.tender t LEFT JOIN ops.company bc ON bc.id = t."buyerCompanyId"
+             WHERE t."enquiryId" = e.id) AS tender
       FROM ops.enquiry e
       LEFT JOIN ops.company c ON c.id = e."clientId"
       LEFT JOIN ops.contact ct ON ct.id = e."contactId"
@@ -182,11 +255,17 @@ function deadlineMeta(a: RowA, left: number | null): HeaderMeta {
 async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boolean): Promise<EnquiryCockpit | null> {
   const a = await readA(ref)
   if (!a) return null
-  const [b, weekends] = await Promise.all([
+  const [b, weekends, alertHours] = await Promise.all([
     readB(a.id, role === 'owner' || canSeeMargins),
     getSetting('calendar.country_weekends'),
+    a.tender
+      ? getSetting('tenders')
+          .then((t) => t.closingDayAlertHours)
+          .catch(() => 24)
+      : Promise.resolve(24),
   ])
   const now = new Date()
+  const tender = a.isTender && a.tender ? tenderHeader(a.tender, a.clientName, alertHours, now) : null
   const left = a.deadline
     ? a.deadline.getTime() < now.getTime()
       ? -1
@@ -203,6 +282,7 @@ async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boo
     questionLines: a.questionLines,
     groupsNoSupplier: a.groupsNoSupplier,
     supplierQuestionsOpen: a.supplierQuestionsOpen,
+    openPoChecks: a.openPoChecks,
   }
   const meta: readonly [HeaderMeta, HeaderMeta, HeaderMeta, HeaderMeta] = [
     { label: 'Client', value: a.clientName ?? 'Not set' },
@@ -227,7 +307,8 @@ async function load(ref: string, role: CockpitViewer['role'], canSeeMargins: boo
       ref: a.ref,
       clientName: a.clientName ?? 'Client not set',
       clientHref: a.clientId ? `/clients/${a.clientId}` : '/clients',
-      title: a.title,
+      title: tender && a.tender ? `${a.title} · ${a.tender.tenderRef}` : a.title,
+      ...(tender ? { tender } : {}),
       meta,
       stage: a.stage,
       ...(r.chip ? { chip: r.chip } : {}),

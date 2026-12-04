@@ -33,6 +33,8 @@ export interface LogDay {
 
 export interface LogPageData {
   days: LogDay[]
+  /** S35-T02: the log has never had an entry (a new console), so the page says what fills it. */
+  never: boolean
   nextCursor: string | null
   header: {
     label: string
@@ -191,6 +193,7 @@ export async function listLog(
       _sum: { costUsd: true },
     }),
   ])
+  const never = rows.length === 0 && !(await opsDb.assistantLogEntry.findFirst({ select: { id: true } }))
   const hide = masked(user)
   const page = rows.slice(0, LOG_PAGE)
   const days: LogDay[] = []
@@ -222,6 +225,7 @@ export async function listLog(
   const last = page.at(-1)
   return {
     days,
+    never,
     nextCursor: rows.length > LOG_PAGE && last ? encodeCursor(last) : null,
     header: {
       label: dayRange(search.day, now).label,

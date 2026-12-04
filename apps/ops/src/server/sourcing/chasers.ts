@@ -23,6 +23,7 @@ import {
   type RfqMessagesPreview,
   type SendTimingRules,
   type WeekendTable,
+  sourceKeys,
 } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
@@ -62,6 +63,8 @@ export interface ChaserContext {
   timing: SendTimingRules
   weekends: WeekendTable
   holidays: HolidayRow[]
+  /** S32-T07: a tender's chasers by its plan (settings tenders.chaserOffsetsWorkingDays). */
+  tenderOffsets?: readonly number[]
 }
 
 export async function chaserRules(): Promise<ChaserRules> {
@@ -83,12 +86,21 @@ export async function chaserContext(
   countries: readonly string[],
   now: Date
 ): Promise<ChaserContext> {
-  const [rules, [timing, weekends], holidays] = await Promise.all([
+  const [rules, [timing, weekends], holidays, tenders] = await Promise.all([
     chaserRules(),
     getSettings(['send.timing', 'calendar.country_weekends'] as const),
     holidaysFor([...new Set(['AE', ...countries])], now),
+    getSettings(['tenders'] as const)
+      .then(([t]) => t.chaserOffsetsWorkingDays)
+      .catch(() => [-1, 0]),
   ])
-  return { rules, timing, weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS, holidays }
+  return {
+    rules,
+    timing,
+    weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS,
+    holidays,
+    tenderOffsets: tenders,
+  }
 }
 
 const CHASE_STATUSES = [
@@ -114,6 +126,7 @@ const recipientSelect = {
   supplier: { select: { country: true } },
   contact: { select: { outOfOfficeUntil: true } },
   chasers: { select: { n: true, status: true } },
+  rfq: { select: { enquiry: { select: { isTender: true } } } },
 } satisfies Prisma.SupplierRfqRecipientSelect
 
 type RecipientRow = Prisma.SupplierRfqRecipientGetPayload<{ select: typeof recipientSelect }>
@@ -147,6 +160,7 @@ export function planFor(r: RecipientRow, ctx: ChaserContext, now: Date): ChasePl
     now,
     holidays: ctx.holidays,
     weekends: ctx.weekends,
+    tenderOffsets: r.rfq?.enquiry.isTender ? (ctx.tenderOffsets ?? null) : null,
   })
 }
 
@@ -629,6 +643,13 @@ export async function createChaseTask(
     dueAt: Date
   }
 ): Promise<string> {
+  // S30-T05: the phone chase is a generated task (one per recipient, `chase:<recipientId>:call`), so a decision
+  // replayed never makes a second call task; it is a person's choice, so tasks.auto does not gate it.
+  const sourceKey = t.kind === 'call' ? sourceKeys.chase(t.recipientId, 'call') : null
+  if (sourceKey) {
+    const existing = await tx.task.findFirst({ where: { sourceKey }, select: { id: true } })
+    if (existing) return existing.id
+  }
   let id = ''
   await writeTracked(
     tx,
@@ -645,8 +666,9 @@ export async function createChaseTask(
         await x.task.create({
           data: {
             title: t.title,
-            kind: t.kind,
+            kind: sourceKey ? 'chase' : t.kind,
             source: 'assistant',
+            ...(sourceKey ? { sourceKey } : {}),
             dueAt: t.dueAt,
             assigneeId: t.ownerId,
             enquiryId: t.enquiryId,

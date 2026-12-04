@@ -57,6 +57,41 @@ const FRAMES = [
     note: 'Thirteen series where the board lists eight (the internal ENQ, RFQ, SO, lead and tender-query series too); local next numbers and continuity differ from the board’s Zoho example (no out-of-step card unless one is); the header carries "Confirm numbering style" while C6 awaits sign-off; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '212',
+    path: '/settings',
+    limit: 0.2,
+    note: 'S34-T01: nine status cards as drawn; the Owner also sees "Awaiting your sign-off" (hundreds of seeded defaults locally) below them, which the board does not draw; the sign-off list and sidebar are masked',
+    masks: ['[data-part="sidebar"]', '[data-part="awaiting-signoff"]'],
+  },
+  {
+    board: '215',
+    path: '/settings/pricing',
+    limit: 0.2,
+    note: 'S34-T02: values are editable fields (the board draws read-only rows); the floor is 12% by C12 where the board says 10%; hard minimum and price guard rows added; every active category is listed (the local database has many test trades); sidebar masked',
+    masks: ['[data-part="sidebar"]', '#categories ~ div'],
+  },
+  {
+    board: '216',
+    path: '/settings/templates?template=supplier_chaser_2',
+    limit: 0.2,
+    note: 'S34-T03: the list holds every live template (55 locally, grouped by who it goes to) where the board lists sixteen; the body is an editable text box with the variables beside it (the board inlines tags); the preview uses stand-in values (record picker not built); sidebar and template list masked',
+    masks: ['[data-part="sidebar"]', 'nav[aria-label="Email templates"]'],
+  },
+  {
+    board: '217',
+    path: '/settings/privacy',
+    limit: 0.2,
+    note: 'S34-T04: the region names the real database and functions regions (the board has none); the AI statement is the plan’s §10.7 text awaiting the Owner’s check; purge mode added under retention; the S31 search index card sits below; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
+  {
+    board: '218',
+    path: '/settings/integrations',
+    limit: 0.2,
+    note: 'S34-T05: six cards as drawn with local states (test mailboxes, no Zoho connection); the S20 Zoho Books connection card sits below; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

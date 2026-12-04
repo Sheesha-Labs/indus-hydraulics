@@ -17,6 +17,7 @@ import { writeTracked } from '../assistant/write-tracked'
 import { raiseNotification } from '../notify/raise'
 import { latestSnapshot, pricingSettings } from './inputs'
 import { repriceLineIn } from './reprice-line'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * FX moved (S17-T07, board 161; ADR-18). A quotation is priced on the CBUAE rates of its snapshot. When a newer stored
@@ -118,7 +119,7 @@ export async function checkFxForOpenQuotations(
       event: 'fx_moved',
       title: `FX moved on ${q.enquiry.ref}`,
       body: `${moved} since it was priced`,
-      dedupeKey: `fx_moved:${q.id}`,
+      dedupeKey: notifyKey('fx_moved', q.id),
       actionUrl: `/enquiries/${q.enquiry.ref}/pricing`,
       subjectType: 'quotation',
       subjectId: q.id,

@@ -1,4 +1,3 @@
-import { EmptyState } from '@indus/ops-ui/states'
 import { T1Index } from '@indus/ops-ui/templates'
 import IntakeDropArea from '../../../../components/intake/IntakeDropArea'
 import IntakeHeader from '../../../../components/intake/IntakeHeader'
@@ -9,6 +8,7 @@ import { getQueue } from '../../../../data/intake'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 import { getSetting } from '../../../../server/settings/get'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 /**
  * Board 14 · Intake (S08-T03): every open intake, newest first, each with its processing queue; mail intakes
@@ -28,10 +28,7 @@ export default async function EnquiriesIntakePage() {
           {batches.length ? (
             batches.map((b) => <QueueCard key={b.id} batch={b} />)
           ) : (
-            <EmptyState
-              title="Nothing waiting"
-              text="Files you drop here, and enquiries read from mail, queue here until a person confirms their lines."
-            />
+            <ListEmpty k="intake" />
           )}
           {batches.length ? <IntakeLive batchIds={batches.map((b) => b.id)} /> : null}
         </div>

@@ -285,7 +285,19 @@ export async function prepareRfqDrafts(
       holidays,
       weekends: weekends ?? DEFAULT_COUNTRY_WEEKENDS,
     })
-  const dates = rfq.recipients.map((r) => replyByOf(r.supplier.country))
+  // S32-T07 (P16): on a tender the suppliers' reply-by is the working-back plan's, not the default rule's.
+  const planned = (
+    await opsDb.tenderPlanStep.findFirst({
+      where: { key: 'supplier_reply_by', tender: { enquiryId: rfq.enquiry.id } },
+      select: { plannedAt: true },
+    })
+  )?.plannedAt
+  const planDay = planned ? todayDubai(planned) : null
+  const dates = rfq.recipients.map((r) =>
+    planDay && dateKey(planDay) >= dateKey(today)
+      ? { ...replyByOf(r.supplier.country), date: planDay, tooTight: false }
+      : replyByOf(r.supplier.country)
+  )
   const groupReplyBy = dates.reduce((a, b) => (dateKey(b.date) > dateKey(a.date) ? b : a)).date
   const label = (d: CalendarDate) => formatDate(new Date(`${dateKey(d)}T08:00:00Z`), { now })
   const asDate = (d: CalendarDate) => new Date(`${dateKey(d)}T00:00:00.000Z`)

@@ -101,6 +101,20 @@ export const SYSTEM_KEYS = [
   'supplier_reliability_summary',
   // S11 (board 39: candidate clauses read from an uploaded offer, for a person to accept)
   'import_terms',
+  // S22 (board 69 step 05, board 29: the suppliers that were not chosen are told, from purchase@)
+  'supplier_not_chosen_notice',
+  // S24 (board 40: a client payment that names no proforma is suggested to a person, never recorded alone)
+  'match_payment',
+  // S25 (board 42: an inspection hold drafts the supplier's certificate request and the client's notice)
+  'inspection_certificate_query',
+  'client_tpi_notice',
+  'book_freight',
+  'client_split_consent',
+  // S26 (board 44: a missing supplier or freight document asked for)
+  'request_shipping_document',
+  // S28 (boards 195-201: exception emails; supplier documents after dispatch)
+  'order_exception_email',
+  'capture_supplier_documents',
 ] as const
 
 /** Every seeded action key. Later sprints append their keys at the end. */
@@ -173,6 +187,17 @@ export const SENDS_EXTERNALLY = [
   // S10 (board 50 document request; board 132 warning to the address on file)
   'request_supplier_documents',
   'bank_change_warning',
+  // S22 (board 69, board 29: the not-chosen note to each supplier)
+  'supplier_not_chosen_notice',
+  // S25 (board 42)
+  'inspection_certificate_query',
+  'client_tpi_notice',
+  'book_freight',
+  'client_split_consent',
+  // S26 (board 44: a missing supplier or freight document asked for)
+  'request_shipping_document',
+  // S28
+  'order_exception_email',
 ] as const satisfies readonly ActionKey[]
 
 export type ExternalSendKey = (typeof SENDS_EXTERNALLY)[number]

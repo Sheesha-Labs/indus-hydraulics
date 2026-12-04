@@ -1,4 +1,11 @@
-import { ActivityFeed, Diff, Gantt, Timeline, WizardSteps } from '@indus/ops-ui/timeline'
+import {
+  ActivityFeed,
+  Diff,
+  Gantt,
+  Timeline,
+  WeekCalendar,
+  WizardSteps,
+} from '@indus/ops-ui/timeline'
 import type { ReactNode } from 'react'
 import { ACTIVITY, DIFF, GANTT, STEPS, TIMELINE, TIMELINE_MORE } from '../fixtures'
 
@@ -18,7 +25,10 @@ function SpecRow({
   children: ReactNode
 }) {
   return (
-    <div className="border-io-line-2 grid grid-cols-[200px_minmax(0,1fr)] items-start gap-6 border-t pt-[18px] first:border-t-0 first:pt-0">
+    <div
+      data-kit-row={name}
+      className="border-io-line-2 grid grid-cols-[200px_minmax(0,1fr)] items-start gap-6 border-t pt-[18px] first:border-t-0 first:pt-0"
+    >
       <div className="flex flex-col gap-[3px]">
         <b className="text-[13px] leading-[normal] font-medium">{name}</b>
         <code className="text-io-accent text-[11.5px] leading-[normal]">{code}</code>
@@ -34,6 +44,40 @@ function SpecRow({
  * Beyond the sheet: a third column shows the two Timeline marks its sample leaves out (bad, assistant),
  * and the last Gantt row is a late bar so all four bar kinds appear.
  */
+const WEEK = [
+  {
+    id: 'w1',
+    title: 'Call the client',
+    sub: 'ENQ-2026-0001',
+    at: '2026-12-08T06:00:00.000Z',
+    durationMinutes: 60,
+    tone: 'call' as const,
+    movable: true,
+    href: '/tasks',
+  },
+  {
+    id: 'w2',
+    title: 'Inspection',
+    sub: 'PO-0001',
+    at: '2026-12-09T05:00:00.000Z',
+    durationMinutes: 30,
+    tone: 'inspection' as const,
+    movable: false,
+    href: '/orders',
+  },
+  {
+    id: 'w3',
+    title: 'Check the drawing',
+    sub: 'ENQ-2026-0002',
+    at: '2026-12-08T06:30:00.000Z',
+    durationMinutes: 30,
+    tone: 'task' as const,
+    movable: true,
+    late: true,
+    href: '/tasks',
+  },
+]
+
 export default function TimelineSpecimen() {
   return (
     <>
@@ -69,6 +113,15 @@ export default function TimelineSpecimen() {
               rows={GANTT.rows}
             />
           </div>
+        </div>
+      </SpecRow>
+      <SpecRow
+        name="WeekCalendar"
+        code={'part="week-calendar"'}
+        note="S30 board 56: 08:00–17:00, 30-min rows; tasks drag, derived events read-only"
+      >
+        <div className="w-[909px]">
+          <WeekCalendar monday="2026-12-07" now="2026-12-09T07:07:00.000Z" items={WEEK} />
         </div>
       </SpecRow>
       <SpecRow name="Diff · Steps" code={'part="Diff|Steps"'}>

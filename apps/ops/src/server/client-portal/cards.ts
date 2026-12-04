@@ -1,5 +1,7 @@
 import 'server-only'
 import { opsDb, type Prisma } from '@indus/ops-db'
+import { resolveByKey } from '../notify/resolve'
+import { notifyKey } from '../notify/resolvers'
 
 /**
  * The facts behind a "PO arrives" or "Client reply" card (S18-T03, board 229 console side). Read once when the card
@@ -99,4 +101,6 @@ export async function markSubmissionProcessed(
     where: { id: submissionId, status: 'received' },
     data: { status: 'processed', processedAt: at },
   })
+  await resolveByKey(notifyKey('fresh_link_requested', submissionId), undefined, tx, at)
+  await resolveByKey(notifyKey('payment_advice_uploaded', submissionId), undefined, tx, at)
 }

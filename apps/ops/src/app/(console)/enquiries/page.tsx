@@ -3,6 +3,7 @@ import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import EnquiryTable from '../../../components/enquiries/EnquiryTable'
 import PipelineBoard from '../../../components/enquiries/PipelineBoard'
+import ListEmpty from '../../../components/states/ListEmpty'
 import { listEnquiries, listPipeline } from '../../../data/enquiries'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
@@ -33,6 +34,12 @@ export default async function EnquiriesPage({
   const showValue = user.role === 'owner' || user.canSeeMargins
   const table = search.view === 'table' ? await listEnquiries(search, user) : null
   const board = search.view === 'board' ? await listPipeline(search, user) : null
+  // S35-T02 (board 225): no enquiry at all, and nothing filtered: say what fills the list.
+  const none =
+    !search.q &&
+    !search.owner &&
+    !search.stage &&
+    (table ? table.counts.all === 0 : (board ?? []).every((c) => c.count === 0))
   return (
     <T1Index
       header={
@@ -73,8 +80,9 @@ export default async function EnquiriesPage({
         />
       }
     >
-      {board ? <PipelineBoard columns={board} /> : null}
-      {table ? <EnquiryTable page={table} search={search} showValue={showValue} /> : null}
+      {none ? <ListEmpty k="enquiries" /> : null}
+      {board && !none ? <PipelineBoard columns={board} /> : null}
+      {table && !none ? <EnquiryTable page={table} search={search} showValue={showValue} /> : null}
     </T1Index>
   )
 }

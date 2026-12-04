@@ -25,11 +25,15 @@ export default function LeadTable({
   list,
   nextHref,
   firstHref,
+  emptyState,
 }: {
   list: LeadList
   nextHref: string | null
   firstHref: string | null
+  /** S35-T02: no lead at all (board 225 house style); the filtered copy stays below. */
+  emptyState?: React.ReactNode
 }) {
+  if (!list.rows.length && emptyState) return emptyState
   if (!list.rows.length)
     return (
       <EmptyState

@@ -1,3 +1,4 @@
+import { OPS_BUCKETS } from '../../../../server/storage/buckets'
 import { sha256Hex } from '../../../../lib/crypto'
 import { AccessError, requireOpsUser } from '../../../../lib/access'
 import type { OpsUser } from '../../../../lib/access-core'
@@ -104,6 +105,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const file = await fileForServing(id)
   if (!file) return notFound()
   if (who.user && !mayOpenFile(who.user, file.kinds)) return forbidden()
+  // S34-T04: exports and backups are the Owner's alone, and never through a file link token.
+  if (file.bucket === OPS_BUCKETS.backup && who.user?.role !== 'owner') return forbidden()
 
   if (new URL(request.url).searchParams.get('inline') === '1') {
     const stream = await getStorage().openRead(file.bucket, file.path)

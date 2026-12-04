@@ -19,6 +19,7 @@ import {
 } from '../../../data/suppliers'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 /**
  * Board 128 · Suppliers (T1b, S10-T03): "Suppliers · n", the search by name, domain or part number, Tier · Type ·
@@ -52,12 +53,12 @@ export default async function SuppliersPage({
   const viewHref = (v: string) =>
     v === 'all'
       ? ('/suppliers' as Route)
-      : v === 'proposed'
-        ? ('/suppliers?view=proposed' as Route)
+      : v === 'proposed' || v === 'forwarders'
+        ? (`/suppliers?view=${v}` as Route)
         : (`/suppliers?${views.find((x) => x.id === v)?.queryText ?? ''}` as Route)
   const currentView =
-    sp.view === 'proposed'
-      ? 'proposed'
+    sp.view === 'proposed' || sp.view === 'forwarders'
+      ? sp.view
       : (views.find(
           (v) =>
             v.queryText ===
@@ -70,6 +71,16 @@ export default async function SuppliersPage({
   const counts = TIERS.filter((t) => list.tierCounts[t] > 0)
     .map((t) => `${TIER_WORD[t]} ${list.tierCounts[t]}`)
     .join(' · ')
+  const filtered = Boolean(
+    sp.q ||
+    sp.tier ||
+    sp.type ||
+    sp.region ||
+    sp.trade ||
+    sp.fast ||
+    sp.never ||
+    sp.view === 'proposed'
+  )
   return (
     <T1Index
       header={
@@ -104,6 +115,7 @@ export default async function SuppliersPage({
                 options={[
                   { value: 'all', label: 'All' },
                   { value: 'proposed', label: 'Proposed' },
+                  { value: 'forwarders', label: 'Forwarders' },
                   ...views.map((v) => ({ value: v.id, label: v.name })),
                 ]}
                 hrefFor={viewHref}
@@ -124,6 +136,7 @@ export default async function SuppliersPage({
           selectedHref={(id) => keep({ selected: id })}
           nextHref={list.nextCursor ? keep({ cursor: list.nextCursor }) : null}
           firstHref={sp.cursor ? keep({}) : null}
+          emptyState={filtered ? undefined : <ListEmpty k="suppliers" />}
           empty={
             sp.q ||
             sp.tier ||

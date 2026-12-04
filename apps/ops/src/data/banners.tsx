@@ -8,6 +8,7 @@ import { assistantPauseState } from '../server/assistant/pause'
 import { sentInCapDay } from '../server/mail-send/slot'
 import { getSetting } from '../server/settings/get'
 import { displayBudgetState } from '../server/assistant/runner'
+import { systemStateInputs } from '../server/integrations/system-states'
 
 /**
  * Board 89 system banners for the shell strip (S04-T08, C23): ONE query over the mailboxes (with sync state and
@@ -19,7 +20,7 @@ export async function getSystemBanners(
   now = new Date()
 ): Promise<SystemBanner[]> {
   const since = new Date(now.getTime() - 24 * 3_600_000)
-  const [rows, pause, timing, budget, intake] = await Promise.all([
+  const [rows, pause, timing, budget, intake, system] = await Promise.all([
     opsDb.mailbox.findMany({
       select: {
         id: true,
@@ -58,6 +59,7 @@ export async function getSystemBanners(
     getSetting('send.timing'),
     displayBudgetState(now),
     intakeBannerState(now),
+    systemStateInputs(now),
   ])
   const initialsOf = (id: string | null, ownerId: string | undefined, ownerInitials: string | undefined) =>
     id === null ? null : id === user.id ? user.initials : id === ownerId ? (ownerInitials ?? null) : null
@@ -101,6 +103,13 @@ export async function getSystemBanners(
         ? { state: budget, canRaise: user.role === 'owner' }
         : null,
     intake,
+    ai: system.ai,
+    zoho: system.zoho
+      ? system.zoho.state === 'failing'
+        ? { ...system.zoho, copy: system.zohoCopy, canReconnect: user.role === 'owner' }
+        : system.zoho
+      : null,
+    fx: system.fxLatest !== undefined ? { latestDate: system.fxLatest, canEnter: user.role === 'owner' } : null,
   })
   return specs.map(toBanner)
 }

@@ -1,5 +1,6 @@
 import {
   addWorkingDays,
+  isWorkingDay,
   nextWorkingDay,
   type CalendarDate,
   type HolidayRow,
@@ -113,6 +114,11 @@ export function planNextChase(input: {
   now: Date
   holidays: readonly HolidayRow[]
   weekends: WeekendTable
+  /**
+   * S32-T07 (P16): a tender's chasers are worked from its plan: chaser n is due `offsets[n-1]` working days from
+   * the reply-by (settings `tenders.chaser_offsets_working_days`, default [-1, 0]), at most three.
+   */
+  tenderOffsets?: readonly number[] | null
 }): ChasePlan {
   const { recipient: r, rules, holidays, weekends } = input
   if (r.escalated) return { kind: 'none', why: 'escalated' }
@@ -120,12 +126,14 @@ export function planNextChase(input: {
   if (!CHASEABLE.has(r.status)) return { kind: 'none', why: 'not_chaseable' }
   const base = chaseBaseDate(r)
   if (!base) return { kind: 'none', why: 'no_reply_by' }
-  const max = Math.min(MAX_CHASERS, Math.max(1, rules.max))
+  const offsets = input.tenderOffsets?.length ? input.tenderOffsets.slice(0, MAX_CHASERS) : null
+  const max = offsets ? offsets.length : Math.min(MAX_CHASERS, Math.max(1, rules.max))
   if (r.chasersSent >= max) return { kind: 'escalate' }
 
   const cal = [r.country, holidays, weekends] as const
-  let due =
-    r.chasersSent === 0 || !r.lastChasedAt
+  let due = offsets
+    ? tenderDue(base, offsets[r.chasersSent]!, r.country, holidays, weekends)
+    : r.chasersSent === 0 || !r.lastChasedAt
       ? dateKey(addWorkingDays(nextDate(parseDay(base)), rules.firstAfterWorkingDays - 1, ...cal))
       : dateKey(
           addWorkingDays(
@@ -142,6 +150,24 @@ export function planNextChase(input: {
   }
   if (today < due) return { kind: 'wait', until: due, reason: 'not_due' }
   return { kind: 'chase', n: r.chasersSent + 1, dueDate: due }
+}
+
+/** A working-day offset from the reply-by (negative: before it; 0: the reply-by itself, or the next working day). */
+function tenderDue(
+  base: string,
+  offset: number,
+  country: string,
+  holidays: readonly HolidayRow[],
+  weekends: WeekendTable
+): string {
+  let d = parseDay(base)
+  if (offset >= 0) return dateKey(addWorkingDays(d, offset, country, holidays, weekends))
+  for (let left = -offset, i = 0; left > 0 && i < 400; i += 1) {
+    const x = new Date(Date.UTC(d.year, d.month - 1, d.day - 1))
+    d = { year: x.getUTCFullYear(), month: x.getUTCMonth() + 1, day: x.getUTCDate() }
+    if (isWorkingDay(d, country, holidays, weekends)) left -= 1
+  }
+  return dateKey(d)
 }
 
 /**

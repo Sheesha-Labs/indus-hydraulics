@@ -46,12 +46,15 @@ export default function HouseLayout({
   letterhead,
   assets,
   draft,
+  watermark,
 }: {
   /** One page of paginate(): its slice of the document and its position. */
   page: DocPage<HouseDocument>
   letterhead: Letterhead
   assets: PdfAssets
   draft?: boolean
+  /** S28: a word other than DRAFT (CANCELLED on a reissued document's cancelled version). */
+  watermark?: string | null
 }) {
   const data = page.data
   return (
@@ -65,7 +68,7 @@ export default function HouseLayout({
         paddingBottom: px(70),
       }}
     >
-      {draft ? <Watermark /> : null}
+      {watermark ? <Watermark text={watermark} /> : draft ? <Watermark /> : null}
       <Footer
         left={`${letterhead.legalName} — ${data.eyebrow} # ${data.no}`}
         middle={data.footLabel}

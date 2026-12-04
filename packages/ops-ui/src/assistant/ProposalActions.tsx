@@ -21,6 +21,8 @@ import { settle } from '../overlay/result'
 import { useToast } from '../overlay/ToastProvider'
 import { formatLaterUntil } from './age'
 import type { LaterUntil, ProposalCardProps, ProposalState, Result } from './types'
+import { TipAnchor } from '../overlay/Tips'
+import { useActionGuard } from '../lib/online-guard'
 
 /**
  * The reject reason chips (board 103). A reason line is still required: rejections feed learned
@@ -276,6 +278,8 @@ export default function ProposalActions({
     className
   )
   const statusText = 'text-io-ink-3 text-[12px]'
+  // S36-T04: offline, approving waits until you reconnect (nothing is queued).
+  const guard = useActionGuard()
 
   if (c.state === 'approved') {
     const by = card.decided?.by
@@ -334,15 +338,18 @@ export default function ProposalActions({
 
   return (
     <div data-part="actions" className={row}>
-      <Button
-        variant="primary"
-        size={size}
-        onClick={c.approve}
-        disabled={card.approveDisabled === true}
-        data-verb="approve"
-      >
-        {card.approveLabel ?? 'Approve'}
-      </Button>
+      <TipAnchor tipKey="proposal_card">
+        <Button
+          variant="primary"
+          size={size}
+          onClick={c.approve}
+          disabled={card.approveDisabled === true || guard.disabled}
+          {...(guard.reason ? { title: guard.reason } : {})}
+          data-verb="approve"
+        >
+          {card.approveLabel ?? 'Approve'}
+        </Button>
+      </TipAnchor>
       {!collapsed && card.actions.edit ? (
         <ButtonLink href={card.actions.edit.href} size={size} data-verb="edit">
           Edit

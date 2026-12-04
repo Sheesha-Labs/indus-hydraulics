@@ -17,15 +17,18 @@ export type PathEnv = { appEnv?: string | undefined; opsKit?: string | undefined
 
 /** Exact paths and segment prefixes, each a whole path or whole leading segments. */
 const STATIC_PREFIXES = ['/_next/static', '/_next/image']
-const STATIC_EXACT = ['/favicon.ico', '/robots.txt']
+// S30-T02: the service worker, the manifest and its icon (static; Web Push and Add to Home Screen need them
+// without a session).
+const STATIC_EXACT = ['/favicon.ico', '/robots.txt', '/sw.js', '/manifest.webmanifest', '/icon.svg']
 const PUBLIC_PAGE_PREFIXES = ['/sign-in', '/q', '/d', '/s', '/u']
 const PUBLIC_API_PREFIXES = ['/api/auth', '/api/files', '/api/client']
 const PUBLIC_API_EXACT = [
   '/api/inngest',
   '/api/gmail/push',
-  '/api/zoho/webhook',
   '/api/webhooks/resend',
   '/api/health/live',
+  // S37-T01: the Sentry SDK tunnel (next.config tunnelRoute); it forwards only to the configured DSN's project.
+  '/monitoring',
 ]
 
 /**

@@ -18,7 +18,7 @@ import AssistantPanel from './AssistantPanel'
 import CommandBar from './CommandBar'
 import HelpPanel from './HelpPanel'
 import NotificationsPanel from './NotificationsPanel'
-import Providers, { useShell } from './Providers'
+import Providers, { useShell, type ShellTipsProps } from './Providers'
 import SystemBanners from './SystemBanners'
 import { usePauseControls } from './use-pause-controls'
 
@@ -39,11 +39,15 @@ export interface AppShellProps {
   children: ReactNode
   /** The `@drawer` parallel slot (Why?, S02-T06). */
   drawer: ReactNode
+  /** S35-T03: guided tips' copy and dismissed keys. */
+  tips?: ShellTipsProps
 }
 
 /** The badge keys each role sees (Owner: Today, Review, Mail; Helper: Today, Mail). */
 function badgeKeys(role: SidebarUser['role']): LiveKey[] {
-  return role === 'owner' ? ['today', 'review', 'mail'] : ['today', 'mail']
+  return role === 'owner'
+    ? ['today', 'review', 'mail', 'notifications']
+    : ['today', 'mail', 'notifications']
 }
 
 /** Only the readings that have arrived: an absent key keeps what the server rendered. */
@@ -64,7 +68,7 @@ function badgesFrom(counts: LiveCounts): NonNullable<ShellLive['badges']> {
  */
 export default function AppShell(props: AppShellProps) {
   return (
-    <Providers>
+    <Providers {...(props.tips ? { tips: props.tips } : {})}>
       <ShellFrame {...props} />
     </Providers>
   )
@@ -102,7 +106,9 @@ function ShellFrame({
     () => ({
       badges: badgesFrom(counts),
       live: counts,
+      ...(counts.notifications !== undefined ? { notifications: counts.notifications } : {}),
       openCommand: () => open('command'),
+      openHelp: () => open('help'),
       openNotifications: () => open('notifications'),
       refresh: () => router.refresh(),
     }),
@@ -136,7 +142,10 @@ function ShellFrame({
         </div>
         {drawer}
       </div>
-      <CommandBar role={user.role} {...(user.role === 'owner' ? { onPause: pause.pause } : {})} />
+      <CommandBar
+        role={user.role}
+        {...(user.role === 'owner' ? { onPause: pause.pause, onResume: pause.resume } : {})}
+      />
       <NotificationsPanel />
     </ShellLiveProvider>
   )

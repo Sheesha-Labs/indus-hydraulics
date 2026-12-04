@@ -30,6 +30,12 @@ const h = vi.hoisted(() => ({
 }))
 
 vi.mock('@sentry/nextjs', () => ({ captureMessage: (m: string) => void h.captured.push(m) }))
+vi.mock('../../../server/integrations/provider-circuit', () => ({
+  getCircuit: async () => ({ state: 'closed', openedAt: null, nextProbeAt: null }),
+}))
+vi.mock('../../../server/integrations/system-states', () => ({
+  systemStateInputs: async () => ({ ai: null, zoho: null, zohoCopy: '' }),
+}))
 vi.mock('../../../data/health', () => ({
   CONNECTION_ALERT: 12,
   getHealthReadings: async () => h.readings,
@@ -62,15 +68,21 @@ describe('/api/health', () => {
   it('reports the database, the mailboxes and the send queue', async () => {
     const body = await (await GET()).json()
     expect(Object.keys(body).sort()).toEqual([
+      'activeStates',
       'aiCallsLastHour',
+      'aiCircuit',
       'assistant',
       'db',
+      'fx',
       'inngestHeartbeatAt',
       'mailLatency',
       'mailboxes',
       'sendQueue',
       'version',
+      'zoho',
     ])
+    expect(body.aiCircuit.state).toBe('closed')
+    expect(body.activeStates).toEqual([])
     expect(body.assistant).toEqual(h.readings.assistant)
     expect(body.mailLatency).toEqual({ p50: 22, p95: 71, count: 200 })
     expect(body.aiCallsLastHour).toBe(14)

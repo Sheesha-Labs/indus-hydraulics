@@ -46,6 +46,8 @@ const schema = z.object({
   OPS_TOKEN_KEY_ACTIVE: z.string().min(1).optional(),
   INNGEST_EVENT_KEY: z.string().min(1).optional(),
   INNGEST_SIGNING_KEY: z.string().min(1).optional(),
+  // The Inngest dev server (local only): events go to it without an event key.
+  INNGEST_DEV: z.string().min(1).optional(),
   SENTRY_DSN: z.string().url().optional(),
   OPS_READ_ONLY: z.enum(['0', '1']).optional(),
   OPS_E2E_AUTH: z.enum(['0', '1']).optional(),
@@ -53,6 +55,18 @@ const schema = z.object({
   // S03-T01: system mail (Resend, C26). Optional everywhere: without a key every system email is
   // recorded as failed and nothing is sent, so production boots before the key exists.
   RESEND_OPS_API_KEY: z.string().min(1).optional(),
+  // S29-T05 (ADR-03): the website's signed catalogue-suggestion endpoint (shipped with the S21 cutover) and the
+  // HMAC secret shared with the website project. Optional: without them suggestions are prepared but never sent.
+  OPS_WEBSITE_SUGGEST_URL: z.url({ protocol: /^https?$/ }).optional(),
+  OPS_WEBSITE_SIGNING_SECRET: z.string().min(32).optional(),
+  // S30-T02 (C43): Web Push. The Owner generates the VAPID pair once (`npx web-push generate-vapid-keys`) and sets
+  // all three in Vercel. Optional: without them no browser can subscribe and urgent alerts go by email instead.
+  VAPID_PUBLIC_KEY: z.string().min(80).max(100).optional(),
+  VAPID_PRIVATE_KEY: z.string().min(40).max(50).optional(),
+  VAPID_SUBJECT: z
+    .string()
+    .regex(/^(mailto:|https:\/\/)/)
+    .optional(),
   // S19-T05: the Resend webhook's signing secret (whsec_…), for the delivery log. Optional: without it the
   // webhook answers 503 and nothing is recorded.
   RESEND_OPS_WEBHOOK_SECRET: z.string().min(1).optional(),
@@ -72,6 +86,11 @@ const schema = z.object({
   OPS_TEST_RECIPIENTS: z.string().min(1).optional(),
   // Test only, refused in production: a directory where each system email is also written as JSON.
   OPS_E2E_MAIL_SINK: z.string().min(1).optional(),
+  // S36-T05 drills only, refused in production: point the Anthropic and Zoho clients at the local fault proxy,
+  // and let drill.* settings shorten thresholds so a drill takes minutes.
+  OPS_ANTHROPIC_BASE_URL: z.string().url().optional(),
+  ZOHO_API_BASE_OVERRIDE: z.string().url().optional(),
+  OPS_DRILL_MODE: z.enum(['0', '1']).optional(),
   // S03-T05: Supabase Storage for the private ops-* buckets (ADR-21, C29). Optional so production
   // boots before the key exists; without them an upload is refused with a safe sentence, and
   // outside production a local-disk stand-in is used (src/server/storage/local-storage.ts).
@@ -180,6 +199,12 @@ export function parseEnv(source: Record<string, string | undefined>): OpsEnv {
     if (env.OPS_E2E_AUTH === '1') problems.push('OPS_E2E_AUTH must not be set in production')
     if (env.OPS_KIT === '1') problems.push('OPS_KIT must not be set in production')
     if (env.OPS_E2E_MAIL_SINK) problems.push('OPS_E2E_MAIL_SINK must not be set in production')
+    // S36-T05: fault-injection points exist only outside production.
+    if (env.OPS_ANTHROPIC_BASE_URL)
+      problems.push('OPS_ANTHROPIC_BASE_URL must not be set in production')
+    if (env.ZOHO_API_BASE_OVERRIDE)
+      problems.push('ZOHO_API_BASE_OVERRIDE must not be set in production')
+    if (env.OPS_DRILL_MODE === '1') problems.push('OPS_DRILL_MODE must not be set in production')
     if (env.OPS_E2E_GOOGLE_ISSUER)
       problems.push('OPS_E2E_GOOGLE_ISSUER must not be set in production')
     if (env.OPS_SEND_ALLOWLIST) problems.push('OPS_SEND_ALLOWLIST must not be set in production')

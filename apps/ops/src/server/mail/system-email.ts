@@ -34,6 +34,11 @@ export type SystemEmailKind = Extract<
   | 'visitor_callback_missed'
   // S19: an operational notice to the Owner (intake not reaching Operations).
   | 'other'
+  // S30-T03: a notification delivered by email (ops.notify.dispatch).
+  | 'notification_email'
+  // S30-T04: the morning brief and the evening summary (ops.brief.morning / ops.brief.evening).
+  | 'morning_brief'
+  | 'evening_summary'
 >
 
 export type SystemEmail = {

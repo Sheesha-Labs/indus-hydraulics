@@ -7,6 +7,7 @@ import type { ThreadPage } from '../../data/mail'
 import { mailQuery, type MailSearch } from '../../lib/mail-params'
 import CaughtUp from './CaughtUp'
 import ThreadKeys from './ThreadKeys'
+import ListEmpty from '../states/ListEmpty'
 
 /**
  * Board 91's thread list: search, then one ThreadRow per thread (sender, role, company, time, subject, type
@@ -18,6 +19,7 @@ export default function ThreadList({
   page,
   selectedId,
   caughtUp = null,
+  unconnected = false,
 }: {
   folder: MailFolderKey
   search: MailSearch
@@ -25,6 +27,8 @@ export default function ThreadList({
   selectedId?: string | undefined
   /** Board 97 (1): nothing needs a person and nothing is unsure today. */
   caughtUp?: { today: number } | null
+  /** S35-T02 (board 225): no work mailbox is connected yet. */
+  unconnected?: boolean
 }) {
   const keep = { type: search.type, q: search.q, past: search.past }
   const qs = mailQuery(keep)
@@ -57,7 +61,11 @@ export default function ThreadList({
           {search.past ? 'Live only' : 'Today'}
         </Link>
       </form>
-      {page.rows.length === 0 && caughtUp && !search.q && !search.past ? (
+      {page.rows.length === 0 && unconnected && !search.q ? (
+        <div className="p-4">
+          <ListEmpty k="mail" />
+        </div>
+      ) : page.rows.length === 0 && caughtUp && !search.q && !search.past ? (
         <CaughtUp today={caughtUp.today} />
       ) : page.rows.length === 0 ? (
         <div className="p-4">
@@ -91,6 +99,7 @@ export default function ThreadList({
                   {...(r.type ? { type: r.type } : {})}
                   {...(r.recordRef ? { recordRef: r.recordRef } : {})}
                   {...(r.assistantNote ? { assistantNote: r.assistantNote } : {})}
+                  {...(r.held ? { held: r.held } : {})}
                   selected={r.id === selectedId}
                 />
               </div>

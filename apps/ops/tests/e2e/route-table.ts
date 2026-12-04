@@ -13,6 +13,8 @@ export type Template = 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6' | 'T7' | 'T8' | '
 export const CONSOLE: readonly (readonly [string, string | null, Template])[] = [
   ['/today', 'Today', 'T8'],
   ['/review', 'Review', 'T4'],
+  // S30: the notification centre's history (board 180).
+  ['/notifications', null, 'T1'],
   ['/mail/all', 'Mail', 'T3'],
   ['/mail/needs-you', 'Mail', 'T3'],
   // S05: a thread page is real now (a fixture id is not found); tests/e2e/mail.spec.ts opens real threads.
@@ -59,7 +61,14 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     'profit',
   ].map((s) => [`${SO}/${s}`, 'Orders', 'T2'] as const),
   [`${SO}/review`, 'Orders', 'T4'],
-  [`${SO}/exceptions/failed-inspection`, 'Orders', 'X1'],
+  ...[
+    'collection',
+    'failed-inspection',
+    'cannot-deliver',
+    'client-change',
+    'claim',
+    'supplier-documents',
+  ].map((k) => [`${SO}/exceptions/${k}`, 'Orders', 'X1'] as const),
   ['/money', 'Money', 'T8'],
   ['/money/invoices/INV10001', 'Money', 'X1'],
   [`/money/payments/${ID}`, 'Money', 'T4'],
@@ -70,7 +79,9 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
   // and directory-clients.spec.ts open real ones; supplier-onboarding, -vetting and -line-card open the wizard steps.
   ['/clients', 'Clients', 'T1'],
   ['/parts', 'Parts', 'T1'],
-  [`/parts/${ID}`, 'Parts', 'T7'],
+  ['/parts/equivalents', 'Parts', 'T7'],
+  ['/parts/catalogue-suggestions', 'Parts', 'T1'],
+  // S29: the part page is real (a fixture id is not found): tests/e2e/parts.spec.ts opens one from the index.
   ['/reports/overdue', 'Reports', 'T1'],
   ['/reports/winloss', 'Reports', 'T1'],
   ['/reports/pipeline', 'Reports', 'T1'],
@@ -106,5 +117,10 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     '/integrations',
     '/accounting',
     '/privacy',
+    // S34-T01.
+    '/rules',
+    '/tips',
+    // S35-T05.
+    '/help-content',
   ].map((s) => [`/settings${s}`, 'Settings', 'T7'] as const),
 ]

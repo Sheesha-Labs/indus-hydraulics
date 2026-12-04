@@ -6,6 +6,8 @@ import NotificationBell from './NotificationBell'
 export interface TodayHeaderProps {
   /** "Good morning, Owner · Thursday 14 Nov": the page's h1, Instrument Serif 32. */
   greeting: string
+  /** Board 224: "Thursday 14 Nov · first day" beside the greeting, in small muted sans. */
+  subtitle?: string
   assistant: AssistantStatus
   notificationCount: number
   /** Client parents only; otherwise the `ShellLiveProvider`'s `openNotifications`. */
@@ -19,6 +21,7 @@ export interface TodayHeaderProps {
  */
 export default function TodayHeader({
   greeting,
+  subtitle,
   assistant,
   notificationCount,
   onOpenNotifications,
@@ -33,6 +36,9 @@ export default function TodayHeader({
       )}
     >
       <h1 className="io-display text-io-greeting whitespace-nowrap">{greeting}</h1>
+      {subtitle ? (
+        <span className="text-io-ink-3 text-[12.5px] whitespace-nowrap">{subtitle}</span>
+      ) : null}
       <AssistantPill status={assistant} />
       <NotificationBell
         count={notificationCount}

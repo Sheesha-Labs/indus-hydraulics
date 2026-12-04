@@ -11,12 +11,19 @@ import type { CreateBody, Transport } from './structured-call'
  */
 const clients = new Map<string, Anthropic>()
 
-export function anthropicClient(apiKey: string): Anthropic {
+/** `baseURL` only outside production (the S36 drills' fault proxy); the app refuses it in production at boot. */
+export function anthropicClient(apiKey: string, baseURL?: string): Anthropic {
   if (!apiKey) throw new Error('An Anthropic API key is required')
-  let c = clients.get(apiKey)
+  const k = `${apiKey}|${baseURL ?? ''}`
+  let c = clients.get(k)
   if (!c) {
-    c = new Anthropic({ apiKey, maxRetries: 2, timeout: 10 * 60_000 })
-    clients.set(apiKey, c)
+    c = new Anthropic({
+      apiKey,
+      maxRetries: 2,
+      timeout: 10 * 60_000,
+      ...(baseURL ? { baseURL } : {}),
+    })
+    clients.set(k, c)
   }
   return c
 }

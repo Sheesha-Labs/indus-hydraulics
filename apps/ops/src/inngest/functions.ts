@@ -16,6 +16,31 @@ import { rfqDraft } from './sourcing/rfq-draft'
 import { rfqSent } from './sourcing/rfq-sent'
 import { researchRun } from './sourcing/research-run'
 import { chaseSchedule } from './sourcing/chase-schedule'
+import { followUpTick } from './followup/follow-up-tick'
+import { poReceived } from './orders/po-received'
+import { remindersAdvance } from './orders/advance'
+import { productionStatus } from './orders/production-status'
+import { shippingChecklist } from './orders/shipping-checklist'
+import { exceptionsDetect } from './orders/exceptions-detect'
+import { partsStatsRefresh } from './parts/stats-refresh'
+import { catalogueStatusSync, catalogueSuggestScan } from './parts/catalogue-suggest'
+import { briefEvening, briefMorning } from './notify/brief'
+import { searchReindex } from './search/reindex'
+import { recordOperationExpire } from './record-ops/expire'
+import { tenderPlanWatch } from './tenders/plan-watch'
+import { tenderMakesCheck } from './tenders/makes-check'
+import { tenderBidpackBuild } from './tenders/bidpack-build'
+import { reportsInsights } from './reports-insights'
+import { exportAll } from './export-all'
+import { retentionPurge } from './retention-purge'
+import { backupReminders } from './backup-reminders'
+import { backupStorageJob } from './backup-storage'
+import { tokenRekey } from './token-rekey'
+import { notifyDispatch } from './notify/dispatch'
+import { notifyResolveSweep } from './notify/resolve-sweep'
+import { paymentReminders } from './money/payment-reminders'
+import { revisionReady } from './quotes/revision-ready'
+import { validityWatch } from './quotes/validity-watch'
 import { fxFetch } from './fx/fx-fetch'
 import { resendEvent } from './mail/resend-event'
 import { callbackAlert } from './intake/callback-alert'
@@ -43,6 +68,8 @@ import { gmailPoll } from './gmail/poll'
 import { gmailSync } from './gmail/sync'
 import { gmailWatchRenew } from './gmail/watch-renew'
 import { heartbeat } from './heartbeat'
+import { aiProbe } from './ai-probe'
+import { integrationsHealth } from './integrations-health'
 import { gmailLabelsApply } from './mail/labels-apply'
 import { mailboxPurge } from './mail/purge'
 import { mailSendReconcile } from './mail/reconcile'
@@ -53,6 +80,8 @@ import { mailSend } from './mail/send'
 /** Every Indus Operations Inngest function. concurrency.test.ts checks this list. */
 export const opsFunctions = [
   heartbeat,
+  aiProbe,
+  integrationsHealth,
   gmailOnConnected,
   gmailSync,
   gmailPoll,
@@ -86,6 +115,33 @@ export const opsFunctions = [
   rfqSent,
   researchRun,
   chaseSchedule,
+  followUpTick,
+  poReceived,
+  remindersAdvance,
+  productionStatus,
+  shippingChecklist,
+  exceptionsDetect,
+  partsStatsRefresh,
+  catalogueSuggestScan,
+  catalogueStatusSync,
+  notifyResolveSweep,
+  notifyDispatch,
+  briefMorning,
+  briefEvening,
+  searchReindex,
+  recordOperationExpire,
+  tenderPlanWatch,
+  tenderMakesCheck,
+  tenderBidpackBuild,
+  reportsInsights,
+  exportAll,
+  retentionPurge,
+  tokenRekey,
+  backupStorageJob,
+  backupReminders,
+  paymentReminders,
+  revisionReady,
+  validityWatch,
   rfqChange,
   rfqQuestion,
   fxFetch,

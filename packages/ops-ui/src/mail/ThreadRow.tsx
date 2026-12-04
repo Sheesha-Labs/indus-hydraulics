@@ -2,6 +2,7 @@ import { cn } from '../lib/cn'
 import { MAIL_ROLE_TONE, MAIL_TYPE_TONE, TONE_CLASS } from '../status'
 import Chip from '../status/Chip'
 import type { ThreadRowProps } from './types'
+import HeldBadge from '../status/HeldBadge'
 
 /**
  * Mail kit `km-tr`: one thread in a folder list. p 10×14, bottom rule, gap 4.
@@ -24,6 +25,7 @@ export default function ThreadRow({
   type,
   recordRef,
   assistantNote,
+  held,
   unread = false,
   selected = false,
 }: ThreadRowProps) {
@@ -70,9 +72,10 @@ export default function ThreadRow({
         </span>
         {subject}
       </a>
-      {type || recordRef ? (
+      {type || recordRef || held ? (
         <div className="flex flex-wrap items-center gap-1.5">
           {type ? <Chip tone={MAIL_TYPE_TONE[type]} label={type} className="h-io-tag" /> : null}
+          {held ? <HeldBadge label={held.label} tone={held.tone} /> : null}
           {recordRef ? (
             <span className="border-io-line text-io-ink-2 h-io-tag rounded-io-tag inline-flex items-center border px-1.5 text-[11px] whitespace-nowrap">
               {recordRef}

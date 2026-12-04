@@ -102,7 +102,7 @@ export async function updateSettingInTx<K extends SettingKey>(
 
   const before = await tx.settingsEntry.findUnique({
     where: { key },
-    select: { value: true, version: true, ownerOnly: true },
+    select: { value: true, version: true, ownerOnly: true, signoffStatus: true },
   })
   if (!before) throw new SafeError(SAFE_MESSAGES.gone)
   if (!mayChangeSetting(user, key, before.ownerOnly)) throw new AccessError('forbidden')
@@ -114,6 +114,11 @@ export async function updateSettingInTx<K extends SettingKey>(
       value: after as Prisma.InputJsonValue,
       version: { increment: 1 },
       updatedById: user.id,
+      // ADR-28 (S34): a default shows "awaiting sign-off" until the Owner saves it; an Owner save confirms it,
+      // even when the value is unchanged.
+      ...(user.role === 'owner' && before.signoffStatus === 'awaiting'
+        ? { signoffStatus: 'signed_off' as const, signedOffById: user.id, signedOffAt: new Date() }
+        : {}),
     },
   })
   // Someone else's update committed between our read and our write.
@@ -137,6 +142,9 @@ export function revalidateSettings(keys: readonly SettingKey[]): void {
   // expire 0: the next read goes to the database, also from a route handler or a job, where
   // updateTag (Server Actions only) is not allowed.
   for (const key of new Set(keys)) revalidateTag(opsTags.setting(key), { expire: 0 })
+  // The report views read these rows; their cached results go with them (S33).
+  if (keys.some((k) => k.startsWith('reports.') || k === 'pricing.defaults'))
+    revalidateTag(opsTags.reports, { expire: 0 })
 }
 
 /**

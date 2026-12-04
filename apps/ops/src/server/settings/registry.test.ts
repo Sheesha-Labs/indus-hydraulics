@@ -33,6 +33,9 @@ function seedRows(): SeedRow[] {
 
 /** The starred keys of the S03-T04 settings table. */
 const AWAITING: readonly SettingKey[] = [
+  'ai.zero_data_retention',
+  'backup.policy',
+  'system.states',
   'fx',
   'vat',
   'pricing.defaults',
@@ -52,6 +55,36 @@ const AWAITING: readonly SettingKey[] = [
   'history_import', // S20
   'history_import.never_import', // S20
   'zoho', // S20
+  'pipeline.probability', // S22
+  'quotation.to_follow', // S23
+  'supplier_hold', // S23
+  'orders', // S24
+  'production', // S25
+  'freight', // S25
+  'documents.client_pack', // S26
+  'invoices', // S26
+  'profit', // S26
+  'money', // S27
+  'zoho.write', // S27
+  'exceptions', // S28
+  'parts.catalogue_suggest', // S29
+  'catalogue.match', // S29
+  'notify', // S30
+  'tasks.auto', // S30
+  'tenders', // S32
+  'reports.sla', // S33
+  'reports.sla_target_pct', // S33
+  'reports.stage_probabilities', // S33
+  'reports.lapse_after_days', // S33
+  'reports.currency', // S33
+  'reports.zoho_stale_minutes', // S33
+  'privacy.ai_statement', // S34
+  'privacy.data_region', // S34
+  'retention.purge_mode', // S34
+  'export.link_hours', // S34
+  'onboarding.walkthrough_mode', // S35
+  'onboarding.walkthrough_address', // S35
+  'onboarding.first_hour_dismissed', // S35
   'intake',
   'retention',
   'auth',
@@ -104,7 +137,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(62)
+    expect(SETTING_KEYS).toHaveLength(96)
   })
 
   it('every seeded value parses with its schema', () => {

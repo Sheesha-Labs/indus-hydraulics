@@ -52,6 +52,8 @@ export interface ThreadRowProps {
   type?: MailType
   recordRef?: string
   assistantNote?: string
+  /** S36-T01 (board 220): what a system state is doing to this thread ("In queue", "Not read yet"). */
+  held?: { label: string; tone: 'warn' | 'n' | 'info' | 'bad' }
   unread?: boolean
   selected?: boolean
 }

@@ -90,6 +90,16 @@ export const MAX_LEVELS = {
   resolve_extracted_line: 'draft_and_ask',
   // S09: the fallback on open client questions is a choice for a person, always.
   client_question_fallback: 'draft_and_ask',
+  // S22: a not-chosen note to a supplier always waits for a person.
+  supplier_not_chosen_notice: 'draft_and_ask',
+  // S25 (boards 42, 43, 72): every one emails outside Indus and always waits for a person.
+  inspection_certificate_query: 'draft_and_ask',
+  client_tpi_notice: 'draft_and_ask',
+  book_freight: 'draft_and_ask',
+  client_split_consent: 'draft_and_ask',
+  request_shipping_document: 'draft_and_ask',
+  order_exception_email: 'draft_and_ask',
+  match_payment: 'suggest',
 } as const satisfies Partial<Record<ActionKey, OrderedLevel>>
 
 export function fixedRule(key: string): AutopilotLevel | null {

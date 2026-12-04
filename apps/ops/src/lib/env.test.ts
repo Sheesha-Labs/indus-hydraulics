@@ -101,6 +101,21 @@ describe('parseEnv', () => {
       ).toContain('OPS_TOKEN_KEY_ACTIVE')
     })
 
+    it('S36-T05: refuses the drill overrides in production and parses them elsewhere', () => {
+      for (const [k, v] of [
+        ['OPS_ANTHROPIC_BASE_URL', 'http://localhost:8787/anthropic'],
+        ['ZOHO_API_BASE_OVERRIDE', 'http://localhost:8787/zoho'],
+        ['OPS_DRILL_MODE', '1'],
+      ] as const)
+        expect(thrown(() => parseEnv({ ...PRODUCTION, [k]: v }))).toContain(
+          `${k} must not be set in production`
+        )
+      expect(
+        parseEnv({ OPS_ANTHROPIC_BASE_URL: 'http://localhost:8787/anthropic' })
+          .OPS_ANTHROPIC_BASE_URL
+      ).toBe('http://localhost:8787/anthropic')
+    })
+
     it('refuses OPS_SEND_ALLOWLIST in production and parses it elsewhere', () => {
       expect(
         thrown(() => parseEnv({ ...PRODUCTION, OPS_SEND_ALLOWLIST: 'test@example.test' }))

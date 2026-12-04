@@ -14,7 +14,7 @@ import { z } from 'zod'
  */
 
 /** Mirrors `ops."SignoffStatus"` (get.ts asserts the two stay equal). */
-export type SignoffStatus = 'awaiting' | 'signed_off' | 'not_required'
+export type SignoffStatus = 'awaiting' | 'signed_off' | 'carried' | 'not_required'
 
 /** Settings home groups (board 84 sidebar and the Settings home list). */
 export type SettingSection =
@@ -132,6 +132,15 @@ const vat = z.strictObject({
   standardRatePct: pct,
   localWording: wording,
   exportWording: wording,
+  /** S34 (board 215): the evidence an export needs for zero rating. Filled by migration 0559. */
+  exportEvidence: z.array(z.string().trim().min(2).max(60)).max(8).optional(),
+  /** S34: a quotation in another currency also shows the VAT line in AED. */
+  aedLineWhenForeign: z.boolean().optional(),
+  /** S34: mixed treatment — goods zero-rated, local services at the standard rate. */
+  mixedGoodsPct: pct.optional(),
+  mixedServicesPct: pct.optional(),
+  /** S34: print the local wording line on offers. */
+  offerLine: z.boolean().optional(),
 })
 
 const pricingDefaults = z
@@ -340,6 +349,178 @@ const zoho = z.strictObject({
   /** S21-T03: when the Owner confirmed Zoho's own estimate auto-numbering is manual (live needs it). */
   estimateNumberingManualAt: z.iso.datetime().nullable().optional(),
 })
+/** S22 (P13): pipeline probability on sending and by the client's status; a typed value always wins. */
+const pipelineProbability = z.strictObject({
+  onSend: wholeNumber(0, 100, 'percent'),
+  byClientStatus: z.record(z.string().min(1).max(40), z.number().int().min(0).max(100)),
+})
+/** S23 (P15): a "to follow" line gives up after N working days from the quotation, extendable by M. */
+const quotationToFollow = z.strictObject({
+  giveUpWorkingDays: wholeNumber(1, 60, 'days'),
+  extendWorkingDays: wholeNumber(1, 30, 'days'),
+})
+/** S23 (#23): ask suppliers to hold prices; one reminder after N working days; watch after send. */
+const supplierHold = z.strictObject({
+  reminderWorkingDays: wholeNumber(1, 10, 'days'),
+  watchDaysAfterSend: wholeNumber(1, 60, 'days'),
+})
+/** S24: advance reminders (working days after the proforma), the release threshold, the supplier's
+ * acknowledgement window and what approve-all on the won bundle leaves out (§9.3: supplier POs). */
+const orders = z.strictObject({
+  advanceReminderDays: z.array(z.number().int().min(0).max(90)).min(1).max(6),
+  advanceReleasePct: z.number().min(50).max(100),
+  supplierAckWorkingDays: wholeNumber(1, 15, 'days'),
+  bundleApproveAllExcludes: z.array(z.enum(['supplier_po', 'order_ack', 'proforma'])),
+})
+/** S30 (boards 179-181): the brief, quiet hours, weekends and the high-value line (P17; KB signs off). */
+const notify = z.strictObject({
+  briefTime: hhmm,
+  eveningSummary: z.boolean(),
+  quietHoursStart: hhmm,
+  quietHoursEnd: hhmm,
+  weekendMode: z.enum(['same_as_weekdays', 'urgent_only', 'off']),
+  highValueAed: z.number().min(0).max(100_000_000),
+  briefFrom: z.enum(['system']),
+})
+/** S30 (board 56): the tasks the console makes by itself. */
+const tasksAuto = z.strictObject({
+  supplierChase: z.boolean(),
+  callback: z.boolean(),
+  paymentFollowUp: z.boolean(),
+})
+/** S32 (boards 172–177): tender plan offsets, chasing and the bid-pack rule (P16; KB signs off). */
+const tenders = z.strictObject({
+  submissionLeadWorkingDays: wholeNumber(0, 10, 'working days'),
+  planOffsets: z.strictObject({
+    internal_review: wholeNumber(0, 10, 'working days'),
+    compare_and_price: wholeNumber(0, 10, 'working days'),
+    supplier_reply_by: wholeNumber(0, 10, 'working days'),
+    supplier_rfqs_out: wholeNumber(0, 20, 'working days'),
+  }),
+  noChasingBeforeAward: z.boolean(),
+  chaserOffsetsWorkingDays: z.array(z.number().int().min(-10).max(10)).max(5),
+  incompletePackRule: z.enum(['warn', 'block']),
+  closingDayAlertHours: wholeNumber(1, 168, 'hours'),
+})
+/** S34 (board 217): the AI provider data-use statement, drafted from the provider's current terms. */
+const privacyAiStatement = z.strictObject({
+  text: z.string().trim().min(20).max(2000),
+  checkedAt: z.iso.date().nullable(),
+  sourceUrls: z.array(z.url()).max(10),
+})
+/** S34 (board 217): where the data lives (database and functions regions). */
+const privacyDataRegion = z.strictObject({
+  database: z.string().trim().min(3).max(120),
+  functions: z.string().trim().min(3).max(120),
+  confirmedAt: z.iso.date().nullable(),
+})
+/** S34-T06: the retention purge reports what it would remove (dry_run) until the Owner turns it live. */
+const retentionPurgeMode = z.strictObject({ mode: z.enum(['dry_run', 'live']) })
+/** S34 (board 217): how long an Export-everything download link works. */
+const exportLinkHours = z.strictObject({ hours: wholeNumber(1, 168, 'hours') })
+/** S33 (boards 53–55): when work counts as overdue; the Overdue page prints the rule from these values. */
+const reportsSla = z.strictObject({
+  supplierRfq: z.strictObject({
+    basis: z.literal('reply_by'),
+    graceWorkingDays: wholeNumber(0, 10, 'working days'),
+  }),
+  quotationNotSent: z.strictObject({
+    afterWorkingDaysFromLastSupplierQuote: wholeNumber(1, 20, 'working days'),
+  }),
+  linesToReview: z.strictObject({ afterWorkingHours: wholeNumber(1, 40, 'working hours') }),
+  callback: z.strictObject({ afterWorkingHours: wholeNumber(1, 40, 'working hours') }),
+  proposalWaiting: z.strictObject({ afterWorkingHours: wholeNumber(1, 80, 'working hours') }),
+  advanceUnpaid: z.strictObject({ afterDaysFromProforma: wholeNumber(1, 60, 'days') }),
+  invoice: z.strictObject({ basis: z.literal('due_date') }),
+  inspectionRelease: z.strictObject({
+    afterWorkingDaysFromScheduled: wholeNumber(0, 20, 'working days'),
+  }),
+})
+/** S33: the share of overdue-eligible work the Owner aims to clear on time. */
+const reportsSlaTarget = z.strictObject({ targetPct: pct })
+/** S33 (C7): probability per pipeline column; a quotation's own probability overrides it. */
+const reportsStageProbabilities = z.strictObject({
+  enquiry: wholeNumber(0, 100, 'percent'),
+  sourcing: wholeNumber(0, 100, 'percent'),
+  quotes_in: wholeNumber(0, 100, 'percent'),
+  quoted: wholeNumber(0, 100, 'percent'),
+  negotiation: wholeNumber(0, 100, 'percent'),
+})
+/** S33: a sent quotation with no decision this many days after its validity counts as lapsed. */
+const reportsLapse = z.strictObject({ days: wholeNumber(1, 365, 'days') })
+/** S33: the currency reports display in; the book stays AED. */
+const reportsCurrency = z.strictObject({ code: ccy })
+/** S33: the reports flag Zoho figures older than this. */
+const reportsZohoStale = z.strictObject({ minutes: wholeNumber(5, 1440, 'minutes') })
+/** S29 (board 166): when a part is suggested to the website catalogue (P14; KB signs off). */
+const partsCatalogueSuggest = z.strictObject({
+  minAsks: wholeNumber(1, 100, 'asks'),
+  minClients: wholeNumber(1, 50, 'clients'),
+  windowMonths: wholeNumber(1, 24, 'months'),
+})
+/** S29 (board 59): a catalogue candidate at or above this confidence is proposed as matched. */
+const catalogueMatch = z.strictObject({
+  thresholdPct: z.number().min(50).max(100),
+})
+/** S28 (boards 196-200): order exception defaults (P20; KB signs off). */
+const exceptions = z.strictObject({
+  reinspectionCostDefault: z.enum(['charge_supplier', 'indus_absorbs']),
+  reinspectionLeadWorkingDays: wholeNumber(0, 20, 'days'),
+  supplierSilentWorkingDays: wholeNumber(1, 30, 'days'),
+  claimAckWorkingDays: wholeNumber(1, 15, 'days'),
+  cargoInsurancePct: z.number().min(100).max(150),
+  cargoInsuranceExcessAed: z.number().min(0).max(1_000_000).nullable(),
+  holdPaymentOnDocumentMismatch: z.boolean(),
+})
+/** S25: production chasing (board 41). */
+const production = z.strictObject({
+  statusWeekday: z.enum(['MON', 'TUE', 'WED', 'THU', 'FRI']),
+  slipAskDays: wholeNumber(0, 60, 'days'),
+  unansweredChasesBeforeCall: wholeNumber(1, 10, 'chases'),
+  atRiskBufferDays: wholeNumber(0, 60, 'days'),
+})
+/** S25: freight quotes (board 43) and what a forwarder may be told. */
+const freight = z.strictObject({
+  missingInsurancePct: z.number().min(0).max(5),
+  requestReplyWorkingDays: wholeNumber(1, 10, 'days'),
+  defaultTransitDays: z.record(z.string().min(1).max(30), z.number().int().min(0).max(120)),
+  bookingMayNameConsignee: z.boolean(),
+  /** Board 72: a further shipment costs this share of the chosen freight until a forwarder quotes it. */
+  extraShipmentPct: z.number().min(0).max(200),
+})
+/** S27 (boards 202-206): money defaults (P21; KB signs off, the accountant for absorbMethod). */
+const money = z.strictObject({
+  shortPaidPct: z.number().min(50).max(100),
+  paymentReminderSteps: z.array(z.number().int().min(-30).max(90)).min(1).max(8),
+  callTaskAfterDays: wholeNumber(1, 120, 'days'),
+  creditHoldOverdueDays: wholeNumber(1, 180, 'days'),
+  bankChangeCoolingOffHours: wholeNumber(1, 168, 'hours'),
+  rescreenDays: wholeNumber(7, 365, 'days'),
+  accountantEmail: z.string().trim().toLowerCase().email().nullable(),
+  helperSeesBankDetails: z.enum(['masked', 'full', 'hidden']),
+  absorbMethod: z.enum(['payment_bank_charges', 'credit_note']),
+  monthPackAllowIncomplete: z.boolean(),
+})
+/** S27 (board 205): what Ops may write in Zoho, and the contact fields kept in step (never bank details). */
+const zohoWrite = z.strictObject({
+  writeScopes: z.array(z.string().min(3).max(80)).min(1).max(10),
+  contactSyncFields: z
+    .array(z.enum(['name', 'legalName', 'trn', 'email', 'phone', 'billingAddress', 'currency']))
+    .min(1),
+})
+/** S26 (board 44): may a maker's own certificate in the client pack carry the maker's name. */
+const documentsClientPack = z.strictObject({
+  certificateMakerNames: z.enum(['allow_maker', 'block_all']),
+})
+/** S26 (board 46): how the advance shows on the tax invoice, and the Zoho scopes invoicing asks for. */
+const invoices = z.strictObject({
+  advanceDeduction: z.enum(['negative_line', 'zoho_retainer']),
+  zohoScopes: z.array(z.string().min(3).max(80)).min(1).max(6),
+})
+/** S26 (board 73): the cost of money tied up in the order, per year. */
+const profit = z.strictObject({
+  carryingCostPct: z.number().min(0).max(30),
+})
 /** S19: the visitor acknowledgement's reply promise. */
 const intakeVisitor = z.strictObject({
   replyWithinWorkingDays: wholeNumber(1, 10, 'days'),
@@ -353,7 +534,43 @@ const visitorSender = z.strictObject({
   mode: z.enum(['no_reply', 'sales']),
 })
 
-const retention = z.strictObject({ years: wholeNumber(1, 20, 'years') })
+/** S35 (board 224): the walk-through enquiry is a dry run — nothing it would send leaves. */
+const onboardingWalkthroughMode = z.strictObject({ mode: z.enum(['dry_run']) })
+/** S35: mail forwarded to this address starts a walk-through (the Owner sets it; null until then). */
+const onboardingWalkthroughAddress = z.strictObject({ address: z.email().nullable() })
+/** S35: the Owner closed the first-hour checklist. */
+const onboardingFirstHourDismissed = z.strictObject({ dismissed: z.boolean() })
+
+/**
+ * S36-T01 (board 220): the AI retry schedule and probe interval, when Zoho counts as failing, when the day's
+ * CBUAE rates count as late, and the Zoho banner copy ({since}, {zohoMessage}). Open item P24.
+ */
+const systemStates = z.strictObject({
+  aiRetryMinutes: z.array(z.number().int().min(1).max(60)).min(1).max(5),
+  aiProbeMinutes: z.number().int().min(1).max(30),
+  zohoFailingAfterMinutes: z.number().int().min(15).max(240),
+  fxStaleAfter: hhmm,
+  zohoFailingCopy: z.string().trim().min(10).max(300),
+})
+
+/** S37-T05: whether Ops runs under a zero-data-retention agreement with Anthropic (docs/ai-data-use.md). */
+const aiZeroDataRetention = z.strictObject({
+  adopted: z.boolean(),
+  decidedAt: z.iso.date().nullable(),
+  note: z.string().trim().max(300),
+})
+
+/** S37-T04: how long ops-backup keeps a copy deleted at the source, and how often a restore drill is due. */
+const backupPolicy = z.strictObject({
+  deletedObjectRetentionDays: z.number().int().min(7).max(365),
+  restoreDrillIntervalDays: z.number().int().min(30).max(365),
+})
+
+/** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
+const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
+
+/** S34: at least five years (UAE commercial and VAT record keeping). */
+const retention = z.strictObject({ years: wholeNumber(5, 20, 'years') })
 
 const auth = z.strictObject({
   /** Display only: Auth.js reads 8 h from code; making it live is an S34 item. */
@@ -915,6 +1132,245 @@ export const SETTINGS = {
     label: 'Never import (history)',
     section: 'data',
   }),
+  production: def({
+    schema: production,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Production chasing',
+    section: 'money',
+  }),
+  freight: def({
+    schema: freight,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Freight quotes and forwarders',
+    section: 'money',
+  }),
+  money: def({
+    schema: money,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Money: reminders, credit hold, cooling-off and the month pack',
+    section: 'money',
+  }),
+  'zoho.write': def({
+    schema: zohoWrite,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Zoho Books write access and contact sync',
+    section: 'data',
+  }),
+  'documents.client_pack': def({
+    schema: documentsClientPack,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Client pack: maker names on certificates',
+    section: 'money',
+  }),
+  invoices: def({
+    schema: invoices,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tax invoices: advance deduction and Zoho access',
+    section: 'money',
+  }),
+  profit: def({
+    schema: profit,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Order profit: carrying cost',
+    section: 'money',
+  }),
+  notify: def({
+    schema: notify,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Notifications: the brief, quiet hours, weekends and high value',
+    section: 'assistant',
+  }),
+  'onboarding.walkthrough_mode': def({
+    schema: onboardingWalkthroughMode,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: the walk-through sends nothing',
+    section: 'setup',
+  }),
+  'onboarding.walkthrough_address': def({
+    schema: onboardingWalkthroughAddress,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: walk-through forwarding address',
+    section: 'setup',
+  }),
+  'onboarding.first_hour_dismissed': def({
+    schema: onboardingFirstHourDismissed,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: checklist closed',
+    section: 'setup',
+  }),
+  'ai.zero_data_retention': def({
+    schema: aiZeroDataRetention,
+    ownerOnly: true,
+    signoff: true,
+    label: 'AI: zero data retention with Anthropic',
+    section: 'data',
+  }),
+  'backup.policy': def({
+    schema: backupPolicy,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Backups: deleted-object retention and restore drill interval',
+    section: 'data',
+  }),
+  'system.states': def({
+    schema: systemStates,
+    ownerOnly: true,
+    signoff: true,
+    label: 'System states: retries, thresholds and the Zoho banner',
+    section: 'data',
+  }),
+  'security.doc_token_rotated_at': def({
+    schema: docTokenRotatedAt,
+    ownerOnly: true,
+    signoff: false,
+    label: 'Client link secret: last rotated',
+    section: 'data',
+  }),
+  'privacy.ai_statement': def({
+    schema: privacyAiStatement,
+    ownerOnly: true,
+    signoff: true,
+    label: 'What the AI provider does with our data',
+    section: 'data',
+  }),
+  'privacy.data_region': def({
+    schema: privacyDataRegion,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Where the data lives',
+    section: 'data',
+  }),
+  'retention.purge_mode': def({
+    schema: retentionPurgeMode,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Retention purge: report only or remove',
+    section: 'data',
+  }),
+  'export.link_hours': def({
+    schema: exportLinkHours,
+    ownerOnly: true,
+    signoff: true,
+    label: 'How long an export link works',
+    section: 'data',
+  }),
+  'reports.sla': def({
+    schema: reportsSla,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when work counts as overdue',
+    section: 'enquiries',
+  }),
+  'reports.sla_target_pct': def({
+    schema: reportsSlaTarget,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: on-time target',
+    section: 'enquiries',
+  }),
+  'reports.stage_probabilities': def({
+    schema: reportsStageProbabilities,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: pipeline probability by stage',
+    section: 'enquiries',
+  }),
+  'reports.lapse_after_days': def({
+    schema: reportsLapse,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when an undecided quotation lapses',
+    section: 'enquiries',
+  }),
+  'reports.currency': def({
+    schema: reportsCurrency,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: display currency',
+    section: 'money',
+    currencies: (v) => [v.code],
+  }),
+  'reports.zoho_stale_minutes': def({
+    schema: reportsZohoStale,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when Zoho figures are stale',
+    section: 'money',
+  }),
+  tenders: def({
+    schema: tenders,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tenders: plan, chasing and the bid pack',
+    section: 'enquiries',
+  }),
+  'tasks.auto': def({
+    schema: tasksAuto,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Tasks the console makes by itself',
+    section: 'assistant',
+  }),
+  'parts.catalogue_suggest': def({
+    schema: partsCatalogueSuggest,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Parts: when a part is suggested to the website catalogue',
+    section: 'enquiries',
+  }),
+  'catalogue.match': def({
+    schema: catalogueMatch,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Catalogue: match threshold',
+    section: 'enquiries',
+  }),
+  exceptions: def({
+    schema: exceptions,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Order exceptions: re-inspection, silence, claims and documents',
+    section: 'money',
+  }),
+  orders: def({
+    schema: orders,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Orders: advance reminders, release and acknowledgements',
+    section: 'money',
+  }),
+  'quotation.to_follow': def({
+    schema: quotationToFollow,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Lines to follow: give-up and extension',
+    section: 'money',
+  }),
+  supplier_hold: def({
+    schema: supplierHold,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Supplier price holds',
+    section: 'money',
+  }),
+  'pipeline.probability': def({
+    schema: pipelineProbability,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Pipeline probability by client status',
+    section: 'enquiries',
+  }),
   zoho: def({
     schema: zoho,
     ownerOnly: true,
@@ -1052,5 +1508,6 @@ export type MailLabelNames = SettingValue<'mail.label_names'>
 export type MailLabelKey = keyof MailLabelNames
 export type SendTiming = SettingValue<'send.timing'>
 export type CountryWeekends = SettingValue<'calendar.country_weekends'>
+export type ReportsSlaSetting = SettingValue<'reports.sla'>
 export type SendSignatures = SettingValue<'send.signatures'>
 export type AttachmentNames = SettingValue<'send.attachment_names'>

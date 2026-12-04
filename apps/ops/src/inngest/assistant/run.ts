@@ -14,6 +14,12 @@ import {
   type ResolveOutcome,
 } from '../../server/assistant/runner'
 import type { Json } from '../../server/assistant/types'
+import {
+  aiCircuitOpen,
+  guardModelStep,
+  isProviderDown,
+} from '../../server/assistant/provider-guard'
+import { AI_PROVIDER_RECOVERED } from '../../server/integrations/provider-circuit'
 import { defineOpsFunction } from '../define'
 import { emitEvent } from '../emit'
 
@@ -44,12 +50,13 @@ export const assistantRun = defineOpsFunction(
     id: 'ops.assistant.run',
     lane: 'live',
     perKey: { key: 'event.data.recordKey', limit: 1 },
-    retries: 2,
+    // S36-T01: 3, not 2 (architecture §4.8), so a provider outage retries the model step at +2, +4 and +8 min.
+    retries: 3,
     idempotency: 'event.data.idempotencyKey',
     pause: 'wait',
   },
   { event: ACTION_REQUESTED },
-  async ({ event, step }) => {
+  async ({ event, step, attempt }) => {
     const data = event.data as unknown as ActionRequestedData
 
     let resolved: ResolveOutcome = await step.run('resolve', () => resolveRun(data))
@@ -62,12 +69,31 @@ export const assistantRun = defineOpsFunction(
       return { skipped: resolved.blocked }
     }
 
+    // S36-T01: while the AI service is down, park here (nothing fails, nothing is lost) until a probe succeeds.
+    if (await step.run('ai-circuit', () => aiCircuitOpen()))
+      await step.waitForEvent('wait-for-ai', { event: AI_PROVIDER_RECOVERED, timeout: '1d' })
+
     const gathered = await step.run('gather', () => gatherRun(data))
     // S07-T05: learned preferences for drafting and classification, read before the model step (no DB inside it).
     const preferences = await step.run('preferences', () => preferenceBlockFor(data))
-    const proposed = await step.run('propose', () =>
-      proposeRun(data, gathered.input as Json, actionAi(data, preferences))
-    )
+    const propose = () =>
+      guardModelStep(attempt, () =>
+        proposeRun(data, gathered.input as Json, actionAi(data, preferences))
+      )
+    let proposed: Awaited<ReturnType<typeof proposeRun>>
+    try {
+      proposed = (await step.run('propose', propose)) as Awaited<ReturnType<typeof proposeRun>>
+    } catch (e) {
+      // Retried at +2, +4 and +8 minutes and still down: wait for the service, then try once more.
+      if (!isProviderDown(e)) throw e
+      await step.waitForEvent('wait-for-ai-after-retries', {
+        event: AI_PROVIDER_RECOVERED,
+        timeout: '1d',
+      })
+      proposed = (await step.run('propose-after-recovery', propose)) as Awaited<
+        ReturnType<typeof proposeRun>
+      >
+    }
     const verified = proposed.ok
       ? await step.run('verify', () =>
           verifyRun(data, proposed.out as Json, gathered.input as Json)

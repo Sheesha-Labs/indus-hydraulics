@@ -187,7 +187,7 @@ export function shortenQuotationValidity(
     version,
     by,
     'validity',
-    () => ({ validityDays: days }),
+    () => ({ validityDays: days, validityMode: 'shortened' }),
     (q) => q.validityDays,
     days
   )

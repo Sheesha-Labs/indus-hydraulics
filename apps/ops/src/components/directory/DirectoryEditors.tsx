@@ -1,6 +1,7 @@
 'use client'
 
 import { Button, Toggle } from '@indus/ops-ui/controls'
+import { STATE_LINK } from '@indus/ops-ui/states'
 import { Modal, useToast } from '@indus/ops-ui/overlay'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
@@ -47,7 +48,14 @@ function useRun() {
   return { busy, run, router }
 }
 
-export function NewClientButton() {
+/** "New client" (the Clients page's primary), or the boxed "Add a client" of the empty state (S35-T02). */
+export function NewClientButton({
+  label = 'New client',
+  inState = false,
+}: {
+  label?: string
+  inState?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const [f, setF] = useState<Record<string, string>>({})
   const { busy, run, router } = useRun()
@@ -60,7 +68,15 @@ export function NewClientButton() {
       onOpenChange={setOpen}
       title="New client"
       width={560}
-      trigger={<Button variant="primary">New client</Button>}
+      trigger={
+        inState ? (
+          <Button variant="link" size="sm" className={STATE_LINK}>
+            {label}
+          </Button>
+        ) : (
+          <Button variant="primary">{label}</Button>
+        )
+      }
       actions={
         <>
           <Button variant="ghost" onClick={() => setOpen(false)}>

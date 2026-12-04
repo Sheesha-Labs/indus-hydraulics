@@ -16,9 +16,10 @@ import { SETTINGS_NAV } from './settings-nav'
  * client pages never read a console session, no stray API route, and every href the app builds resolves
  * to a page.
  *
- * Why the href check is here and not only in typedRoutes: `(console)/@drawer/[...catchAll]` is a page that
- * matches every path, so Next's generated `Route` type accepts any string (a typo included). This test
- * resolves hrefs against the folders instead, ignoring that catch-all.
+ * Why the href check is here and not only in typedRoutes: a catch-all page makes Next's generated `Route` type
+ * accept any string (a typo included). This test resolves hrefs against the folders instead. Since S37-T03 no
+ * parallel slot may hold a catch-all page (Next.js 16.5 strict route matching: it claims every URL, and the other
+ * route groups' pages 404); test (g) enforces it.
  */
 
 const SRC = join(import.meta.dirname, '..')
@@ -142,6 +143,9 @@ const TABLE: readonly string[] = [
     'integrations',
     'accounting',
     'privacy',
+    'rules',
+    'tips',
+    'privacy/exports/[id]',
   ].map((s) => `(console)/settings/${s}`),
   '(console)/why/[evidenceId]',
   '(console)/@drawer/(.)why/[evidenceId]',
@@ -256,6 +260,8 @@ describe('route tree', () => {
       'api/quotations/[id]/preview',
       // S06-T06: a record's history CSV (Owner only, session checked in the route; streams, never a page).
       'api/records/[type]/[id]/history/export',
+      // S37-T06: the sign-off list as CSV (Owner).
+      'api/settings/signoff/export',
       // S19-T05: the Resend delivery webhook (verifies the Svix signature; never touches Prisma; enqueues only).
       'api/webhooks/resend',
       // S20-T01: Zoho's consent callback (Owner session; verifies a signed single-use state; the one Zoho call
@@ -271,11 +277,16 @@ describe('route tree', () => {
       (d) => (d.startsWith('(console)') || d.startsWith('(setup)')) && has(d, 'page.tsx')
     )
     expect(pages.length).toBeGreaterThan(90)
-    // The drawer catch-all renders nothing for every path (05 §6.3): no data, so no check.
-    const unchecked = pages
-      .filter((d) => d !== '(console)/@drawer/[...catchAll]')
-      .filter((d) => !read(d, 'page.tsx').includes('requireOpsUser('))
+    const unchecked = pages.filter((d) => !read(d, 'page.tsx').includes('requireOpsUser('))
     expect(unchecked).toEqual([])
+  })
+
+  it('(g) no parallel slot holds a catch-all page (Next.js 16.5 strict route matching)', () => {
+    const offenders = SEGMENTS.filter(
+      (d) =>
+        d.split('/').some((s) => s.startsWith('@')) && /\[\[?\.\.\./.test(d) && has(d, 'page.tsx')
+    )
+    expect(offenders).toEqual([])
   })
 
   it('(f) client and sign-in pages never read a console session', () => {

@@ -1,5 +1,7 @@
-import { notFound } from 'next/navigation'
-import type { ReactNode } from 'react'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { Suspense, type ReactNode } from 'react'
+import CloseEnquiryModal from '../../../../components/enquiry/close/CloseEnquiryModal'
+import TenderFormDialog from '../../../../components/tender/TenderFormDialog'
 import EnquiryRail from '../../../../components/record/EnquiryRail'
 import RecordCockpit from '../../../../components/record/RecordCockpit'
 import StateRecordHeader, {
@@ -8,6 +10,7 @@ import StateRecordHeader, {
 } from '../../../../components/record/StateRecordHeader'
 import { getRecordHeaderState } from '../../../../data/cockpit'
 import { getEnquiryCockpit } from '../../../../data/enquiry-cockpit'
+import { mergedInto } from '../../../../data/link-move-merge'
 import { requireOpsUser } from '../../../../lib/access'
 import { enquiryRef, routeParam } from '../../../../lib/route-params'
 
@@ -33,6 +36,9 @@ export default async function EnquiryLayout({
 }) {
   const ref = routeParam(enquiryRef, (await params).ref)
   const viewer = await requireOpsUser().catch(() => null)
+  // S31-T04: a merged enquiry's links go to the enquiry it was merged into (308).
+  const survivor = await mergedInto(ref)
+  if (survivor) permanentRedirect(`/enquiries/${survivor}`)
   const c = await getEnquiryCockpit(ref, viewer?.role ?? 'helper', viewer?.canSeeMargins ?? false)
   if (!c) {
     const [state, tender] = [
@@ -55,7 +61,8 @@ export default async function EnquiryLayout({
   }
   const overview = c.header('overview')
   // C9: a tender shows its own header on tender/*. Not a tender: the S02 sample outside production.
-  const tender = c.isTender ? overview : await getRecordHeaderState('tender', ref)
+  // S32: on the tender sections the header has no primary of its own (each section draws its one primary).
+  const tender = c.isTender ? { ...overview, cta: null } : await getRecordHeaderState('tender', ref)
   return (
     <RecordCockpit
       header={<StateRecordHeader state={overview} />}
@@ -84,10 +91,24 @@ export default async function EnquiryLayout({
         'deviations',
         'lines',
         'pricing',
+        // S32: the tender sections draw their own rails (boards 172–176).
+        'tender/timeline',
+        'tender/requirements',
+        'tender/queries',
+        'tender/vendors',
+        'tender/bid',
       ]}
       bareNested={['rfqs', 'suppliers', 'compare']}
     >
       {children}
+      {/* S22-T05 (board 29): ?close=won|lost on any tab. */}
+      <Suspense fallback={null}>
+        <CloseEnquiryModal enquiryRef={ref} />
+      </Suspense>
+      {/* S32-T01 (board 172): ?tender=flag|edit on any tab. */}
+      <Suspense fallback={null}>
+        <TenderFormDialog enquiryRef={ref} />
+      </Suspense>
     </RecordCockpit>
   )
 }

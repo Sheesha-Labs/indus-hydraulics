@@ -158,6 +158,8 @@ export interface ShippingDocInput extends ClientDocBase {
   clientPo: string
   /** 1, 2 … : the shipment's own suffix "-01". */
   shipmentNo: number
+  /** S26 (C6): how many shipments the order has; one means no suffix. Absent: the S11 behaviour (always "-01"). */
+  shipmentCount?: number
   packages?: number
   grossKg?: DecimalString
   from: PartyInput

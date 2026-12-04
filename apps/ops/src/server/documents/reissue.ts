@@ -1,4 +1,5 @@
 import 'server-only'
+import { changeDocumentStatus } from './status'
 import {
   canTransitionDocument,
   documentNumber,
@@ -62,17 +63,21 @@ export async function cancelDocument(
   const check = canTransitionDocument(d.status, 'cancelled', { kind: d.kind })
   if (!check.ok) throw new SafeError(check.reason)
   await opsDb.$transaction(async (tx) => {
-    const moved = await tx.document.updateMany({
-      where: { id: d.id, status: d.status },
+    await changeDocumentStatus(tx, {
+      documentId: d.id,
+      to: 'cancelled',
       data: {
-        status: 'cancelled',
         cancelledAt: new Date(),
         cancelledById: actor.kind === 'user' ? actor.id : null,
         reissueNote: note.trim() || null,
       },
+    }).catch((e: unknown) => {
+      throw new SafeError(
+        e instanceof Error
+          ? e.message
+          : 'Someone changed this document a moment ago. Open it again.'
+      )
     })
-    if (moved.count !== 1)
-      throw new SafeError('Someone changed this document a moment ago. Open it again.')
     await tx.activityEvent.create({
       data: {
         actorKind: actor.kind,
@@ -143,16 +148,18 @@ export async function reissueDocument(i: {
       reissueReason: i.reason,
       reissueNote: i.note?.trim() || null,
       inTransaction: async (tx) => {
-        const moved = await tx.document.updateMany({
-          where: { id: d.id, status: d.status },
-          data: {
-            status: 'superseded',
-            reissueReason: i.reason,
-            reissueNote: i.note?.trim() || null,
-          },
+        await changeDocumentStatus(tx, {
+          documentId: d.id,
+          to: 'superseded',
+          ctx: { reissueReason: i.reason },
+          data: { reissueReason: i.reason, reissueNote: i.note?.trim() || null },
+        }).catch((e: unknown) => {
+          throw new SafeError(
+            e instanceof Error
+              ? e.message
+              : 'Someone changed this document a moment ago. Open it again.'
+          )
         })
-        if (moved.count !== 1)
-          throw new SafeError('Someone changed this document a moment ago. Open it again.')
       },
     }
   )

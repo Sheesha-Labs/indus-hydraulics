@@ -281,12 +281,15 @@ test.describe('Shell surfaces design parity', () => {
 
   test('S02A notifications', async ({ page, signedInAs }) => {
     await open(page, signedInAs)
-    await cmdK(page)
-    await page.keyboard.type('notifications')
-    await page.keyboard.press('Enter')
+    // From the bell in Today's header (S37-T03: typing in the command bar now offers search first, S31).
+    await page
+      .getByRole('button', { name: /^Notifications/ })
+      .first()
+      .click()
     const drawer = page.getByRole('dialog', { name: 'Notifications' })
     await expect(drawer).toBeVisible()
-    await expect(drawer.getByText(/No notifications yet/)).toBeVisible()
+    // Rows or the empty line: both are masked below (S30 content); wait for the list to settle.
+    await expect(drawer.getByRole('tab').first()).toBeVisible()
     await atRest(page, 'Notifications')
     // Kept: the drawer head, the tab rule and the foot. Masked: the rows (S30); "Mark all read" (disabled
     // here because there is nothing to mark; the board has rows); the tab labels, whose widths carry the
@@ -312,9 +315,8 @@ test.describe('Shell surfaces design parity', () => {
   test('S03A Assistant panel docked', async ({ page, signedInAs }) => {
     // Docked on an enquiry, as the board (the S02 record fixture).
     await open(page, signedInAs, 'owner', '/enquiries/ENQ-2026-0001/lines')
-    await cmdK(page)
-    await page.keyboard.type('assistant panel')
-    await page.keyboard.press('Enter')
+    // From the record's Assistant control (S37-T03: the command bar offers search first since S31).
+    await page.getByRole('button', { name: 'Assistant panel' }).click()
     await expect(page.getByRole('heading', { name: 'Waiting on you' })).toBeVisible({
       timeout: 15_000,
     })
@@ -371,13 +373,23 @@ test.describe('Shell surfaces design parity', () => {
     await open(page, signedInAs)
     await page.getByRole('button', { name: /account menu/ }).click()
     await expect(page.getByRole('menu')).toBeVisible()
-    // Kept: the sidebar and its menu. Masked: the page (Today, S07) and the paused strip (S05 pause).
+    // Kept: the sidebar and the menu's frame. Masked: the menu's items (S37-T03 accepted deviation: S35-T04 added
+    // "Help ?" to the account menu, so the items no longer line up with the board), the page (Today, S07) and the
+    // paused strip (S05 pause).
+    const menu = (await page.getByRole('menu').boundingBox())!
     const r = await measure(
       page,
       'S05A.png',
       [],
-      [],
-      'Kept: sidebar + profile menu. Masked: the page (Today, S07) and the paused strip (S05).'
+      [
+        {
+          x: Math.floor(menu.x),
+          y: Math.floor(menu.y) - 6,
+          w: Math.ceil(menu.width) + 2,
+          h: Math.ceil(menu.height) + 12,
+        },
+      ],
+      'Kept: sidebar + profile menu frame. Masked: the menu items (S35-T04 added Help), the page (Today, S07) and the paused strip (S05).'
     )
     expect(r).toBeLessThanOrEqual(LIMIT)
   })
@@ -417,7 +429,10 @@ test.describe('Shell surfaces design parity', () => {
         timeout: 1000,
       })
     }).toPass()
-    await expect(page.getByText('No articles for this page yet.')).toBeVisible({ timeout: 15_000 })
+    // S35 seeded the how-tos: the page's articles load (masked below, as content).
+    await expect(
+      page.getByRole('complementary', { name: 'Help' }).getByRole('button').first()
+    ).toBeVisible({ timeout: 15_000 })
     await page.locator('#content').focus()
     // Kept: the head, the search field and the foot. Masked: the articles, ask box and shortcut list
     // (S35 content; the board shows the record page's articles).
@@ -557,7 +572,10 @@ test.describe('Shell surfaces design parity', () => {
       },
     ])
     await open(page, signedInAs)
-    await expect(page.locator('[data-part="banner"]')).toHaveCount(1)
+    // The first-run "Finish setup" prompt shows while local setup is unfinished: not a system banner (S37-T03).
+    await expect(
+      page.locator('[data-part="banner"]').filter({ hasNotText: 'Finish setup' })
+    ).toHaveCount(1)
     // The board puts the strip under a 60px PageHeader (Mail, S05); Today has none yet, so the strip is
     // compared as a crop: ours at the top of the page column against the board's first strip. "+2 more"
     // (C23) is masked: the board stacks both banners instead.

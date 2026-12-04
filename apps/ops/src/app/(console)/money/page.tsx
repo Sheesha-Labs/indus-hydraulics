@@ -1,16 +1,10 @@
-import DashboardSkeleton from '../../../components/skeleton/DashboardSkeleton'
+import MoneyOverview from '../../../components/money/MoneyOverview'
+import { getMoneyOverview } from '../../../data/money/overview'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
 
-/** Board 202 · Money (T8 dashboard). S27 builds it. */
+/** Board 202 · Money (S27-T02, T8 dashboard): cash in and out, invoices due and payments waiting. */
 export default async function MoneyPage() {
   await requireOpsUser().catch(signInFor(`/money`))
-  return (
-    <DashboardSkeleton
-      crumb="Work"
-      title="Money"
-      sprint="S27"
-      what="Board 202: cash in and out, invoices due and payments waiting."
-    />
-  )
+  return <MoneyOverview v={await getMoneyOverview()} />
 }

@@ -1,9 +1,14 @@
-import Arrives from '../../../../../components/skeleton/Arrives'
+import DeliveryView from '../../../../../components/orders/delivery/DeliveryView'
+import OrderTabEmpty from '../../../../../components/orders/OrderTabEmpty'
+import { deliveryView } from '../../../../../server/orders/delivery'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { orderRef, routeParam } from '../../../../../lib/route-params'
 
-/** Delivery tab of an order (T2, C11). S26 builds it. */
+/**
+ * Board 45 · Delivery and proof of delivery (S26-T02, T5): per shipment the tracking timeline, the delivery note, the
+ * signed copy and the condition. Delivery closes only on the signed copy.
+ */
 export default async function OrdersRefDeliveryPage({
   params,
 }: {
@@ -11,6 +16,7 @@ export default async function OrdersRefDeliveryPage({
 }) {
   const { ref } = await params
   await requireOpsUser().catch(signInFor(`/orders/${ref}/delivery`))
-  routeParam(orderRef, ref)
-  return <Arrives sprint="S26" what="Board 45: delivery to the client and the delivery note." />
+  const v = await deliveryView(routeParam(orderRef, ref))
+  if (!v?.shipments.length) return <OrderTabEmpty tab="delivery" orderRef={ref} />
+  return <DeliveryView v={v} />
 }

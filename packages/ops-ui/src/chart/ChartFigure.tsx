@@ -53,8 +53,8 @@ export default function ChartFigure({
         {title ? <caption>{title}</caption> : null}
         <thead>
           <tr>
-            {table.head.map((h) => (
-              <th key={h} scope="col">
+            {table.head.map((h, i) => (
+              <th key={`${i}-${h}`} scope="col">
                 {h}
               </th>
             ))}
