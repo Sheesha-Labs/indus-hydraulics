@@ -3,6 +3,7 @@ import { PageHeader } from '@indus/ops-ui/shell'
 import { Chip } from '@indus/ops-ui/status'
 import { T8Today } from '@indus/ops-ui/templates'
 import type { MonthCloseView } from '../../server/money/month-close'
+import MonthCloseControls from './MonthCloseControls'
 
 /** Board 206 · Month close (S27-T06, T8 dashboard): four figures, per-order margins, the checklist. */
 const aed = (v: string) => `AED ${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`
@@ -18,12 +19,29 @@ const prev = (p: string) => {
   return d.toISOString().slice(0, 7)
 }
 
-export default function MonthClose({ v }: { v: MonthCloseView }) {
+export default function MonthClose({ v, isOwner }: { v: MonthCloseView; isOwner: boolean }) {
   const s = v.summary
   return (
     <T8Today
       variant="dashboard"
-      header={<PageHeader crumb="Money" title={`Month close · ${monthName(v.period)}`} />}
+      header={
+        <PageHeader
+          crumb="Money"
+          title={`Month close · ${monthName(v.period)}`}
+          {...(isOwner && v.status !== 'closed'
+            ? {
+                actions: (
+                  <MonthCloseControls
+                    period={v.period}
+                    packSent={!!v.packSentAt}
+                    gaps={v.progress.total - v.progress.done}
+                    accountantSet={v.accountantSet}
+                  />
+                ),
+              }
+            : {})}
+        />
+      }
       kpis={
         <>
           <Card eyebrow="Orders delivered" title={String(s.ordersDelivered)} />
@@ -103,9 +121,11 @@ export default function MonthClose({ v }: { v: MonthCloseView }) {
           </tbody>
         </table>
         <p className="text-io-ink-3 m-0 mt-2 text-[12px]">
-          {v.accountantSet
-            ? 'The month pack to the accountant arrives in a later release.'
-            : 'Add the accountant’s address in Settings before the month pack can go.'}
+          {v.packSentAt
+            ? `Month pack sent ${v.packSentAt.slice(0, 10)}: CSVs, the issued invoices and credit notes, zipped with its SHA-256.`
+            : v.accountantSet
+              ? 'The month pack holds the CSVs and the month’s issued invoices and credit notes; it goes from the system sender.'
+              : 'Add the accountant’s address in Settings › Accounting before the month pack can go.'}
         </p>
       </section>
     </T8Today>

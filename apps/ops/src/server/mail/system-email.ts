@@ -39,6 +39,8 @@ export type SystemEmailKind = Extract<
   // S30-T04: the morning brief and the evening summary (ops.brief.morning / ops.brief.evening).
   | 'morning_brief'
   | 'evening_summary'
+  // S27-T05: the month pack to the accountant (board 206), the zip attached.
+  | 'month_pack'
 >
 
 export type SystemEmail = {
@@ -51,6 +53,8 @@ export type SystemEmail = {
   idempotencyKey: string
   /** Strings removed from the stored copy (links, tokens). */
   redactions?: string[]
+  /** S27-T05: files attached as sent (the month pack zip); never stored on the row (the file is a stored_file). */
+  attachments?: Array<{ filename: string; content: Uint8Array }>
   /** S19: a different sender than system_email.sender (visitor mail: visitor.sender). */
   sender?: { from: string; replyTo: string }
   /** S19: what the row belongs to, for the enquiry's mail list and the Resend delivery log. */
@@ -111,6 +115,7 @@ type Deliver = (input: {
   html: string
   text: string
   idempotencyKey: string
+  attachments?: Array<{ filename: string; content: Uint8Array }>
 }) => Promise<{ id: string } | { error: string }>
 
 function resendDeliver(apiKey: string): Deliver {
@@ -124,6 +129,14 @@ function resendDeliver(apiKey: string): Deliver {
         subject: m.subject,
         html: m.html,
         text: m.text,
+        ...(m.attachments?.length
+          ? {
+              attachments: m.attachments.map((a) => ({
+                filename: a.filename,
+                content: Buffer.from(a.content),
+              })),
+            }
+          : {}),
         tags: [{ name: 'app', value: 'ops' }],
       },
       { idempotencyKey: m.idempotencyKey }
@@ -135,7 +148,7 @@ function resendDeliver(apiKey: string): Deliver {
 
 async function writeSink(dir: string, id: string, message: SystemEmail, status: string) {
   await mkdir(dir, { recursive: true })
-  const { redactions: _r, sender: _s, links: _l, ...rest } = message
+  const { redactions: _r, sender: _s, links: _l, attachments: _a, ...rest } = message
   await writeFile(
     join(dir, `${Date.now()}-${id}.json`),
     JSON.stringify({ id, status, ...rest }, null, 2)
@@ -221,6 +234,7 @@ async function finish(
             html: message.html,
             text: message.text,
             idempotencyKey: message.idempotencyKey,
+            ...(message.attachments?.length ? { attachments: message.attachments } : {}),
           })
         : { error: 'not_configured' }
     } catch (error) {
