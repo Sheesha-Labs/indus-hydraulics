@@ -1,4 +1,7 @@
 import * as Sentry from '@sentry/nextjs'
+import { captureRouterTransitionStart } from '@sentry/nextjs'
+
+// Next.js 16 loads browser instrumentation from this file only: the old sentry.client.config.ts was never loaded.
 
 // Client runtime — captures errors from React client components and the
 // browser console.
@@ -32,3 +35,6 @@ Sentry.init({
     return event
   },
 })
+
+// Navigation spans (the SDK asks for this hook in Next.js 16).
+export const onRouterTransitionStart = captureRouterTransitionStart
