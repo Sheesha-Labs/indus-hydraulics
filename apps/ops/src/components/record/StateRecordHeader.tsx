@@ -29,6 +29,18 @@ export default function StateRecordHeader({ state }: { state: RecordHeaderState 
       tabs={recordTabItems(s.kind, s.ref)}
       {...(s.chip ? { chip: s.chip } : {})}
       {...(s.threadHref ? { threadHref: s.threadHref } : {})}
+      {...(s.tender
+        ? {
+            tender: {
+              closingAt: s.tender.closingAt,
+              renderedAt: s.tender.renderedAt,
+              alertHours: s.tender.alertHours,
+              subtitle: s.tender.subtitle,
+              milestones: s.tender.milestones,
+              ...(s.tender.statusChip ? { statusChip: s.tender.statusChip } : {}),
+            },
+          }
+        : {})}
       // When the primary itself is "Log activity" (quoted, negotiation) the secondary steps aside.
       {...(s.cta && 'href' in s.cta && s.cta.href === LOG_HREF
         ? {}

@@ -27,6 +27,7 @@ import { catalogueStatusSync, catalogueSuggestScan } from './parts/catalogue-sug
 import { briefEvening, briefMorning } from './notify/brief'
 import { searchReindex } from './search/reindex'
 import { recordOperationExpire } from './record-ops/expire'
+import { tenderPlanWatch } from './tenders/plan-watch'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -117,6 +118,7 @@ export const opsFunctions = [
   briefEvening,
   searchReindex,
   recordOperationExpire,
+  tenderPlanWatch,
   paymentReminders,
   revisionReady,
   validityWatch,

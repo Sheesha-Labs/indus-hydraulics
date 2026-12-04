@@ -47,11 +47,11 @@ describe('record tabs', () => {
 
   it('tender: the five sections first, then the enquiry tabs (C9)', () => {
     expect(labels(TENDER_TABS)).toEqual([
-      'Timeline',
+      'Overview',
       'Requirements',
-      'Queries',
-      'Vendors',
-      'Bid',
+      'TQs',
+      'Approved makes',
+      'Bid pack',
       'Lines',
       'Suppliers',
       'RFQs',
