@@ -20,6 +20,10 @@ const SLOT_PAGES = [
   '/settings/numbering',
   // S30-T02: board 181's Save while the form is changed.
   '/settings/notifications',
+  // S34: Save while the form is changed, "Owner only" for a Helper (215, 216, 217).
+  '/settings/pricing',
+  '/settings/templates',
+  '/settings/privacy',
 ] as const
 
 export default function SettingsHeader() {

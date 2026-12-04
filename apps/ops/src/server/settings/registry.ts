@@ -132,6 +132,15 @@ const vat = z.strictObject({
   standardRatePct: pct,
   localWording: wording,
   exportWording: wording,
+  /** S34 (board 215): the evidence an export needs for zero rating. Filled by migration 0559. */
+  exportEvidence: z.array(z.string().trim().min(2).max(60)).max(8).optional(),
+  /** S34: a quotation in another currency also shows the VAT line in AED. */
+  aedLineWhenForeign: z.boolean().optional(),
+  /** S34: mixed treatment — goods zero-rated, local services at the standard rate. */
+  mixedGoodsPct: pct.optional(),
+  mixedServicesPct: pct.optional(),
+  /** S34: print the local wording line on offers. */
+  offerLine: z.boolean().optional(),
 })
 
 const pricingDefaults = z

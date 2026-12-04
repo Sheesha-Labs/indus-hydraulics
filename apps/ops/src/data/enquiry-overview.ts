@@ -1,6 +1,5 @@
 import 'server-only'
 import {
-  C38_FALLBACK_PCT,
   estimateSnapshot,
   supplierShortCode,
   type EstimateLine,
@@ -345,10 +344,10 @@ export async function getEnquiryOverview(
         defaults: {
           marginPct: String(pricing.marginPct),
           landedPct: {
-            freight: String(landed.freightPct ?? C38_FALLBACK_PCT.freight),
-            insurance: String(landed.insurancePct ?? C38_FALLBACK_PCT.insurance),
-            duty: String(landed.dutyPct ?? C38_FALLBACK_PCT.duty),
-            bank: String(landed.bankPct ?? C38_FALLBACK_PCT.bank),
+            freight: String(landed.freightPct),
+            insurance: String(landed.insurancePct),
+            duty: String(landed.dutyPct),
+            bank: String(landed.bankPct),
           },
         },
       }),

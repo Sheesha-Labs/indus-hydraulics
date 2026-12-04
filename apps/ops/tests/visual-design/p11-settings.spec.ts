@@ -64,6 +64,13 @@ const FRAMES = [
     note: 'S34-T01: nine status cards as drawn; the Owner also sees "Awaiting your sign-off" (hundreds of seeded defaults locally) below them, which the board does not draw; the sign-off list and sidebar are masked',
     masks: ['[data-part="sidebar"]', '[data-part="awaiting-signoff"]'],
   },
+  {
+    board: '215',
+    path: '/settings/pricing',
+    limit: 0.2,
+    note: 'S34-T02: values are editable fields (the board draws read-only rows); the floor is 12% by C12 where the board says 10%; hard minimum and price guard rows added; every active category is listed (the local database has many test trades); sidebar masked',
+    masks: ['[data-part="sidebar"]', '#categories ~ div'],
+  },
 ] as const
 
 for (const f of FRAMES) {
