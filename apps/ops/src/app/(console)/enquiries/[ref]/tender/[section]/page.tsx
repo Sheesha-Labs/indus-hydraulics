@@ -3,10 +3,12 @@ import Arrives from '../../../../../../components/skeleton/Arrives'
 import QueriesSection from '../../../../../../components/tender/QueriesSection'
 import RequirementsSection from '../../../../../../components/tender/RequirementsSection'
 import TimelineSection from '../../../../../../components/tender/TimelineSection'
+import VendorsSection from '../../../../../../components/tender/VendorsSection'
 import { getRecordHeaderState } from '../../../../../../data/cockpit'
 import { getTenderCockpit } from '../../../../../../data/tender'
 import { getTenderQueries } from '../../../../../../data/tender-queries'
 import { getTenderRequirements } from '../../../../../../data/tender-requirements'
+import { getTenderVendors } from '../../../../../../data/tender-vendors'
 import { requireOpsUser } from '../../../../../../lib/access'
 import { signInFor } from '../../../../../../lib/page-access'
 import { enquiryRef, routeParam, tenderSection } from '../../../../../../lib/route-params'
@@ -60,6 +62,19 @@ export default async function EnquiriesRefTenderSectionPage({
         <QueriesSection
           v={v}
           selectedRef={tq}
+          editable={!!user && ['preparing', 'clarification_requested'].includes(c.tender.status)}
+        />
+      )
+    }
+    case 'vendors': {
+      const v = await getTenderVendors(enquiry)
+      if (!v) notFound()
+      const check =
+        typeof sp.check === 'string' && /^[0-9a-f-]{36}$/.test(sp.check) ? sp.check : null
+      return (
+        <VendorsSection
+          v={v}
+          selectedId={check}
           editable={!!user && ['preparing', 'clarification_requested'].includes(c.tender.status)}
         />
       )

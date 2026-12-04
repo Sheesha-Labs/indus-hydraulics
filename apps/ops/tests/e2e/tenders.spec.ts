@@ -369,3 +369,153 @@ test.describe('tenders · queries', () => {
     await expect(log.getByText('Spec updated')).toBeVisible()
   })
 })
+
+/**
+ * S32-T04 · board 175, vendors: the check rows (listed, not on list, excluded automatically with its coverage) and
+ * the decision on the not-listed offer: a deviation with its justification.
+ */
+test.describe('tenders · vendors', () => {
+  const ref = `ENQ-2095-${stamp}4`
+  const ids = { buyer: '', s1: '', s2: '', enquiry: '', tender: '', l1: '', l4: '' }
+
+  test.beforeAll(async () => {
+    ids.buyer = (
+      await db.company.create({ data: { name: `Sample Buyer Co ${stamp}V`, isClient: true } })
+    ).id
+    ids.s1 = (
+      await db.company.create({ data: { name: `Example Valve Co ${stamp}`, isSupplier: true } })
+    ).id
+    ids.s2 = (
+      await db.company.create({ data: { name: `Sample Supplier GmbH ${stamp}`, isSupplier: true } })
+    ).id
+    ids.enquiry = (
+      await db.enquiry.create({
+        data: {
+          ref,
+          title: 'Rig spares tender',
+          clientId: ids.buyer,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          stage: 'sourcing',
+          isTender: true,
+          lines: {
+            create: [
+              { no: 1, description: 'Ball bearing 6316 C3', qty: '40' },
+              { no: 4, description: 'Limit switch, roller lever', qty: '6' },
+            ],
+          },
+        },
+      })
+    ).id
+    const lines = await db.enquiryLine.findMany({
+      where: { enquiryId: ids.enquiry },
+      orderBy: { no: 'asc' },
+    })
+    ids.l1 = lines[0]!.id
+    ids.l4 = lines[1]!.id
+    ids.tender = (
+      await db.tender.create({
+        data: {
+          enquiryId: ids.enquiry,
+          tenderRef: `TND/TEST/${stamp}V`,
+          buyerCompanyId: ids.buyer,
+          closingAt: new Date(Date.now() + 9 * 86_400_000),
+        },
+      })
+    ).id
+    for (const [commodity, make] of [
+      ['bearings', 'Alpha Bearing Works'],
+      ['bearings', 'Brightline'],
+      ['limit switches', 'Delta Controls'],
+    ] as const)
+      await db.approvedMake.create({
+        data: {
+          buyerId: ids.buyer,
+          tenderId: ids.tender,
+          commodity,
+          make,
+          lastTenderRef: `TND/TEST/${stamp}V`,
+        },
+      })
+    const quote = async (supplierId: string, rows: Array<[string, string]>) => {
+      const q = await db.supplierQuote.create({
+        data: { enquiryId: ids.enquiry, supplierId, receivedAt: new Date(), status: 'confirmed' },
+      })
+      const out: string[] = []
+      for (const [lineId, make] of rows)
+        out.push(
+          (
+            await db.supplierQuoteLine.create({
+              data: { quoteId: q.id, enquiryLineId: lineId, offeredMake: make },
+            })
+          ).id
+        )
+      return out
+    }
+    const [cobalt, unbranded] = await quote(ids.s1, [
+      [ids.l1, 'Cobalt Precision'],
+      [ids.l4, 'Unbranded'],
+    ])
+    const [delta] = await quote(ids.s2, [[ids.l4, 'Delta Controls']])
+    const listed = await db.approvedMakeCheck.create({
+      data: {
+        tenderId: ids.tender,
+        lineId: ids.l4,
+        supplierQuoteLineId: delta!,
+        supplierId: ids.s2,
+        commodity: 'limit switches',
+        offeredMake: 'Delta Controls',
+        result: 'listed',
+      },
+    })
+    await db.approvedMakeCheck.create({
+      data: {
+        tenderId: ids.tender,
+        lineId: ids.l4,
+        supplierQuoteLineId: unbranded!,
+        supplierId: ids.s1,
+        commodity: 'limit switches',
+        offeredMake: 'Unbranded',
+        result: 'excluded',
+        coveredByCheckId: listed.id,
+      },
+    })
+    await db.approvedMakeCheck.create({
+      data: {
+        tenderId: ids.tender,
+        lineId: ids.l1,
+        supplierQuoteLineId: cobalt!,
+        supplierId: ids.s1,
+        commodity: 'bearings',
+        offeredMake: 'Cobalt Precision',
+        result: 'not_listed',
+      },
+    })
+  })
+
+  test('results, coverage and a deviation', async ({ page, signedInAs }) => {
+    await signedInAs('owner')
+    await page.goto(`/enquiries/${ref}/tender/vendors`)
+    const main = page.locator('main#content')
+    await expect(main.locator('[data-built="tender-vendors"]')).toBeVisible()
+    const grid = main.getByRole('region', { name: 'Approved-make check' })
+    await expect(grid.getByText('Not on list')).toBeVisible()
+    await expect(grid.getByText('Listed', { exact: true })).toBeVisible()
+    await expect(
+      main.getByText(/Excluded automatically: the listed Delta Controls offer/)
+    ).toBeVisible()
+    await expect(main.getByRole('heading', { name: 'Line 1 · Cobalt Precision' })).toBeVisible()
+    await main.getByText('Offer as alternative with a deviation').click()
+    await main
+      .getByLabel('Why the alternative is acceptable')
+      .fill('Same dimensions and load rating')
+    await main.getByRole('button', { name: 'Record decision' }).click()
+    await expect(grid.getByText('Alternative')).toBeVisible()
+    await expect
+      .poll(
+        async () =>
+          (await db.deviation.findFirst({ where: { enquiryLineId: ids.l1 } }))?.status ?? null
+      )
+      .toBe('accepted')
+  })
+})

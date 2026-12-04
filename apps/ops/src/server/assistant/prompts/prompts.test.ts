@@ -33,6 +33,7 @@ import * as captureQuote from './capture-supplier-quote.v1'
 import * as priceQuotation from './price-quotation.v1'
 import * as tenderRequirements from './tender-requirements.v1'
 import * as tenderQueryDraft from './tender-query-draft.v1'
+import * as approvedMakesCheck from './approved-makes-check.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -90,6 +91,8 @@ const RELEASED: Record<string, string> = {
   // S32-T02: tender requirements with verbatim quotes; synthetic eval 17/17, pages 100%, quotes 100%, USD 0.12.
   // S32-T03: a TQ in the buyer's frame; the model never sees who asked. Synthetic eval 5/5, USD 0.01.
   'tender_query_draft@1': 'f9f5f8819a29e44d6e373887f39a9f4af9c3947c17376c7e879c3397eeb8ac34',
+  // S32-T04: commodity mapping for the approved-make check (Haiku); synthetic eval 6/6, USD 0.0002.
+  'approved_makes_check@1': '8f3c43a13e6ea2dc56c8c5a963cb9c0b8615455310cac93c010a2549d94d58ba',
   'tender_requirements@1': '48171e110fb19dc948a191e5379b6f95c475613f4e8d882d33af60187457c39d',
 }
 
@@ -127,6 +130,7 @@ describe('released prompts are byte-stable', () => {
     clientPoCapture,
     tenderRequirements,
     tenderQueryDraft,
+    approvedMakesCheck,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])

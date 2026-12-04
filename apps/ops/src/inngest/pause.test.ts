@@ -52,6 +52,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.search.reindex': 'exempt',
   'ops.record_operation.expire': 'exempt',
   'ops.tender.plan.watch': 'exempt',
+  'ops.tender.makes.check': 'wait',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',

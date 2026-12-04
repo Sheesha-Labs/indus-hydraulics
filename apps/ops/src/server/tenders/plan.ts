@@ -33,6 +33,8 @@ type Tx = Prisma.TransactionClient
 
 export const TENDER_FLAGGED = 'ops/tender.flagged' as const
 export const TENDER_DATES_CHANGED = 'ops/tender.dates.changed' as const
+/** S32-T04: requirements were read from a tender document (it may carry an approved-make list). */
+export const TENDER_REQUIREMENTS_EXTRACTED = 'ops/tender.requirements.extracted' as const
 
 /** Recipient statuses that count as sent and waited on, answered, or no longer waited on. */
 const WAITING: readonly $Enums.RecipientStatus[] = [

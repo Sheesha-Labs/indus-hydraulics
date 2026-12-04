@@ -28,6 +28,7 @@ import { briefEvening, briefMorning } from './notify/brief'
 import { searchReindex } from './search/reindex'
 import { recordOperationExpire } from './record-ops/expire'
 import { tenderPlanWatch } from './tenders/plan-watch'
+import { tenderMakesCheck } from './tenders/makes-check'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -119,6 +120,7 @@ export const opsFunctions = [
   searchReindex,
   recordOperationExpire,
   tenderPlanWatch,
+  tenderMakesCheck,
   paymentReminders,
   revisionReady,
   validityWatch,

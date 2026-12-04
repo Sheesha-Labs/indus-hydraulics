@@ -30,7 +30,15 @@ import {
 } from '../prompts/tender-requirements.v1'
 import { registerAction } from '../registry'
 import type { ParsedDocument } from '../../intake/parse/types'
-import type { ActionAi, ActionDefinition, Check, ProposalDraft, ProposeOutcome } from '../types'
+import type {
+  ActionAi,
+  ActionDefinition,
+  Check,
+  EffectResult,
+  ProposalDraft,
+  ProposeOutcome,
+} from '../types'
+import { TENDER_REQUIREMENTS_EXTRACTED } from '../../tenders/plan'
 import { writeTracked } from '../write-tracked'
 
 /**
@@ -520,7 +528,7 @@ export async function write(
   o: TenderReqVerified,
   documentId: string,
   actionId: string
-): Promise<{ note: string }> {
+): Promise<EffectResult> {
   if (o.failure || !o.rows.length) return { note: o.failure?.note ?? 'No requirements found' }
   const input = await tx.document.findUniqueOrThrow({
     where: { id: documentId },
@@ -616,6 +624,14 @@ export async function write(
   )
   return {
     note: `${created} requirement${created === 1 ? '' : 's'} added${updated ? ` · ${updated} refreshed` : ''}${o.questions.length ? ` · ${o.questions.length} to ask` : ''}`,
+    // S32-T04: a list of approved makes may have arrived; the check runs after the commit.
+    emit: [
+      {
+        name: TENDER_REQUIREMENTS_EXTRACTED,
+        id: `tender-req:${documentId}:${actionId}`,
+        data: { enquiryId: input.enquiryId!, documentId },
+      },
+    ],
   }
 }
 
