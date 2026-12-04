@@ -7,6 +7,7 @@ import { activeOwners } from '../../../../data/enquiry-overview'
 import { LEAD_FILTERS, listLeads, type LeadFilter } from '../../../../data/leads'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 const LABEL: Record<LeadFilter, string> = {
   open: 'All',
@@ -81,6 +82,9 @@ export default async function LeadsPage({
           list={list}
           nextHref={list.nextCursor ? href(filter, list.nextCursor) : null}
           firstHref={cursor ? href(filter) : null}
+          emptyState={
+            Object.values(list.counts).every((n) => !n) ? <ListEmpty k="leads" /> : undefined
+          }
         />
       </div>
     </T1Index>

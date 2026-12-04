@@ -44,7 +44,8 @@ test.describe('reports · winloss', () => {
     await page.goto('/reports/winloss')
     const main = page.locator('main#content [data-built="reports-winloss"]')
     // With fewer than ten decided or open quotations the page shows the Reports empty state (board 225).
-    const empty = main.getByText('Not enough history yet')
+    const empty = main.locator('[data-empty="reports"]')
+    await expect(empty.or(main.getByText('Quotations decided')).first()).toBeVisible()
     if (await empty.count()) {
       await expect(main.getByRole('link', { name: 'Bring in history' })).toHaveAttribute(
         'href',

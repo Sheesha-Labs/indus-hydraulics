@@ -13,6 +13,7 @@ import {
 } from '../../../data/clients'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 const LABEL: Record<ClientFilter, string> = {
   all: 'All',
@@ -71,6 +72,7 @@ export default async function ClientsPage({
           list={list}
           nextHref={list.nextCursor ? href(sp.filter, list.nextCursor) : null}
           firstHref={sp.cursor ? href(sp.filter) : null}
+          emptyState={sp.filter === 'all' ? <ListEmpty k="clients" /> : undefined}
         />
       </div>
     </T1Index>

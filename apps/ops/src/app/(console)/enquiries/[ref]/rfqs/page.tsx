@@ -8,6 +8,7 @@ import { getRfqTracker, trackerFilterSchema } from '../../../../../data/rfq-trac
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 137 · RFQs tab (T2; S12-T07): every supplier on every RFQ of the enquiry with its status, lines quoted,
@@ -39,6 +40,12 @@ export default async function EnquiriesRefRfqsPage({
           text="The sample record in this environment has no database row."
           align="left"
         />
+      </div>
+    )
+  if (!tracker.total && sp.view !== 'chasing')
+    return (
+      <div data-built="enquiry-rfqs">
+        <ListEmpty k="enquiry_rfqs" vars={{ ref }} />
       </div>
     )
   const states = await getRfqStates(tracker.enquiryId)

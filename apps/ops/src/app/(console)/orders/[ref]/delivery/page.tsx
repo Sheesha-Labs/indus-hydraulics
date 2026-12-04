@@ -17,6 +17,6 @@ export default async function OrdersRefDeliveryPage({
   const { ref } = await params
   await requireOpsUser().catch(signInFor(`/orders/${ref}/delivery`))
   const v = await deliveryView(routeParam(orderRef, ref))
-  if (!v?.shipments.length) return <OrderTabEmpty tab="delivery" />
+  if (!v?.shipments.length) return <OrderTabEmpty tab="delivery" orderRef={ref} />
   return <DeliveryView v={v} />
 }

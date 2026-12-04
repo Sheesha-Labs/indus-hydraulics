@@ -35,19 +35,19 @@ export default async function OrdersRefSuppliersPage({
   // S25-T01 (board 41): ?view=chasing is the production chasing of the order's POs.
   if (sp.view === 'chasing') {
     const c = await chasingView(r)
-    if (!c?.pos.length) return <OrderTabEmpty tab="suppliers" />
+    if (!c?.pos.length) return <OrderTabEmpty tab="suppliers" orderRef={ref} />
     return <ChasingView v={c} selected={poId} today={c.today} />
   }
   // S24-T05 (board 71): ?view=matching is the supplier order matching of the order's sent POs.
   if (sp.view === 'matching') {
     const m = await getOrderMatching(r, poId)
-    if (!m?.view) return <OrderTabEmpty tab="suppliers" />
+    if (!m?.view) return <OrderTabEmpty tab="suppliers" orderRef={ref} />
     return (
       <MatchingView orderRef={m.orderRef} pos={m.pos} v={m.view} isOwner={user.role === 'owner'} />
     )
   }
   const v = await getOrderPos(r, poId)
-  if (!v?.current) return <OrderTabEmpty tab="suppliers" />
+  if (!v?.current) return <OrderTabEmpty tab="suppliers" orderRef={ref} />
   const c = v.current
   const base = `/orders/${v.orderRef}/suppliers?view=po`
   return (

@@ -19,12 +19,16 @@ export default function PartsTable({
   nextHref,
   firstHref,
   empty,
+  emptyState,
 }: {
   page: PartsPage
   nextHref: string | null
   firstHref: string | null
   empty: { title: string; text: string }
+  /** S35-T02: the unfiltered list's empty state (board 225); `empty` stays the filtered copy. */
+  emptyState?: React.ReactNode
 }) {
+  if (!page.rows.length && emptyState) return emptyState
   if (!page.rows.length) return <EmptyState title={empty.title} text={empty.text} align="left" />
   return (
     <div className="flex flex-col gap-3">

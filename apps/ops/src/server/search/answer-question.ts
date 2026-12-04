@@ -9,7 +9,7 @@ import {
   answerQuestionUser,
   PROMPT_VERSION,
   SYSTEM_PARTS,
-} from '../assistant/prompts/answer-question.v1'
+} from '../assistant/prompts/answer-question.v2'
 import { isAssistantPaused } from '../assistant/state'
 import { answerFor, runTypedQuery } from './typed-queries'
 

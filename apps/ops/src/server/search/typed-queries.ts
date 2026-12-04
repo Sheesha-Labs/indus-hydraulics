@@ -2,6 +2,8 @@ import 'server-only'
 import {
   formatAnswer,
   partKey,
+  rfqCoverageAnswer,
+  type RfqCoverageFacts,
   type AnswerRow,
   type QueryResolved,
   type TypedQuery,
@@ -9,6 +11,7 @@ import {
 import { opsDb, Prisma } from '@indus/ops-db'
 import type { OpsUser } from '../../lib/access-core'
 import { getEquivalents } from '../parts/equivalents'
+import { rfqCoverageFacts } from './executors/rfq-coverage'
 
 /**
  * Running a typed query (S31-T02, board 208). One function per type, Prisma only, at most two queries and 20 rows
@@ -25,6 +28,8 @@ export interface QueryResult {
   /** A name matched more than one record: ask which. */
   ambiguous?: string
   sources: Array<{ ref: string; href: string }>
+  /** S35-T04: the facts behind an rfq_coverage answer. */
+  coverage?: RfqCoverageFacts
 }
 
 type Who = { id: string; name: string; aliases: string[] }
@@ -129,6 +134,19 @@ export async function runTypedQuery(q: TypedQuery, user: OpsUser): Promise<Query
   switch (q.type) {
     case 'unsupported':
       return none
+
+    case 'rfq_coverage': {
+      const r = await rfqCoverageFacts(q, resolveCompany)
+      if (r.ambiguous) return { ...none, ambiguous: r.ambiguous }
+      return {
+        rows: [],
+        resolved: r.facts.supplier?.found
+          ? { supplier: { name: r.facts.supplier.name, aliases: [] } }
+          : {},
+        sources: r.sources,
+        coverage: r.facts,
+      }
+    }
 
     case 'supplier_quotes_for_part':
     case 'price_history': {
@@ -473,5 +491,6 @@ export function answerFor(q: TypedQuery, r: QueryResult): string {
   if (r.masked) return 'Prices and margins are hidden for your role.'
   if (r.ambiguous !== undefined)
     return `Which ${r.ambiguous || 'one'}? More than one record matches that name.`
+  if (q.type === 'rfq_coverage' && r.coverage) return rfqCoverageAnswer(r.coverage)
   return formatAnswer(q, r.rows, r.total)
 }

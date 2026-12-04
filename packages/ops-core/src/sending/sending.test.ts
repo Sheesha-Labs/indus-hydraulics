@@ -632,7 +632,7 @@ describe('outbound email state machine (100% transition coverage)', () => {
     ]
     if (
       pre.includes(from) &&
-      ['cancelled', 'superseded', 'suppressed_preview', 'failed'].includes(to)
+      ['cancelled', 'superseded', 'suppressed_preview', 'suppressed_dry_run', 'failed'].includes(to)
     )
       return true
     return pairs.includes(`${from}>${to}`)

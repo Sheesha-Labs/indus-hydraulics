@@ -15,6 +15,14 @@ export {
 export type { ToastInput } from './Toast'
 export { default as Menu, type MenuEntry, type MenuProps } from './Menu'
 export { default as Popover, type PopoverAction, type PopoverProps } from './Popover'
+export {
+  TipAnchor,
+  TipBubble,
+  TipsProvider,
+  nextTip,
+  type TipAnchorProps,
+  type TipsProviderProps,
+} from './Tips'
 export { default as Tooltip, type TooltipProps } from './Tooltip'
 export { Consequences, DrawerSection } from './surfaces'
 export {

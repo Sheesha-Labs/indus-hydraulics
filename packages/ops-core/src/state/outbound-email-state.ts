@@ -5,7 +5,8 @@
  *   draft | awaiting_approval → scheduled (a person approved)
  *   scheduled | held → waiting_for_mailbox → scheduled (the mailbox came back; never another mailbox)
  *   scheduled | held | waiting_for_mailbox → cancelled (Undo, or Cancel while held) | superseded (a newer
- *     proposal replaced it) | suppressed_preview (outside production, recipient not allow-listed) | failed
+ *     proposal replaced it) | suppressed_preview (outside production, recipient not allow-listed) |
+ *     suppressed_dry_run (S35: a walk-through enquiry; recorded, never sent) | failed
  *     (the gate refused: needs a person, stale, identifier check)
  *   unknown → sent (reconcile found it in Sent) | failed (a person marked it)
  *
@@ -26,6 +27,7 @@ export const OUTBOUND_STATUSES = [
   'unknown',
   'superseded',
   'suppressed_preview',
+  'suppressed_dry_run',
 ] as const
 
 export type OutboundStatusValue = (typeof OUTBOUND_STATUSES)[number]
@@ -45,9 +47,9 @@ const EDGES: ReadonlyArray<readonly [OutboundStatusValue, OutboundStatusValue]> 
   ['held', 'waiting_for_mailbox'],
   ['waiting_for_mailbox', 'scheduled'],
   ...(['scheduled', 'held', 'waiting_for_mailbox'] as const).flatMap((from) =>
-    (['cancelled', 'superseded', 'suppressed_preview', 'failed'] as const).map(
-      (to) => [from, to] as const
-    )
+    (
+      ['cancelled', 'superseded', 'suppressed_preview', 'suppressed_dry_run', 'failed'] as const
+    ).map((to) => [from, to] as const)
   ),
   ['sending', 'sent'],
   ['sending', 'failed'],
@@ -80,5 +82,6 @@ export const OUTBOUND_TERMINAL: readonly OutboundStatusValue[] = [
   'cancelled',
   'superseded',
   'suppressed_preview',
+  'suppressed_dry_run',
   'undone',
 ]

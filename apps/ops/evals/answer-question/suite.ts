@@ -3,13 +3,13 @@ import {
   answerQuestionUser,
   PROMPT_VERSION,
   SYSTEM_PARTS,
-} from '../../src/server/assistant/prompts/answer-question.v1'
+} from '../../src/server/assistant/prompts/answer-question.v2'
 import type { ActionAi } from '../../src/server/assistant/types'
 import { ANSWER_CASES } from './cases'
 import { scoreAnswers } from './scorer'
 
 /**
- * The command-bar question suite (S31-T02, answer_question@1): each synthetic question through the real prompt,
+ * The command-bar question suite (S31-T02, answer_question@2): each synthetic question through the real prompt,
  * the parsed typed query compared with the expected fields. Run by hand, never in CI:
  *
  *   bun run --filter @indus/ops eval -- --suite answer-question

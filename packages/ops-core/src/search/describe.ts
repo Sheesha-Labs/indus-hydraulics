@@ -101,6 +101,14 @@ export function describeQuery(q: TypedQuery, r: QueryResolved = {}): string {
       if (q.part) parts.push(partWords(q.part, r.partForms, false))
       if (q.country) parts.push(`country = ${q.country}`)
       break
+    case 'rfq_coverage':
+      return [
+        `RFQ coverage · enquiry = ${q.enquiryRef.toUpperCase()}`,
+        q.supplier ? who('supplier', r.supplier, q.supplier) : null,
+        q.lineNo != null ? `line ${q.lineNo}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
     case 'unsupported':
       return `not a question this can answer: ${q.reason}`
   }

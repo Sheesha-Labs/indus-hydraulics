@@ -170,6 +170,8 @@ enum MailClass {
   not_business
   other
 
+  /// S35: forwarded to the walk-through address.
+  walkthrough_forward
   @@schema("ops")
 }
 
@@ -305,6 +307,8 @@ enum OutboundStatus {
   /// S03-T01: recorded but not sent (outside production, recipient not on OPS_TEST_RECIPIENTS).
   suppressed_preview
 
+  /// S35: a send for a walk-through (dry-run) enquiry: recorded, never sent.
+  suppressed_dry_run
   @@schema("ops")
 }
 
@@ -2247,7 +2251,19 @@ model HelpArticle {
   body      String
   published Boolean  @default(true)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  /// S35: how_to | tip | empty_state; the pages it belongs to (page keys); order within a page.
+  kind          String    @default("how_to")
+  pageKeys      String[]  @default([])
+  position      Int       @default(0)
+  /// S35: awaiting | signed_off | not_required (ADR-28; seeded copy awaits the Owner).
+  signoffStatus String    @default("awaiting")
+  signedOffById String?   @db.Uuid
+  signedOffAt   DateTime? @db.Timestamptz(3)
+  version       Int       @default(0)
+  updatedById   String?   @db.Uuid
+  searchTsv     Unsupported("tsvector")?
 
+  @@index([kind, section], map: "help_article_kind_section_idx")
   @@map("help_article")
   @@schema("ops")
 }
@@ -4019,6 +4035,8 @@ model Enquiry {
   closeNote             String?
   closedAt              DateTime?                @db.Timestamptz(3)
   mergedIntoId          String?                  @db.Uuid
+  /// S35: a walk-through enquiry: nothing it would send leaves; excluded from reports.
+  isDryRun       Boolean   @default(false)
   mergedInto            Enquiry?                 @relation("EnquiryMerge", fields: [mergedIntoId], references: [id])
   mergedFrom            Enquiry[]                @relation("EnquiryMerge")
   /// S09-T06: why the whole enquiry was regretted (board 168).
@@ -8089,5 +8107,20 @@ model DataExport {
 
   @@index([createdAt(sort: Desc)], map: "data_export_created_idx")
   @@map("data_export")
+  @@schema("ops")
+}
+
+// ── S35 First day ────────────────────────────────────────────────────────────────────────────────────────────────
+
+/// S35 (board 224): the email the Owner tried the Assistant on, and the dry-run enquiry made from it.
+model Walkthrough {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  messageId   String    @unique @db.Uuid
+  enquiryId   String?   @db.Uuid
+  startedById String    @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  archivedAt  DateTime? @db.Timestamptz(3)
+
+  @@map("walkthrough")
   @@schema("ops")
 }

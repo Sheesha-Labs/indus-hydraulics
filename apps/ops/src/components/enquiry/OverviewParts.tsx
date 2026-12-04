@@ -9,6 +9,7 @@ import type {
   OverviewActivity,
   OverviewLine,
 } from '../../data/enquiry-overview'
+import { TipAnchor } from '@indus/ops-ui/overlay'
 
 /**
  * Board 05 · Overview parts (S09-T03, `#s05`): the line table (the spine), Coverage, the dark Estimate snapshot,
@@ -340,12 +341,14 @@ export function ActivityRail({ items }: { items: OverviewActivity[] }) {
                 {a.actionId ? (
                   <>
                     {' '}
-                    <Link
-                      href={`/why/ae_${a.id}` as Route}
-                      className="text-io-accent io-focus rounded-io-tag underline underline-offset-2"
-                    >
-                      Why?
-                    </Link>
+                    <TipAnchor tipKey="why_link">
+                      <Link
+                        href={`/why/ae_${a.id}` as Route}
+                        className="text-io-accent io-focus rounded-io-tag underline underline-offset-2"
+                      >
+                        Why?
+                      </Link>
+                    </TipAnchor>
                   </>
                 ) : null}
               </span>

@@ -79,6 +79,9 @@ const AWAITING: readonly SettingKey[] = [
   'privacy.data_region', // S34
   'retention.purge_mode', // S34
   'export.link_hours', // S34
+  'onboarding.walkthrough_mode', // S35
+  'onboarding.walkthrough_address', // S35
+  'onboarding.first_hour_dismissed', // S35
   'intake',
   'retention',
   'auth',
@@ -131,7 +134,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(90)
+    expect(SETTING_KEYS).toHaveLength(93)
   })
 
   it('every seeded value parses with its schema', () => {

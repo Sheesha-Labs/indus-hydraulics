@@ -23,4 +23,6 @@ export const opsTags = {
   templates: 'ops:templates',
   /** The report reads (S33): purged when a `reports.*` or `pricing.defaults` setting changes. */
   reports: 'ops:reports',
+  /** Help content (S35): empty states, tips and how-tos; purged by the help content editor (S35-T05). */
+  help: 'ops:help-content',
 } as const

@@ -9,11 +9,15 @@ import NotificationList from './NotificationList'
 export default function NotificationsHistory({
   rows,
   emptyText,
+  empty,
 }: {
   rows: FeedRow[]
   emptyText: string
+  /** S35-T02: nothing at all (board 225 house style); `emptyText` stays for an empty page or tab. */
+  empty?: React.ReactNode
 }) {
   const router = useRouter()
+  if (!rows.length && empty) return empty
   return (
     <NotificationList
       rows={rows}

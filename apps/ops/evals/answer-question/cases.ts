@@ -95,4 +95,19 @@ export const ANSWER_CASES: readonly AnswerCase[] = [
     question: 'who quoted EX10012 and what did they charge?',
     expect: { type: 'supplier_quotes_for_part', part: 'EX10012' },
   },
+  {
+    id: 'q21',
+    question: "why didn't Example Valve Co get the RFQ for ENQ-2026-0419?",
+    expect: { type: 'rfq_coverage', enquiryRef: 'ENQ-2026-0419', supplier: 'Example Valve Co' },
+  },
+  {
+    id: 'q22',
+    question: 'did Sample Instruments get line 12 on 0419?',
+    expect: { type: 'rfq_coverage', supplier: 'Sample Instruments', lineNo: 12 },
+  },
+  {
+    id: 'q23',
+    question: 'who got the RFQs for ENQ-2026-0502',
+    expect: { type: 'rfq_coverage', enquiryRef: 'ENQ-2026-0502' },
+  },
 ]

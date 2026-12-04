@@ -16,6 +16,7 @@ import {
 } from '../../../data/quotations'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 const LABEL: Record<QuotationView, string> = {
   awaiting: 'Awaiting decision',
@@ -172,6 +173,8 @@ export default async function QuotationsPage({
             rows={list.rows}
             rowKey={(r) => r.id}
           />
+        ) : Object.values(list.counts).every((n) => !n) ? (
+          <ListEmpty k="quotations" />
         ) : (
           <EmptyState
             title={`No quotations in ${LABEL[p.view]}${p.imported ? ' (imported)' : ''}`}

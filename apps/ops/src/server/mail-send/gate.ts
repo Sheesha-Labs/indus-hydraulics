@@ -72,7 +72,7 @@ const PRICED_APPROVAL_STATES = ['approved', 'edited_approved'] as const
 
 async function stop(
   outboundId: string,
-  to: 'failed' | 'superseded' | 'suppressed_preview',
+  to: 'failed' | 'superseded' | 'suppressed_preview' | 'suppressed_dry_run',
   reason: string
 ) {
   await moveOutbound(outboundId, PENDING, to, { failureReason: reason, holdReason: null })
@@ -181,6 +181,7 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       companyId: true,
       subject: true,
       bodyText: true,
+      enquiry: { select: { isDryRun: true } },
       mailbox: {
         select: {
           id: true,
@@ -205,6 +206,8 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
 
   // 1–2
   if (!PENDING.includes(row.status)) return { kind: 'stop', reason: 'not_pending' }
+  // S35: a walk-through (dry-run) enquiry's email is recorded and never sent — before any mailbox or Gmail work.
+  if (row.enquiry?.isDryRun) return stop(outboundId, 'suppressed_dry_run', 'dry_run')
   if (row.channel !== 'gmail' || !row.mailbox) return stop(outboundId, 'failed', 'wrong_channel')
   const mailbox = row.mailbox
 

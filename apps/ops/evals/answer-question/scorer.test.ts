@@ -22,5 +22,6 @@ describe('answer-question scorer', () => {
     const bad = scoreAnswers([{ c, got: { type: 'orders', limit: 1 } }])
     expect(bad.failures[0]!.what).toMatch(/^type:/)
   })
-  it('has twenty cases', () => expect(ANSWER_CASES).toHaveLength(20))
+  it('has twenty-three cases (S35-T04 added three rfq_coverage)', () =>
+    expect(ANSWER_CASES).toHaveLength(23))
 })

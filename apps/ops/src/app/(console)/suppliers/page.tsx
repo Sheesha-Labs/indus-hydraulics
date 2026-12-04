@@ -19,6 +19,7 @@ import {
 } from '../../../data/suppliers'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 /**
  * Board 128 · Suppliers (T1b, S10-T03): "Suppliers · n", the search by name, domain or part number, Tier · Type ·
@@ -70,6 +71,16 @@ export default async function SuppliersPage({
   const counts = TIERS.filter((t) => list.tierCounts[t] > 0)
     .map((t) => `${TIER_WORD[t]} ${list.tierCounts[t]}`)
     .join(' · ')
+  const filtered = Boolean(
+    sp.q ||
+    sp.tier ||
+    sp.type ||
+    sp.region ||
+    sp.trade ||
+    sp.fast ||
+    sp.never ||
+    sp.view === 'proposed'
+  )
   return (
     <T1Index
       header={
@@ -125,6 +136,7 @@ export default async function SuppliersPage({
           selectedHref={(id) => keep({ selected: id })}
           nextHref={list.nextCursor ? keep({ cursor: list.nextCursor }) : null}
           firstHref={sp.cursor ? keep({}) : null}
+          emptyState={filtered ? undefined : <ListEmpty k="suppliers" />}
           empty={
             sp.q ||
             sp.tier ||

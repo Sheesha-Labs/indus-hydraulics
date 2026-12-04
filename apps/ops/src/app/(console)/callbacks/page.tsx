@@ -15,6 +15,7 @@ import {
 } from '../../../data/callbacks'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 /**
  * /callbacks · Call-back queue (S19-T04, board 234; T4). Reached from Today, not from the sidebar. The tabs, the
@@ -65,11 +66,15 @@ export default async function CallbacksPage({
               </Link>
             ))}
           </nav>
-          <CallbackQueueTable
-            rows={q.rows}
-            selectedId={s?.id ?? null}
-            hrefFor={(id) => href(tab, id)}
-          />
+          {Object.values(q.counts).every((n) => !n) ? (
+            <ListEmpty k="callbacks" />
+          ) : (
+            <CallbackQueueTable
+              rows={q.rows}
+              selectedId={s?.id ?? null}
+              hrefFor={(id) => href(tab, id)}
+            />
+          )}
           <section
             aria-label="On Today"
             className="bg-io-card border-io-line rounded-io-card flex items-center justify-between gap-4 border px-5 py-4"

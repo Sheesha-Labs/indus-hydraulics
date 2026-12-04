@@ -7,6 +7,7 @@ import Link from 'next/link'
 import type { LogPageData } from '../../data/assistant-log'
 import { LOG_OUTCOMES, logQuery, type LogOutcome, type LogSearch } from '../../lib/log-params'
 import LogTable from './LogTable'
+import ListEmpty from '../states/ListEmpty'
 
 /**
  * Board 111 · Assistant log: the day's summary ("Today: 41 actions · 12 asked you · …"), filters (day, record,
@@ -138,7 +139,9 @@ export default function LogScreen({
             </p>
           ) : null}
         </section>
-        {data.days.length === 0 ? (
+        {data.never ? (
+          <ListEmpty k="assistant_log" />
+        ) : data.days.length === 0 ? (
           <EmptyState
             mark="LG"
             title="Nothing logged here"

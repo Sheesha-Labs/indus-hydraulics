@@ -9,6 +9,7 @@ import { getLearnedPage } from '../../../../data/preferences'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 import { requestTime } from '../../../../lib/request-time'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 /**
  * Board 115 · What the Assistant has learned (S07-T05, T7 full width): the preferences learned from edits,
@@ -53,7 +54,11 @@ export default async function AssistantLearnedPage({
           />
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-[18px]">
-          <LearnedList rows={rows} canEdit={page.isOwner} />
+          {page.rows.length ? (
+            <LearnedList rows={rows} canEdit={page.isOwner} />
+          ) : (
+            <ListEmpty k="assistant_learned" />
+          )}
           <SidePanels page={page} />
         </div>
       </div>

@@ -129,18 +129,4 @@ export async function askCommand(q: string): Promise<Result<Answer>> {
 
 // The Assistant panel's read moved to ../assistant-panel.ts (S06-T08).
 
-// ── Help (S06 surface; S35 fills it) ──────────────────────────────────────────────────────────────────
-
-export interface HelpArticleRow {
-  slug: string
-  title: string
-  minutes: number
-}
-
-const pathSchema = z.string().startsWith('/').max(300)
-
-/** "On this page" articles for a pathname. S02: none. S35 reads `help_article.page_keys`. */
-export async function getHelpForPage(pathname: string): Promise<Result<HelpArticleRow[]>> {
-  if (!pathSchema.safeParse(pathname).success) return err(SAFE_MESSAGES.invalid)
-  return read(() => [])
-}
+// Help moved to ../help.ts (S35-T04).
