@@ -1,4 +1,5 @@
 import 'server-only'
+import * as Sentry from '@sentry/nextjs'
 import { opsDb } from '@indus/ops-db'
 import type { GmailApi } from '../gmail/client'
 import {
@@ -85,7 +86,26 @@ export async function countSent(mailboxId: string, now: Date): Promise<void> {
   })
 }
 
+/**
+ * S37-T07 (ADR-24): any send step that fails, or whose result is unknown, is one Sentry event grouped by kind
+ * (`ops.mail.send` + failed / ambiguous). The reason is the classifier's safe reason: never an address or a body.
+ */
 export async function sendOnce(outboundId: string, deps: Deps = {}): Promise<SendOnceResult> {
+  const r = await sendOnceInner(outboundId, deps)
+  if (r.kind === 'failed' || r.kind === 'ambiguous') reportSendFailure(r.kind, r.reason)
+  return r
+}
+
+export function reportSendFailure(kind: 'failed' | 'ambiguous', reason: string): void {
+  Sentry.captureMessage('Send failed', {
+    level: kind === 'ambiguous' ? 'error' : 'warning',
+    tags: { job: 'ops.mail.send', outcome: kind },
+    fingerprint: ['ops.mail.send', kind],
+    extra: { reason: reason.slice(0, 120) },
+  })
+}
+
+async function sendOnceInner(outboundId: string, deps: Deps): Promise<SendOnceResult> {
   const now = deps.now ?? (() => new Date())
   const row = await opsDb.outboundEmail.findUnique({
     where: { id: outboundId },
