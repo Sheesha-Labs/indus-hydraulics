@@ -1,6 +1,6 @@
 import { orderBanners } from '@indus/ops-ui/status'
 import { describe, expect, it } from 'vitest'
-import { bannerSpecs, lagText, type BannerMailbox } from './system-banner-rules'
+import { bannerSpecs, lagText, zohoMessageText, type BannerMailbox } from './system-banner-rules'
 
 const NOW = new Date('2026-11-23T06:00:00Z') // 10:00 GST
 const box = (over: Partial<BannerMailbox>): BannerMailbox => ({
@@ -234,5 +234,69 @@ describe('board 238 banner (S19-T06)', () => {
       { kind: 'mailbox-disconnected', props: { tone: 'bad', title: 'y', children: 'y' } },
     ])
     expect(ordered.map((b) => b.kind)).toEqual(['mailbox-disconnected', 'intake-not-reaching'])
+  })
+})
+
+describe('S36-T01 system states (board 220)', () => {
+  const now = new Date('2026-12-04T08:00:00Z')
+  const empty = { mailboxes: [], assistantPause: null, capReset: '04:00', now }
+
+  it('AI service down: reading delayed, nothing lost, the probe interval and since', () => {
+    const [b] = bannerSpecs({
+      ...empty,
+      ai: { since: new Date('2026-12-04T07:42:00Z'), probeMinutes: 2 },
+    })
+    expect(b).toMatchObject({
+      kind: 'ai-unavailable',
+      tone: 'warn',
+      title: 'Reading is delayed; nothing is lost.',
+      text: 'The AI service is not responding. Retrying every 2 minutes since 11:42.',
+    })
+  })
+
+  it('Zoho failing uses the Owner’s copy with Zoho’s own words, plain and short; Reconnect for the Owner only', () => {
+    const z = {
+      state: 'failing' as const,
+      since: new Date('2026-12-04T03:30:00Z'),
+      message: '<b>Invalid</b> OAuth token',
+      copy: 'Zoho Books sync failing since {since}. Zoho says: “{zohoMessage}”.',
+    }
+    const [owner] = bannerSpecs({ ...empty, zoho: { ...z, canReconnect: true } })
+    expect(owner).toMatchObject({
+      kind: 'zoho-failing',
+      tone: 'bad',
+      text: 'Zoho Books sync failing since 07:30. Zoho says: “Invalid OAuth token”.',
+      action: { label: 'Reconnect Zoho' },
+    })
+    const [helper] = bannerSpecs({ ...empty, zoho: { ...z, canReconnect: false } })
+    expect(helper!.action).toBeUndefined()
+    expect(zohoMessageText('x'.repeat(100))).toHaveLength(80)
+  })
+
+  it('Zoho degraded and late FX rates are information only', () => {
+    expect(bannerSpecs({ ...empty, zoho: { state: 'degraded' } })[0]).toMatchObject({
+      kind: 'zoho-degraded',
+      tone: 'info',
+    })
+    const [fx] = bannerSpecs({ ...empty, fx: { latestDate: '2026-11-18', canEnter: true } })
+    expect(fx).toMatchObject({
+      kind: 'fx-stale',
+      text: 'Pricing uses the rates of 18 Nov and says so.',
+      action: { label: 'Enter rates' },
+    })
+  })
+
+  it('one banner order: Zoho failing above a pause, the AI outage above a delayed mailbox, FX last', () => {
+    const b = (kind: string) =>
+      ({ kind, props: { tone: 'info', title: kind, children: kind } }) as never
+    expect(
+      orderBanners([
+        b('fx-stale'),
+        b('sync-delayed'),
+        b('ai-unavailable'),
+        b('assistant-paused'),
+        b('zoho-failing'),
+      ]).map((x) => x.kind)
+    ).toEqual(['zoho-failing', 'assistant-paused', 'ai-unavailable', 'sync-delayed', 'fx-stale'])
   })
 })

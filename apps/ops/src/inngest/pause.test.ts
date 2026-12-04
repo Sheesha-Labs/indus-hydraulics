@@ -12,6 +12,9 @@ const { PAUSE_BEHAVIOUR, applyPause } = await import('./define')
 const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   // Reports only, or an explicit Owner request.
   'ops.system.heartbeat': 'exempt',
+  // S36-T01: the AI probe and the integrations check change nothing a person sees.
+  'ops.ai.probe': 'exempt',
+  'ops.integrations.health': 'exempt',
   'ops.gmail.health': 'exempt',
   'ops.gmail.watch.renew': 'exempt',
   'ops.mail.send.reconcile': 'exempt',

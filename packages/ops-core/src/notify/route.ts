@@ -53,6 +53,10 @@ const COVERED_BY: Readonly<Record<string, string>> = {
 /** An operational alert that is not on board 181 still reaches the Owner beyond the bell. */
 const OPERATIONAL: Readonly<Record<string, readonly DeliveryChannelName[]>> = {
   intake_not_reaching: ['in_app', 'push', 'email'],
+  // S36: work has stopped or a send needs a person; the banner shows it too.
+  ai_provider_unavailable: ['in_app', 'push'],
+  zoho_sync_failing: ['in_app', 'email'],
+  send_needs_decision: ['in_app', 'push'],
 }
 
 /** The channels an event uses for a person: their saved set, or the drawn default. */

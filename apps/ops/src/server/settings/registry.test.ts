@@ -33,6 +33,7 @@ function seedRows(): SeedRow[] {
 
 /** The starred keys of the S03-T04 settings table. */
 const AWAITING: readonly SettingKey[] = [
+  'system.states',
   'fx',
   'vat',
   'pricing.defaults',
@@ -134,7 +135,7 @@ describe('settings registry vs the seed migration', () => {
 
   it('seeds exactly the registered keys', () => {
     expect(rows.map((r) => r.key).sort()).toEqual([...SETTING_KEYS].sort())
-    expect(SETTING_KEYS).toHaveLength(93)
+    expect(SETTING_KEYS).toHaveLength(94)
   })
 
   it('every seeded value parses with its schema', () => {

@@ -99,6 +99,7 @@ export default function ThreadList({
                   {...(r.type ? { type: r.type } : {})}
                   {...(r.recordRef ? { recordRef: r.recordRef } : {})}
                   {...(r.assistantNote ? { assistantNote: r.assistantNote } : {})}
+                  {...(r.held ? { held: r.held } : {})}
                   selected={r.id === selectedId}
                 />
               </div>

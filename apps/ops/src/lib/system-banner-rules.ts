@@ -19,6 +19,11 @@ export type BannerKind =
   | 'intake-not-reaching'
   | 'limit-reached'
   | 'backfill-paused'
+  // S36-T01 (board 220)
+  | 'ai-unavailable'
+  | 'zoho-failing'
+  | 'zoho-degraded'
+  | 'fx-stale'
 
 export type BannerSpec = {
   kind: BannerKind
@@ -73,6 +78,18 @@ export type BannerInput = {
    * submission was not received within two minutes. `quietHours` is how long since the last real submission.
    */
   intake?: { notReaching: boolean; testFailed: boolean; quietHours: number | null } | null
+  /** S36-T01: the AI service is not responding (the circuit is open); work is parked, not failed. */
+  ai?: { since: Date; probeMinutes: number } | null
+  /**
+   * S36-T01: Zoho Books sync failing (status error/disconnected, or no sync for the threshold during working
+   * hours) or only rate-limited (degraded). `copy` is the Owner's settings text with {since} and {zohoMessage}.
+   */
+  zoho?:
+    | { state: 'failing'; since: Date; message: string | null; copy: string; canReconnect: boolean }
+    | { state: 'degraded' }
+    | null
+  /** S36-T01: today's CBUAE rates are late; pricing uses the latest day's and says so. */
+  fx?: { latestDate: string | null; canEnter: boolean } | null
 }
 
 /** A sync older than this is "behind" (board 89; S04-T09 uses the same line for the health state). */
@@ -103,8 +120,61 @@ const MAIL_OF_ROLE: Record<string, string> = {
   supplier: 'supplier mail',
 }
 
+const DAY = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Dubai',
+  day: 'numeric',
+  month: 'short',
+})
+
+/** Zoho's own error words, as plain text, at most 80 characters. */
+export function zohoMessageText(raw: string | null): string {
+  const t = (raw ?? 'no reply')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return t.length > 80 ? `${t.slice(0, 79).trimEnd()}…` : t
+}
+
 export function bannerSpecs(input: BannerInput): BannerSpec[] {
   const out: BannerSpec[] = []
+  if (input.ai) {
+    out.push({
+      kind: 'ai-unavailable',
+      tone: 'warn',
+      title: 'Reading is delayed; nothing is lost.',
+      text: `The AI service is not responding. Retrying every ${input.ai.probeMinutes} minutes since ${clock(input.ai.since)}.`,
+    })
+  }
+  if (input.zoho?.state === 'failing') {
+    const z = input.zoho
+    out.push({
+      kind: 'zoho-failing',
+      tone: 'bad',
+      title: '',
+      text: z.copy
+        .replace('{since}', clock(z.since))
+        .replace('{zohoMessage}', zohoMessageText(z.message)),
+      ...(z.canReconnect
+        ? { action: { label: 'Reconnect Zoho', href: '/settings/accounting' } }
+        : {}),
+    })
+  } else if (input.zoho?.state === 'degraded') {
+    out.push({
+      kind: 'zoho-degraded',
+      tone: 'info',
+      title: 'Zoho Books is limiting requests.',
+      text: 'Sync continues more slowly.',
+    })
+  }
+  if (input.fx) {
+    out.push({
+      kind: 'fx-stale',
+      tone: 'info',
+      title: 'Today’s CBUAE rates have not arrived.',
+      text: `Pricing uses the rates of ${input.fx.latestDate ? DAY.format(new Date(`${input.fx.latestDate}T12:00:00Z`)) : 'the last day on record'} and says so.`,
+      ...(input.fx.canEnter ? { action: { label: 'Enter rates', href: '/settings/pricing' } } : {}),
+    })
+  }
   if (input.assistantPause) {
     // Board 102 state 2 / S05A: the same banner on every page while paused.
     const p = input.assistantPause

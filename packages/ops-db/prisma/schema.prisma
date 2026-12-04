@@ -1750,6 +1750,8 @@ enum IntegrationStatus {
   error
   paused
   disconnected
+  /// S36: rate-limited, still syncing more slowly.
+  degraded
 
   @@schema("ops")
 }
@@ -1848,6 +1850,8 @@ enum AiPurpose {
 
   /// S31: command-bar answers (a typed query, never SQL).
   answer_question
+  /// S36: the AI circuit breaker's probe.
+  health_probe
 
   @@schema("ops")
 }
@@ -1942,6 +1946,12 @@ enum NotificationEvent {
   intake_not_reaching
   callback_requested
   task_due
+  /// S36: system states raise their own notifications.
+  ai_provider_unavailable
+  zoho_sync_failing
+  fx_stale
+  send_needs_decision
+  job_finished
 
   @@schema("ops")
 }
@@ -8122,5 +8132,22 @@ model Walkthrough {
   archivedAt  DateTime? @db.Timestamptz(3)
 
   @@map("walkthrough")
+  @@schema("ops")
+}
+
+/// S36-T01 (board 220): a provider's circuit breaker. Open parks Assistant runs until a probe succeeds.
+model ProviderCircuit {
+  provider            IntegrationProvider @id
+  state               String              @default("closed")
+  openedAt            DateTime?           @db.Timestamptz(3)
+  lastFailureAt       DateTime?           @db.Timestamptz(3)
+  lastFailureCode     String?
+  consecutiveFailures Int                 @default(0)
+  nextProbeAt         DateTime?           @db.Timestamptz(3)
+  lastSuccessAt       DateTime?           @db.Timestamptz(3)
+  updatedAt           DateTime            @default(now()) @db.Timestamptz(3)
+  version             Int                 @default(0)
+
+  @@map("provider_circuit")
   @@schema("ops")
 }

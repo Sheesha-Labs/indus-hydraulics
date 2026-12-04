@@ -6,6 +6,7 @@ export const OPS_AI = '@indus/ops-ai' as const
 
 export * from './budget'
 export * from './cache-layout'
+export * from './circuit'
 export * from './client'
 export * from './cost'
 export * from './errors'

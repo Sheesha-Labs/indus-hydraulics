@@ -541,6 +541,18 @@ const onboardingWalkthroughAddress = z.strictObject({ address: z.email().nullabl
 /** S35: the Owner closed the first-hour checklist. */
 const onboardingFirstHourDismissed = z.strictObject({ dismissed: z.boolean() })
 
+/**
+ * S36-T01 (board 220): the AI retry schedule and probe interval, when Zoho counts as failing, when the day's
+ * CBUAE rates count as late, and the Zoho banner copy ({since}, {zohoMessage}). Open item P24.
+ */
+const systemStates = z.strictObject({
+  aiRetryMinutes: z.array(z.number().int().min(1).max(60)).min(1).max(5),
+  aiProbeMinutes: z.number().int().min(1).max(30),
+  zohoFailingAfterMinutes: z.number().int().min(15).max(240),
+  fxStaleAfter: hhmm,
+  zohoFailingCopy: z.string().trim().min(10).max(300),
+})
+
 /** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
 const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
 
@@ -1183,6 +1195,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'First day: checklist closed',
     section: 'setup',
+  }),
+  'system.states': def({
+    schema: systemStates,
+    ownerOnly: true,
+    signoff: true,
+    label: 'System states: retries, thresholds and the Zoho banner',
+    section: 'data',
   }),
   'security.doc_token_rotated_at': def({
     schema: docTokenRotatedAt,
