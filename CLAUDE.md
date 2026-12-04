@@ -152,7 +152,9 @@ This file is the authoritative engineering guide for this codebase. Claude Code 
 
 1. **One auth context: staff only.** The storefront has **no customer accounts** — sign-up, sign-in, password reset and the `/account` portal were removed in 2026-11 (visitors find a part, then email or WhatsApp us). Do not reintroduce them without a product decision.
    - `staff_user` — admin at `/admin/*`. `lib/admin-auth.ts` + `lib/staff-session.ts` + `lib/rbac.ts`.
-   - Storefront RFQs are guest submissions from the enquiry forms. **The catalogue quote cart (`/quote`, `/quote/submit`, "Add to quote") was retired in 2026-11**; both paths 308 to `/contact` in `proxy.ts`. Every form records an RFQ (or a call-back lead) and sends ONE email through `lib/enquiry-email.ts`: to sales@ and purchase@, the submitter in CC. "Enquire" buttons are `mailto:` links built with `enquiryMailto` (`@indus/domain`) — never hard-code the addresses. `account` / `account_contact` rows still exist — admin groups a buyer's RFQs by them — but nothing signs in as one. The **only** credential for `/quote/<code>` and `/api/quotes/<code>/pdf` is a signed `?token=` (`signQuoteAccessToken`); every link to those routes must carry one.
+   - Storefront RFQs are guest submissions from the enquiry forms. **The catalogue quote cart (`/quote`, `/quote/submit`, "Add to quote") was retired in 2026-11**; both paths 308 to `/contact` in `proxy.ts`. Every form and the call-back popup write their storefront rows (`rfqs`, `callback_leads`) and one `public.ops_intake_event` outbox row in the same transaction, then send `ops/intake.received`. **Indus Operations** (`apps/ops`, operations.indushydraulics.com) owns enquiries, RFQs, quotations, orders and the INDUS/Q and ENQ sequences. `store_settings."intakeRoute"` (admin · both · ops) decides routing; it is changed from Operations (Settings › Data › Cutover, `ops.set_intake_route`), never by a deploy. The alert email still goes through `lib/enquiry-email.ts` to sales@ and purchase@ with `X-Indus-Intake`; on route `ops` the visitor is not CC'd (Operations acknowledges). "Enquire" buttons are `mailto:` links built with `enquiryMailto` (`@indus/domain`) — never hard-code the addresses. Nothing signs in as an `account`.
+   - `/quote/<code>` and `/api/quotes/<code>/pdf` 308 to operations.indushydraulics.com `/q/legacy/<code>` (and its PDF route) with the `?token=` unchanged; the storefront no longer verifies it. The enquiry forms still sign a token for their confirmation link (`signQuoteAccessToken`). Remove the redirect, the token and `QUOTE_TOKEN_SECRET` from both projects 60 days after the last legacy quote was sent (the cutover date + 60 days; write the date here when the cutover runs).
+   - The admin's Operations screens (`/admin/enquiries`, `/admin/rfqs`, `/admin/suppliers`, `/admin/customers`) show "Enquiries have moved to Indus Operations →"; the admin quote/RFQ PDF APIs answer 410.
    - The retired paths (`/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account/*`) 308 to `/contact` in `proxy.ts`. The old customer cookie names sit in `LEGACY_SESSION_COOKIES` so the proxy clears them.
    - Storefront code must not import `lib/admin-auth`, `lib/staff-session` or `lib/rbac` (lint-enforced) — a session read there would also make every page dynamic.
 
@@ -238,29 +240,12 @@ This file is the authoritative engineering guide for this codebase. Claude Code 
 
 ---
 
-## 7. RFQ State Machine
+## 7. Enquiry, quotation and order state
 
-The RFQ state machine is in `packages/domain/src/rfq-state-machine.ts`. It is the single source of truth for valid state transitions.
-
-**Valid transitions:**
-```
-draft → submitted
-submitted → engineer_review
-engineer_review → engineer_questions_pending
-engineer_review → quote_sent
-engineer_questions_pending → engineer_review
-quote_sent → accepted
-quote_sent → declined
-quote_sent → expired  (automated, when quote_expires_at passes)
-accepted → order_created
-order_created → fulfilling → shipped → delivered → invoiced → paid
-Any state → cancelled  (admin only)
-```
-
-**Rules:**
-- Call `canTransition(from, to)` before any status update
-- All transitions are logged to `account_activity`
-- Email notifications are fired on: `submitted`, `quote_sent`, `order_created`, `shipped`
+The website no longer runs an RFQ pipeline (S21 cutover). The enquiry, quotation and order state machines live in
+`packages/ops-core/src/state` and are documented in `apps/ops/CLAUDE.md`. The old `rfq-state-machine.ts` was deleted
+with the admin Operations screens; storefront forms still write `public.rfqs` rows (the outbox's source rows, and the
+old admin's records if intake is ever rolled back), with no transitions on the website.
 
 ---
 
@@ -268,17 +253,17 @@ Any state → cancelled  (admin only)
 
 ### Rules
 
-1. **Unit test all domain logic** in `packages/domain`. The RFQ state machine and any pricing logic must have 100% transition coverage.
+1. **Unit test all domain logic** in `packages/domain`. Any pricing logic must have full coverage; Operations' state machines are tested in `packages/ops-core`.
 
 2. **Playwright e2e tests** cover the critical paths:
-   - Submit an enquiry form (contact, market, manufacturing) as a guest — it is recorded as an RFQ in `/admin/enquiries` and emailed
-   - Admin: sign in → review RFQ → mark quote sent
+   - Submit an enquiry form (contact, market, manufacturing) as a guest — it is recorded with its outbox row, emailed, and appears in Indus Operations (Enquiries)
+   - Operations: the enquiry → quotation path is covered by the `apps/ops` e2e suite
 
 3. **Tests run in CI** on every PR. PRs with failing tests are not merged.
 
 4. **Test failures are logged** in `docs/ci/test-failure-log.md` until 2026-12-05 (see `AGENTS.md`).
 
-5. **Test files co-located with source:** `rfq-state-machine.test.ts` next to `rfq-state-machine.ts`.
+5. **Test files co-located with source:** `email-domains.test.ts` next to `email-domains.ts`.
 
 ---
 
@@ -387,11 +372,14 @@ packages/
       index.ts               ← barrel export
   domain/
     src/
-      rfq-state-machine.ts
+      quote-access-token.ts  ← the enquiry forms' confirmation-link token (legacy /quote links: see §4)
       preview-token.ts       ← admin → storefront preview link signing
       spec-templates.ts
       types.ts
       index.ts
+  intake/                ← @indus/intake: the website submission contract and the signed catalogue-suggestion
+                           contract; the only Ops-side package apps/web imports
+  ops-core/ ops-db/ ops-ai/ ops-ui/ ops-pdf/   ← Indus Operations (apps/ops); see apps/ops/CLAUDE.md
 ```
 
 ---

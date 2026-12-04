@@ -504,3 +504,24 @@ Nothing is lost: the website kept recording and emailing every form, and rows al
 When Ops is fixed, the sweep (`ops.intake.sweep`, every two minutes) replays every unconsumed row exactly once
 (the claim and the records commit together); then flip back to `both` with the script. From S21 the switch is
 Settings › Data › Cutover and this runbook is its fallback.
+
+## 19. The cutover from the website admin (S21)
+
+Run once, from Settings › Data › Cutover (board 237), in order; every step records who, when and its evidence, and
+steps 2 and 7 need the Owner's sign-off. Part 1 (merged, #708) is the tooling in Ops; part 2 is the storefront batch,
+held until the preconditions hold (history import reviewed, five working days of dark run with no sweep alert, the
+Inngest plan, KB's step-7 sign-off). Part 2 ships, in one storefront deploy:
+
+- the website migration `freeze_legacy_quote_and_enquiry_numbering` (applied by hand after the final legacy delta is
+  reviewed, before INDUS/Q is seeded; rollback SQL in its header and on step 2; rehearsed by
+  `scripts/cutover/rehearse-rollback.sh`, localhost only);
+- the admin Operations group removed and its screens replaced by "Enquiries have moved to Indus Operations →";
+- the website Inngest app without `quote.expiry-reminder`, `quote.auto-expiry` and procurement research (7 functions);
+- `/quote/<code>` and `/api/quotes/<code>/pdf` redirected to `/q/legacy/<code>` here, the token unchanged;
+- **Retired and deleted** (lifted into ops-core / ops-ai earlier, ADR-30): `apps/web/src/lib/{enquiry-inbox,
+  research-inline,build-estimate-input,supplier-research,supplier-contacts,offer-extraction,attachment-extraction}`,
+  `apps/web/src/inngest/procurementResearch.ts`, the admin enquiries/RFQs/suppliers/accounts pages and their actions,
+  `packages/domain/src/{procurement,enquiry}` and `rfq-state-machine.ts`. Kept: `lib/rfq-intake.ts` (the live
+  storefront forms use it) and `quote-access-token.ts` (the forms still sign their confirmation links).
+
+`ops_drop_import_role` is applied after the delta review, with `OPS_IMPORT_DATABASE_URL` removed from indus-operations.

@@ -12,6 +12,7 @@ import { isStaffRole } from './lib/rbac'
 import { findRedirect, recordRedirectHit } from './lib/redirects'
 import { canonicalHostRedirect } from './lib/canonical-host'
 import { BASE_URL } from './lib/seo'
+import { legacyQuoteRedirect } from './lib/operations'
 
 /**
  * One middleware, two surfaces.
@@ -59,8 +60,13 @@ const RETIRED_CUSTOMER_DESTINATION = '/contact'
 
 /**
  * The retired catalogue quote cart (2026-11): the builder at /quote and its
- * form at /quote/submit. Exact paths, not prefixes — /quote/<code> is the
- * customer's signed view of a quote the desk sent, and stays.
+ * form at /quote/submit. Exact paths, not prefixes.
+ *
+ * /quote/<code> (the customer's signed view of a quote the desk sent) redirects
+ * to Indus Operations since the S21 cutover: legacyQuoteRedirect() sends it to
+ * operations.indushydraulics.com/q/legacy/<code> with the token unchanged, and
+ * the storefront no longer verifies it. Retire the redirect, and
+ * QUOTE_TOKEN_SECRET, 60 days after the last legacy quote was sent.
  */
 const RETIRED_QUOTE_PATHS = ['/quote', '/quote/submit']
 
@@ -403,6 +409,9 @@ export default async function proxy(request: NextRequest) {
   if (RETIRED_QUOTE_PATHS.includes(pathname.replace(/\/$/, '') || '/')) {
     return done(NextResponse.redirect(new URL(RETIRED_CUSTOMER_DESTINATION, request.url), 308))
   }
+
+  const legacyQuote = legacyQuoteRedirect(pathname, request.nextUrl.searchParams)
+  if (legacyQuote) return done(NextResponse.redirect(legacyQuote, 308))
 
   // Last, so a live route always wins over a stale redirect row pointing at it.
   const stored = await serveStoredRedirect(request)

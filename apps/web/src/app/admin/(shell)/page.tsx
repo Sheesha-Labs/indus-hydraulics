@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { requireStaff } from '../../../lib/staff-session'
 import { db } from '@indus/db'
 import Link from 'next/link'
+import { OPERATIONS_ORIGIN } from '../../../lib/operations'
 import { ADMIN_PREFIX } from '../../../lib/admin-paths'
 import AdminPageShell from '../../../components/admin/AdminPageShell'
 
@@ -204,10 +205,10 @@ export default async function AdminDashboardPage({ params }: Props) {
           </Alert>
         )}
         <Alert type="info">
-          <b>Enquiries</b> — {openRfqs} website RFQs await engineer review.{' '}
-          <Link href={`/admin/enquiries`} className="underline">
-            Open enquiries →
-          </Link>
+          <b>Enquiries</b> — enquiries, RFQs and quotations are handled in Indus Operations.{' '}
+          <a href={OPERATIONS_ORIGIN} className="underline">
+            Open Indus Operations →
+          </a>
         </Alert>
         <Alert type="ok">
           <b>System healthy</b> — all services running normally.
