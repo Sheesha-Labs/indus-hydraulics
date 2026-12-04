@@ -1,5 +1,6 @@
 import 'server-only'
 import type { Prisma } from '@indus/ops-db'
+import { z } from 'zod'
 import { periodStart, type Outcome, type ReportPeriod } from '@indus/ops-core'
 import { getSetting } from '../../server/settings/get'
 import {
@@ -20,6 +21,11 @@ import {
  * the period (or is still open and was first sent in it), and the latest quotation's priced lines
  * summed by trade and outcome (win rate and won value by category).
  */
+
+/** Board 54's URL state: the period (default the last 12 months). */
+export const winLossParams = z.object({
+  period: z.enum(['quarter', '6m', '12m']).catch('12m'),
+})
 
 export interface WinLossEnquiry {
   enquiryId: string
@@ -49,8 +55,19 @@ export interface WinLossTrade {
   sell: number
 }
 
+/** The newest stored insight note for this report, period and scope (compare its hash with the facts'). */
+export interface StoredNote {
+  id: string
+  dataHash: string
+  insights: Array<{ text: string; factIds: string[] }>
+}
+
 export interface WinLossReport {
   period: ReportPeriod
+  /** When the figures were read. */
+  generatedAt: string
+  scopeKey: string
+  note: StoredNote | null
   from: string
   fx: DisplayCurrency
   marginsHidden: boolean
@@ -59,6 +76,7 @@ export interface WinLossReport {
 }
 
 interface EnquiryRaw {
+  note: StoredNote | null
   fx_rate: Prisma.Decimal | null
   fx_date: Date | null
   enquiry_id: string | null
@@ -90,12 +108,17 @@ interface TradeRaw {
 async function load(period: ReportPeriod, user: ReportViewer, currency: string, now: Date): Promise<WinLossReport> {
   const from = periodStart(period, now)
   const showCosts = marginsVisible(user)
+  const scopeKey = maskKey(user)
   const [rows, trades] = await inReportTx(async (tx) => {
     const r = await tx.$queryRaw<EnquiryRaw[]>`
-      SELECT fx.rate AS fx_rate, fx.rate_date AS fx_date, o.enquiry_id, o.ref, o.client_id, c.name AS client_name,
+      SELECT fx.note, fx.rate AS fx_rate, fx.rate_date AS fx_date, o.enquiry_id, o.ref, o.client_id, c.name AS client_name,
              o.owner_id, o.outcome, o.lost_reason, o.decided_at, o.first_sent_at, o.days_to_quote,
              o.our_total_aed, o.winning_aed, o.price_gap_pct, o.landed_aed, o.trade_id, o.value_aed
-        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date
+        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date,
+                     (SELECT json_build_object('id', n.id, 'dataHash', n."dataHash", 'insights', n.insights)
+                        FROM ops.report_insight n
+                       WHERE n.report = 'winloss' AND n."periodKey" = ${period} AND n."scopeKey" = ${scopeKey}
+                       ORDER BY n."createdAt" DESC LIMIT 1) AS note
                 FROM (SELECT 1) one
                 LEFT JOIN LATERAL (SELECT "rateToAed", "rateDate" FROM ops.fx_rate
                                     WHERE currency = ${currency} AND "rateDate" <= current_date
@@ -118,6 +141,9 @@ async function load(period: ReportPeriod, user: ReportViewer, currency: string, 
   const fx = displayCurrency(currency, rows[0]?.fx_rate, rows[0]?.fx_date)
   return {
     period,
+    generatedAt: now.toISOString(),
+    scopeKey,
+    note: rows[0]?.note ?? null,
     from: from.toISOString(),
     fx,
     marginsHidden: !showCosts,

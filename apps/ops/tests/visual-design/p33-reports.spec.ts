@@ -36,6 +36,13 @@ const FRAMES = [
     note: 'Local database: different counts, people and rows (the board draws 23 items and six rows); sidebar and the relative "+n since Monday" line masked',
     masks: ['[data-part="sidebar"]', '[data-part="overdue-kpis"] small'],
   },
+  {
+    board: '54',
+    path: '/reports/winloss?period=12m',
+    limit: 0.2,
+    note: 'Local database: few decided quotations, different categories and clients; the insight notes are masked (model text or the facts fallback)',
+    masks: ['[data-part="sidebar"]', '[data-part="note"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

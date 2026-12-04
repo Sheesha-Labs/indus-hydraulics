@@ -34,6 +34,7 @@ import * as priceQuotation from './price-quotation.v1'
 import * as tenderRequirements from './tender-requirements.v1'
 import * as tenderQueryDraft from './tender-query-draft.v1'
 import * as approvedMakesCheck from './approved-makes-check.v1'
+import * as reportInsights from './report-insights.v1'
 
 /**
  * Prompts are versioned code (CLAUDE.md §9.9): the text of a released version never changes. A different
@@ -94,6 +95,8 @@ const RELEASED: Record<string, string> = {
   // S32-T04: commodity mapping for the approved-make check (Haiku); synthetic eval 6/6, USD 0.0002.
   'approved_makes_check@1': '8f3c43a13e6ea2dc56c8c5a963cb9c0b8615455310cac93c010a2549d94d58ba',
   'tender_requirements@1': '48171e110fb19dc948a191e5379b6f95c475613f4e8d882d33af60187457c39d',
+  // S33-T03: narrates computed report facts with citations (Sonnet, low effort).
+  'report_insights@1': '4593bd564a1c34b1ba7bdfd567fc90d95b399a39217499ab0615eaf8dbef653f',
 }
 
 describe('released prompts are byte-stable', () => {
@@ -131,6 +134,7 @@ describe('released prompts are byte-stable', () => {
     tenderRequirements,
     tenderQueryDraft,
     approvedMakesCheck,
+    reportInsights,
   ])('$PROMPT_VERSION', (m) => {
     const hash = createHash('sha256').update(JSON.stringify(m.SYSTEM_PARTS)).digest('hex')
     expect(hash).toBe(RELEASED[m.PROMPT_VERSION])
