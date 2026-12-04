@@ -108,6 +108,7 @@ function ShellFrame({
       live: counts,
       ...(counts.notifications !== undefined ? { notifications: counts.notifications } : {}),
       openCommand: () => open('command'),
+      openHelp: () => open('help'),
       openNotifications: () => open('notifications'),
       refresh: () => router.refresh(),
     }),

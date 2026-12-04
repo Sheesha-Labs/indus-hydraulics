@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { formatAnswer } from './answer-templates'
 import { describeQuery, groupAmount } from './describe'
 import { answerQuerySchema, typedQuerySchema } from './query-schema'
+import { rfqCoverageAnswer } from './rfq-coverage'
 
 describe('typed queries (board 208)', () => {
   it('validates every type and rejects anything else', () => {
@@ -94,5 +95,67 @@ describe('typed queries (board 208)', () => {
       )
     ).toBe('7 orders, the first 2: SO-0001; SO-0002.')
     expect(groupAmount('1234567.5', 2)).toBe('1,234,567.50')
+  })
+})
+
+describe('rfq coverage answer (S35-T04)', () => {
+  const groups = [
+    { name: 'Valves', trade: 'Valves', rfqRefs: ['IH-RFQ-2609-P08'], suppliers: ['Supplier A'] },
+    {
+      name: 'Instruments',
+      trade: 'Instruments',
+      rfqRefs: ['IH-RFQ-2609-P09'],
+      suppliers: ['Supplier B'],
+    },
+  ]
+  it('explains a line that went elsewhere, with the trade history count', () => {
+    expect(
+      rfqCoverageAnswer({
+        enquiryRef: 'ENQ-2026-0419',
+        found: true,
+        groups,
+        supplier: {
+          name: 'Supplier A',
+          found: true,
+          blocked: false,
+          gotRfqs: [{ ref: 'IH-RFQ-2609-P08', group: 'Valves' }],
+          rfqsEver: 38,
+          quotedInTrade: 0,
+        },
+        line: {
+          no: 12,
+          found: true,
+          description: 'Level gauge',
+          group: 'Instruments',
+          trade: 'Instruments',
+          sentToSupplier: false,
+          wentTo: ['Supplier B'],
+        },
+      })
+    ).toBe(
+      'Supplier A did get the valves RFQ, IH-RFQ-2609-P08, but not line 12. Line 12 is Level gauge (Instruments), and Supplier A has never quoted instruments in 38 RFQs, so it went to Supplier B only.'
+    )
+  })
+  it('a blocked supplier, an unknown enquiry, and the group summary', () => {
+    const base = { enquiryRef: 'ENQ-2026-0419', found: true, groups }
+    expect(
+      rfqCoverageAnswer({
+        ...base,
+        supplier: {
+          name: 'Supplier C',
+          found: true,
+          blocked: true,
+          gotRfqs: [],
+          rfqsEver: 4,
+          quotedInTrade: null,
+        },
+      })
+    ).toBe('Supplier C is blocked, so it gets no RFQs.')
+    expect(rfqCoverageAnswer({ enquiryRef: 'ENQ-1', found: false, groups: [] })).toBe(
+      'No enquiry ENQ-1 is on record.'
+    )
+    expect(rfqCoverageAnswer(base)).toBe(
+      'ENQ-2026-0419 has 2 trade groups. Valves: IH-RFQ-2609-P08 to Supplier A; Instruments: IH-RFQ-2609-P09 to Supplier B.'
+    )
   })
 })

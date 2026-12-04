@@ -120,3 +120,68 @@ test('board-226 · P35 guided tips sheet', async ({ page }) => {
   console.log(`board-226: ${ratio.toFixed(4)}`)
   expect(ratio).toBeLessThanOrEqual(limit)
 })
+
+// S35-T04: board 227 and shell S06A, the Help panel docked on Today. The page under it is masked (the boards
+// draw other pages), so the panel is what is compared.
+async function openHelp(page: Page) {
+  for (let i = 0; i < 20; i++) {
+    await page.locator('body').press('?')
+    if (await page.getByRole('complementary', { name: 'Help' }).isVisible()) return
+    await page.waitForTimeout(500)
+  }
+}
+
+for (const f of [
+  {
+    board: 'S06A',
+    limit: 0.2,
+    note: 'S35-T04: the panel on Today (the board shows it on Compare); its On this page lists Today’s how-tos; the Ask box and the shortcut list follow; main and sidebar masked',
+    ask: false,
+  },
+  {
+    board: '227',
+    limit: 0.2,
+    note: 'S35-T04: a how-to question answered from its article (the board shows a data answer); How to with the cancel article open; the message button sits in the footer; main and sidebar masked',
+    ask: true,
+  },
+] as const) {
+  test(`board-${f.board} · P35 help panel`, async ({ page, signedInAs }) => {
+    test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
+    await signedInAs('owner')
+    await prepare(page)
+    await page.setViewportSize({ width: 1440, height: 940 })
+    await page.goto('/today')
+    await settle(page)
+    await page.waitForLoadState('networkidle')
+    await openHelp(page)
+    const help = page.getByRole('complementary', { name: 'Help' })
+    await expect(help.getByRole('heading', { name: 'On this page' })).toBeVisible()
+    if (f.ask) {
+      await help
+        .getByLabel('Ask the Assistant about the console')
+        .fill('How do I cancel a quotation you already sent?')
+      await help.getByRole('button', { name: 'Ask', exact: true }).click()
+      await expect(help.locator('[data-part="help-answer"]')).toBeVisible()
+      await help
+        .getByRole('button', { name: /Cancel a quotation you already sent/ })
+        .last()
+        .click()
+    }
+    await page.waitForTimeout(400)
+    const masks = await boxesOf(page, ['[data-part="sidebar"]', 'main#content'])
+    const { ratio, size } = await compareToBoardPng(page, `${f.board}.png`, {
+      name: `p35-${f.board}`,
+      masks,
+    })
+    recordParity({
+      board: f.board,
+      group: 'P35 first day',
+      ratio,
+      area: `full frame ${size}, ${masks.length} masks`,
+      limit: f.limit,
+      note: f.note,
+    })
+    console.log(`board-${f.board}: ${ratio.toFixed(4)}`)
+    expect(ratio).toBeLessThanOrEqual(f.limit)
+  })
+}

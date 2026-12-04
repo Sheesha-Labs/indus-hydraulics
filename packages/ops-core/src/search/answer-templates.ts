@@ -31,7 +31,9 @@ function line(r: AnswerRow): string {
     .join(', ')
 }
 
-const NOUN: Readonly<Record<Exclude<TypedQuery['type'], 'unsupported'>, [string, string]>> = {
+const NOUN: Readonly<
+  Record<Exclude<TypedQuery['type'], 'unsupported' | 'rfq_coverage'>, [string, string]>
+> = {
   supplier_quotes_for_part: ['supplier quote', 'supplier quotes'],
   price_history: ['price', 'prices'],
   quotations: ['quotation', 'quotations'],
@@ -44,6 +46,7 @@ const NOUN: Readonly<Record<Exclude<TypedQuery['type'], 'unsupported'>, [string,
 
 export function formatAnswer(q: TypedQuery, rows: readonly AnswerRow[], total?: number): string {
   if (q.type === 'unsupported') return `I can't answer that from the records: ${q.reason}`
+  if (q.type === 'rfq_coverage') return '' // written by rfqCoverageAnswer from the coverage facts
   const [one, many] = NOUN[q.type]
   if (rows.length === 0) return `No ${many} match.`
   const n = total ?? rows.length

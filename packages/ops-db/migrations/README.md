@@ -247,3 +247,4 @@ Do not "fix" it by switching the views to `security_invoker`: Ops would lose the
 | `202612040640_ops_s35_exclude_dry_run.sql` | S35-T01: the S33 report views recreated with walk-through (dry-run) enquiries excluded. | not applied |
 | `202612040703_ops_s35_empty_state_copy.sql` | S35-T02 (225): one `help_article` row per empty state (kind empty_state, slug `empty.<key>`, awaiting sign-off), insert-if-missing so console edits are kept. | not applied |
 | `202612040733_ops_s35_tip_copy.sql` | S35-T03 (226): the five guided tips as `help_article` rows (kind tip, slug `tip.<key>`, awaiting sign-off), insert-if-missing. | not applied |
+| `202612040755_ops_s35_help_howto_articles.sql` | S35-T04 (227): 30 how-to `help_article` rows (the board's four, the two the empty states link to, one per page area) with page keys, awaiting sign-off, insert-if-missing. | not applied |

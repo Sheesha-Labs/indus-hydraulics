@@ -7,6 +7,7 @@ import { useRef, type ReactNode } from 'react'
 import Person from '../card/Person'
 import { cn } from '../lib/cn'
 import { LAYER, menuPanel } from '../overlay/styles'
+import { useShellLive } from './live'
 import { DEVICES_HREF, PROFILE_HREF } from './nav'
 
 export interface ProfileMenuUser {
@@ -39,6 +40,7 @@ export default function ProfileMenu({
   className,
 }: ProfileMenuProps) {
   const signOutForm = useRef<HTMLFormElement>(null)
+  const { openHelp } = useShellLive()
   // The visible avatar, name and role are hidden from assistive tech; this hidden text is the name, so it
   // always contains what is on screen (no aria-label).
   const name = <span className="sr-only">{`${user.name}, ${user.roleLabel}: account menu`}</span>
@@ -96,6 +98,14 @@ export default function ProfileMenu({
           <DropdownMenu.Item asChild className={PROFILE_ITEM}>
             <Link href={DEVICES_HREF as Route}>Devices</Link>
           </DropdownMenu.Item>
+          {openHelp ? (
+            <DropdownMenu.Item className={PROFILE_ITEM} onSelect={() => openHelp()}>
+              Help
+              <span aria-hidden="true" className="text-io-ink-3 text-[12px]">
+                ?
+              </span>
+            </DropdownMenu.Item>
+          ) : null}
           {websiteAdminHref ? (
             <>
               <DropdownMenu.Separator className={PROFILE_SEPARATOR} />

@@ -12,6 +12,8 @@ import type { NavKey } from './nav'
 export interface ShellLive {
   badges?: Partial<Record<NavKey, number>>
   openCommand?: () => void
+  /** S35-T04: the avatar menu's "Help" (the same docked panel as `?`). */
+  openHelp?: () => void
   /** The bell in TodayHeader (S02 surface "Notifications"). */
   openNotifications?: () => void
   /** The bell's live count (unread open notifications); overrides what the page rendered. */

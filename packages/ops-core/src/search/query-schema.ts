@@ -87,6 +87,15 @@ export const typedQuerySchema = z.discriminatedUnion('type', [
     includeEquivalents: z.boolean(),
     limit,
   }),
+  // S35-T04: "why didn't <supplier> get the RFQ for <enquiry>?" — which trade groups went to whom, and for a named
+  // supplier and line, why the line did or did not go to them. Code writes every reason from the records.
+  z.object({
+    type: z.literal('rfq_coverage'),
+    enquiryRef: z.string().trim().min(3).max(40),
+    // Nullable, not optional: structured outputs allow 24 optional fields across the whole union.
+    supplier: name.nullable(),
+    lineNo: z.number().int().min(1).max(9999).nullable(),
+  }),
   z.object({ type: z.literal('unsupported'), reason: z.string().max(200) }),
 ])
 export type TypedQuery = z.infer<typeof typedQuerySchema>

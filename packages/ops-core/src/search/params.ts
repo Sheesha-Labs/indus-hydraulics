@@ -148,6 +148,8 @@ export function fromTypedQuery(
       return { ...base, q: q.part, type: ['part', 'supplier_quote'] }
     case 'suppliers_for':
       return { ...base, q: q.part ?? q.trade ?? '', type: ['company'] }
+    case 'rfq_coverage':
+      return { ...base, q: q.enquiryRef, type: ['supplier_rfq'] }
     case 'unsupported':
       return base
   }

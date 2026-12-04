@@ -12,7 +12,7 @@
  *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
  *   bun run --filter @indus/ops eval -- --suite recommend [--dry-run]       (S16-T04, recommend_sources@1; dry run = no model)
  *   bun run --filter @indus/ops eval -- --suite price [--dry-run]           (S17-T02, price_quotation@1; dry run = code reasons)
- *   bun run --filter @indus/ops eval -- --suite answer-question            (S31-T02, answer_question@1; 18 of 20)
+ *   bun run --filter @indus/ops eval -- --suite answer-question            (S31-T02, S35-T04 rfq_coverage: answer_question@2; 23 of 23)
  *   bun run --filter @indus/ops eval -- --suite tender-requirements [--only <case>]  (S32-T02, tender_requirements@1)
  *   bun run --filter @indus/ops eval -- --suite tender-query                 (S32-T03, tender_query_draft@1)
  *   bun run --filter @indus/ops eval -- --suite approved-makes               (S32-T04, approved_makes_check@1)
