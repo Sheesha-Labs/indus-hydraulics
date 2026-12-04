@@ -7,6 +7,8 @@ import {
   absorbAction,
   clearHoldAction,
   disputeAction,
+  holdWrongEntityAction,
+  releaseHoldAction,
   resolveDisputeAction,
 } from '../../app/(console)/money/invoices/[no]/actions/invoice'
 
@@ -139,6 +141,72 @@ export function ClearHold({ no, clientId }: { no: string; clientId: string }) {
         onClick={() => run(() => clearHoldAction({ no, clientId, reason }), 'Hold cleared.')}
       >
         Clear credit hold
+      </Button>
+      <Msg m={message} />
+    </div>
+  )
+}
+
+/** Board 207 state 2: the bank confirmed the payment is ours after all (the Owner's). */
+export function ReleaseHold({ no, paymentId }: { no: string; paymentId: string }) {
+  const { pending, message, run } = useRun()
+  return (
+    <span className="flex items-center gap-2">
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={pending}
+        onClick={() =>
+          run(() => releaseHoldAction({ no, paymentId }), 'Released; it counts again.')
+        }
+      >
+        Confirmed ours · release
+      </Button>
+      <Msg m={message} />
+    </span>
+  )
+}
+
+/** Board 207 state 2: the remittance names another legal entity; the payment is held and the bank asked. */
+export function HoldWrongEntity({
+  no,
+  paymentId,
+  label,
+}: {
+  no: string
+  paymentId: string
+  label: string
+}) {
+  const { pending, message, run } = useRun()
+  const [payee, setPayee] = useState('')
+  const [open, setOpen] = useState(false)
+  if (!open)
+    return (
+      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
+        {label}: paid to another entity?
+      </Button>
+    )
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+      <input
+        aria-label="The entity named on the payment"
+        placeholder="The entity named on the payment"
+        value={payee}
+        onChange={(e) => setPayee(e.currentTarget.value)}
+        className={field}
+      />
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={pending || payee.trim().length < 2}
+        onClick={() =>
+          run(
+            () => holdWrongEntityAction({ no, paymentId, payee }),
+            'Held; a task asks you to confirm with the bank.'
+          )
+        }
+      >
+        Hold the payment
       </Button>
       <Msg m={message} />
     </div>

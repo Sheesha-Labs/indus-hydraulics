@@ -88,6 +88,8 @@ export async function reconcileObject(
       },
     ])
     for (const id of ids) await matchPayment(id)
+    const { mirrorInvoiceAllocations } = await import('../money/allocations-mirror')
+    await mirrorInvoiceAllocations(zohoId, client)
     return 'mirrored'
   }
   const map = await opsDb.zohoObjectMap.findUnique({

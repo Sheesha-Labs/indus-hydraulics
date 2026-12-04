@@ -138,6 +138,9 @@ export async function pollPage(
         customerId: r.customer_id != null ? String(r.customer_id) : null,
       }))
     for (const id of await mirrorZohoPayments(pays)) await matchPayment(id)
+    // S27-T03: what each payment was applied to in Zoho becomes allocations on our tax invoices (Zoho wins on money).
+    const { mirrorInvoiceAllocations } = await import('../money/allocations-mirror')
+    for (const p of pays) await mirrorInvoiceAllocations(p.id, c)
   }
   return {
     module,

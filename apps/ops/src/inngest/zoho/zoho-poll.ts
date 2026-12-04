@@ -6,6 +6,8 @@ import {
   zohoReady,
   ZOHO_MODULES,
 } from '../../server/zoho/poll'
+import { billsGranted, pollBills } from '../../server/zoho/bills'
+import { zohoClient } from '../../server/zoho/client'
 import { sweepDueItems } from '../../server/zoho/outbox'
 import { defineOpsFunction } from '../define'
 
@@ -58,6 +60,10 @@ export const zohoPoll = defineOpsFunction(
       await step.run(`advance-${mod}`, () => advanceCursor(mod, newest, totals.pages))
       out[mod] = totals
     }
-    return out
+    // S26-T04: supplier bills become supplier invoices and order costs, once the Owner granted bills read access.
+    const bills = await step.run('bills', async () =>
+      (await billsGranted()) ? pollBills(await zohoClient()) : { booked: 0, unmatched: 0 }
+    )
+    return { ...out, bills }
   }
 )
