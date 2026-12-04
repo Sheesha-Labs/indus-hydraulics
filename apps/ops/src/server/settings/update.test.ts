@@ -205,7 +205,10 @@ describe('updateSetting', () => {
         sensitive: true,
       }),
     ])
-    expect(h.revalidated).toEqual([['ops:setting:pricing.defaults', { expire: 0 }]])
+    expect(h.revalidated).toEqual([
+      ['ops:setting:pricing.defaults', { expire: 0 }],
+      ['ops:reports', { expire: 0 }],
+    ])
   })
 
   it('refuses a stale version with the plain sentence, writes nothing and purges nothing', async () => {
@@ -306,7 +309,10 @@ describe('markSignedOff', () => {
         after: 'signed_off',
       }),
     ])
-    expect(h.revalidated).toEqual([['ops:setting:pricing.defaults', { expire: 0 }]])
+    expect(h.revalidated).toEqual([
+      ['ops:setting:pricing.defaults', { expire: 0 }],
+      ['ops:reports', { expire: 0 }],
+    ])
 
     const again = await markSignedOff('pricing.defaults', OWNER)
     expect(again.alreadySignedOff).toBe(true)

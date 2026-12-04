@@ -137,6 +137,9 @@ export function revalidateSettings(keys: readonly SettingKey[]): void {
   // expire 0: the next read goes to the database, also from a route handler or a job, where
   // updateTag (Server Actions only) is not allowed.
   for (const key of new Set(keys)) revalidateTag(opsTags.setting(key), { expire: 0 })
+  // The report views read these rows; their cached results go with them (S33).
+  if (keys.some((k) => k.startsWith('reports.') || k === 'pricing.defaults'))
+    revalidateTag(opsTags.reports, { expire: 0 })
 }
 
 /**
