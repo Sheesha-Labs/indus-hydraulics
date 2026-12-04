@@ -21,7 +21,7 @@ import { LINK_MARK } from './request-supplier-documents'
  *                                 documents only when the email has really left (onSent), so an undone reminder is
  *                                 proposed again the next working day
  *
- * Always proposed for now (`alwaysAsk`): the runner has no send path for an email at an automatic level yet, so a
+ * Always proposed (`alwaysAsk`): the runner sends an email only from a decision (decisions.ts), so a
  * Balanced "Do quietly" would otherwise finish without sending. Template: `supplier_document_reminder` (awaiting
  * sign-off); no model call.
  */
@@ -78,7 +78,7 @@ const definition: ActionDefinition<ReminderInput, ReminderOut> = {
   surface: 'review',
   alwaysAsk: {
     guardrail: 'auto_send',
-    reason: 'Supplier emails ask until the automatic send path ships (S12)',
+    reason: 'An email is sent only when a person approves it',
   },
   batchable: true,
 

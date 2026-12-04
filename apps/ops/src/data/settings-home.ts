@@ -64,30 +64,38 @@ export interface RuleGroup {
 
 export async function getRulesSettings(): Promise<RuleGroup[]> {
   const metas = rulesKeys()
+  const entries = await settingEntries(metas.map((m) => m.key))
+  const sectionOf = new Map(metas.map((m) => [m.key, SECTION_LABEL[m.section]]))
+  const groups = new Map<string, RuleEntry[]>()
+  for (const e of entries) {
+    const section = sectionOf.get(e.key)!
+    groups.set(section, [...(groups.get(section) ?? []), e])
+  }
+  return [...groups].map(([section, entries]) => ({ section, entries }))
+}
+
+/** Typed settings rendered with RuleEditor on a designed page (follow-up, …): the keys that have a row. */
+export async function settingEntries(keys: SettingKey[]): Promise<RuleEntry[]> {
   const rows = await opsDb.settingsEntry.findMany({
-    where: { key: { in: metas.map((m) => m.key) } },
+    where: { key: { in: keys } },
     select: { key: true, value: true, version: true, signoffStatus: true },
   })
   const byKey = new Map(rows.map((r) => [r.key, r]))
-  const groups = new Map<string, RuleEntry[]>()
-  for (const m of metas) {
-    const row = byKey.get(m.key)
-    if (!row) continue
-    const section = SECTION_LABEL[m.section]
-    groups.set(section, [
-      ...(groups.get(section) ?? []),
+  return keys.flatMap((key) => {
+    const row = byKey.get(key)
+    if (!row) return []
+    return [
       {
-        key: m.key,
-        label: SETTINGS[m.key].label,
+        key,
+        label: SETTINGS[key].label,
         value: row.value,
         version: row.version,
         awaiting: row.signoffStatus === 'awaiting',
         // zod 4.6 returns schema objects with a non-plain prototype; a client component accepts plain objects only.
         schema: JSON.parse(
-          JSON.stringify(z.toJSONSchema(settingDef(m.key).schema, { unrepresentable: 'any', io: 'input' }))
+          JSON.stringify(z.toJSONSchema(settingDef(key).schema, { unrepresentable: 'any', io: 'input' }))
         ) as Record<string, unknown>,
       },
-    ])
-  }
-  return [...groups].map(([section, entries]) => ({ section, entries }))
+    ]
+  })
 }

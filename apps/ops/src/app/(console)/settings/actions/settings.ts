@@ -10,6 +10,7 @@ import {
   confirmSignoffAny,
   SIGNOFF_TABLE_NAMES,
 } from '../../../../server/settings/signoff-any'
+import { pageFor } from '../../../../lib/settings-meta'
 import { isSettingKey } from '../../../../server/settings/registry'
 import { SettingInvalidError, updateSetting } from '../../../../server/settings/update'
 
@@ -61,6 +62,7 @@ export const saveRuleSettingAction = defineAction({
     try {
       const out = await updateSetting(input.key, input.value, input.version, ctx.user)
       revalidatePath('/settings/rules')
+      revalidatePath(pageFor(input.key))
       revalidatePath('/settings')
       return { version: out.version }
     } catch (e) {

@@ -1,4 +1,5 @@
 import { Card, List } from '@indus/ops-ui/card'
+import { formatMoney } from '@indus/ops-ui/format'
 import type { TodayModel } from '../../data/today'
 import type { TodayRow } from '../../server/today/providers'
 
@@ -54,7 +55,7 @@ export function LateOrAtRisk({ rows }: { rows: TodayRow[] }) {
   )
 }
 
-/** The rail: this month (KPIs that arrive with later sprints show "—") and this week's dated work. */
+/** The rail: this month (quotations sent, win rate, cash due in 7 days) and this week's dated work. */
 export function TodayRail({ model }: { model: TodayModel }) {
   return (
     <>
@@ -69,12 +70,19 @@ export function TodayRail({ model }: { model: TodayModel }) {
           </div>
           <div className="flex justify-between gap-3">
             <dt>Quotations sent · win rate</dt>
-            <dd className="text-io-ink-3 m-0">— · arrives with quotations</dd>
+            <dd className="m-0 tabular-nums">
+              {model.kpi.sent} · {model.kpi.winRatePct == null ? '—' : `${model.kpi.winRatePct}%`}
+            </dd>
           </div>
           {model.kpi.showMoney ? (
             <div className="flex justify-between gap-3">
               <dt>Cash in next 7 days</dt>
-              <dd className="text-io-ink-3 m-0">— · arrives with Money</dd>
+              <dd className="m-0 tabular-nums">
+                {formatMoney('AED', model.kpi.cashNext7Aed, { decimals: 'list' }).text}
+                {model.kpi.cashNext7Count
+                  ? ` · ${model.kpi.cashNext7Count} invoice${model.kpi.cashNext7Count === 1 ? '' : 's'}`
+                  : ''}
+              </dd>
             </div>
           ) : null}
         </dl>

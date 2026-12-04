@@ -15,7 +15,7 @@ export default async function SettingsIntegrationsPage() {
   const [cards, zoho] = [await getIntegrationsStatus(), await getZohoCard(user)]
   return (
     <div data-built="settings-integrations" className="flex flex-col gap-5">
-      <IntegrationCards cards={cards} />
+      <IntegrationCards cards={cards} isOwner={user.role === 'owner'} />
       <ZohoCard zoho={zoho} />
     </div>
   )

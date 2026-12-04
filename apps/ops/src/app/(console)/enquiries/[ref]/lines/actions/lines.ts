@@ -8,7 +8,7 @@ import { changeEnquiryLines } from '../../../../../../server/enquiry/lines'
 /**
  * Changing an enquiry's lines after RFQs went out (S14-T03): a quantity, a spec note, a dropped line, a line added
  * to a trade group. The change is tracked and the suppliers it affects get an RFQ update card in Review (board 139).
- * (decision) The Lines tab that calls this is S09's board 164, not built yet.
+ * Called from the Lines tab's "Change lines" (?edit=1).
  */
 const qty = z
   .string()

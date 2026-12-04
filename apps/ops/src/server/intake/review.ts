@@ -4,7 +4,9 @@ import { descriptionSimilarity, findDuplicates, parseQuantity, partNoNorm } from
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import sharp from 'sharp'
 import { SafeError } from '../../lib/safe-message'
-import { writeTracked } from '../assistant/write-tracked'
+import { setActor, writeTracked } from '../assistant/write-tracked'
+import { revisedFromBatch, revisionNote } from '../enquiry/revision/from-batch'
+import { recordClientRevisionTx } from '../enquiry/revision/service'
 import { OPS_BUCKETS } from '../storage/buckets'
 import { getStorage } from '../storage/storage'
 import { bumpIntake } from './live'
@@ -602,7 +604,7 @@ export async function detectRevision(batchId: string): Promise<RevisionHit | nul
   return null
 }
 
-/** Records the person's choice on a detected revision: revision handling itself arrives with S23. */
+/** Records the person's choice on a detected revision. "Treat as new" stops here; a revision goes through applyIntakeAsRevision. */
 export async function recordRevisionIntent(
   p: Person,
   batchId: string,
@@ -738,4 +740,86 @@ export async function requestOriginalTarget(fileId: string): Promise<{
   if (!f.batch.mailMessageId)
     throw new SafeError('This file was uploaded, not emailed: there is no thread to reply in.')
   return { id: f.id, batchId: f.batchId, failureKind: f.failureKind, enquiryId: f.batch.enquiryId }
+}
+
+/**
+ * Board 17 "Apply as revision" (S23 wiring): the intake's lines are recorded as the client's revision R<n> of the
+ * matched enquiry (board 24 shows the diff and its supplier impact; nothing changes until a person applies it), the
+ * email is linked to that enquiry, and the intake is closed, so no new enquiry is made from it. One transaction.
+ */
+export async function applyIntakeAsRevision(
+  p: Person,
+  batchId: string
+): Promise<{ enquiryRef: string; label: string }> {
+  const hit = await detectRevision(batchId)
+  if (!hit) throw new SafeError('This intake no longer matches an open enquiry.')
+  return opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: p.id })
+    const b = await tx.intakeBatch.findUniqueOrThrow({
+      where: { id: batchId },
+      select: { status: true, mailMessageId: true },
+    })
+    if (b.status !== 'open') throw new SafeError('This intake is already closed.')
+    const { revised, kept, noQty } = await revisedFromBatch(tx, batchId, hit.enquiryId)
+    if (!revised.length) throw new SafeError('No line on this intake has a quantity to revise.')
+    const { label } = await recordClientRevisionTx(
+      tx,
+      { kind: 'user', id: p.id },
+      {
+        enquiryId: hit.enquiryId,
+        revised,
+        note: revisionNote(b.mailMessageId ? "the client's email" : 'an intake', kept, noQty),
+        sourceMessageId: b.mailMessageId,
+      }
+    )
+    await writeTracked(
+      tx,
+      {
+        actor: { kind: 'user', id: p.id },
+        enquiryId: hit.enquiryId,
+        subjectType: 'intake_file',
+        subjectId: batchId,
+        changes: [{ field: 'revision intent', before: null, after: 'revision', kind: 'decision' }],
+        note: `Recorded as client revision ${label} of ${hit.enquiryRef}`,
+      },
+      async (t) => {
+        if (b.mailMessageId)
+          await t.mailLink.upsert({
+            where: {
+              messageId_subjectType_subjectId: {
+                messageId: b.mailMessageId,
+                subjectType: 'enquiry',
+                subjectId: hit.enquiryId,
+              },
+            },
+            create: {
+              messageId: b.mailMessageId,
+              enquiryId: hit.enquiryId,
+              subjectType: 'enquiry',
+              subjectId: hit.enquiryId,
+              linkedBy: 'user',
+              confidence: 'sure',
+            },
+            update: {},
+          })
+        await t.intakeBatch.update({
+          where: { id: batchId },
+          data: {
+            status: 'cancelled',
+            revisionIntent: {
+              kind: 'revision',
+              enquiryId: hit.enquiryId,
+              ref: hit.enquiryRef,
+              label,
+              by: p.id,
+              at: new Date().toISOString(),
+            } as Prisma.InputJsonValue,
+            version: { increment: 1 },
+          },
+        })
+      }
+    )
+    await bumpIntake(batchId, tx)
+    return { enquiryRef: hit.enquiryRef, label }
+  }, TX_OPTIONS)
 }

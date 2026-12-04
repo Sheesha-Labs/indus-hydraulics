@@ -182,3 +182,38 @@ export async function getLines(ref: string, selectedNo: number | null): Promise<
     panel,
   }
 }
+
+/** The "Change lines" form on the Lines tab (S14-T03 wiring): the live lines and the trade groups to add into. */
+export interface ChangeLinesForm {
+  enquiryId: string
+  lines: Array<{
+    id: string
+    no: number
+    description: string
+    qty: string
+    uom: string
+    specNotes: string | null
+  }>
+  groups: Array<{ id: string; name: string }>
+}
+
+export async function getChangeLinesForm(ref: string): Promise<ChangeLinesForm | null> {
+  const e = await opsDb.enquiry.findUnique({
+    where: { ref },
+    select: {
+      id: true,
+      lines: {
+        where: { cancelledAt: null, status: { notIn: ['cancelled', 'regretted'] } },
+        orderBy: { no: 'asc' },
+        select: { id: true, no: true, description: true, qty: true, uom: true, specNotes: true },
+      },
+      tradeGroups: { orderBy: { name: 'asc' }, select: { id: true, name: true } },
+    },
+  })
+  if (!e) return null
+  return {
+    enquiryId: e.id,
+    lines: e.lines.map((l) => ({ ...l, qty: l.qty.toString() })),
+    groups: e.tradeGroups,
+  }
+}

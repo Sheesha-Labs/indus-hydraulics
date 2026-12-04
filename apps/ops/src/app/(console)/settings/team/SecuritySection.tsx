@@ -22,7 +22,7 @@ const TWO_STEP_NOTE = 'Always on for password sign-in. Google sign-in uses Googl
  * Board 84 "Security" (S03-T02): two-step verification, the last two sign-ins from auth_event, and the
  * changes that need a recent sign-in (password, backup codes), which open their panel here. Setting up
  * the authenticator is T01's enrolment (startTotpSetup → /sign-in/two-factor/setup → back here).
- * "Download my data" arrives with Data settings (S34). The page mounts it at #security.
+ * A person's data leaves through the Owner's export (Settings › Privacy, S34). The page mounts it at #security.
  */
 export default function SecuritySection({ security, now, open }: Props) {
   return (
@@ -85,13 +85,8 @@ export default function SecuritySection({ security, now, open }: Props) {
             : `${security.backupCodesLeft} backup codes left`}
         </span>
       ) : null}
-      <span className="flex items-center gap-2 text-[12.5px]">
-        <Button variant="link" disabled aria-describedby="download-data-note">
-          Download my data ↗
-        </Button>
-        <span id="download-data-note" className="text-io-ink-3 text-[12px]">
-          Arrives with Data settings
-        </span>
+      <span className="text-io-ink-3 text-[12px]">
+        Your data is in the Owner’s export (Settings › Privacy › Export everything).
       </span>
     </Card>
   )

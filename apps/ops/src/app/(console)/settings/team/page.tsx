@@ -1,5 +1,5 @@
 import { Banner } from '@indus/ops-ui/status'
-import { getTeamPage } from '../../../../data/team'
+import { getTeamPage, helperOpenWork } from '../../../../data/team'
 import { isRecentSignIn, myDevices, mySecurity } from '../../../../data/team-security'
 import { can, currentSessionId, requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
@@ -16,9 +16,6 @@ import TeamSection from './TeamSection'
 type Props = {
   searchParams: Promise<{ security?: string; transfer?: string; guard?: string }>
 }
-
-/** Open work the Helper holds: zero until S12 builds supplier RFQs (team.ts countOpenWork). */
-const NO_WORK = { supplierRfqs: 0, draftChasers: 0 }
 
 /**
  * Board 84 · Team, profile and devices (T7, S03-T03 owns the layout). Top to bottom as the board draws
@@ -45,6 +42,7 @@ export default async function SettingsTeamPage({ searchParams }: Props) {
   const manage = can(user, 'manage_team')
   const owner = team.members.find((m) => m.role === 'owner') ?? null
   const helper = team.members.find((m) => m.role === 'helper') ?? null
+  const helperWork = await helperOpenWork(manage ? (helper?.id ?? null) : null)
   const transferOpen = manage && query.transfer === '1' && isRecentSignIn(security.signedInAt, now)
 
   return (
@@ -74,7 +72,7 @@ export default async function SettingsTeamPage({ searchParams }: Props) {
           domain={team.workspaceDomain}
           manage={manage}
           transferOpen={transferOpen}
-          helperWork={NO_WORK}
+          helperWork={helperWork}
           now={team.now}
         />
       </div>
@@ -83,7 +81,7 @@ export default async function SettingsTeamPage({ searchParams }: Props) {
         ownerName={owner?.name ?? null}
         floorPct={team.floorPct}
         manage={manage}
-        helperWork={NO_WORK}
+        helperWork={helperWork}
       />
       <div className="grid grid-cols-3 items-start gap-4">
         <section id="profile" aria-label="Profile" className="min-w-0 scroll-mt-4">

@@ -8,6 +8,7 @@ import { requestActionQuietly } from '../../../../../../server/assistant/request
 import {
   acceptAllHigh,
   addManualLine,
+  applyIntakeAsRevision,
   batchOfCandidate,
   confirmCandidate,
   detectRevision,
@@ -111,12 +112,19 @@ export const revisionIntentAction = defineAction({
   name: 'intake.revision.intent',
   schema: z.object({ batchId: z.uuid(), intent: z.enum(['revision', 'new']) }),
   roles: [...roles],
-  handler: async (input, ctx) => {
+  handler: async (input, ctx): Promise<{ href: string | null }> => {
+    if (input.intent === 'revision') {
+      // S23 wiring: record R<n> on the matched enquiry and open its impact (board 24).
+      const r = await applyIntakeAsRevision(person(ctx.user), input.batchId)
+      revalidatePath(`/enquiries/${r.enquiryRef}`, 'layout')
+      return refresh(
+        { href: `/enquiries/${r.enquiryRef}/quotation?revision=${r.label}` },
+        input.batchId
+      )
+    }
     const hit = await detectRevision(input.batchId)
-    return refresh(
-      await recordRevisionIntent(person(ctx.user), input.batchId, input.intent, hit),
-      input.batchId
-    )
+    await recordRevisionIntent(person(ctx.user), input.batchId, input.intent, hit)
+    return refresh({ href: null }, input.batchId)
   },
 })
 

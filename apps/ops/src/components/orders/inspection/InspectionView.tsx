@@ -1,6 +1,8 @@
 import { CERTIFICATE_WORD, INSPECTION_WORD, type CertificateKind } from '@indus/ops-core'
 import { Card } from '@indus/ops-ui/card'
 import { Chip } from '@indus/ops-ui/status'
+import type { Route } from 'next'
+import Link from 'next/link'
 import type { Tone } from '@indus/ops-ui/types'
 import type { InspectionView as View } from '../../../server/orders/inspection'
 import {
@@ -260,9 +262,12 @@ export default function InspectionView({
               <CertificateForm orderRef={v.ref} inspectionId={i.id} lines={lines} />
             </Card>
             {i.status === 'failed' ? (
-              <p className="text-io-ink-3 m-0 text-[12px]" title="Arrives in a later release">
-                Open failed-inspection loop · arrives in a later release
-              </p>
+              <Link
+                href={`/orders/${v.ref}/exceptions/failed-inspection` as Route}
+                className="io-focus rounded-io-tag text-io-accent text-[12.5px] font-medium hover:underline"
+              >
+                Open the failed-inspection loop →
+              </Link>
             ) : null}
             <p className="text-io-ink-2 m-0 text-[12px]">
               Release with exception needs Krishan. A hold lifts when the reissued certificate is

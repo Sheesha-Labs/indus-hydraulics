@@ -12,7 +12,7 @@ import {
   type HolidayRow,
   type WeekendTable,
 } from '@indus/ops-core'
-import { opsDb, type $Enums } from '@indus/ops-db'
+import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import type { OpsUser } from '../lib/access-core'
 import { todayProviders, type TodayContext, type TodayRow } from '../server/today/providers'
 import { callbacksTodayRow, openCallbacksQuery } from './callbacks'
@@ -77,7 +77,16 @@ export interface TodayModel {
   done: TodayRow[]
   doneTotal: number
   thisWeek: TodayRow[]
-  kpi: { awaiting: number; showMoney: boolean }
+  kpi: {
+    awaiting: number
+    showMoney: boolean
+    /** Quotations sent since the 1st (Dubai), and won / (won + lost) of those decided since the 1st. */
+    sent: number
+    winRatePct: number | null
+    /** Unpaid tax invoices due in the next 7 days, in AED at each invoice's rate (null for the Helper). */
+    cashNext7Aed: string | null
+    cashNext7Count: number
+  }
   notifications: number
   paused: boolean
   /** The next deadline the late section knows of (board 182 "Calm"). */
@@ -89,6 +98,38 @@ export interface TodayModel {
 function dubaiMidnight(now: Date): Date {
   const w = wallTime(now, 'Asia/Dubai')
   return instantAt({ year: w.year, month: w.month, day: w.day }, 0, 0, 'Asia/Dubai')
+}
+
+/** Board 178's "This month" strip: four counts, read once per Today render. */
+async function monthKpis(now: Date, showMoney: boolean) {
+  const w = wallTime(now, 'Asia/Dubai')
+  const monthStart = instantAt({ year: w.year, month: w.month, day: 1 }, 0, 0, 'Asia/Dubai')
+  const in7 = new Date(dubaiMidnight(now).getTime() + 8 * 86_400_000)
+  const [sent, won, lost, due] = await Promise.all([
+    opsDb.quotation.count({ where: { sentAt: { gte: monthStart } } }),
+    opsDb.quotation.count({ where: { status: 'won', wonAt: { gte: monthStart } } }),
+    opsDb.quotation.count({ where: { status: 'lost', lostAt: { gte: monthStart } } }),
+    showMoney
+      ? opsDb.clientInvoice.findMany({
+          where: {
+            kind: 'tax_invoice',
+            status: { in: ['sent', 'part_paid'] },
+            dueAt: { gte: dubaiMidnight(now), lt: in7 },
+          },
+          select: { amountDue: true, currency: true, fxRateToAed: true },
+          take: 500,
+        })
+      : Promise.resolve([]),
+  ])
+  let cash = new Prisma.Decimal(0)
+  for (const d of due)
+    cash = cash.add(d.currency === 'AED' ? d.amountDue : d.amountDue.mul(d.fxRateToAed ?? 0))
+  return {
+    sent,
+    winRatePct: won + lost ? Math.round((won / (won + lost)) * 100) : null,
+    cashNext7Aed: showMoney ? cash.toDecimalPlaces(2).toString() : null,
+    cashNext7Count: due.length,
+  }
 }
 
 export async function getTodayModel(
@@ -172,7 +213,10 @@ export async function getTodayModel(
     oneWorkingDayAgo: since,
   }
   const providers = todayProviders(user.role)
-  const results = await opsDb.$transaction(providers.map((p) => p.query(ctx)))
+  const [results, kpis] = await Promise.all([
+    opsDb.$transaction(providers.map((p) => p.query(ctx))),
+    monthKpis(now, !helper || user.canSeeMargins),
+  ])
   const sections: Record<string, TodayRow[]> = { came_in: [], late: [], done: [], kpi: [], this_week: [] }
   providers.forEach((p, i) => {
     sections[p.section]!.push(...p.read(results[i] as never, ctx))
@@ -257,7 +301,7 @@ export async function getTodayModel(
     done: sections.done!,
     doneTotal,
     thisWeek: sections.this_week!,
-    kpi: { awaiting: total, showMoney: !helper || user.canSeeMargins },
+    kpi: { awaiting: total, showMoney: !helper || user.canSeeMargins, ...kpis },
     notifications,
     paused: !!pause?.pausedAt,
     nextDeadline: sections.this_week![0]

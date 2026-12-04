@@ -3,7 +3,17 @@ import { notFound } from 'next/navigation'
 import { ContactsEditor } from '../../../../../components/directory/DirectoryEditors'
 import { DocumentsRail } from '../../../../../components/directory/SupplierProfileParts'
 import LineCardSection from '../../../../../components/directory/LineCardSection'
+import {
+  SupplierOrdersSection,
+  SupplierPricesSection,
+  SupplierRfqsSection,
+} from '../../../../../components/directory/SupplierActivitySections'
 import HistoryTab from '../../../../../components/history/HistoryTab'
+import {
+  supplierPoRows,
+  supplierPriceRows,
+  supplierRfqRows,
+} from '../../../../../data/supplier-activity'
 import { supplierLessons, supplierProfileOnce } from '../../../../../data/suppliers'
 import { requireOpsUser } from '../../../../../lib/access'
 import { parseHistorySearch } from '../../../../../lib/history-params'
@@ -12,24 +22,9 @@ import { recordId, routeParam, supplierSection } from '../../../../../lib/route-
 
 /**
  * Board 129 · one supplier section (S10-T03): Contacts (add, prefer, remove; directory listings never receive mail),
- * Documents, Notes and lessons, the Line card (S10-T06) and History (S06). RFQs and quotes, Prices and Orders fill
- * in with S12, S16 and S24 and show what they will hold until then.
+ * Documents, Notes and lessons, the Line card (S10-T06) and History (S06); RFQs and quotes, Prices and Orders list
+ * what S12, S15, S16 and S24 recorded for this supplier.
  */
-const LATER: Record<string, { title: string; text: string }> = {
-  quotes: {
-    title: 'No RFQs or quotes yet',
-    text: 'Every RFQ sent to this supplier and every quote captured from them will list here (S12, S15).',
-  },
-  prices: {
-    title: 'No prices yet',
-    text: 'Prices quoted by this supplier, by part, appear once quotes are captured (S16).',
-  },
-  orders: {
-    title: 'No purchase orders yet',
-    text: 'Supplier POs, their ready dates and deliveries list here once orders start (S24).',
-  },
-}
-
 export default async function SuppliersIdSectionPage({
   params,
   searchParams,
@@ -70,8 +65,12 @@ export default async function SuppliersIdSectionPage({
       <Lessons supplierId={supplierId} />
     ) : s === 'line-card' ? (
       <LineCardSection supplierId={supplierId} />
+    ) : s === 'quotes' ? (
+      <SupplierRfqsSection rows={await supplierRfqRows(supplierId)} />
+    ) : s === 'prices' ? (
+      <SupplierPricesSection rows={await supplierPriceRows(supplierId)} />
     ) : (
-      <EmptyState title={LATER[s]!.title} text={LATER[s]!.text} align="left" />
+      <SupplierOrdersSection rows={await supplierPoRows(supplierId)} />
     )
   return (
     <div className="px-io-page-x max-w-[960px] py-6" data-built={`supplier-${s}`}>

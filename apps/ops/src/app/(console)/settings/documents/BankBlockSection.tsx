@@ -137,6 +137,7 @@ export default function BankBlockSection({
 
   return (
     <section
+      id="bank-block"
       aria-labelledby="bank-eyebrow"
       className="rounded-io-card border-io-line bg-io-card flex flex-col gap-3 border px-[18px] py-4"
     >

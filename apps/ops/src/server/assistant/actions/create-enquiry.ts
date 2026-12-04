@@ -10,7 +10,10 @@ import {
 } from '@indus/ops-core'
 import { resolveSpan, type SourceSpanDraft } from '@indus/ops-ai'
 import { opsDb, type Prisma } from '@indus/ops-db'
+import { SafeError } from '../../../lib/safe-message'
 import { createEnquiryFromBatch } from '../../enquiry/from-batch'
+import { revisedFromBatch, revisionNote } from '../../enquiry/revision/from-batch'
+import { recordClientRevisionTx } from '../../enquiry/revision/service'
 import { bumpIntake } from '../../intake/live'
 import { saveSpans } from '../../intake/spans'
 import { holidaysFor } from '../../mail-send/slot'
@@ -627,7 +630,7 @@ const definition: ActionDefinition<CreateEnquiryInput, CreateEnquiryOut> = {
               {
                 key: 'revision_impact',
                 label: 'Open revision impact',
-                consequence: 'Arrives with S23.',
+                consequence: `Records the client's revision of ${o.variant.ref} to check before it is applied; no new enquiry.`,
               },
             ]
           : null
@@ -669,8 +672,63 @@ const definition: ActionDefinition<CreateEnquiryInput, CreateEnquiryOut> = {
     const o = v.out
     const batchId = String(ctx.request.sourceVersion)
     const messageId = ctx.request.subjectId
-    if (ctx.chosenOption === 'revision_impact')
-      throw new Error('Revision impact arrives with S23: choose Treat as new, or reject.')
+    if (ctx.chosenOption === 'revision_impact' && o.variant?.kind === 'revision') {
+      // S23 wiring: this email's lines become client revision R<n> of the enquiry (board 24 shows the diff and
+      // supplier impact; nothing changes until a person applies it). No new enquiry, no acknowledgement.
+      const variant = o.variant
+      const { revised, kept, noQty } = await revisedFromBatch(tx, batchId, variant.enquiryId)
+      if (!revised.length)
+        throw new SafeError('No line on this email has a quantity to revise. Choose Treat as new.')
+      const { label } = await recordClientRevisionTx(
+        tx,
+        { kind: 'assistant', actionId: ctx.actionId },
+        {
+          enquiryId: variant.enquiryId,
+          revised,
+          note: revisionNote("the client's email", kept, noQty),
+          sourceMessageId: messageId,
+        }
+      )
+      await writeTracked(
+        tx,
+        {
+          actor: { kind: 'assistant' },
+          actionId: ctx.actionId,
+          enquiryId: variant.enquiryId,
+          subjectType: 'mail_message',
+          subjectId: messageId,
+          changes: [{ field: 'linked to', before: null, after: variant.ref, kind: 'status' }],
+          note: `Recorded as client revision ${label} of ${variant.ref}`,
+        },
+        async (t) => {
+          await t.mailLink.upsert({
+            where: {
+              messageId_subjectType_subjectId: {
+                messageId,
+                subjectType: 'enquiry',
+                subjectId: variant.enquiryId,
+              },
+            },
+            create: {
+              messageId,
+              enquiryId: variant.enquiryId,
+              subjectType: 'enquiry',
+              subjectId: variant.enquiryId,
+              linkedBy: 'assistant',
+              confidence: 'sure',
+              actionId: ctx.actionId,
+            },
+            update: {},
+          })
+          await t.intakeBatch.update({ where: { id: batchId }, data: { status: 'cancelled' } })
+        }
+      )
+      await bumpIntake(batchId, tx)
+      return {
+        note: `Client revision ${label} of ${variant.ref} recorded: open its Quotation tab to check and apply it`,
+        emit: [labelEvent(messageId, ctx.actionId, variant.enquiryId)],
+      }
+    }
     if (ctx.chosenOption === 'merge' && o.variant) {
       // Duplicate: this email joins the existing enquiry; no new number, no new lines.
       const variant = o.variant

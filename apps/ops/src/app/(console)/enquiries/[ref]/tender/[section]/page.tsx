@@ -1,7 +1,7 @@
+import { EmptyState } from '@indus/ops-ui/states'
 import { Banner } from '@indus/ops-ui/status'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
-import Arrives from '../../../../../../components/skeleton/Arrives'
 import BidSection from '../../../../../../components/tender/BidSection'
 import QueriesSection from '../../../../../../components/tender/QueriesSection'
 import RequirementsSection from '../../../../../../components/tender/RequirementsSection'
@@ -39,9 +39,10 @@ export default async function EnquiriesRefTenderSectionPage({
   if (!c) {
     if (!(await getRecordHeaderState('tender', enquiry))) notFound()
     return (
-      <Arrives
-        sprint="S32"
-        what="The tender sections appear once the enquiry is marked as a tender."
+      <EmptyState
+        title="Not a tender"
+        text="The tender sections appear once the enquiry is marked as a tender (Mark as tender in the enquiry’s side panel)."
+        align="left"
       />
     )
   }

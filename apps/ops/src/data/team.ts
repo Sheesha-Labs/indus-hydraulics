@@ -3,7 +3,8 @@ import { opsDb } from '@indus/ops-db'
 import { can, type HelperFlag, type OpsRole, type OpsUser } from '../lib/access'
 import { env } from '../lib/env'
 import { getSetting } from '../server/settings/get'
-import { inviteState, signatureToText } from '../server/access/team-core'
+import { countOpenWork } from '../server/access/team'
+import { inviteState, signatureToText, type OpenWork } from '../server/access/team-core'
 import { mailboxLabel, type ShellMailbox } from './shell'
 
 /**
@@ -160,4 +161,10 @@ export async function getInviteStep(): Promise<{
       : null,
     workspaceDomain: env().GOOGLE_WORKSPACE_DOMAIN,
   }
+}
+
+/** The Helper's open work, for the Remove dialog and the note under "What each role can do" (board 84). */
+export async function helperOpenWork(helperId: string | null): Promise<OpenWork> {
+  if (!helperId) return { supplierRfqs: 0, draftChasers: 0 }
+  return countOpenWork(opsDb, helperId)
 }

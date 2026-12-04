@@ -1,5 +1,7 @@
 import { Card } from '@indus/ops-ui/card'
 import { Chip } from '@indus/ops-ui/status'
+import type { Route } from 'next'
+import Link from 'next/link'
 import type { DeliveryView as View } from '../../../server/orders/delivery'
 import { Condition, GenerateDn, PodUpload, TrackingForm } from './DeliveryControls'
 
@@ -117,9 +119,12 @@ export default function DeliveryView({ v }: { v: View }) {
                 </Card>
               ) : null}
               {s.condition === 'accepted_with_remarks' ? (
-                <p className="text-io-ink-3 m-0 text-[12px]">
-                  Claim opens from here in a later release; the Owner has a task.
-                </p>
+                <Link
+                  href={`/orders/${v.ref}/exceptions/claim` as Route}
+                  className="io-focus rounded-io-tag text-io-accent text-[12.5px] font-medium hover:underline"
+                >
+                  Open a claim for the remarks →
+                </Link>
               ) : null}
             </div>
           </section>
