@@ -8233,3 +8233,39 @@ model DrillRun {
   @@map("drill_run")
   @@schema("ops")
 }
+
+/// S37-T04 · one backup or drill: storage_weekly, db_monthly, restore_drill (migration 202612041102).
+model BackupRun {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  kind       String
+  status     String
+  startedAt  DateTime  @db.Timestamptz(3)
+  finishedAt DateTime? @db.Timestamptz(3)
+  objects    Int?
+  bytes      BigInt?
+  sha256     String?
+  location   String?
+  detail     Json      @default("{}")
+  runById    String?   @db.Uuid
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([kind, startedAt(sort: Desc)], map: "backup_run_kind_started_idx")
+  @@map("backup_run")
+  @@schema("ops")
+}
+
+/// S37-T04 · the weekly storage copy's ledger: one row per (bucket, path, etag) copied to ops-backup.
+model BackupObject {
+  bucket             String
+  path               String
+  etag               String
+  size               BigInt    @default(0)
+  copiedAt           DateTime  @db.Timestamptz(3)
+  seenAt             DateTime  @db.Timestamptz(3)
+  sourceMissingSince DateTime? @db.Timestamptz(3)
+
+  @@id([bucket, path, etag])
+  @@index([sourceMissingSince], map: "backup_object_missing_idx")
+  @@map("backup_object")
+  @@schema("ops")
+}

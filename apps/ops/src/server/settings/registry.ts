@@ -553,6 +553,12 @@ const systemStates = z.strictObject({
   zohoFailingCopy: z.string().trim().min(10).max(300),
 })
 
+/** S37-T04: how long ops-backup keeps a copy deleted at the source, and how often a restore drill is due. */
+const backupPolicy = z.strictObject({
+  deletedObjectRetentionDays: z.number().int().min(7).max(365),
+  restoreDrillIntervalDays: z.number().int().min(30).max(365),
+})
+
 /** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
 const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
 
@@ -1195,6 +1201,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'First day: checklist closed',
     section: 'setup',
+  }),
+  'backup.policy': def({
+    schema: backupPolicy,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Backups: deleted-object retention and restore drill interval',
+    section: 'data',
   }),
   'system.states': def({
     schema: systemStates,
