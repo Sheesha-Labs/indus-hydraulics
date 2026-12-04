@@ -25,10 +25,11 @@ import { getSettings } from '../settings/get'
  * reference. The trigger supplier_payment_person_guard is the second line. The IBAN is opened server-side for the
  * Owner only; a Helper sees it masked (money.helperSeesBankDetails).
  */
-type Actor =
+export type PaymentActor =
   | { kind: 'user'; id: string; role: 'owner' | 'helper' }
   | { kind: 'assistant' }
   | { kind: 'system' }
+type Actor = PaymentActor
 const ACTIVE_PO = [
   'approved',
   'sent',
@@ -224,6 +225,8 @@ export async function preparePayment(
       | 'on_delivery'
       | 'days_after_invoice'
       | 'other'
+    /** For days_after_invoice: the N in "N days after the supplier's invoice". */
+    triggerDays?: number | null
   }
 ): Promise<string> {
   const po = await opsDb.supplierPo.findUnique({
@@ -269,6 +272,7 @@ export async function preparePayment(
         amount: new Prisma.Decimal(amount),
         currency: po.currency,
         trigger: i.trigger,
+        triggerDays: i.triggerDays ?? null,
         triggerMetAt: i.trigger === 'with_po' ? new Date() : null,
         bankAccountId: account?.id ?? null,
         requestedByKind: actor.kind === 'user' ? 'user' : actor.kind,
@@ -280,6 +284,23 @@ export async function preparePayment(
   }, TX_OPTIONS)
   await refreshChecks(actor, paymentId)
   return paymentId
+}
+
+/**
+ * Record the date a payment's trigger was met (S27-T04: the B/L captured, the inspection released, the goods ready,
+ * N days after the supplier's invoice). Only ever set once, never cleared here; the checks are re-run after it.
+ */
+export async function setTriggerMet(actor: Actor, paymentId: string, on: string): Promise<void> {
+  await opsDb.$transaction(async (tx) => {
+    await setActor(
+      tx,
+      actor.kind === 'user' ? { kind: 'user', id: actor.id } : { kind: actor.kind }
+    )
+    await tx.supplierPayment.updateMany({
+      where: { id: paymentId, triggerMetAt: null, status: { notIn: ['paid', 'cancelled'] } },
+      data: { triggerMetAt: new Date(`${on}T00:00:00Z`) },
+    })
+  }, TX_OPTIONS)
 }
 
 /** Re-run the checks and move the payment to what they say (never to approved or paid). */
