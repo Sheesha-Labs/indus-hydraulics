@@ -294,7 +294,9 @@ export function buildCapture(
         uomPrinted: l.uomPrinted ?? qtyParsed.unitText,
         uom: uom.code,
         unitPricePrinted: l.unitPricePrinted,
-        unitPrice: priced && usable ? unitReading : null,
+        // A price on another basis (per set, per 100) waits for a person (price_basis_conversion): the printed value
+        // and the conversion are on the exception; the unit price is written only by the choice on board 143.
+        unitPrice: priced && usable && !basis.needsDecision ? unitReading : null,
         unitPriceReading: unitReading,
         priceBasis: l.per,
         basisQty,

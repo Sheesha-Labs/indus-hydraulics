@@ -77,7 +77,8 @@ export async function supplierPriceRows(supplierId: string): Promise<SupplierPri
   const rows = await opsDb.supplierQuoteLine.findMany({
     where: {
       unitPrice: { not: null },
-      quote: { supplierId, status: { in: ['confirmed', 'needs_review'] } },
+      // Confirmed quotes only: a quote waiting for review may still hold a reading a person has not chosen.
+      quote: { supplierId, status: 'confirmed' },
     },
     orderBy: [{ quote: { receivedAt: 'desc' } }, { id: 'desc' }],
     take: LIMIT,

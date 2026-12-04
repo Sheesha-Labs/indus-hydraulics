@@ -292,7 +292,7 @@ describe('captureSupplierQuote · currency and decimals', () => {
     })
   })
 
-  it('European decimals per set of 2: printed kept, per piece derived, a basis hint', async () => {
+  it('European decimals per set of 2: printed kept, no unit price until a person decides the basis', async () => {
     const body =
       'Angebot 77-12\nPos 1 Kupplung KX-40, 1.385,00 EUR per set of 2, 3 sets, total 4.155,00 EUR'
     const ans: CaptureOutput = {
@@ -331,7 +331,8 @@ describe('captureSupplierQuote · currency and decimals', () => {
     expect(q.totalsMatch).toBe(true)
     expect(q.lines[0]).toMatchObject({
       unitPricePrinted: '1.385,00',
-      unitPrice: '1385',
+      unitPrice: null,
+      unitPriceReading: '1385',
       priceBasis: 'set',
       basisQty: '2',
       conversionNote: 'EUR 1.385,00 per set of 2 → 692.50 per piece',

@@ -410,6 +410,12 @@ async function createQuote(
   const lineIds: string[] = []
   for (const [li, l] of q.lines.entries()) {
     const m = maps[li]!
+    // Nothing unsure is written into a record (S36, unsure inventory): an unsure mapping (mapping_unsure, a kit
+    // covering several lines) stores no enquiry line, no kit lines and no kind read against the guessed line. The
+    // candidates stay on the exception, and the person's choice on board 143 writes them. The supplier's own
+    // regret or "to follow" is what they printed, so it is kept.
+    const unsure = m.confidence === 'unsure'
+    const mapped = unsure ? null : m.enquiryLineId
     const fields = Object.fromEntries(
       Object.entries(l.spanIdx).flatMap(([f, i]) => (id(i) ? [[f, id(i)!]] : []))
     )
@@ -417,12 +423,12 @@ async function createQuote(
     const row = await tx.supplierQuoteLine.create({
       data: {
         quoteId: quote.id,
-        enquiryLineId: m.enquiryLineId,
+        enquiryLineId: mapped,
         supplierItemNo: l.supplierItemNo,
         offeredPartNo: l.offeredPartNo,
         offeredMake: l.offeredMake,
         offeredDescription: l.description,
-        kind: m.kind,
+        kind: unsure && m.kind !== 'regret' && m.kind !== 'to_follow' ? 'exact' : m.kind,
         qtyOffered: l.qty,
         uom: l.uom ?? l.uomPrinted,
         unitPrice: l.unitPrice,
@@ -434,7 +440,7 @@ async function createQuote(
         stock: l.stock,
         moq: moq ? (moq.details.offered as string) : null,
         conditions: l.conditions.length ? l.conditions.join('; ') : null,
-        conditionLineIds: m.conditionLineIds,
+        conditionLineIds: unsure ? [] : m.conditionLineIds,
         promisedBy: day(l.promisedBy),
         unreadable: l.unreadable,
         weightKg: l.weightKg,
@@ -447,7 +453,7 @@ async function createQuote(
         mappingMethod: m.method,
         mappingConfidence: m.confidence,
         sourceSpanIds: Object.values(fields),
-        isAlternativeMake: m.isAlternativeMake,
+        isAlternativeMake: unsure ? false : m.isAlternativeMake,
         sourceHighlight: {
           fields,
           confidence: l.confidence,
@@ -461,22 +467,20 @@ async function createQuote(
     // An alternative the supplier offered on its own (no make question to decide) opens a pending deviation for the
     // client (S16 board 150 decides it); an exception-driven one opens when a person accepts it (board 143).
     if (
+      !unsure &&
       m.kind === 'alternative' &&
-      m.enquiryLineId &&
+      mapped &&
       !m.hints.some((h) => h.kind === 'make_differs')
     )
       await tx.deviation.create({
         data: {
-          enquiryLineId: m.enquiryLineId,
+          enquiryLineId: mapped,
           supplierQuoteLineId: row.id,
           field: l.offeredMake ? 'make' : 'other',
-          asked: ctx.lines.find((x) => x.enquiryLineId === m.enquiryLineId)?.partNo ?? null,
+          asked: ctx.lines.find((x) => x.enquiryLineId === mapped)?.partNo ?? null,
           offered: [l.offeredMake, l.offeredPartNo].filter(Boolean).join(' ') || null,
           status: 'pending',
-          printText: deviationText(
-            l,
-            ctx.lines.find((x) => x.enquiryLineId === m.enquiryLineId) ?? null
-          ),
+          printText: deviationText(l, ctx.lines.find((x) => x.enquiryLineId === mapped) ?? null),
         },
       })
     for (const h of m.hints) {
