@@ -72,7 +72,10 @@ export async function getRulesSettings(): Promise<RuleGroup[]> {
         value: row.value,
         version: row.version,
         awaiting: row.signoffStatus === 'awaiting',
-        schema: z.toJSONSchema(settingDef(m.key).schema, { unrepresentable: 'any', io: 'input' }) as Record<string, unknown>,
+        // zod 4.6 returns schema objects with a non-plain prototype; a client component accepts plain objects only.
+        schema: JSON.parse(
+          JSON.stringify(z.toJSONSchema(settingDef(m.key).schema, { unrepresentable: 'any', io: 'input' }))
+        ) as Record<string, unknown>,
       },
     ])
   }

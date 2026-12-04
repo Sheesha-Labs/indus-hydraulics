@@ -4,7 +4,7 @@ import { Button, ButtonLink, PaneTabs } from '@indus/ops-ui/controls'
 import { Drawer } from '@indus/ops-ui/overlay'
 import type { Route } from 'next'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { parseEvidenceId } from '@indus/ops-core'
 import type { WhyTab, WhyView } from '../../data/why'
@@ -124,6 +124,13 @@ export default function WhyDrawer({ view }: WhyDrawerProps) {
     depth.current = window.history.length
   }, [])
 
+  // S37-T03: a soft navigation away leaves the @drawer slot showing what it showed last (Next.js keeps an unmatched
+  // parallel slot as it was). The drawer belongs to /why/<id> only, so on any other URL it renders nothing. This
+  // replaces the slot's catch-all page, which Next.js 16.5's strict route matching reads as claiming every URL
+  // (sign-in and client pages then 404).
+  const pathname = usePathname()
+  const here = pathname.startsWith('/why/')
+
   const close = () => {
     setOpen(false)
     const extra = window.history.length - depth.current
@@ -131,6 +138,7 @@ export default function WhyDrawer({ view }: WhyDrawerProps) {
     else router.back()
   }
 
+  if (!here) return null
   return (
     <Drawer
       open={open}

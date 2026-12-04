@@ -63,8 +63,11 @@ export default function T7Settings({
         ) : null}
         <div
           data-slot="sections"
+          // It scrolls on its own: focusable so the keyboard can scroll a read-only page with no control in it
+          // (axe scrollable-region-focusable, S37-T03).
+          tabIndex={0}
           className={cn(
-            'flex min-h-0 min-w-0 flex-col overflow-y-auto',
+            'io-focus flex min-h-0 min-w-0 flex-col overflow-y-auto',
             subnav ? 'px-8 py-2' : 'px-7 py-5'
           )}
         >

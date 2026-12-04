@@ -184,7 +184,7 @@ export default function TemplateEditor({ t, canEdit }: { t: TemplateView; canEdi
             Adjusts phrasing from your last 200 sent emails of this kind. Learned phrases appear in{' '}
             <Link
               href={'/assistant/learned' as Route}
-              className="text-io-accent io-focus rounded-io-tag"
+              className="text-io-accent io-focus rounded-io-tag underline underline-offset-2"
             >
               Preferences learned
             </Link>

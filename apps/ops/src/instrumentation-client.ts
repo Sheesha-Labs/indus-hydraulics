@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/nextjs'
+import { captureRouterTransitionStart } from '@sentry/nextjs'
 import { scrubEvent } from './lib/sentry-scrub'
 
 // Indus Operations, browser. No Session Replay: it would record mail and prices.
@@ -15,3 +16,6 @@ Sentry.init({
   initialScope: { tags: { app: 'ops', runtime: 'client' } },
   beforeSend: (event) => scrubEvent(event),
 })
+
+// Navigation spans (the SDK asks for this hook in Next.js 16).
+export const onRouterTransitionStart = captureRouterTransitionStart
