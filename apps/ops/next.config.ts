@@ -53,6 +53,8 @@ export default withSentryConfig(nextConfig, {
   authToken: sentryAuthToken,
   silent: !process.env.CI,
   widenClientFileUpload: true,
+  // S37-T01: browser events post to our own origin; the proxy lets this one path through (public-paths.ts).
+  tunnelRoute: '/monitoring',
   sourcemaps: sentryAuthToken ? { deleteSourcemapsAfterUpload: true } : { disable: true },
   release: sentryAuthToken ? { create: true } : { create: false, name: '' },
   webpack: { treeshake: { removeDebugLogging: true } },
