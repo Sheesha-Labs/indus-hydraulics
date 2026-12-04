@@ -25,11 +25,11 @@ export default async function OrdersRefFreightPage({
   const r = routeParam(orderRef, ref)
   if ((await searchParams).view === 'split') {
     const s = await splitView(r)
-    if (!s) return <OrderTabEmpty tab="freight" />
+    if (!s) return <OrderTabEmpty tab="freight" orderRef={ref} />
     return <SplitView v={s} isOwner={user.role === 'owner'} />
   }
   const v = await freightView(r)
-  if (!v) return <OrderTabEmpty tab="freight" />
+  if (!v) return <OrderTabEmpty tab="freight" orderRef={ref} />
   const forwarders = await listForwarders(v.deliveryPoint)
   return <FreightView v={v} forwarders={forwarders} isOwner={user.role === 'owner'} />
 }

@@ -9,6 +9,7 @@ import { getLines } from '../../../../../data/lines'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * The Lines tab (T2; S16-T05 builds boards 164 and 169 as far as Compare needs): each line with its group and a
@@ -32,6 +33,12 @@ export default async function EnquiriesRefLinesPage({
   const selected = sp.line && /^\d{1,4}$/.test(sp.line) ? Number(sp.line) : null
   const v = await getLines(ref, selected)
   if (!v) notFound()
+  if (!v.rows.length)
+    return (
+      <div data-built="lines">
+        <ListEmpty k="enquiry_lines" vars={{ ref }} />
+      </div>
+    )
   return (
     <div
       data-built="lines"

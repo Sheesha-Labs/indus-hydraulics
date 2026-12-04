@@ -8,6 +8,7 @@ import NotificationsHistory from '../../../components/notifications/Notification
 import { notificationsPage, notificationsParams } from '../../../data/notifications'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 const TAB_WORD = { all: 'All', needs_you: 'Needs you', done_for_you: 'Done for you' } as const
 
@@ -55,6 +56,7 @@ export default async function NotificationsPage({
       <div data-built="notifications" className="flex max-w-[860px] flex-col gap-4">
         <NotificationsHistory
           rows={feed.rows}
+          {...(!sp.cursor && sp.tab === 'all' ? { empty: <ListEmpty k="notifications" /> } : {})}
           emptyText={
             sp.cursor
               ? 'Nothing older.'

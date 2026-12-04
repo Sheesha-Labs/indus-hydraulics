@@ -631,7 +631,7 @@ export async function getThread(
 }
 
 /** The two business mailboxes' addresses, for the rail and the composer ("sales@" / "purchase@" until connected). */
-export async function mailboxAddresses(): Promise<{ sales: string; purchase: string }> {
+export async function mailboxAddresses(): Promise<{ sales: string; purchase: string; connected: boolean }> {
   const rows = await opsDb.mailbox.findMany({
     where: { role: { in: ['client', 'supplier'] } },
     select: { address: true, role: true },
@@ -640,7 +640,11 @@ export async function mailboxAddresses(): Promise<{ sales: string; purchase: str
   const short = (a: string) => `${a.split('@')[0]}@`
   const sales = rows.find((r) => r.role === 'client')?.address
   const purchase = rows.find((r) => r.role === 'supplier')?.address
-  return { sales: sales ? short(sales) : 'sales@', purchase: purchase ? short(purchase) : 'purchase@' }
+  return {
+    sales: sales ? short(sales) : 'sales@',
+    purchase: purchase ? short(purchase) : 'purchase@',
+    connected: rows.length > 0,
+  }
 }
 
 // ── The Unsure pile (board 94) ───────────────────────────────────────────────────────────

@@ -6,6 +6,7 @@ import { getSuppliersTab } from '../../../../../data/sourcing'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 134 · Suppliers tab (T2; S12-T02/T03): the enquiry's lines in trade groups, one IH-RFQ ref each, with the
@@ -39,6 +40,12 @@ export default async function EnquiriesRefSuppliersPage({
           text="The sample record in this environment has no database row."
           align="left"
         />
+      </div>
+    )
+  if (!tab.groups.length && !tab.ungrouped.length)
+    return (
+      <div data-built="enquiry-suppliers">
+        <ListEmpty k="enquiry_suppliers" vars={{ ref }} />
       </div>
     )
   return <TradeGroupBoard tab={tab} />

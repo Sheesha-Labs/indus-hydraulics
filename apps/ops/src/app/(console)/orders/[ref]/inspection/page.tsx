@@ -21,7 +21,7 @@ export default async function OrdersRefInspectionPage({
   const r = routeParam(orderRef, ref)
   const sp = await searchParams
   const v = await inspectionView(r)
-  if (!v?.pos.length) return <OrderTabEmpty tab="inspection" />
+  if (!v?.pos.length) return <OrderTabEmpty tab="inspection" orderRef={ref} />
   const selected = typeof sp.po === 'string' && /^[0-9a-f-]{36}$/i.test(sp.po) ? sp.po : null
   return <InspectionView v={v} selected={selected} isOwner={user.role === 'owner'} />
 }

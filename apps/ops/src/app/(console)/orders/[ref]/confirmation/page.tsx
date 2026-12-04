@@ -31,7 +31,7 @@ export default async function OrdersRefConfirmationPage({
   const show = (await searchParams).doc === 'pi' ? 'pi' : 'oa'
   const v = await getConfirmation(r, show)
   // A fixture order outside production has no row: the tab's empty state (the layout 404s in production).
-  if (!v) return <OrderTabEmpty tab="confirmation" />
+  if (!v) return <OrderTabEmpty tab="confirmation" orderRef={ref} />
   const owner = user.role === 'owner'
   const base = `/orders/${v.orderRef}/confirmation`
   return (

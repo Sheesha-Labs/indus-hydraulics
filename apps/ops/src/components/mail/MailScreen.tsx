@@ -130,6 +130,7 @@ export default async function MailScreen({
             search={search}
             page={page}
             selectedId={thread?.id}
+            unconnected={!mailboxes.connected}
             caughtUp={
               counts.status.needsYou === 0 && counts.unsure === 0 ? { today: counts.today } : null
             }

@@ -76,3 +76,25 @@ for (const f of FRAMES) {
     expect(ratio).toBeLessThanOrEqual(f.limit)
   })
 }
+
+// S35-T02: board 225 is a state sheet; /_kit/empty lays the ten EmptyStates out the same way.
+test('board-225 · P35 empty states sheet', async ({ page }) => {
+  test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
+  await prepare(page)
+  await page.setViewportSize({ width: 1440, height: 940 })
+  await page.goto('/_kit/empty')
+  await settle(page)
+  await page.waitForLoadState('networkidle')
+  const { ratio, size } = await compareToBoardPng(page, '225.png', { name: 'p35-225' })
+  const limit = 0.05
+  recordParity({
+    board: '225',
+    group: 'P35 first day',
+    ratio,
+    area: `full frame ${size}`,
+    limit,
+    note: 'S35-T02: the registry fallback copy (pages read the Owner’s copy from help_article); kit 32px boxed buttons',
+  })
+  console.log(`board-225: ${ratio.toFixed(4)}`)
+  expect(ratio).toBeLessThanOrEqual(limit)
+})

@@ -1,5 +1,6 @@
 import { Card } from '@indus/ops-ui/card'
 import { TodayHeader } from '@indus/ops-ui/shell'
+import ListEmpty from '../../../components/states/ListEmpty'
 import { T8Today } from '@indus/ops-ui/templates'
 import { redirect } from 'next/navigation'
 import FinishSetupBanner from '../../../components/setup/FinishSetupBanner'
@@ -130,7 +131,17 @@ export default async function TodayPage() {
               />
             </section>
           ) : null}
-          {model.state === 'calm' ? <CalmState model={model} /> : <NeedsYou needs={model.needs} />}
+          {model.state === 'calm' &&
+          !model.cameIn.length &&
+          !model.late.length &&
+          !model.doneTotal ? (
+            // S35-T02 (board 225): nothing has come in at all yet, so say what fills Today.
+            <ListEmpty k="today" />
+          ) : model.state === 'calm' ? (
+            <CalmState model={model} />
+          ) : (
+            <NeedsYou needs={model.needs} />
+          )}
         </div>
       }
       cameIn={

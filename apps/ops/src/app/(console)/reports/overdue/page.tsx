@@ -14,7 +14,6 @@ import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
 import Link from 'next/link'
-import { EmptyState } from '@indus/ops-ui/states'
 import AgeingBars from '../../../../components/reports/AgeingBars'
 import ExportButton from '../../../../components/reports/ExportButton'
 import ReportStaleBanner from '../../../../components/reports/ReportStaleBanner'
@@ -29,6 +28,7 @@ import {
 } from '../../../../data/reports/overdue'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
 
@@ -108,17 +108,7 @@ export default async function ReportsOverduePage({
       <div data-built="reports-overdue" className="flex flex-col gap-4">
         <ReportStaleBanner freshness={r.freshness} />
         {r.items.length === 0 ? (
-          // Copy lives here until S35-T02 moves report copy into the help content.
-          <EmptyState
-            positive
-            title="Nothing is overdue"
-            text="Everything is within its time. New items appear here when a reply, quotation, call-back or invoice runs late."
-            actions={
-              <Link href="/today" className="text-io-accent io-focus rounded-io-tag text-[12.5px]">
-                Go to Today
-              </Link>
-            }
-          />
+          <ListEmpty k="overdue" />
         ) : (
           <>
             <OverdueKpis kpis={kpis} currency={r.fx.currency} slaTargetPct={r.slaTargetPct} />

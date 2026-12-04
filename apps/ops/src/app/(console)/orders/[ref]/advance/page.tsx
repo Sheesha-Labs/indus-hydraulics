@@ -36,7 +36,7 @@ export default async function OrdersRefAdvancePage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/advance`))
   const v = await getAdvance(routeParam(orderRef, ref))
-  if (!v || !v.doc || v.pct === 0) return <OrderTabEmpty tab="advance" />
+  if (!v || !v.doc || v.pct === 0) return <OrderTabEmpty tab="advance" orderRef={ref} />
   const status = v.received
     ? `Received ${v.received}`
     : v.invoice?.status === 'part_paid'

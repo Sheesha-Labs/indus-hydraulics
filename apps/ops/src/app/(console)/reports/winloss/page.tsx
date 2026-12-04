@@ -11,7 +11,6 @@ import { Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
-import { EmptyState } from '@indus/ops-ui/states'
 import CategoryTable from '../../../../components/reports/CategoryTable'
 import ExportButton from '../../../../components/reports/ExportButton'
 import ClientTable from '../../../../components/reports/ClientTable'
@@ -22,6 +21,7 @@ import { noteFor } from '../../../../data/reports/notes'
 import { getWinLossReport, winLossParams } from '../../../../data/reports/winloss'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
 const MONTH = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', month: 'short' })
@@ -87,7 +87,7 @@ export default async function ReportsWinlossPage({
     >
       <div data-built="reports-winloss" className="flex flex-col gap-4">
         {r.enquiries.length < MIN_RECORDS ? (
-          <EmptyState list="reports" />
+          <ListEmpty k="reports" />
         ) : (
           <>
             <WinLossKpis k={k} currency={currency} range={range} />

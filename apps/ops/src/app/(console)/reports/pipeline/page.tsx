@@ -5,7 +5,6 @@ import { Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
-import { EmptyState } from '@indus/ops-ui/states'
 import ExportButton from '../../../../components/reports/ExportButton'
 import ForecastBars from '../../../../components/reports/ForecastBars'
 import InsightNote from '../../../../components/reports/InsightNote'
@@ -21,6 +20,7 @@ import {
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 import { pipelineFacts } from '../../../../server/reports/pipeline-facts'
+import ListEmpty from '../../../../components/states/ListEmpty'
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
 /** Fewer open enquiries than this: the report has nothing to say yet (board 225). */
@@ -94,7 +94,7 @@ export default async function ReportsPipelinePage({
     >
       <div data-built="reports-pipeline" className="flex flex-col gap-4">
         {rows.length < MIN_RECORDS ? (
-          <EmptyState list="reports" />
+          <ListEmpty k="reports" />
         ) : (
           <>
             <PipelineKpis

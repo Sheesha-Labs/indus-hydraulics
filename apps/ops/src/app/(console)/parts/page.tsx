@@ -14,6 +14,7 @@ import {
 } from '../../../data/parts'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 /**
  * Board 162 · Parts (T1, S29-T01): search-first ("6316 C3 also matches 6316C3, 6316-C3, 6316-2RS-C3"), the saved
@@ -83,6 +84,7 @@ export default async function PartsPage({
           page={page}
           nextHref={page.nextCursor ? href({ cursor: page.nextCursor }) : null}
           firstHref={sp.cursor ? href({ cursor: null }) : null}
+          emptyState={sp.q || view !== 'all' ? undefined : <ListEmpty k="parts" />}
           empty={
             sp.q
               ? {

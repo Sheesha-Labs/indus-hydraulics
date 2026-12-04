@@ -16,6 +16,7 @@ import {
 } from '../../../data/orders'
 import { requireOpsUser } from '../../../lib/access'
 import { signInFor } from '../../../lib/page-access'
+import ListEmpty from '../../../components/states/ListEmpty'
 
 const LABEL: Record<OrderView, string> = {
   open: 'Open',
@@ -171,6 +172,8 @@ export default async function OrdersPage({
             rows={list.rows}
             rowKey={(r) => r.id}
           />
+        ) : Object.values(list.counts).every((n) => !n) ? (
+          <ListEmpty k="orders" />
         ) : (
           <EmptyState
             title={params.view === 'open' ? 'No open orders' : `No orders in ${LABEL[params.view]}`}

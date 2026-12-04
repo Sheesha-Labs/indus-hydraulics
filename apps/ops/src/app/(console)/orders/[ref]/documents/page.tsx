@@ -17,6 +17,6 @@ export default async function OrdersRefDocumentsPage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/documents`))
   const v = await documentsView(routeParam(orderRef, ref))
-  if (!v) return <OrderTabEmpty tab="documents" />
+  if (!v) return <OrderTabEmpty tab="documents" orderRef={ref} />
   return <DocumentsView v={v} isOwner={user.role === 'owner'} />
 }

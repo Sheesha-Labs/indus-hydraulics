@@ -10,6 +10,7 @@ import { getQuestionsTab } from '../../../../../data/enquiry-questions'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 171 · Questions tab (T2; S09-T07): the client section — questions on the held lines, the Assistant's clock,
@@ -64,11 +65,7 @@ export default async function EnquiriesRefQuestionsPage({
             questions={t.questions}
           />
         ) : (
-          <EmptyState
-            title="No questions to the client"
-            text="When a line cannot be sourced until the client answers (trim, scope, connection), ask here: only those lines wait, the rest go to suppliers."
-            align="left"
-          />
+          <ListEmpty k="enquiry_questions" vars={{ ref: t.ref }} />
         )}
         {t.cards.map((card) => (
           <ReviewCardClient

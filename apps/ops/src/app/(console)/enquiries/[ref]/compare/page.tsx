@@ -28,6 +28,7 @@ import { listCapturedQuotes, type CapturedQuoteRow } from '../../../../../data/q
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 148 · Compare (S16-T02, T6): scenario cards, the view tabs (As quoted, Landed in AED, Landed in the
@@ -215,11 +216,7 @@ export default async function EnquiriesRefComparePage({
               rowTone={(r) =>
                 r.status === 'superseded' || r.status === 'rejected' ? 'mute' : undefined
               }
-              empty={
-                <p className="text-io-ink-3 px-4 py-6 text-[13px]">
-                  No supplier quotes captured yet.
-                </p>
-              }
+              empty={<ListEmpty k="enquiry_compare" vars={{ ref }} bare />}
             />
             <ManualDrop enquiryRef={ref} recipients={list.recipients} />
             <p className="text-io-ink-3 m-0 text-[12px]">

@@ -17,6 +17,6 @@ export default async function OrdersRefInvoicesPage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/invoices`))
   const v = await invoicesView(routeParam(orderRef, ref))
-  if (!v) return <OrderTabEmpty tab="invoices" />
+  if (!v) return <OrderTabEmpty tab="invoices" orderRef={ref} />
   return <InvoicesView v={v} isOwner={user.role === 'owner'} />
 }

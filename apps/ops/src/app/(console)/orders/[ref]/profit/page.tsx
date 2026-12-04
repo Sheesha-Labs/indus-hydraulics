@@ -17,6 +17,6 @@ export default async function OrdersRefProfitPage({
   const { ref } = await params
   const user = await requireOpsUser().catch(signInFor(`/orders/${ref}/profit`))
   const v = await profitView(routeParam(orderRef, ref), user)
-  if (!v) return <OrderTabEmpty tab="profit" />
+  if (!v) return <OrderTabEmpty tab="profit" orderRef={ref} />
   return <ProfitView v={v} isOwner={user.role === 'owner'} />
 }

@@ -1,5 +1,4 @@
 import { Banner } from '@indus/ops-ui/status'
-import { EmptyState } from '@indus/ops-ui/states'
 import FollowUpTimeline from '../../../../../components/enquiry/followup/FollowUpTimeline'
 import LogFollowUpForm from '../../../../../components/enquiry/followup/LogFollowUpForm'
 import HistoryTab from '../../../../../components/history/HistoryTab'
@@ -14,6 +13,7 @@ import { requireOpsUser } from '../../../../../lib/access'
 import { parseHistorySearch } from '../../../../../lib/history-params'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
+import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 113 · the enquiry's Activity tab (T2): Timeline | History. History is S06's RecordHistory over every
@@ -43,11 +43,7 @@ export default async function EnquiriesRefActivityPage({
     if (!board?.quotation)
       return (
         <div data-built="follow-up">
-          <EmptyState
-            title="No quotation sent yet"
-            text="Follow-up starts once a quotation has been sent to the client."
-            align="left"
-          />
+          <ListEmpty k="enquiry_follow_up" vars={{ ref: r }} />
         </div>
       )
     const q = board.quotation
