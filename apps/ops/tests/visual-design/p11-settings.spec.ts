@@ -78,6 +78,13 @@ const FRAMES = [
     note: 'S34-T03: the list holds every live template (55 locally, grouped by who it goes to) where the board lists sixteen; the body is an editable text box with the variables beside it (the board inlines tags); the preview uses stand-in values (record picker not built); sidebar and template list masked',
     masks: ['[data-part="sidebar"]', 'nav[aria-label="Email templates"]'],
   },
+  {
+    board: '217',
+    path: '/settings/privacy',
+    limit: 0.2,
+    note: 'S34-T04: the region names the real database and functions regions (the board has none); the AI statement is the plan’s §10.7 text awaiting the Owner’s check; purge mode added under retention; the S31 search index card sits below; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

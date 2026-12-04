@@ -1,19 +1,22 @@
+import PrivacyPanel from '../../../../components/settings/PrivacyPanel'
 import SearchIndexCard from '../../../../components/settings/SearchIndexCard'
-import Arrives from '../../../../components/skeleton/Arrives'
 import { indexHealth } from '../../../../data/search-index'
+import { getPrivacyView } from '../../../../data/settings-privacy'
 import { requireOpsUser } from '../../../../lib/access'
 import { signInFor } from '../../../../lib/page-access'
 
 /**
- * Settings › privacy (T7 body; the layout draws the header and sub-nav). S31 adds the search index card; S34
- * builds export, retention and deletion.
+ * Board 217 · Data and privacy (T7 body, S34-T04): export everything, retention and the purge mode, mailbox
+ * deletion and the audit export, where the data lives and the AI provider statement; the S31 search index card
+ * below. Everything that changes something is the Owner's.
  */
 export default async function SettingsPrivacyPage() {
-  const user = await requireOpsUser().catch(signInFor(`/settings/privacy`))
+  const user = await requireOpsUser().catch(signInFor('/settings/privacy'))
+  const [view, index] = [await getPrivacyView(), await indexHealth()]
   return (
     <div className="flex flex-col gap-4">
-      <SearchIndexCard rows={await indexHealth()} canRebuild={user.role === 'owner'} />
-      <Arrives sprint="S34" what="Board 217: export, retention and deletion." />
+      <PrivacyPanel v={view} isOwner={user.role === 'owner'} />
+      <SearchIndexCard rows={index} canRebuild={user.role === 'owner'} />
     </div>
   )
 }

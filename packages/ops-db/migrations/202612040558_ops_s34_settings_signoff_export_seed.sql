@@ -97,7 +97,7 @@ GRANT SELECT, INSERT, UPDATE ON ops.data_export TO ops_app;
 
 INSERT INTO "ops"."settings_entry" ("key", "value", "version", "ownerOnly", "signoffStatus", "updatedAt")
 VALUES
-  ('privacy.ai_statement', '{"text":"Indus Operations sends email text, attachments and record details to Anthropic to read, draft and check work. Under Anthropic commercial terms, inputs and outputs sent through the API are not used to train models; they are kept for a limited time for abuse monitoring and then deleted. No card or bank details are sent.","checkedAt":null,"sourceUrls":[]}', 0, true, 'awaiting', now()),
+  ('privacy.ai_statement', '{"text":"To read emails and documents, Indus Operations sends their text to Anthropic''s API. Under Anthropic''s commercial terms, data sent through the API is not used to train its models. Anthropic keeps API inputs and outputs only for a limited period for abuse monitoring, then deletes them. Supplier research sends part descriptions, never client names, to Anthropic''s web search.","checkedAt":null,"sourceUrls":[]}', 0, true, 'awaiting', now()),
   ('privacy.data_region', '{"database":"Supabase ap-south-1 (Mumbai)","functions":"Vercel bom1 (Mumbai)","confirmedAt":null}', 0, true, 'awaiting', now()),
   ('retention.purge_mode', '{"mode":"dry_run"}', 0, true, 'awaiting', now()),
   ('export.link_hours', '{"hours":24}', 0, true, 'awaiting', now())

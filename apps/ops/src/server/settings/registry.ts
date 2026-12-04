@@ -534,7 +534,8 @@ const visitorSender = z.strictObject({
   mode: z.enum(['no_reply', 'sales']),
 })
 
-const retention = z.strictObject({ years: wholeNumber(1, 20, 'years') })
+/** S34: at least five years (UAE commercial and VAT record keeping). */
+const retention = z.strictObject({ years: wholeNumber(5, 20, 'years') })
 
 const auth = z.strictObject({
   /** Display only: Auth.js reads 8 h from code; making it live is an S34 item. */
