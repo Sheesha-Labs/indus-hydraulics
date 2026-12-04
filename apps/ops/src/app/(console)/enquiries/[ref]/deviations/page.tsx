@@ -74,7 +74,12 @@ export default async function EnquiriesRefDeviationsPage({
               </div>
             ))
           ) : (
-            <ListEmpty k="enquiry_deviations" vars={{ ref }} bare />
+            // S37-T03: a table's children are rows (axe aria-required-children), so the empty state sits in one.
+            <div role="row">
+              <div role="cell">
+                <ListEmpty k="enquiry_deviations" vars={{ ref }} bare />
+              </div>
+            </div>
           )}
         </div>
         <span className="text-io-ink-3 text-[12px] leading-[1.45]">

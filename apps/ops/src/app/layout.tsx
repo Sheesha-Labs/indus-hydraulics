@@ -18,6 +18,8 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: 'Indus Operations',
   robots: { index: false, follow: false },
+  // S37-T03: name the icon so browsers stop asking for /favicon.ico (a 404 on every first page load).
+  icons: { icon: '/icon.svg' },
 }
 
 /**

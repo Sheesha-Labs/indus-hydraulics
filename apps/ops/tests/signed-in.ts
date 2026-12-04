@@ -44,6 +44,12 @@ export async function signInByEmail(
 export const test = base.extend<{
   signedInAs: (who: DemoUser, opts?: { tips?: boolean }) => Promise<void>
 }>({
+  // S37-T03: under `next dev` 16.5 injects its dev-tools portal (`nextjs-portal`), which takes Tab focus and fails
+  // axe; production never has it. Every spec runs against the dev server, so the portal is removed as it appears.
+  page: async ({ page }, provide) => {
+    await stripDevPortal(page)
+    await provide(page)
+  },
   // Playwright's fixture callback, named `provide` so the React hooks lint does not read it as `use()`.
   signedInAs: async ({ page }, provide) => {
     await provide(async (who, opts) => {
@@ -53,5 +59,13 @@ export const test = base.extend<{
     })
   },
 })
+
+/** Removes Next's dev-tools portal from every document the page or context opens (dev server only). */
+export async function stripDevPortal(target: { addInitScript: (fn: () => void) => Promise<void> }) {
+  await target.addInitScript(() => {
+    const drop = () => document.querySelectorAll('nextjs-portal').forEach((el) => el.remove())
+    new MutationObserver(drop).observe(document, { childList: true, subtree: true })
+  })
+}
 
 export { expect }

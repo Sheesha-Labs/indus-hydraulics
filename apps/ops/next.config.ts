@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Type checking is CI's job (`checks`), not the build's, as in apps/web.
   typescript: { ignoreBuildErrors: true },
   poweredByHeader: false,
+  // S37-T03: Next 16.5's dev-tools indicator injects focusable controls and inline styles into every page under
+  // `next dev` (keyboard and CSP specs then trip on it). Production never has it; errors still show in the overlay.
+  devIndicators: false,
   images: { unoptimized: true },
   // S08: the intake parsers load native or worker code that must not be bundled (pdfjs legacy build, SheetJS
   // in a worker thread, sharp's native binary, exceljs and mammoth's zip readers).
