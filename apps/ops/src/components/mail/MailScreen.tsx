@@ -20,6 +20,8 @@ import LinkToModal from './LinkToModal'
 import MailRail from './MailRail'
 import ThreadList from './ThreadList'
 import ThreadReading from './ThreadReading'
+import { badgeFor } from '@indus/ops-core'
+import { heldStates } from '../../server/integrations/held-states'
 
 /**
  * Board 91 (T3 three-pane mail, plus the Assistant pane): rendered by the folder page and the thread page so
@@ -54,13 +56,25 @@ export default async function MailScreen({
   /** Overlays on the page (S05-T06's Link to… modal). */
   children?: React.ReactNode
 }) {
-  const [counts, page, mailboxes, thread, nonce] = await Promise.all([
+  const [counts, listed, mailboxes, thread, nonce, held] = await Promise.all([
     folderCounts(),
     listThreads(folder, search),
     mailboxAddresses(),
     threadId ? getThread(threadId, user, undefined, { all: search.all }) : Promise.resolve(null),
     headers().then((h) => h.get('x-nonce') ?? undefined),
+    heldStates(),
   ])
+  // S36-T01 (board 220): what a system state is doing to each row ("In queue", "Not read yet").
+  const page = {
+    ...listed,
+    rows: listed.rows.map((r) => {
+      const b = badgeFor(
+        { kind: 'mail', mailboxId: r.mailboxId, awaitingClassification: r.awaitingClassification },
+        held
+      )
+      return b ? { ...r, held: b } : r
+    }),
+  }
   if (threadId && !thread) notFound()
 
   let reading: React.ReactNode

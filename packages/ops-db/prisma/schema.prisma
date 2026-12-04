@@ -1750,6 +1750,8 @@ enum IntegrationStatus {
   error
   paused
   disconnected
+  /// S36: rate-limited, still syncing more slowly.
+  degraded
 
   @@schema("ops")
 }
@@ -1848,6 +1850,8 @@ enum AiPurpose {
 
   /// S31: command-bar answers (a typed query, never SQL).
   answer_question
+  /// S36: the AI circuit breaker's probe.
+  health_probe
 
   @@schema("ops")
 }
@@ -1942,6 +1946,12 @@ enum NotificationEvent {
   intake_not_reaching
   callback_requested
   task_due
+  /// S36: system states raise their own notifications.
+  ai_provider_unavailable
+  zoho_sync_failing
+  fx_stale
+  send_needs_decision
+  job_finished
 
   @@schema("ops")
 }
@@ -3185,6 +3195,14 @@ model OutboundEmail {
   companyId            String?          @db.Uuid
   contactId            String?          @db.Uuid
   retryOfId            String?          @db.Uuid
+  /// S36-T03 (board 222): the classified failure and the person's decision on it. A retry is a new row.
+  failureKind          String?
+  failureDetail        Json?
+  smtpCode             String?
+  attemptNo            Int              @default(1) @db.SmallInt
+  decision             String?
+  decisionById         String?          @db.Uuid
+  decisionAt           DateTime?        @db.Timestamptz(3)
   createdById          String?          @db.Uuid
   createdAt            DateTime         @default(now()) @db.Timestamptz(3)
   updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
@@ -6566,6 +6584,8 @@ model AssistantAction {
   checks            Json?
   confidence        Confidence?
   unsureAbout       String?
+  /// S36-T02: which of the ten Unsure kinds (board 221); set on Unsure actions.
+  unsureKind        String?
   onApproveText     String?
   /// Judgement-call options (107): [{ key, label, consequence }]
   options           Json?
@@ -8122,5 +8142,89 @@ model Walkthrough {
   archivedAt  DateTime? @db.Timestamptz(3)
 
   @@map("walkthrough")
+  @@schema("ops")
+}
+
+/// S36-T01 (board 220): a provider's circuit breaker. Open parks Assistant runs until a probe succeeds.
+model ProviderCircuit {
+  provider            IntegrationProvider @id
+  state               String              @default("closed")
+  openedAt            DateTime?           @db.Timestamptz(3)
+  lastFailureAt       DateTime?           @db.Timestamptz(3)
+  lastFailureCode     String?
+  consecutiveFailures Int                 @default(0)
+  nextProbeAt         DateTime?           @db.Timestamptz(3)
+  lastSuccessAt       DateTime?           @db.Timestamptz(3)
+  updatedAt           DateTime            @default(now()) @db.Timestamptz(3)
+  version             Int                 @default(0)
+
+  @@map("provider_circuit")
+  @@schema("ops")
+}
+
+/// S36-T03 (board 222): two people edited the same proposal; resolved as theirs, mine or merged.
+model EditConflict {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  actionId      String      @db.Uuid
+  subjectType   RecordType?
+  subjectId     String?     @db.Uuid
+  baseVersion   Int
+  mineVersion   Int
+  theirsVersion Int
+  base          Json
+  mine          Json
+  theirs        Json
+  mineById      String      @db.Uuid
+  theirsById    String      @db.Uuid
+  theirsAt      DateTime    @db.Timestamptz(3)
+  resolution    String?
+  merged        Json?
+  resolvedById  String?     @db.Uuid
+  resolvedAt    DateTime?   @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@map("edit_conflict")
+  @@schema("ops")
+}
+
+/// S36-T04 (board 223): a long job's progress for Today's cards; written at most once per 5 % or 10 s.
+model JobProgress {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  kind          String
+  subjectType   RecordType?
+  subjectId     String?     @db.Uuid
+  label         String
+  unit          String
+  total         Int?
+  done          Int         @default(0)
+  extra         Json        @default("{}")
+  etaSeconds    Int?
+  status        String      @default("running")
+  startedById   String?     @db.Uuid
+  notifyUserIds String[]    @default([]) @db.Uuid
+  startedAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @default(now()) @db.Timestamptz(3)
+  finishedAt    DateTime?   @db.Timestamptz(3)
+
+  @@map("job_progress")
+  @@schema("ops")
+}
+
+/// S36-T05: a failure drill run (outside production; S37's rotation and restore drills excepted).
+model DrillRun {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  drill            String
+  environment      String
+  startedAt        DateTime  @db.Timestamptz(3)
+  finishedAt       DateTime? @db.Timestamptz(3)
+  outcome          String?
+  observations     Json      @default("[]")
+  timeToDetectSec  Int?
+  timeToRecoverSec Int?
+  runById          String?   @db.Uuid
+  notes            String?
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@map("drill_run")
   @@schema("ops")
 }

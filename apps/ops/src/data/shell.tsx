@@ -12,6 +12,7 @@ import { firstName } from '../lib/setup-steps'
 import { assistantPauseState } from '../server/assistant/pause'
 import { getSystemBanners } from './banners'
 import { setupProgress } from './setup'
+import { getCircuit } from '../server/integrations/provider-circuit'
 
 /** The sidebar's identity line prints the mailbox's local part; anything else prints "—". */
 export type ShellMailbox = 'sales@' | 'purchase@' | null
@@ -127,22 +128,27 @@ export async function getShellAssistantStates(
   viewer?: { id: string },
   now = new Date()
 ): Promise<{ states: AssistantStatus[]; label?: string; summary?: string }> {
-  const [rows, pause, activity] = await Promise.all([
+  const [rows, pause, activity, circuit] = await Promise.all([
     opsDb.mailbox.findMany({ select: { address: true, status: true }, orderBy: { createdAt: 'asc' } }),
     assistantPauseState(),
     weekActivity(now),
+    getCircuit('anthropic'),
   ])
   const summary = `${activity.week} ${activity.week === 1 ? 'action' : 'actions'} this week${
     activity.last ? ` · last ${agoText(activity.last, now)}` : ''
   }`
   const states: AssistantStatus[] = ['running']
   if (pause) states.push('paused')
+  // S36-T01 (board 220): the AI service not responding parks the Assistant like a pause.
+  const aiDown = circuit.state !== 'closed'
+  if (aiDown) states.push('paused')
   const flagged = rows
     .map((r) => ({ address: r.address, pill: pillForMailbox(r.status) }))
     .filter((r): r is { address: string; pill: 'disconnected' | 'behind' | 'paused' } => r.pill !== null)
   states.push(...flagged.map((f) => f.pill))
   const worst = worstAssistantStatus(states)
   const culprit = flagged.find((f) => f.pill === worst)
+  if (worst === 'paused' && !pause && aiDown) return { states, label: 'Reading delayed', summary }
   if (worst === 'paused' && pause) {
     // "Paused by you" is the pill's own word; anyone else sees who paused it.
     if (viewer && pause.pausedById && pause.pausedById !== viewer.id) {

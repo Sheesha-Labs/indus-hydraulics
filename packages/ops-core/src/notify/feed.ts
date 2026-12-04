@@ -42,6 +42,12 @@ const DEFAULT_ACTION: Readonly<Record<string, ActionLabel>> = {
   payment_advice_uploaded: 'Review',
   intake_not_reaching: 'Open',
   task_due: 'Open',
+  // S36: system states.
+  ai_provider_unavailable: 'Open',
+  zoho_sync_failing: 'Open',
+  fx_stale: 'Open',
+  send_needs_decision: 'Decide',
+  job_finished: 'Open',
   other: 'Open',
 }
 

@@ -2,6 +2,7 @@
 // proposal renders through (ADR-09); its verbs are server actions passed in by the page (S05+).
 // Client parts: ProposalCard, ProposalActions (+ useProposalActions), OptionCard, OptionGroup.
 // Shared: WhyList, CheckList, ProposalPreview, ConfidenceLine, Highlight, SourceQuote, UnsureRow.
+export { default as UnsureQuestion, type UnsureQuestionProps } from './UnsureQuestion'
 export { default as ProposalCard } from './ProposalCard'
 export {
   default as ProposalActions,
@@ -22,6 +23,13 @@ export { default as OptionGroup, type OptionGroupProps } from './OptionGroup'
 export { default as Highlight } from './Highlight'
 export { default as SourceQuote } from './SourceQuote'
 export { default as UnsureRow } from './UnsureRow'
+export {
+  default as FailureCard,
+  ConflictCard,
+  RecipientResults,
+  type FailureCardAction,
+  type FailureCardProps,
+} from './FailureCard'
 export { default as WhyDate, type WhyDateProps } from './WhyDate'
 export { formatAge, formatLaterUntil } from './age'
 export type {

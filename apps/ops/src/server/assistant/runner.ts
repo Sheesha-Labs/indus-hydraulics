@@ -32,6 +32,7 @@ import { allocateActionRef } from './action-number'
 import { guardrailContextFor } from './guardrail-context'
 import { SETTINGS } from '../settings/registry'
 import { setActor } from './write-tracked'
+import { unsureKindFor } from '@indus/ops-core'
 
 /**
  * The action runner (S05-T02, ADR-09, 08-map-integrations §2.2): the steps `ops.assistant.run` executes, one
@@ -324,6 +325,10 @@ export async function decideRun(d: DecideInput, now = new Date()): Promise<Decid
           preview: draft?.preview ? (draft.preview as Prisma.InputJsonValue) : Prisma.DbNull,
           checks: (draft?.checks ?? []) as unknown as Prisma.InputJsonValue,
           confidence: draft?.confidence ?? null,
+          // S36-T02 (board 221): which Unsure kind, for the one pattern and its inventory.
+          ...(draft?.confidence === 'unsure'
+            ? { unsureKind: unsureKindFor(d.data.actionKey) }
+            : {}),
           unsureAbout: draft?.unsureAbout ?? null,
           onApproveText: draft?.onApproveText ?? null,
           options: draft?.options

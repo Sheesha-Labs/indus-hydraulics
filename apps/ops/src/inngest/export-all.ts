@@ -1,5 +1,7 @@
 import { env } from '../lib/env'
 import { EXPORT_ENTITIES } from '../server/export/entities'
+import { finishJob, reportProgress, startJob } from '../server/jobs/progress'
+import { opsDb } from '@indus/ops-db'
 import {
   announceExport,
   assembleExport,
@@ -36,9 +38,14 @@ export const exportAll = defineOpsFunction(
   async ({ event, step }) => {
     const exportId = String(event.data.exportId)
     await step.run('start', () => markRunning(exportId))
+    // S36-T04 (board 223): a progress card on Today, one step per table.
+    let job = await step.run('job-start', () => startExportJob(exportId, EXPORT_ENTITIES.length))
     const parts: EntityPart[] = []
-    for (const e of EXPORT_ENTITIES)
+    for (const [i, e] of EXPORT_ENTITIES.entries()) {
       parts.push(await step.run(`csv-${e.key}`, () => exportEntity(exportId, e)))
+      const current = job
+      job = await step.run(`job-${e.key}`, () => reportProgress(current, i + 1))
+    }
     const packed = await step.run('pack', () => assembleExport(exportId, parts))
     const counts = Object.fromEntries(parts.map((p) => [p.key, p.rows]))
     // The plain link token never leaves this step (only its hash is stored); a retry issues a fresh one.
@@ -47,6 +54,8 @@ export const exportAll = defineOpsFunction(
       await announceExport(exportId, link.token, env().NEXT_PUBLIC_OPS_BASE_URL ?? '')
       return { expiresAt: link.expiresAt }
     })
+    const done = job
+    await step.run('job-finish', () => finishJob(done, 'finished'))
     return {
       exportId,
       parts: packed.partFileIds.length,
@@ -54,3 +63,18 @@ export const exportAll = defineOpsFunction(
     }
   }
 )
+
+/** The export's progress card: started by the person who asked for it. */
+async function startExportJob(exportId: string, tables: number) {
+  const x = await opsDb.dataExport.findUnique({
+    where: { id: exportId },
+    select: { requestedById: true },
+  })
+  return startJob({
+    kind: 'export',
+    label: 'Exporting everything',
+    unit: 'files',
+    total: tables,
+    startedById: x?.requestedById ?? null,
+  })
+}

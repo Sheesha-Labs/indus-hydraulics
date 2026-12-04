@@ -2,6 +2,8 @@
 
 import { HotkeysProvider, useHotkeyRegistry, useHotkeys } from '@indus/ops-ui/lib/use-hotkeys'
 import { TipsProvider, ToastProvider } from '@indus/ops-ui/overlay'
+import { OnlineGuardProvider } from '@indus/ops-ui/lib/online-guard'
+import { useOnline } from './SystemBanners'
 import type { TipKey } from '@indus/ops-core'
 import { dismissTipAction } from '../../actions/tips'
 import type { Route } from 'next'
@@ -89,14 +91,18 @@ export default function Providers({
   children: ReactNode
   tips?: ShellTipsProps
 }) {
+  // S36-T04 (board 223): offline, approving and saving wait until you reconnect; nothing is queued.
+  const online = useOnline()
   return (
-    <TipsProvider copy={tips.copy} dismissed={tips.dismissed} onDismiss={dismissTip}>
-      <HotkeysProvider>
-        <ToastProvider className="left-[calc(var(--io-sidebar)_+_24px)] in-[body:has([data-part=sidebar][data-collapsed])]:left-[calc(var(--io-sidebar-collapsed)_+_24px)]">
-          <ShellState>{children}</ShellState>
-        </ToastProvider>
-      </HotkeysProvider>
-    </TipsProvider>
+    <OnlineGuardProvider offline={!online}>
+      <TipsProvider copy={tips.copy} dismissed={tips.dismissed} onDismiss={dismissTip}>
+        <HotkeysProvider>
+          <ToastProvider className="left-[calc(var(--io-sidebar)_+_24px)] in-[body:has([data-part=sidebar][data-collapsed])]:left-[calc(var(--io-sidebar-collapsed)_+_24px)]">
+            <ShellState>{children}</ShellState>
+          </ToastProvider>
+        </HotkeysProvider>
+      </TipsProvider>
+    </OnlineGuardProvider>
   )
 }
 

@@ -10,8 +10,11 @@ import {
   isPricedKind,
   mailboxCanSend,
   overCap,
+  estimateMimeBytes,
+  GMAIL_MAX_MESSAGE_BYTES,
+  tooLarge,
 } from '@indus/ops-core'
-import { opsDb } from '@indus/ops-db'
+import { opsDb, type Prisma } from '@indus/ops-db'
 import { env, type OpsEnv } from '../../lib/env'
 import { isAssistantPaused } from '../assistant/pause'
 import { raiseNotification } from '../notify/raise'
@@ -73,9 +76,16 @@ const PRICED_APPROVAL_STATES = ['approved', 'edited_approved'] as const
 async function stop(
   outboundId: string,
   to: 'failed' | 'superseded' | 'suppressed_preview' | 'suppressed_dry_run',
-  reason: string
+  reason: string,
+  failure?: { kind: string; detail?: Prisma.InputJsonValue }
 ) {
-  await moveOutbound(outboundId, PENDING, to, { failureReason: reason, holdReason: null })
+  await moveOutbound(outboundId, PENDING, to, {
+    failureReason: reason,
+    holdReason: null,
+    ...(failure
+      ? { failureKind: failure.kind, ...(failure.detail ? { failureDetail: failure.detail } : {}) }
+      : {}),
+  })
   return { kind: 'stop', reason } as const
 }
 
@@ -182,6 +192,7 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       subject: true,
       bodyText: true,
       enquiry: { select: { isDryRun: true } },
+      bodyHtml: true,
       mailbox: {
         select: {
           id: true,
@@ -197,7 +208,9 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
       attachments: {
         select: {
           documentId: true,
-          file: { select: { bucket: true, path: true, purgedAt: true } },
+          file: {
+            select: { bucket: true, path: true, purgedAt: true, sizeBytes: true, filename: true },
+          },
         },
       },
     },
@@ -336,7 +349,28 @@ export async function sendGate(outboundId: string, deps: Deps = {}): Promise<Gat
 
   // 12 Attachments present.
   if (!(await filesPresent(row.attachments.map((a) => a.file)))) {
-    return stop(outboundId, 'failed', 'attachment_missing')
+    return stop(outboundId, 'failed', 'attachment_missing', { kind: 'not_dispatched' })
+  }
+
+  // 12b S36-T03 (board 222): over Gmail's 25 MB once encoded → too large, before any Google call. The card offers
+  // to send the documents as links or drop them.
+  const parts = [
+    { bytes: Buffer.byteLength(row.bodyHtml ?? ''), encoded: 'text' as const },
+    ...row.attachments.map((a) => ({ bytes: a.file?.sizeBytes ?? 0, encoded: 'base64' as const })),
+  ]
+  if (tooLarge(parts)) {
+    const largest = row.attachments
+      .map((a) => ({ name: a.file?.filename ?? 'file', bytes: a.file?.sizeBytes ?? 0 }))
+      .sort((a, b) => b.bytes - a.bytes)
+      .slice(0, 3)
+    return stop(outboundId, 'failed', 'too_large', {
+      kind: 'too_large',
+      detail: {
+        totalBytes: estimateMimeBytes(parts),
+        limitBytes: GMAIL_MAX_MESSAGE_BYTES,
+        largestAttachments: largest,
+      },
+    })
   }
 
   // 13 Outside production only allow-listed recipients get mail.

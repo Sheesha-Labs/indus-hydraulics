@@ -51,6 +51,10 @@ export interface ThreadListRow {
   type?: MailRowType
   recordRef?: string
   assistantNote?: string
+  /** S36-T01: for the held badge ("In queue", "Not read yet"). */
+  mailboxId: string
+  awaitingClassification: boolean
+  held?: { label: string; tone: 'warn' | 'n' | 'info' | 'bad' }
 }
 
 export interface ThreadPage {
@@ -118,7 +122,7 @@ export async function listThreads(
       id: true,
       lastMessageAt: true,
       subject: true,
-      mailbox: { select: { role: true } },
+      mailbox: { select: { id: true, role: true } },
       messages: {
         where: match,
         orderBy: { sentAt: 'desc' },
@@ -174,6 +178,8 @@ export async function listThreads(
           ...(type ? { type } : {}),
           ...(recordRef ? { recordRef } : {}),
           ...(m.assistantNote ? { assistantNote: m.assistantNote } : {}),
+          mailboxId: t.mailbox.id,
+          awaitingClassification: m.classification === null,
         },
       ]
     }),

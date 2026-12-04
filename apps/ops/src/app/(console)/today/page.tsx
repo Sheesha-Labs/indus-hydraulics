@@ -25,6 +25,8 @@ import { resolveLanding } from '../../../lib/landing'
 import { signInFor } from '../../../lib/page-access'
 import { getFirstHourView } from '../../../server/onboarding/first-hour'
 import { requestTime } from '../../../lib/request-time'
+import { JobProgressCard } from '@indus/ops-ui/card'
+import { listActiveJobs } from '../../../data/jobs'
 
 /**
  * Board 178 · Today (S07-T06, T8; Owner or Helper variant from the session role) and its board 182 states:
@@ -84,7 +86,10 @@ export default async function TodayPage() {
       />
     )
   }
-  const model = await getTodayModel(user, requestTime())
+  const [model, jobs] = await Promise.all([
+    getTodayModel(user, requestTime()),
+    listActiveJobs(user.id),
+  ])
   const next = firstRun?.progress.next ?? null
   return (
     <T8Today
@@ -151,7 +156,29 @@ export default async function TodayPage() {
         </>
       }
       late={<DoneForYou rows={model.done} total={model.doneTotal} />}
-      rail={<TodayRail model={model} />}
+      rail={
+        jobs.length ? (
+          <div className="flex flex-col gap-4">
+            {/* S36-T04 (board 223): long jobs, until they finish and for ten minutes after. */}
+            <section
+              aria-label="Running jobs"
+              data-part="running-jobs"
+              className="flex flex-col gap-2"
+            >
+              {jobs.map((j) => (
+                <JobProgressCard key={j.id} label={j.label} percent={j.percent} line={j.line} />
+              ))}
+              <p className="text-io-ink-3 m-0 text-[12px]">
+                You can leave this page. Today shows these cards until they finish, and you get a
+                note when they do.
+              </p>
+            </section>
+            <TodayRail model={model} />
+          </div>
+        ) : (
+          <TodayRail model={model} />
+        )
+      }
     />
   )
 }

@@ -19,23 +19,33 @@ export type SystemBannerKind =
   | 'intake-not-reaching'
   | 'limit-reached'
   | 'zoho-disconnected'
+  // S36-T01 (board 220)
+  | 'ai-unavailable'
+  | 'zoho-failing'
+  | 'zoho-degraded'
+  | 'fx-stale'
   | 'offline'
   | 'backfill-paused'
   | 'info'
 
 export const SYSTEM_BANNER_ORDER: readonly SystemBannerKind[] = [
   'mailbox-disconnected',
+  // S36-T01: Zoho failing is a disconnection (C23: disconnected > paused > delayed > info).
+  'zoho-failing',
   'assistant-paused',
   'budget-reached',
   'mailbox-paused',
+  'ai-unavailable',
   'sync-delayed',
   'send-failed',
   // S19-T06 (board 238): website forms not reaching Operations.
   'intake-not-reaching',
   'limit-reached',
   'zoho-disconnected',
+  'zoho-degraded',
   'offline',
   'backfill-paused',
+  'fx-stale',
   'info',
 ]
 

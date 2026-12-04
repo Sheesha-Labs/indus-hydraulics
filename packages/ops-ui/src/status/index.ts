@@ -15,6 +15,7 @@ export {
 } from '../status'
 export type { MailRole, MailType } from '../mail/types'
 export { default as Chip, type ChipProps } from './Chip'
+export { default as HeldBadge, type HeldBadgeProps } from './HeldBadge'
 export { default as Check, type CheckProps } from './Check'
 export { default as Tag, type TagKind, type TagProps } from './Tag'
 export { default as SignoffTag, type SignoffTagProps } from './SignoffTag'
