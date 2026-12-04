@@ -14,6 +14,7 @@
  *   bun run --filter @indus/ops eval -- --suite price [--dry-run]           (S17-T02, price_quotation@1; dry run = code reasons)
  *   bun run --filter @indus/ops eval -- --suite answer-question            (S31-T02, answer_question@1; 18 of 20)
  *   bun run --filter @indus/ops eval -- --suite tender-requirements [--only <case>]  (S32-T02, tender_requirements@1)
+ *   bun run --filter @indus/ops eval -- --suite tender-query                 (S32-T03, tender_query_draft@1)
  *
  * It runs the real action code (propose + verify of classify_mail and link_mail) over fixtures, with an
  * in-memory ledger (no database writes) and the Messages API through OPS_ANTHROPIC_API_KEY (use the low-limit
@@ -68,6 +69,7 @@ import { runCaptureSuite } from './capture/suite'
 import { runRecommendSuite } from './recommend/suite'
 import { ANSWER_PROMPT, runAnswerSuite } from './answer-question/suite'
 import { runTenderSuite, TENDER_REQUIREMENTS_PROMPT } from './tender-requirements/suite'
+import { runTenderQuerySuite, TENDER_QUERY_PROMPT } from './tender-query/suite'
 import { runPriceSuite } from './price/suite'
 import { PROMPT_VERSION as PRICE_PROMPT } from '../src/server/assistant/prompts/price-quotation.v1'
 import { PROMPT_VERSION as RECOMMEND_PROMPT } from '../src/server/assistant/prompts/recommend-sources.v1'
@@ -113,6 +115,7 @@ type Suite =
   | 'price'
   | 'answer-question'
   | 'tender-requirements'
+  | 'tender-query'
 type Set = 'synthetic' | 'golden'
 
 export interface ClassifyFixture extends ClassifyCase {
@@ -661,6 +664,18 @@ async function main(): Promise<void> {
     for (const f of failures.slice(0, 40)) console.log(`  ✗ ${f.id}: ${f.what}`)
     console.log(
       `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${RECOMMEND_PROMPT}`
+    )
+    if (!summary.passes) process.exitCode = 1
+    return
+  }
+  if (suite === 'tender-query') {
+    console.log(`suite tender-query · set synthetic · ${ai ? 'live' : 'NO KEY: skipped'}`)
+    if (!ai) return
+    const { failures, ...summary } = await runTenderQuerySuite(ai)
+    console.log(JSON.stringify(summary, null, 2))
+    for (const f of failures) console.log(`  ✗ ${f.id}: ${f.what}`)
+    console.log(
+      `calls ${ledger.calls.length} · cost USD ${ledger.totalUsd()} · prompt ${TENDER_QUERY_PROMPT}`
     )
     if (!summary.passes) process.exitCode = 1
     return

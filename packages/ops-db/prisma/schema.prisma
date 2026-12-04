@@ -2309,7 +2309,8 @@ model IssuedNumber {
   issuedById  String?            @db.Uuid
   releasedAt  DateTime?          @db.Timestamptz(3)
 
-  @@unique([sequenceKey, formatted])
+  /// S32: unique per scope, so a per-tender series (TQ-01 on every tender) fits.
+  @@unique([sequenceKey, scope, formatted])
   @@unique([sequenceKey, scope, value])
   @@index([recordType, recordId])
   @@map("issued_number")

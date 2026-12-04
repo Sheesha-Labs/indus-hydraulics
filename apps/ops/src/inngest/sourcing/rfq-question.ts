@@ -6,6 +6,7 @@ import {
 } from '../../server/sourcing/supplier-questions'
 import { opsDb } from '@indus/ops-db'
 import { answeredQuestionIds, prepareShare } from '../../server/sourcing/answers'
+import { requestTqDraft, routeTenderQuestions } from '../../server/tenders/queries'
 import { defineOpsFunction } from '../define'
 
 export const RFQ_QUESTION_RECEIVED = 'ops/rfq.question.received' as const
@@ -14,7 +15,8 @@ export const RFQ_QUESTION_RECEIVED = 'ops/rfq.question.received' as const
  * ops.rfq.question (S14-T05, board 64): a supplier's reply in an RFQ thread classified as a question. Read the
  * questions (Sonnet, verbatim quotes resolved into the email), pause that supplier's reply-by, then route by the
  * enquiry's toggles: an answer the enquiry already holds is shared back (#15), the rest are bundled for the client
- * (#14). The model step holds no connection. Live lane, one at a time per message.
+ * (#14). The model step holds no connection. Live lane, one at a time per message. S32-T03: on a tender enquiry the
+ * questions become TQs (server/tenders/queries.ts routeTenderQuestions) and tender_query_draft is asked instead.
  */
 export const rfqQuestion = defineOpsFunction(
   {
@@ -49,6 +51,19 @@ export const rfqQuestion = defineOpsFunction(
     const rec = await step.run('record', () => recordSupplierQuestions(messageId))
     if (!rec.enquiryId || !rec.recorded.length) return rec
     const enquiryId = rec.enquiryId
+    // S32-T03: on a tender the questions become numbered TQs for the buyer (board 174), never a client relay.
+    const tender = await step.run(
+      'is-tender',
+      async () =>
+        (await opsDb.enquiry.findUnique({ where: { id: enquiryId }, select: { isTender: true } }))
+          ?.isTender ?? false
+    )
+    if (tender) {
+      const tqs = await step.run('tqs', () => routeTenderQuestions(enquiryId, rec.recorded))
+      for (const tq of tqs)
+        await step.run(`tq-draft-${tq.id}`, () => requestTqDraft(enquiryId, tq.id))
+      return { recorded: rec.recorded.length, tqs: tqs.length }
+    }
     const routed = await step.run('route', () => routeSupplierQuestions(enquiryId))
     if (routed.answered.length) {
       const ids = await step.run('answered', () => answeredQuestionIds(enquiryId))

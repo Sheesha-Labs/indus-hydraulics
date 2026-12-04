@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation'
 import Arrives from '../../../../../../components/skeleton/Arrives'
+import QueriesSection from '../../../../../../components/tender/QueriesSection'
 import RequirementsSection from '../../../../../../components/tender/RequirementsSection'
 import TimelineSection from '../../../../../../components/tender/TimelineSection'
 import { getRecordHeaderState } from '../../../../../../data/cockpit'
 import { getTenderCockpit } from '../../../../../../data/tender'
+import { getTenderQueries } from '../../../../../../data/tender-queries'
 import { getTenderRequirements } from '../../../../../../data/tender-requirements'
 import { requireOpsUser } from '../../../../../../lib/access'
 import { signInFor } from '../../../../../../lib/page-access'
@@ -16,10 +18,13 @@ import { enquiryRef, routeParam, tenderSection } from '../../../../../../lib/rou
  */
 export default async function EnquiriesRefTenderSectionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ ref: string; section: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { ref, section } = await params
+  const sp = await searchParams
   const user = await requireOpsUser().catch(signInFor(`/enquiries/${ref}/tender/${section}`))
   const enquiry = routeParam(enquiryRef, ref)
   const which = routeParam(tenderSection, section)
@@ -43,6 +48,18 @@ export default async function EnquiriesRefTenderSectionPage({
         <RequirementsSection
           v={v}
           reviewHref={`/review?record=${encodeURIComponent(`enquiry:${c.enquiry.id}`)}`}
+          editable={!!user && ['preparing', 'clarification_requested'].includes(c.tender.status)}
+        />
+      )
+    }
+    case 'queries': {
+      const v = await getTenderQueries(enquiry)
+      if (!v) notFound()
+      const tq = typeof sp.tq === 'string' && /^TQ-\d{2,}$/.test(sp.tq) ? sp.tq : null
+      return (
+        <QueriesSection
+          v={v}
+          selectedRef={tq}
           editable={!!user && ['preparing', 'clarification_requested'].includes(c.tender.status)}
         />
       )

@@ -280,3 +280,92 @@ test.describe('tenders · requirements', () => {
     ).toBeVisible()
   })
 })
+
+/**
+ * S32-T03 · board 174, queries: the TQ log, the buyer's format card, Copy text (clipboard, recorded), Mark posted,
+ * and the answer with a spec change. The buyer text is seeded (the draft action is tested with the model mocked).
+ */
+test.describe('tenders · queries', () => {
+  const ref = `ENQ-2095-${stamp}3`
+  const ids = { buyer: '', enquiry: '', tender: '', line: '' }
+
+  test.beforeAll(async () => {
+    ids.buyer = (
+      await db.company.create({ data: { name: `Sample Buyer Co ${stamp}Q`, isClient: true } })
+    ).id
+    ids.enquiry = (
+      await db.enquiry.create({
+        data: {
+          ref,
+          title: 'Rig spares tender',
+          clientId: ids.buyer,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          stage: 'sourcing',
+          isTender: true,
+          lines: { create: { no: 10, description: 'Shale shaker screen API 140', qty: '40' } },
+        },
+      })
+    ).id
+    ids.line = (await db.enquiryLine.findFirstOrThrow({ where: { enquiryId: ids.enquiry } })).id
+    ids.tender = (
+      await db.tender.create({
+        data: {
+          enquiryId: ids.enquiry,
+          tenderRef: `TND/TEST/${stamp}Q`,
+          buyerCompanyId: ids.buyer,
+          closingAt: new Date(Date.now() + 9 * 86_400_000),
+          tqDeadline: new Date(Date.now() + 3 * 86_400_000),
+        },
+      })
+    ).id
+    await db.tenderQuery.create({
+      data: {
+        tenderId: ids.tender,
+        ref: 'TQ-01',
+        origin: 'ours',
+        lineId: ids.line,
+        question: 'Is API 120 acceptable in place of API 140?',
+        buyerFormatText: `Ref TND/TEST/${stamp}Q, item 10: API 140 screens are discontinued. Please confirm whether API 120 is acceptable.`,
+        status: 'draft',
+      },
+    })
+  })
+
+  test('copy, mark posted, record the answer', async ({ page, signedInAs }) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    await signedInAs('owner')
+    await page.goto(`/enquiries/${ref}/tender/queries`)
+    const main = page.locator('main#content')
+    await expect(main.locator('[data-built="tender-queries"]')).toBeVisible()
+    const log = main.getByRole('region', { name: 'Technical queries' })
+    await expect(
+      log.getByText('Line 10 · Is API 120 acceptable in place of API 140?')
+    ).toBeVisible()
+    await expect(main.getByRole('heading', { name: 'TQ-01 · Buyer’s format' })).toBeVisible()
+    await main.getByRole('button', { name: 'Copy text' }).click()
+    await expect
+      .poll(
+        async () =>
+          (await db.tenderQuery.findFirstOrThrow({ where: { tenderId: ids.tender } })).copiedAt
+      )
+      .not.toBeNull()
+    await main.getByRole('button', { name: 'Mark posted' }).click()
+    await expect(log.getByText('Pending')).toBeVisible()
+
+    await main.getByRole('button', { name: 'Record answer' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Answer to TQ-01' })
+    await dialog.getByLabel('The buyer’s answer').fill('API 120 accepted')
+    await dialog.getByLabel('What it changes').selectOption('spec')
+    await dialog.getByLabel('New spec').fill('API 120 accepted (TQ-01)')
+    await dialog.getByRole('button', { name: 'Save answer' }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect
+      .poll(
+        async () =>
+          (await db.tenderQuery.findFirstOrThrow({ where: { tenderId: ids.tender } })).status
+      )
+      .toBe('answered')
+    await expect(log.getByText('Spec updated')).toBeVisible()
+  })
+})

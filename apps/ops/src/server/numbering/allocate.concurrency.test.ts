@@ -97,7 +97,9 @@ describe.skipIf(!DB_URL)('allocate_number · concurrency on the local database',
     expect(b.formatted).toBe(`ZT/${nextValue + 1}`)
     expect(
       await opsDb.issuedNumber.findUniqueOrThrow({
-        where: { sequenceKey_formatted: { sequenceKey: GLOBAL, formatted: next! } },
+        where: {
+          sequenceKey_scope_formatted: { sequenceKey: GLOBAL, scope: '', formatted: next! },
+        },
         select: { status: true },
       })
     ).toEqual({ status: 'void' })
