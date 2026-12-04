@@ -77,6 +77,10 @@ export interface InvoicesView {
   gate: ZohoInvoiceGate
   shipments: Array<{ id: string; label: string; delivered: boolean; invoiced: boolean }>
   drafts: InvoiceDraftView[]
+  /** S27: credit notes drafted against a sent invoice, waiting for the Owner's send. */
+  creditDrafts: Array<{ id: string; against: string; amount: string; reason: string }>
+  /** S27: sent tax invoices a credit note can correct. */
+  issued: Array<{ id: string; number: string; status: string; subtotal: string }>
   receivables: Array<{ label: string; amount: string; status: string }>
   outstanding: string
 }
@@ -119,6 +123,9 @@ export async function invoicesView(ref: string): Promise<InvoicesView | null> {
           total: true,
           amountDue: true,
           amountPaid: true,
+          subtotal: true,
+          disputeReason: true,
+          creditNoteFor: { select: { number: true } },
         },
       },
     },
@@ -147,8 +154,24 @@ export async function invoicesView(ref: string): Promise<InvoicesView | null> {
       ),
     })),
     drafts,
+    creditDrafts: o.clientInvoices
+      .filter((c) => c.kind === 'credit_note' && c.status === 'draft')
+      .map((c) => ({
+        id: c.id,
+        against: c.creditNoteFor?.number ?? '',
+        amount: c.total.toFixed(2),
+        reason: c.disputeReason ?? '',
+      })),
+    issued: o.clientInvoices
+      .filter((c) => c.kind === 'tax_invoice' && c.number && !['draft', 'void'].includes(c.status))
+      .map((c) => ({
+        id: c.id,
+        number: c.number!,
+        status: c.status,
+        subtotal: c.subtotal.toFixed(2),
+      })),
     receivables: open.map((c) => ({
-      label: `${c.kind === 'proforma_advance' ? 'Advance' : 'Tax invoice'} ${c.number ?? '(draft)'}`,
+      label: `${c.kind === 'proforma_advance' ? 'Advance' : c.kind === 'credit_note' ? 'Credit note' : 'Tax invoice'} ${c.number ?? '(draft)'}`,
       amount: c.amountDue.toFixed(2),
       status: c.status,
     })),
@@ -288,6 +311,7 @@ export async function draftTaxInvoice(
           id: true,
           status: true,
           deliveredAt: true,
+          mode: true,
           lines: { select: { qty: true, orderLine: { select: { rate: true } } } },
         },
       },
@@ -363,6 +387,20 @@ export async function draftTaxInvoice(
       },
       select: { id: true },
     })
+    // S27-T05: a zero-rated (export) invoice needs its export evidence; month close checks it.
+    if (treatment === 'zero_rated') {
+      const modes = ship ? [ship.mode] : o.shipments.map((s) => s.mode)
+      const air = modes.some(
+        (m) => m === 'air_consolidation' || m === 'air_express' || m === 'courier'
+      )
+      await tx.exportEvidence.createMany({
+        data: [
+          { invoiceId: c.id, kind: air ? 'air_waybill' : 'bill_of_lading' },
+          { invoiceId: c.id, kind: 'exit_certificate' },
+        ],
+        skipDuplicates: true,
+      })
+    }
     await writeTracked(
       tx,
       {
@@ -379,21 +417,14 @@ export async function draftTaxInvoice(
   }, TX_OPTIONS)
 }
 
-/** Board 46 "Send invoice" (the Owner's): refused while the Zoho gate is closed, with the reason. */
-export async function approveTaxInvoice(by: Actor, invoiceId: string): Promise<never> {
+/** Board 46 "Send invoice" / "Send credit note" (the Owner's): numbered in step with Zoho, sent after the undo window. */
+export async function approveTaxInvoice(
+  by: Actor,
+  invoiceId: string
+): Promise<{ outboundId: string; number: string; undoUntil: string }> {
   if (by.role !== 'owner') throw new SafeError('Only Krishan sends a tax invoice.')
-  const c = await opsDb.clientInvoice.findUnique({
-    where: { id: invoiceId },
-    select: { status: true, kind: true },
-  })
-  if (!c || c.kind !== 'tax_invoice') throw new SafeError('That invoice was not found.')
-  if (c.status !== 'draft') throw new SafeError('This invoice has already been sent.')
-  const gate = await zohoInvoiceGate()
-  throw new SafeError(
-    gate.ok
-      ? 'Sending tax invoices is switched on with the Zoho invoice push; it is not enabled yet.'
-      : `${gate.reason}. The draft is kept; it is numbered from Zoho's sequence when access is granted.`
-  )
+  const { approveAndSendClientDoc } = await import('./invoice-send')
+  return approveAndSendClientDoc(by, invoiceId)
 }
 
 /** Discard a draft tax invoice (never numbered, so it is simply voided). */

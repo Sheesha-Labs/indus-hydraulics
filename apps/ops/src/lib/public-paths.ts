@@ -26,6 +26,8 @@ const PUBLIC_API_EXACT = [
   '/api/inngest',
   '/api/gmail/push',
   '/api/webhooks/resend',
+  // S27-T01: Zoho Books workflow webhooks; the route checks its own key and only enqueues.
+  '/api/zoho/webhook',
   '/api/health/live',
   // S37-T01: the Sentry SDK tunnel (next.config tunnelRoute); it forwards only to the configured DSN's project.
   '/monitoring',

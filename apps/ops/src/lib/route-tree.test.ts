@@ -234,7 +234,7 @@ describe('route tree', () => {
     expect(private_).toEqual([])
   })
 
-  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview, the S17 quotation preview, the S18 client PDF, the S19 Resend webhook, the S20 Zoho callback and the S21 legacy quotation PDF', () => {
+  it('(d) no API route beyond the four S02 allows, the S03-T05 file route, the two S04 Gmail routes, the two S06 exports, the S11 kit PDF, the S11 template preview, the S17 quotation preview, the S18 client PDF, the S19 Resend webhook, the S20 Zoho callback, the S21 legacy quotation PDF and the S27 Zoho webhook', () => {
     const api = ALL.filter((d) => d.startsWith('api') && has(d, 'route.ts')).sort()
     expect(api).toEqual([
       // S06-T04: the Assistant log CSV (Owner only, session checked in the route; streams, never a page).
@@ -267,6 +267,7 @@ describe('route tree', () => {
       // S20-T01: Zoho's consent callback (Owner session; verifies a signed single-use state; the one Zoho call
       // from a route handler).
       'api/zoho/oauth/callback',
+      'api/zoho/webhook',
     ])
     // No route handler hides in a page group either.
     expect(ALL.filter((d) => !d.startsWith('api') && has(d, 'route.ts'))).toEqual([])

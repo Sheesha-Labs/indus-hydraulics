@@ -11,6 +11,8 @@ import ChasingView from '../../../../../components/orders/chasing/ChasingView'
 import { chasingView } from '../../../../../server/orders/production'
 import { getOrderMatching } from '../../../../../data/order-matching'
 import { getOrderPos } from '../../../../../data/order-suppliers'
+import { getPoPayments } from '../../../../../data/money/po-payments'
+import PreparePaymentsButton from '../../../../../components/orders/payments/PreparePaymentsButton'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { orderRef, routeParam } from '../../../../../lib/route-params'
@@ -49,6 +51,7 @@ export default async function OrdersRefSuppliersPage({
   const v = await getOrderPos(r, poId)
   if (!v?.current) return <OrderTabEmpty tab="suppliers" orderRef={ref} />
   const c = v.current
+  const payments = c.sentAt ? await getPoPayments(c.id) : []
   const base = `/orders/${v.orderRef}/suppliers?view=po`
   return (
     <T5Document
@@ -141,6 +144,57 @@ export default async function OrdersRefSuppliersPage({
               )}
             </div>
           </Card>
+          {c.sentAt ? (
+            <Card eyebrow="Payments">
+              <div className="flex flex-col gap-2 text-[13px]" data-built="po-payments">
+                {payments.length ? (
+                  <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                    {payments.map((p) => (
+                      <li key={p.id} className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={`/money/payments/${p.id}`}
+                          className="io-focus text-io-navy underline underline-offset-2"
+                        >
+                          {p.kind === 'advance'
+                            ? 'Advance'
+                            : p.kind === 'balance'
+                              ? 'Balance'
+                              : 'Payment'}{' '}
+                          <span className="tabular-nums">
+                            {p.currency}{' '}
+                            {Number(p.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                          </span>
+                        </a>
+                        <Chip
+                          tone={
+                            p.status === 'paid'
+                              ? 'ok'
+                              : p.status === 'blocked'
+                                ? 'bad'
+                                : p.status === 'ready_for_approval' || p.status === 'approved'
+                                  ? 'navy'
+                                  : 'n'
+                          }
+                          label={p.word}
+                        />
+                        {!p.triggerMet ? (
+                          <span className="text-io-ink-2 text-[12px]">Waiting: {p.trigger}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="m-0">
+                    Prepared once the supplier’s acknowledgement or proforma matches this PO. The
+                    Assistant prepares and checks payments; only Krishan approves them.
+                  </p>
+                )}
+                <div>
+                  <PreparePaymentsButton orderRef={v.orderRef} poId={c.id} />
+                </div>
+              </div>
+            </Card>
+          ) : null}
         </div>
       }
     />

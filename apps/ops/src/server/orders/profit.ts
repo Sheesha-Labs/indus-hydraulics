@@ -21,8 +21,9 @@ import { changeOrderStage } from './stage'
  * paid order whose costs are all booked, which makes the margin final. A Helper without canSeeMargins gets no cost,
  * profit or margin figure: they are removed here, never sent to the browser.
  *
- * (decision) Zoho bills and vendor payments are not read into order costs in this sprint, and the lessons card is not
- * built: costs are booked by a person with a reason; both follow with S27's money layer.
+ * Zoho bills naming our PO are booked as supplier costs by the poll (server/zoho/bills.ts, once bills read access is
+ * granted); other costs are booked by a person with a reason. (decision) Vendor payments are not read into the FX of
+ * payment yet, and the lessons card is not built.
  */
 const key = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null)
 

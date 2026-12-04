@@ -10,7 +10,6 @@ import {
   type ZohoContactPayload,
   type ZohoEstimatePayload,
 } from '@indus/ops-core'
-import { emitEvent } from '../../inngest/emit'
 import { getSetting } from '../settings/get'
 import { zohoClient, type ZohoClient } from './client'
 import { companyForZoho, estimateContextFor, quotationForZoho } from './mappers'
@@ -30,22 +29,20 @@ import { ZohoError } from './types'
  * hash sends nothing, and a different estimate already holding the number is a visible failure.
  */
 export type PushType = 'estimate' | 'contact'
-export const ZOHO_PUSH_REQUESTED = 'ops/zoho.push.requested' as const
+export { ZOHO_PUSH_REQUESTED } from './outbox'
 
 export type PushOutcome =
   | { status: 'dry_run' | 'done' | 'unchanged'; summary: string; logId: string | null }
   | { status: 'error'; summary: string; logId: string | null }
 
+/** S27-T01: every push goes through the outbox (zoho_push_item), one row per (kind, record, version). */
 export async function requestZohoPush(input: {
   type: PushType
   id: string
   version: number
 }): Promise<void> {
-  await emitEvent({
-    name: ZOHO_PUSH_REQUESTED,
-    id: `zoho-push:${input.type}:${input.id}:${input.version}`,
-    data: input,
-  })
+  const { enqueueZohoPush } = await import('./outbox')
+  await enqueueZohoPush({ kind: input.type, localId: input.id, version: input.version })
 }
 
 const hashOf = (payload: unknown) =>

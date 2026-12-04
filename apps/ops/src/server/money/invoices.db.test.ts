@@ -165,7 +165,9 @@ describe.skipIf(!DB_URL)('tax invoices · local database', () => {
     expect(v.drafts[0]!.amounts.amountDue).toBe('7350.00')
     expect(v.gate.ok).toBe(false)
     await expect(inv.approveTaxInvoice(helper, id)).rejects.toThrow(/Only Krishan/)
-    await expect(inv.approveTaxInvoice(owner, id)).rejects.toThrow(/draft is kept|not enabled yet/)
+    await expect(inv.approveTaxInvoice(owner, id)).rejects.toThrow(
+      /Zoho Books is not connected|invoice access|dry run/
+    )
     await inv.discardDraftInvoice(owner, id)
     expect((await opsDb.clientInvoice.findUniqueOrThrow({ where: { id } })).status).toBe('void')
   })

@@ -34,6 +34,13 @@ export const ZOHO_SCOPES: Record<ZohoMode, readonly string[]> = {
     'ZohoBooks.contacts.UPDATE',
     'ZohoBooks.estimates.CREATE',
     'ZohoBooks.estimates.UPDATE',
+    // S26-T03 / S27: tax invoices and credit notes (drafts, marked sent, write-off), bank charges on a customer
+    // payment, and supplier bills read for order costs. The invoices gate (setting invoices.zohoScopes) checks the
+    // first two are granted.
+    'ZohoBooks.invoices.ALL',
+    'ZohoBooks.creditnotes.ALL',
+    'ZohoBooks.customerpayments.UPDATE',
+    'ZohoBooks.bills.READ',
   ],
 }
 

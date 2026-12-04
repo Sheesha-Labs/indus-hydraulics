@@ -39,6 +39,8 @@ import { tokenRekey } from './token-rekey'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
+import { paymentsPrepare } from './money/payments-prepare'
+import { zohoObjectChanged, zohoReconcile } from './zoho/zoho-reconcile'
 import { revisionReady } from './quotes/revision-ready'
 import { validityWatch } from './quotes/validity-watch'
 import { fxFetch } from './fx/fx-fetch'
@@ -140,6 +142,9 @@ export const opsFunctions = [
   backupStorageJob,
   backupReminders,
   paymentReminders,
+  paymentsPrepare,
+  zohoObjectChanged,
+  zohoReconcile,
   revisionReady,
   validityWatch,
   rfqChange,

@@ -1,7 +1,14 @@
 import { Card } from '@indus/ops-ui/card'
 import { Chip } from '@indus/ops-ui/status'
 import type { InvoiceLifecycleView as View } from '../../server/money/invoice-lifecycle'
-import { Absorb, ClearHold, Dispute, ResolveDispute } from './InvoiceControls'
+import {
+  Absorb,
+  ClearHold,
+  Dispute,
+  HoldWrongEntity,
+  ReleaseHold,
+  ResolveDispute,
+} from './InvoiceControls'
 
 /** Board 203 · Client invoice (S27-T03, X1): states row, allocation, short-paid rule, reminders, dispute, credit hold. */
 const STATES = [
@@ -72,6 +79,33 @@ export default function InvoiceLifecycle({
               { label: 'Due', value: v.dueAt ?? '—' },
             ]}
           />
+          {v.received.length && !['paid', 'written_off'].includes(v.status) ? (
+            <div className="flex flex-col gap-1">
+              {v.received.map((r) => (
+                <HoldWrongEntity
+                  key={r.paymentId}
+                  no={no}
+                  paymentId={r.paymentId}
+                  label={`Received ${r.on}`}
+                />
+              ))}
+            </div>
+          ) : null}
+          {v.held.map((h) => (
+            <Card key={h.paymentId} eyebrow="Payment held · wrong entity" text={h.reason}>
+              <p className="text-io-ink-2 m-0 text-[12.5px]">
+                The invoice is not marked paid. Confirm with the bank; a task is on your list.
+              </p>
+              {isOwner ? <ReleaseHold no={no} paymentId={h.paymentId} /> : null}
+            </Card>
+          ))}
+          {v.fx.map((f, n) => (
+            <Card
+              key={n}
+              eyebrow="Paid in another currency"
+              text={`Invoice ${v.currency} ${v.total}; ${v.clientName} paid ${f.paid}. Converted at the bank’s rate on receipt${f.rate ? ` (${f.rate})` : ''}; AED ${f.differenceAed} recorded as FX.`}
+            />
+          ))}
           {v.status === 'short_paid' ? (
             <Card
               eyebrow={`≥ ${v.shortPaidPct}% · counts as paid`}

@@ -117,7 +117,7 @@ export async function quotationStates(
       action: {
         kind: 'link',
         label: 'Settings › Company documents',
-        href: '/settings/bank-accounts',
+        href: '/settings/documents',
       },
     })
   if (!doc.seeded && !q.number)

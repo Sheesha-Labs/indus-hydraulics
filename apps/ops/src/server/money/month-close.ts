@@ -17,9 +17,8 @@ import { getSettings } from '../settings/get'
  * Board 206 · month close (S27-T06). The month's checklist and summary are computed from the mirrored data and stored
  * on month_close (recomputed on every visit while the month is open). A closed month is read-only.
  *
- * (decision) The month pack (CSVs, PDFs, zip and the email to the accountant) is not built in this sprint: it needs
- * a zip library as a runtime dependency and the accountant's address (money.accountantEmail, the Owner's). Closing
- * a month therefore waits for the pack: closePeriod refuses with the reason. Export evidence is not checked yet.
+ * The month pack (month-pack.ts) goes to the accountant first; then the Owner closes the month. Export evidence is
+ * checked per zero-rated invoice issued in the month (every row provided or not applicable).
  */
 const range = (period: string) => {
   const from = new Date(`${period}-01T00:00:00Z`)
@@ -50,7 +49,7 @@ export async function computeMonthClose(period: string): Promise<MonthCloseView>
       packSentAt: existing.packSentAt?.toISOString() ?? null,
       accountantSet: true,
     }
-  const [invoices, payments, delivered, openMatches, [money]] = await Promise.all([
+  const [invoices, payments, delivered, openMatches, [money], evidence] = await Promise.all([
     opsDb.clientInvoice.findMany({
       where: {
         kind: { in: ['tax_invoice', 'credit_note'] },
@@ -80,6 +79,18 @@ export async function computeMonthClose(period: string): Promise<MonthCloseView>
     }),
     opsDb.orderMatchIssue.count({ where: { status: { in: ['open', 'in_query'] } } }),
     getSettings(['money'] as const),
+    opsDb.clientInvoice.findMany({
+      where: {
+        kind: 'tax_invoice',
+        vatTreatment: 'zero_rated',
+        issuedAt: { gte: from, lt: to },
+        status: { not: 'void' },
+      },
+      select: {
+        order: { select: { ref: true } },
+        exportEvidence: { select: { status: true } },
+      },
+    }),
   ])
   const rates = new Map<string, Prisma.Decimal>()
   for (const c of new Set(delivered.map((o) => o.currency).filter((c) => c !== 'AED'))) {
@@ -111,7 +122,12 @@ export async function computeMonthClose(period: string): Promise<MonthCloseView>
         costBooked: o.costs.some((c) => c.kind === 'freight' && c.actualAed !== null),
       }))
     ),
-    exportEvidence: [],
+    exportEvidence: evidence.map((e) => ({
+      orderRef: e.order.ref,
+      complete:
+        e.exportEvidence.length > 0 &&
+        e.exportEvidence.every((x) => x.status === 'provided' || x.status === 'not_applicable'),
+    })),
     openMatchIssues: openMatches,
   })
   const summary = monthSummary(
@@ -185,10 +201,7 @@ export async function closePeriod(
     select: { status: true, packSentAt: true },
   })
   if (m?.status === 'closed') throw new SafeError('This month is already closed.')
-  if (!m?.packSentAt)
-    throw new SafeError(
-      'Send the month pack to the accountant first; the pack arrives in a later release.'
-    )
+  if (!m?.packSentAt) throw new SafeError('Send the month pack to the accountant first.')
   await opsDb.$transaction(async (tx) => {
     await setActor(tx, { kind: 'user', id: by.id })
     await writeTracked(

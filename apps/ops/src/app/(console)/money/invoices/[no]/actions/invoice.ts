@@ -9,6 +9,10 @@ import {
   markDisputed,
   resolveDispute,
 } from '../../../../../../server/money/invoice-lifecycle'
+import {
+  holdWrongEntity,
+  releaseWrongEntityHold,
+} from '../../../../../../server/money/allocations-mirror'
 
 /** Board 203 (S27-T03): dispute and resolve (Owner or Helper); absorb, write-off and clearing a hold are the Owner's. */
 const no = z.string().regex(/^INV\d{3,7}(?:-\d{2})?$/)
@@ -38,9 +42,18 @@ export const resolveDisputeAction = defineAction({
 
 export const absorbAction = defineAction({
   name: 'invoices.absorb',
-  schema: z.object({ no, invoiceId: z.uuid(), what: z.enum(['absorb', 'write_off']) }),
+  schema: z.object({
+    no,
+    invoiceId: z.uuid(),
+    what: z.enum(['absorb', 'write_off']),
+    reason: z.string().trim().max(500).nullish(),
+  }),
   roles: ['owner'],
-  handler: async (i, ctx) => absorbOrWriteOff(ctx.user, i),
+  handler: async (i, ctx) => {
+    const out = await absorbOrWriteOff(ctx.user, i)
+    done(i.no)
+    return out
+  },
 })
 
 export const clearHoldAction = defineAction({
@@ -49,6 +62,29 @@ export const clearHoldAction = defineAction({
   roles: ['owner'],
   handler: async (i, ctx) => {
     await clearCreditHold(ctx.user, i)
+    done(i.no)
+    return null
+  },
+})
+
+/** Board 207 state 2: a payment made to another legal entity is held (Owner or Helper); only the Owner releases it. */
+export const holdWrongEntityAction = defineAction({
+  name: 'invoices.hold_wrong_entity',
+  schema: z.object({ no, paymentId: z.uuid(), payee: z.string().trim().min(2).max(200) }),
+  roles: ['owner', 'helper'],
+  handler: async (i, ctx) => {
+    await holdWrongEntity({ kind: 'user', id: ctx.user.id }, i.paymentId, i.payee)
+    done(i.no)
+    return null
+  },
+})
+
+export const releaseHoldAction = defineAction({
+  name: 'invoices.release_hold',
+  schema: z.object({ no, paymentId: z.uuid() }),
+  roles: ['owner'],
+  handler: async (i, ctx) => {
+    await releaseWrongEntityHold(ctx.user, i.paymentId)
     done(i.no)
     return null
   },

@@ -260,3 +260,4 @@ Do not "fix" it by switching the views to `security_invoker`: Ops would lose the
 | `202612041103_ops_s37_backup_settings_seed.sql` | S37-T04: setting `backup.policy` (deleted-object retention 35 days, restore drill every 90), awaiting sign-off. | applied 2026-12-04 |
 | `202612041122_ops_s37_ai_data_use_settings_seed.sql` | S37-T05: setting `ai.zero_data_retention` (not adopted; awaiting KB's decision). | applied 2026-12-04 |
 | `202612041123_ops_s37_signoff_carried.sql` | S37-T06: enum value `SignoffStatus.carried` (ships ahead of the code) and `signoffNote`, `signoffReviewOn`, `signoffCarriedById` on every table with a sign-off status; the four text signoffStatus CHECKs widened. | applied 2026-12-04 |
+| `202612041621_ops_s27b_money_templates_seed.sql` | S27b: email templates `invoice_cover`, `credit_note_cover` (client, sales@) and `month_pack` (system sender), all awaiting sign-off. ON CONFLICT DO NOTHING. | applied 2026-12-04 |

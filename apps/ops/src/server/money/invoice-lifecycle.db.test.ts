@@ -184,6 +184,7 @@ describe.skipIf(!DB_URL)('client invoice lifecycle · local database', () => {
     await expect(
       life.absorbOrWriteOff(owner, { invoiceId: ids.inv, what: 'absorb' })
     ).rejects.toThrow(/recorded in Zoho first/)
+    // (the Zoho gate is closed locally: not connected; S27-T01 queues it through the outbox once it is open)
     await su.paymentAllocation.update({
       where: { paymentId_invoiceId: { paymentId: ids.payment, invoiceId: ids.inv } },
       data: { amount: 1000 },

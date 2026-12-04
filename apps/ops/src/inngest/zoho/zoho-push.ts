@@ -1,34 +1,39 @@
-import {
-  notifyPushFailed,
-  runZohoPush,
-  ZOHO_PUSH_REQUESTED,
-  type PushType,
-} from '../../server/zoho/push'
+import { enqueueZohoPush, runPushItem, ZOHO_PUSH_REQUESTED } from '../../server/zoho/outbox'
+import { pushOne } from '../../server/zoho/push-documents'
 import { defineOpsFunction } from '../define'
 
 /**
- * ops.zoho.push (S20-T01): one estimate or contact push per (type, id, version). Dry run until S21
- * (`zoho.push_mode`); live is refused while the connection is read-only. One Zoho function at a time per
- * organisation; a retriable Zoho error (rate limit, network) is thrown so Inngest retries.
+ * ops.zoho.push (S20-T01; S27-T01 the outbox). Runs one zoho_push_item: claim, push, then done, a retry at the
+ * backoff, or an error a person fixes ("Fix mapping · retry" on board 205). An event from before the outbox
+ * ({ type, id, version }: the S21 estimate after a quotation leaves) is first written to the outbox, so it is retried
+ * and logged like every other push. One Zoho function at a time per organisation; the claim is a conditional update,
+ * so a repeated event runs nothing twice. A failed push never blocks or reverses a send (S21-T03).
  */
 export const zohoPush = defineOpsFunction(
   {
     id: 'ops.zoho.push',
     lane: 'house',
     perKey: { key: '"zoho-org"', limit: 1 },
-    retries: 3,
-    idempotency: 'event.data.type + ":" + event.data.id + ":" + string(event.data.version)',
+    retries: 0,
     pause: 'wait',
   },
   { event: ZOHO_PUSH_REQUESTED },
   async ({ event, step }) => {
-    const data = event.data as { type?: unknown; id?: unknown }
-    if ((data.type !== 'estimate' && data.type !== 'contact') || typeof data.id !== 'string')
-      return { skipped: 'bad_event' }
-    const input = { type: data.type as PushType, id: data.id }
-    const out = await step.run('push', () => runZohoPush(input))
-    // S21-T03: a failed push never blocks or reverses the send; it is a sync error for the Owner.
-    if (out.status === 'error') await step.run('notify', () => notifyPushFailed(input, out.summary))
-    return out
+    const data = event.data as { itemId?: unknown; type?: unknown; id?: unknown; version?: unknown }
+    const itemId = typeof data.itemId === 'string' ? data.itemId : null
+    if (!itemId) {
+      if ((data.type !== 'estimate' && data.type !== 'contact') || typeof data.id !== 'string')
+        return { skipped: 'bad_event' }
+      const legacy = {
+        kind: data.type as 'estimate' | 'contact',
+        localId: data.id,
+        version: typeof data.version === 'number' ? data.version : 1,
+      }
+      // Writing the row asks this function again with the item id; this run stops here.
+      await step.run('enqueue', () => enqueueZohoPush(legacy))
+      return { enqueued: true }
+    }
+    const id = itemId
+    return step.run('push', () => runPushItem(id, pushOne))
   }
 )

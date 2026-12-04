@@ -25,7 +25,8 @@ const CASES: Array<[string, PathKind]> = [
   ['/api/files/abc', 'public-api'],
   ['/api/inngest', 'public-api'],
   ['/api/gmail/push', 'public-api'],
-  ['/api/zoho/webhook', 'protected-api'],
+  ['/api/zoho/webhook', 'public-api'],
+  ['/api/zoho/webhook/x', 'protected-api'],
   ['/api/webhooks/resend', 'public-api'],
   ['/api/health/live', 'public-api'],
   // Static.

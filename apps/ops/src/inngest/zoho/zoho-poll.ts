@@ -6,6 +6,9 @@ import {
   zohoReady,
   ZOHO_MODULES,
 } from '../../server/zoho/poll'
+import { billsGranted, pollBills } from '../../server/zoho/bills'
+import { zohoClient } from '../../server/zoho/client'
+import { sweepDueItems } from '../../server/zoho/outbox'
 import { defineOpsFunction } from '../define'
 
 /**
@@ -29,6 +32,8 @@ export const zohoPoll = defineOpsFunction(
     { cron: 'TZ=Asia/Dubai 0 8-17 * * 0,6' },
   ],
   async ({ step }) => {
+    // S27-T01: the outbox's due pushes are asked again first (retries at their backoff; no new function).
+    await step.run('outbox', () => sweepDueItems())
     const due = await step.run('due', async () => (await zohoReady()) && zohoPollDue())
     if (!due) return { skipped: true }
     const out: Record<string, { pages: number; written: number; observations: number }> = {}
@@ -55,6 +60,10 @@ export const zohoPoll = defineOpsFunction(
       await step.run(`advance-${mod}`, () => advanceCursor(mod, newest, totals.pages))
       out[mod] = totals
     }
-    return out
+    // S26-T04: supplier bills become supplier invoices and order costs, once the Owner granted bills read access.
+    const bills = await step.run('bills', async () =>
+      (await billsGranted()) ? pollBills(await zohoClient()) : { booked: 0, unmatched: 0 }
+    )
+    return { ...out, bills }
   }
 )

@@ -311,6 +311,11 @@ async function gateFor(poId: string): Promise<GateState> {
   )
 }
 
+/** S27-T04: whether the payment gate of a PO is open now (the supplier's documents match it). */
+export async function paymentGateOpen(poId: string): Promise<boolean> {
+  return (await gateFor(poId)).open
+}
+
 export async function chainView(poId: string): Promise<ChainView> {
   const [v, issues, po] = await Promise.all([
     computeChain(poId),
