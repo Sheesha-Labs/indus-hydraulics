@@ -20,7 +20,7 @@ export const zohoPush = defineOpsFunction(
   { event: ZOHO_PUSH_REQUESTED },
   async ({ event, step }) => {
     const data = event.data as { itemId?: unknown; type?: unknown; id?: unknown; version?: unknown }
-    let itemId = typeof data.itemId === 'string' ? data.itemId : null
+    const itemId = typeof data.itemId === 'string' ? data.itemId : null
     if (!itemId) {
       if ((data.type !== 'estimate' && data.type !== 'contact') || typeof data.id !== 'string')
         return { skipped: 'bad_event' }

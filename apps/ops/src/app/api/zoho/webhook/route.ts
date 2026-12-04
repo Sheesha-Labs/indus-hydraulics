@@ -43,17 +43,17 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return new Response(null, { status: 204 })
   }
-  const module = typeof body.module === 'string' ? body.module.toLowerCase() : null
+  const zohoModule = typeof body.module === 'string' ? body.module.toLowerCase() : null
   const rawId = body.id ?? body.entity_id
   const id = typeof rawId === 'string' || typeof rawId === 'number' ? String(rawId) : null
-  if (!module || !MODULES.has(module) || !id || !/^[0-9A-Za-z_-]{1,40}$/.test(id))
+  if (!zohoModule || !MODULES.has(zohoModule) || !id || !/^[0-9A-Za-z_-]{1,40}$/.test(id))
     return new Response(null, { status: 204 })
   const modified =
     typeof body.last_modified_time === 'string' ? body.last_modified_time : String(Date.now())
   const sent = await emitEvent({
     name: ZOHO_OBJECT_CHANGED,
-    id: `zoho-changed:${module}:${id}:${modified}`.slice(0, 200),
-    data: { module, id },
+    id: `zoho-changed:${zohoModule}:${id}:${modified}`.slice(0, 200),
+    data: { module: zohoModule, id },
   })
   return new Response(null, { status: sent ? 204 : 503 })
 }

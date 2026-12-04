@@ -20,11 +20,11 @@ export const zohoObjectChanged = defineOpsFunction(
   async ({ event, step }) => {
     const d = event.data as { module?: unknown; id?: unknown }
     if (typeof d.module !== 'string' || typeof d.id !== 'string') return { skipped: 'bad_event' }
-    const module = d.module as Parameters<typeof reconcileObject>[0]
+    const zohoModule = d.module as Parameters<typeof reconcileObject>[0]
     const id = d.id
     const ready = await step.run('ready', () => zohoReady())
     if (!ready) return { skipped: 'not_connected' }
-    return step.run('reconcile', () => reconcileObject(module, id))
+    return step.run('reconcile', () => reconcileObject(zohoModule, id))
   }
 )
 
