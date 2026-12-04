@@ -26,6 +26,11 @@ for (const f of [
     limit: 0.1,
     note: 'S36-T03: fictional names; the link expiry is the C20 setting (60 days), not the board’s 30; banners drawn without the board’s status glyph',
   },
+  {
+    board: '223',
+    limit: 0.1,
+    note: 'S36-T04: the desktop OfflineState in the third column (the board’s phone queue is out of scope, §1.5) — masked; fictional names',
+  },
 ] as const) {
   test(`board-${f.board} · P36 states sheet`, async ({ page }) => {
     test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')

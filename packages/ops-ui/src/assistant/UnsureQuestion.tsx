@@ -2,6 +2,7 @@
 
 import { cn } from '../lib/cn'
 import Chip from '../status/Chip'
+import { useActionGuard } from '../lib/online-guard'
 
 /**
  * The one Unsure card (S36-T02, board 221): the kind as an eyebrow, an Unsure chip and the question in plain
@@ -35,6 +36,8 @@ export default function UnsureQuestion({
   busy = false,
   className,
 }: UnsureQuestionProps) {
+  const guard = useActionGuard()
+  const off = busy || guard.disabled
   return (
     <section
       data-part="unsure-question"
@@ -57,7 +60,8 @@ export default function UnsureQuestion({
           <button
             key={o.key}
             type="button"
-            disabled={busy}
+            disabled={off}
+            {...(guard.reason ? { title: guard.reason } : {})}
             onClick={() => onChoose?.(o.key)}
             className={OPTION}
           >
@@ -66,7 +70,7 @@ export default function UnsureQuestion({
         ))}
         <button
           type="button"
-          disabled={busy}
+          disabled={off}
           onClick={onSomethingElse}
           className="io-focus text-io-ink-3 hover:text-io-ink rounded-io-tag px-2.5 text-[12.5px]"
         >

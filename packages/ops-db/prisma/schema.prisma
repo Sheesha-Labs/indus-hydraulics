@@ -8186,3 +8186,26 @@ model EditConflict {
   @@map("edit_conflict")
   @@schema("ops")
 }
+
+/// S36-T04 (board 223): a long job's progress for Today's cards; written at most once per 5 % or 10 s.
+model JobProgress {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  kind          String
+  subjectType   RecordType?
+  subjectId     String?     @db.Uuid
+  label         String
+  unit          String
+  total         Int?
+  done          Int         @default(0)
+  extra         Json        @default("{}")
+  etaSeconds    Int?
+  status        String      @default("running")
+  startedById   String?     @db.Uuid
+  notifyUserIds String[]    @default([]) @db.Uuid
+  startedAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @default(now()) @db.Timestamptz(3)
+  finishedAt    DateTime?   @db.Timestamptz(3)
+
+  @@map("job_progress")
+  @@schema("ops")
+}
