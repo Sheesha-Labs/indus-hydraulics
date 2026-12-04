@@ -1,6 +1,6 @@
 import path from 'path'
 import type { NextConfig } from 'next'
-import { withSentryConfig } from '@sentry/nextjs'
+import { withSentryConfig } from '@sentry/nextjs/config'
 import { STATIC_STOREFRONT_REDIRECTS } from './src/lib/static-redirects'
 
 const nextConfig: NextConfig = {
@@ -84,6 +84,8 @@ const nextConfig: NextConfig = {
    * to be wrong before that happens.
    */
   experimental: {
+    // Next 16.5 would append upgrade notes to AGENTS.md on every dev start.
+    agentUpgrade: false,
     serverActions: {
       allowedOrigins: ['indushydraulics.com', 'www.indushydraulics.com'],
       // The newsletter list import sends up to 20,000 [address, name] pairs in
