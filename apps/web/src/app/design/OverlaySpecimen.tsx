@@ -59,7 +59,7 @@ function OverlayRow() {
             <DialogHeader>
               <DialogTitle>Move 3 files to trash?</DialogTitle>
               <DialogDescription>
-                They stay restorable for 30 days, then are removed and the storage is reclaimed.
+                They stay restorable in the trash until you delete them permanently.
               </DialogDescription>
             </DialogHeader>
             <DialogBody className="text-ih-ink-2">

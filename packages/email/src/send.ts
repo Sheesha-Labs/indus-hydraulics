@@ -170,9 +170,10 @@ function auditData(input: SendEmailInput) {
  * locally before DNS is wired up. The function never throws — call sites
  * use the returned ok flag.
  *
- * Failed sends (status='failed') are eligible for the `email.retry-failed`
- * Inngest cron which retries up to 3× with exponential backoff. Emails
- * with attachments are skipped by the retry queue.
+ * Failed sends (status='failed') are eligible for the retry queue in
+ * `retry.ts` (up to 3× with exponential backoff; attachments skipped). No
+ * job runs it at the moment: the `email.retry-failed` cron was removed on
+ * 2026-12-05.
  */
 export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult> {
   const audit = await db.sentEmail.create({ data: auditData(input) })

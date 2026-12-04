@@ -37,8 +37,8 @@ import {
  *
  * Order of work: bot floor → validation → rate limit → store → sales email →
  * visitor confirmation. The lead counts as received once EITHER the row or the
- * sales email lands; a failed sales email is retried by the hourly SentEmail
- * cron, and the row is there for the desk regardless.
+ * sales email lands; a failed sales email is not retried (the SentEmail retry
+ * cron was removed on 2026-12-05), and the row is there for the desk regardless.
  */
 
 export type CallbackResult =
