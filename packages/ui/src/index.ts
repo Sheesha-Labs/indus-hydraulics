@@ -40,7 +40,6 @@ export * from './LeadCapturePanel'
 
 // Surface-agnostic helpers — no visual language of their own.
 export * from './JsonLd'
-export * from './SeoHealthBadge'
 export * from './CharCounter'
 export * from './SerpPreview'
 export * from './OgPreview'

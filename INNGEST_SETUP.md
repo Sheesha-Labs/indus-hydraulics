@@ -56,7 +56,8 @@ job from the admin and confirm its row moves out of `queued`.
 | `newsletter.campaign.send` | event `newsletter/campaign.send` | Sends a newsletter campaign in paced batches |
 
 Removed on 2026-12-05 to save executions (reinstate from git history when needed):
-`seo.health.recompute_all` (nightly score cache; `/admin/seo/health` scores live),
+`seo.health.recompute_all` (nightly SEO health scores; the scorer, the admin
+SEO Health tab and `seo_health_scores` were removed with it),
 `gsc.daily.sync` (Search Console rows; `/admin/seo/gsc` still checks the
 credential), `media.trash.purge` (trashed media now stays until deleted by hand)
 and `email.retry-failed` (a failed transactional email is no longer retried).

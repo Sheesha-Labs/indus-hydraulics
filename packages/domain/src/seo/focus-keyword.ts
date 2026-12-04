@@ -1,28 +1,21 @@
 /**
  * Derive a focus keyword for a category from its slug and title.
  *
- * A focus keyword is not free. `scoreEntity` computes
- * `100 * weightedPass / totalWeight` where `totalWeight` sums only the checks
- * it actually pushed, and a non-empty keyword pushes extra ones. Setting a
- * keyword that does not match therefore *lowers* the score: it adds to the
- * denominator and nothing to the numerator. Any bulk assignment has to be
- * checked against the same rules `scoreEntity` uses, or it makes every entity
- * look worse while appearing to add data.
+ * A focus keyword is only worth setting when the page actually carries it: in
+ * the SEO title and in the URL slug. A keyword that appears in neither is a
+ * guess, and the editor's focus-keyword checklist shows it as failing.
  *
- * For a category exactly two checks apply, worth 13 between them:
- * `keywordInTitle` (8) and `keywordInUrl` (5). `keywordInFirstParagraph` (4)
- * only fires when `scoreEntity` receives a `firstParagraph`, and no category
- * call site passes one — `seo/health/page.tsx`, `seo/inspector/page.tsx` and
- * `inngest/functions.ts` all build the category input from
- * title/description/focusKeyword/url alone.
+ * The rules and weights below come from the admin SEO health scorer
+ * (`scoreEntity`: `keywordInTitle` 8, `keywordInUrl` 5), which was removed
+ * with the SEO Health tab on 2026-12-05. They are kept as the qualifying test
+ * for a derived keyword.
  *
- * `deriveCategoryFocusKeyword` returns a keyword only when it clears both, so
- * every keyword it produces scores a full 13/13 and can only raise a score.
- * When nothing qualifies it returns null, and null scores strictly better
- * than a keyword that misses.
+ * `deriveCategoryFocusKeyword` returns a keyword only when it clears both
+ * checks. When nothing qualifies it returns null: no keyword is better than
+ * one the page does not carry.
  */
 
-/** Mirrors the applicable WEIGHTS in ./health.ts. */
+/** The two keyword checks that apply to a category: in the title, in the URL. */
 export const CATEGORY_KEYWORD_WEIGHTS = { title: 8, url: 5 } as const
 
 /** Both applicable checks. Anything less is a guess the score charges for. */
@@ -94,7 +87,7 @@ export function focusKeywordCandidates(
   return [...new Set(out.filter((c) => c.length >= 3))]
 }
 
-/** Scores a candidate exactly the way `scoreEntity` will, for a category. */
+/** Weighs a candidate against the two checks, for a category at `/${slug}`. */
 export function weighCategoryKeyword(
   keyword: string,
   slug: string,
@@ -102,7 +95,6 @@ export function weighCategoryKeyword(
 ): { weight: number; inTitle: boolean; inUrl: boolean } {
   const k = keyword.trim().toLowerCase()
   const inTitle = (seoTitle ?? '').toLowerCase().includes(k)
-  // scoreEntity is called with `url: `/${slug}`` at every category call site.
   const url = `/${slug}`.toLowerCase()
   const inUrl = url.includes(k.replace(/\s+/g, '-')) || url.includes(k)
   return {

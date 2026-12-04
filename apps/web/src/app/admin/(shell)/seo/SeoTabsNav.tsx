@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 
 const TABS: { id: string; label: string; path: string }[] = [
   { id: 'inspector', label: 'Inspector', path: '/admin/seo/inspector' },
-  { id: 'health', label: 'Health', path: '/admin/seo/health' },
   { id: 'structured-data', label: 'Structured data', path: '/admin/seo/structured-data' },
   { id: 'sitemap', label: 'Sitemap', path: '/admin/seo/sitemap' },
   { id: 'robots', label: 'Robots', path: '/admin/seo/robots' },
