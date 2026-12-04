@@ -534,6 +534,13 @@ const visitorSender = z.strictObject({
   mode: z.enum(['no_reply', 'sales']),
 })
 
+/** S35 (board 224): the walk-through enquiry is a dry run — nothing it would send leaves. */
+const onboardingWalkthroughMode = z.strictObject({ mode: z.enum(['dry_run']) })
+/** S35: mail forwarded to this address starts a walk-through (the Owner sets it; null until then). */
+const onboardingWalkthroughAddress = z.strictObject({ address: z.email().nullable() })
+/** S35: the Owner closed the first-hour checklist. */
+const onboardingFirstHourDismissed = z.strictObject({ dismissed: z.boolean() })
+
 /** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
 const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
 
@@ -1155,6 +1162,27 @@ export const SETTINGS = {
     signoff: true,
     label: 'Notifications: the brief, quiet hours, weekends and high value',
     section: 'assistant',
+  }),
+  'onboarding.walkthrough_mode': def({
+    schema: onboardingWalkthroughMode,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: the walk-through sends nothing',
+    section: 'setup',
+  }),
+  'onboarding.walkthrough_address': def({
+    schema: onboardingWalkthroughAddress,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: walk-through forwarding address',
+    section: 'setup',
+  }),
+  'onboarding.first_hour_dismissed': def({
+    schema: onboardingFirstHourDismissed,
+    ownerOnly: true,
+    signoff: true,
+    label: 'First day: checklist closed',
+    section: 'setup',
   }),
   'security.doc_token_rotated_at': def({
     schema: docTokenRotatedAt,

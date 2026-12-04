@@ -1,4 +1,5 @@
 import 'server-only'
+import { opsDb } from '@indus/ops-db'
 import type { Prisma } from '@indus/ops-db'
 import { emitEvent } from '../../inngest/emit'
 // Registers every action module, so the requests below find their definitions in any caller.
@@ -60,7 +61,12 @@ export async function announceEnquiryCreated(e: {
   // The quick read runs once its action module is registered (S09-T06).
   if (actionDefinition('qualify_enquiry'))
     await requestActionQuietly({ ...base, actionKey: 'qualify_enquiry', sourceVersion: e.ref })
-  if (!e.ackSkipped)
+  // S35: a walk-through (dry-run) enquiry never proposes an acknowledgement to anyone.
+  const dry = await opsDb.enquiry.findUnique({
+    where: { id: e.enquiryId },
+    select: { isDryRun: true },
+  })
+  if (!e.ackSkipped && !dry?.isDryRun)
     await requestActionQuietly({ ...base, actionKey: 'ack_email', sourceVersion: e.ref })
   for (const id of e.unsureIds ?? [])
     await requestActionQuietly({

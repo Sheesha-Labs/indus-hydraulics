@@ -3,6 +3,12 @@ import { TodayHeader } from '@indus/ops-ui/shell'
 import { T8Today } from '@indus/ops-ui/templates'
 import { redirect } from 'next/navigation'
 import FinishSetupBanner from '../../../components/setup/FinishSetupBanner'
+import {
+  AssistantWillDo,
+  ImportProgressCard,
+  TryItNow,
+  WalkthroughCard,
+} from '../../../components/today/FirstHour'
 import NeedsYou from '../../../components/today/NeedsYou'
 import {
   CalmState,
@@ -16,6 +22,7 @@ import { getTodayModel } from '../../../data/today'
 import { requireOpsUser } from '../../../lib/access'
 import { resolveLanding } from '../../../lib/landing'
 import { signInFor } from '../../../lib/page-access'
+import { getFirstHourView } from '../../../server/onboarding/first-hour'
 import { requestTime } from '../../../lib/request-time'
 
 /**
@@ -38,6 +45,43 @@ export default async function TodayPage() {
     }) === '/welcome'
   ) {
     redirect('/welcome')
+  }
+  // S35 (board 224): a fresh console's Owner gets the first-hour guide until it is done or closed.
+  const firstHour = helper ? null : await getFirstHourView(requestTime())
+  if (firstHour?.state.show) {
+    const day = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dubai',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+    }).format(requestTime())
+    return (
+      <T8Today
+        variant="owner"
+        header={
+          <TodayHeader
+            greeting={`Welcome, ${user.name.trim().split(/\s+/)[0]}`}
+            subtitle={`${day} · first day`}
+            assistant="running"
+            notificationCount={0}
+          />
+        }
+        needsYou={
+          <div data-built="today-first-hour" className="flex flex-col gap-4">
+            <TryItNow v={firstHour} />
+            {firstHour.walkthrough ? <WalkthroughCard w={firstHour.walkthrough} /> : null}
+          </div>
+        }
+        cameIn={null}
+        late={null}
+        rail={
+          <div className="flex flex-col gap-4">
+            <ImportProgressCard v={firstHour} />
+            <AssistantWillDo />
+          </div>
+        }
+      />
+    )
   }
   const model = await getTodayModel(user, requestTime())
   const next = firstRun?.progress.next ?? null

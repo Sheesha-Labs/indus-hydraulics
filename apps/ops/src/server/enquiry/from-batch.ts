@@ -153,6 +153,14 @@ export async function createEnquiryFromBatch(tx: Tx, i: FromBatchInput): Promise
       .slice(0, 200) || ref
   const actorUser = i.actor.kind === 'user' ? i.actor.id : null
   const actionId = i.actor.kind === 'assistant' ? i.actor.actionId : null
+  // S35: the email the Owner picked for the first-hour walk-through makes a dry-run enquiry (nothing it would send
+  // leaves; reports leave it out).
+  const walk = b.mailMessageId
+    ? await tx.walkthrough.findUnique({
+        where: { messageId: b.mailMessageId },
+        select: { id: true },
+      })
+    : null
 
   await writeTracked(
     tx,
@@ -186,8 +194,10 @@ export async function createEnquiryFromBatch(tx: Tx, i: FromBatchInput): Promise
           complianceNote: i.terms?.compliance ?? null,
           ownerId: actorUser,
           origin: 'ops',
+          isDryRun: walk !== null,
         },
       })
+      if (walk) await t.walkthrough.update({ where: { id: walk.id }, data: { enquiryId: id } })
       if (writable.length)
         await t.enquiryLine.createMany({
           data: writable.map((c, n) => ({

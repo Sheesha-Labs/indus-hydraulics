@@ -65,6 +65,11 @@ export const SIGNOFF_TABLES = {
   },
   terms_clause: { where: 'id = $1::uuid', area: 'Offer terms', href: () => '/settings/terms' },
   terms_preset: { where: 'id = $1::uuid', area: 'Offer terms', href: () => '/settings/terms' },
+  help_article: {
+    where: 'slug = $1',
+    area: 'Help content',
+    href: (k: string) => `/settings/help-content#${encodeURIComponent(k)}`,
+  },
 } as const satisfies Record<string, { where: string; area: string; href: (k: string) => string }>
 
 export type SignoffTable = keyof typeof SIGNOFF_TABLES
