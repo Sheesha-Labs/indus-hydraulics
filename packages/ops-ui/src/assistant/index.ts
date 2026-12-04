@@ -2,6 +2,7 @@
 // proposal renders through (ADR-09); its verbs are server actions passed in by the page (S05+).
 // Client parts: ProposalCard, ProposalActions (+ useProposalActions), OptionCard, OptionGroup.
 // Shared: WhyList, CheckList, ProposalPreview, ConfidenceLine, Highlight, SourceQuote, UnsureRow.
+export { default as UnsureQuestion, type UnsureQuestionProps } from './UnsureQuestion'
 export { default as ProposalCard } from './ProposalCard'
 export {
   default as ProposalActions,

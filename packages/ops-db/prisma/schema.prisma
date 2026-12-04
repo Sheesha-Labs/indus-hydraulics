@@ -6576,6 +6576,8 @@ model AssistantAction {
   checks            Json?
   confidence        Confidence?
   unsureAbout       String?
+  /// S36-T02: which of the ten Unsure kinds (board 221); set on Unsure actions.
+  unsureKind        String?
   onApproveText     String?
   /// Judgement-call options (107): [{ key, label, consequence }]
   options           Json?

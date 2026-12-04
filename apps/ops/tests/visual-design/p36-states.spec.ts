@@ -16,6 +16,11 @@ for (const f of [
     limit: 0.1,
     note: 'S36-T01: fictional names; banner copy is the console’s S04–S07 wording (the board’s drafts differ in places) and the board draws a status glyph in each banner; the limit banner keeps the architecture’s wording (Operations’ own daily limit, not Google’s); Assistant-paused and mailbox-paused copy from the console rules',
   },
+  {
+    board: '221',
+    limit: 0.08,
+    note: 'S36-T02: fictional names and domains; the one Unsure card for every instance; options wrap as the text needs',
+  },
 ] as const) {
   test(`board-${f.board} · P36 states sheet`, async ({ page }) => {
     test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
