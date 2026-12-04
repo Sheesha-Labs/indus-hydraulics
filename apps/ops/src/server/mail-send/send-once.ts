@@ -14,6 +14,7 @@ import { getSetting } from '../settings/get'
 import { buildMime, MimeBuildError, type BuiltMime } from './mime'
 import { capDay } from './slot'
 import { moveOutbound } from './status'
+import { classifySendError, type SendErrorInput } from '@indus/ops-core'
 
 /**
  * Claim → send → record, once (S04-T06, ADR-07). The single place `users.messages.send` is called for business
@@ -106,6 +107,7 @@ export async function sendOnce(outboundId: string, deps: Deps = {}): Promise<Sen
     const why = notDispatched(error) ?? 'prepare_failed'
     await moveOutbound(outboundId, ['scheduled'], 'failed', {
       failureReason: `not_dispatched:${why}`,
+      ...failureOf({ phase: 'before_dispatch', bodySent: false, errorCode: why }, error),
     })
     return { kind: 'failed', reason: `not_dispatched:${why}` }
   }
@@ -127,15 +129,31 @@ export async function sendOnce(outboundId: string, deps: Deps = {}): Promise<Sen
     if (why) {
       await moveOutbound(outboundId, ['sending'], 'failed', {
         failureReason: `not_dispatched:${why}`,
+        ...failureOf({ phase: 'before_dispatch', bodySent: false, errorCode: why }, error),
       })
       return { kind: 'failed', reason: `not_dispatched:${why}` }
     }
     const status = httpStatusOf(error)
     if (definiteRejection(status)) {
-      await moveOutbound(outboundId, ['sending'], 'failed', { failureReason: safeReason(error) })
+      await moveOutbound(outboundId, ['sending'], 'failed', {
+        failureReason: safeReason(error),
+        ...failureOf(
+          {
+            phase: 'during_dispatch',
+            bodySent: true,
+            ...(status ? { httpStatus: status } : {}),
+            gmailReason: safeReason(error),
+          },
+          error
+        ),
+      })
       return { kind: 'failed', reason: safeReason(error) }
     }
-    await moveOutbound(outboundId, ['sending'], 'unknown', { failureReason: safeReason(error) })
+    // S36-T03: nobody can tell whether it went. A person checks Sent in Gmail; nothing resends on its own.
+    await moveOutbound(outboundId, ['sending'], 'unknown', {
+      failureReason: safeReason(error),
+      failureKind: 'ambiguous',
+    })
     return { kind: 'ambiguous', reason: safeReason(error) }
   }
 
@@ -169,4 +187,16 @@ export async function sendOnce(outboundId: string, deps: Deps = {}): Promise<Sen
     }
   }
   return { kind: 'sent', gmailMessageId }
+}
+
+/** S36-T03 (board 222): the failure kind and SMTP code for the row, from the one classifier. */
+function failureOf(
+  input: SendErrorInput,
+  error: unknown
+): { failureKind?: string; smtpCode?: string } {
+  const f = classifySendError({
+    ...input,
+    errorCode: `${input.errorCode ?? ''} ${error instanceof Error ? error.message : ''}`.trim(),
+  })
+  return f ? { failureKind: f.kind, ...(f.smtpCode ? { smtpCode: f.smtpCode } : {}) } : {}
 }

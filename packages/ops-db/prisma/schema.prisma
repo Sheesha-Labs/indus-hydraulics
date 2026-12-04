@@ -3195,6 +3195,14 @@ model OutboundEmail {
   companyId            String?          @db.Uuid
   contactId            String?          @db.Uuid
   retryOfId            String?          @db.Uuid
+  /// S36-T03 (board 222): the classified failure and the person's decision on it. A retry is a new row.
+  failureKind          String?
+  failureDetail        Json?
+  smtpCode             String?
+  attemptNo            Int              @default(1) @db.SmallInt
+  decision             String?
+  decisionById         String?          @db.Uuid
+  decisionAt           DateTime?        @db.Timestamptz(3)
   createdById          String?          @db.Uuid
   createdAt            DateTime         @default(now()) @db.Timestamptz(3)
   updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
@@ -8151,5 +8159,30 @@ model ProviderCircuit {
   version             Int                 @default(0)
 
   @@map("provider_circuit")
+  @@schema("ops")
+}
+
+/// S36-T03 (board 222): two people edited the same proposal; resolved as theirs, mine or merged.
+model EditConflict {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  actionId      String      @db.Uuid
+  subjectType   RecordType?
+  subjectId     String?     @db.Uuid
+  baseVersion   Int
+  mineVersion   Int
+  theirsVersion Int
+  base          Json
+  mine          Json
+  theirs        Json
+  mineById      String      @db.Uuid
+  theirsById    String      @db.Uuid
+  theirsAt      DateTime    @db.Timestamptz(3)
+  resolution    String?
+  merged        Json?
+  resolvedById  String?     @db.Uuid
+  resolvedAt    DateTime?   @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@map("edit_conflict")
   @@schema("ops")
 }

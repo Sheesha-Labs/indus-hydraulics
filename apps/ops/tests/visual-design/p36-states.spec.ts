@@ -21,6 +21,11 @@ for (const f of [
     limit: 0.08,
     note: 'S36-T02: fictional names and domains; the one Unsure card for every instance; options wrap as the text needs',
   },
+  {
+    board: '222',
+    limit: 0.1,
+    note: 'S36-T03: fictional names; the link expiry is the C20 setting (60 days), not the board’s 30; banners drawn without the board’s status glyph',
+  },
 ] as const) {
   test(`board-${f.board} · P36 states sheet`, async ({ page }) => {
     test.skip(!hasReference(), 'design reference not available ($OPS_DESIGN_REF_DIR)')
