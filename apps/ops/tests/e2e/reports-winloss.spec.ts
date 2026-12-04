@@ -43,9 +43,18 @@ test.describe('reports · winloss', () => {
     await signedInAs('owner')
     await page.goto('/reports/winloss')
     const main = page.locator('main#content [data-built="reports-winloss"]')
-    await expect(main.getByText('Quotations decided')).toBeVisible()
-    await expect(main.locator('figure').filter({ hasText: /Why we lost/ })).toBeVisible()
-    await expect(main.getByText('By category', { exact: true })).toBeVisible()
+    // With fewer than ten decided or open quotations the page shows the Reports empty state (board 225).
+    const empty = main.getByText('Not enough history yet')
+    if (await empty.count()) {
+      await expect(main.getByRole('link', { name: 'Bring in history' })).toHaveAttribute(
+        'href',
+        '/history-import'
+      )
+    } else {
+      await expect(main.getByText('Quotations decided')).toBeVisible()
+      await expect(main.locator('figure').filter({ hasText: /Why we lost/ })).toBeVisible()
+      await expect(main.getByText('By category', { exact: true })).toBeVisible()
+    }
     await page.getByRole('link', { name: 'Quarter' }).click()
     await expect(page).toHaveURL(/period=quarter/)
     await expect(page.getByRole('link', { name: 'Quarter' })).toHaveAttribute(

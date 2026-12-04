@@ -11,7 +11,9 @@ import { Segmented } from '@indus/ops-ui/controls'
 import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
+import { EmptyState } from '@indus/ops-ui/states'
 import CategoryTable from '../../../../components/reports/CategoryTable'
+import ExportButton from '../../../../components/reports/ExportButton'
 import ClientTable from '../../../../components/reports/ClientTable'
 import InsightNote from '../../../../components/reports/InsightNote'
 import LossReasons from '../../../../components/reports/LossReasons'
@@ -29,6 +31,8 @@ const MONTH_YEAR = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 })
 const PERIODS: readonly ReportPeriod[] = ['quarter', '6m', '12m']
+/** Fewer decided or open records than this: the report has nothing to say yet (board 225). */
+const MIN_RECORDS = 10
 
 /**
  * Board 54 · Win & loss (T1, S33-T03): outcomes by reason, category and client, and how far off the price was. One
@@ -68,35 +72,44 @@ export default async function ReportsWinlossPage({
           crumb="Reports"
           title="Win & loss"
           actions={
-            <Segmented
-              aria-label="Period"
-              value={p.period}
-              options={PERIODS.map((v) => ({ value: v, label: PERIOD_LABEL[v] }))}
-              hrefFor={(v) => `/reports/winloss?period=${v}` as Route}
-            />
+            <span className="flex items-center gap-3">
+              <Segmented
+                aria-label="Period"
+                value={p.period}
+                options={PERIODS.map((v) => ({ value: v, label: PERIOD_LABEL[v] }))}
+                hrefFor={(v) => `/reports/winloss?period=${v}` as Route}
+              />
+              <ExportButton request={{ report: 'winloss', period: p.period }} />
+            </span>
           }
         />
       }
     >
       <div data-built="reports-winloss" className="flex flex-col gap-4">
-        <WinLossKpis k={k} currency={currency} range={range} />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-start gap-4">
-          <LossReasons
-            reasons={lossReasons(r.enquiries)}
-            note={
-              <InsightNote
-                items={items.filter((i) => !isCategory(i.factIds))}
-                {...(note.status === 'preparing' ? { fallback: note.fallback } : {})}
+        {r.enquiries.length < MIN_RECORDS ? (
+          <EmptyState list="reports" />
+        ) : (
+          <>
+            <WinLossKpis k={k} currency={currency} range={range} />
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-start gap-4">
+              <LossReasons
+                reasons={lossReasons(r.enquiries)}
+                note={
+                  <InsightNote
+                    items={items.filter((i) => !isCategory(i.factIds))}
+                    {...(note.status === 'preparing' ? { fallback: note.fallback } : {})}
+                  />
+                }
               />
-            }
-          />
-          <CategoryTable
-            rows={categoryRows(r.trades)}
-            currency={currency}
-            note={<InsightNote items={items.filter((i) => isCategory(i.factIds))} />}
-          />
-        </div>
-        <ClientTable rows={clientRows(r.enquiries)} currency={currency} />
+              <CategoryTable
+                rows={categoryRows(r.trades)}
+                currency={currency}
+                note={<InsightNote items={items.filter((i) => isCategory(i.factIds))} />}
+              />
+            </div>
+            <ClientTable rows={clientRows(r.enquiries)} currency={currency} />
+          </>
+        )}
       </div>
     </T1Index>
   )

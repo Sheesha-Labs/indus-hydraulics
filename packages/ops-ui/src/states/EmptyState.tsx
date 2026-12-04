@@ -14,6 +14,8 @@ export interface EmptyStateProps {
   foot?: ReactNode
   align?: 'left' | 'center'
   bare?: boolean
+  /** Good news: the ok mark instead of the list's code. */
+  positive?: boolean
   headingLevel?: HeadingLevel
   className?: string
 }
@@ -31,6 +33,7 @@ export default function EmptyState({
   foot,
   align,
   bare,
+  positive,
   headingLevel,
   className,
 }: EmptyStateProps) {
@@ -41,8 +44,8 @@ export default function EmptyState({
       : null
   return (
     <StateBox
-      tone="empty"
-      mark={mark ?? preset?.mark ?? '—'}
+      tone={positive ? 'positive' : 'empty'}
+      mark={mark ?? (positive ? '✓' : (preset?.mark ?? '—'))}
       title={title ?? preset?.title ?? 'Nothing here yet'}
       text={text ?? preset?.text}
       actions={actions ?? presetActions}

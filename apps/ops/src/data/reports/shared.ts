@@ -92,3 +92,28 @@ export function reportCache<T>(key: readonly string[], fn: () => Promise<T>): Pr
   if (process.env.NODE_ENV !== 'production') return fn()
   return unstable_cache(fn, [...key], { tags: [opsTags.reports], revalidate: REPORT_CACHE_SECONDS })()
 }
+
+/** Whether a report's Zoho-sourced figures are behind (S33-T05). */
+export interface ReportFreshness {
+  stale: boolean
+  /** The Zoho cursor time the figures are from; null when Zoho is not syncing. */
+  at: string | null
+}
+
+/**
+ * Stale when Zoho syncs (a cursor exists), the older invoices/payments cursor is more than `staleMinutes` old, and
+ * it is desk hours now (a quiet weekend sync is not news).
+ */
+export function reportFreshness(i: {
+  zohoAt: Date | string | null
+  deskNow: boolean
+  staleMinutes: number
+  now: Date
+}): ReportFreshness {
+  if (!i.zohoAt) return { stale: false, at: null }
+  const at = new Date(i.zohoAt)
+  return {
+    stale: i.deskNow && i.now.getTime() - at.getTime() > i.staleMinutes * 60_000,
+    at: at.toISOString(),
+  }
+}

@@ -13,7 +13,9 @@ import {
   num,
   reportCache,
   toDisplay,
+  reportFreshness,
   type DisplayCurrency,
+  type ReportFreshness,
   type ReportViewer,
 } from './shared'
 
@@ -93,6 +95,8 @@ export interface OverdueReport {
   slaTargetPct: number
   deskMinutes: number
   floorPct: number
+  /** Zoho freshness for the invoice figures (stale banner). */
+  freshness: ReportFreshness
   items: OverdueSummaryItem[]
   rows: OverdueRow[]
   nextCursor: string | null
@@ -137,6 +141,8 @@ interface SummaryRaw {
   ref: string | null
   people: OverduePerson[] | null
   handled_today: number | null
+  zoho_at: Date | null
+  desk_now: boolean | null
 }
 
 interface RowRaw {
@@ -166,6 +172,7 @@ interface Context {
   slaTargetPct: number
   deskMinutes: number
   floorPct: number
+  zohoStaleMinutes: number
 }
 
 async function load(p: Params, user: ReportViewer, c: Context): Promise<OverdueReport> {
@@ -179,7 +186,8 @@ async function load(p: Params, user: ReportViewer, c: Context): Promise<OverdueR
     // Query 1: every item in scope, with the display rate (one row of nulls when nothing is overdue).
     const s = await tx.$queryRaw<SummaryRaw[]>`
       SELECT fx.rate AS fx_rate, fx.rate_date AS fx_date, o.item_type, o.waits_on, o.waits_on_user_id,
-             o.overdue_minutes, o.value_aed, o.due_at, o.created_at, o.ref, fx.people, fx.handled_today
+             o.overdue_minutes, o.value_aed, o.due_at, o.created_at, o.ref, fx.people, fx.handled_today,
+             fx.zoho_at, fx.desk_now
         FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date,
                      (SELECT json_agg(json_build_object('id', u.id, 'name', u.name, 'initials', u.initials, 'role', u.role)
                                       ORDER BY u.role DESC, u."createdAt")
@@ -192,7 +200,15 @@ async function load(p: Params, user: ReportViewer, c: Context): Promise<OverdueR
                           WHERE (x."calledAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
                       + (SELECT count(*) FROM ops.assistant_action x WHERE x.surface = 'review'
                             AND (x."decidedAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
-                     )::int AS handled_today
+                     )::int AS handled_today,
+                     -- The invoice figures come from Zoho: the older of the invoices and payments cursors.
+                     (SELECT min(z."lastRunAt") FROM ops.zoho_sync_cursor z
+                       WHERE z.module IN ('invoices', 'customerpayments')) AS zoho_at,
+                     (ops.is_working_day((now() AT TIME ZONE 'Asia/Dubai')::date)
+                      AND (now() AT TIME ZONE 'Asia/Dubai')::time
+                          BETWEEN (SELECT (value #>> '{clientHours,start}')::time FROM ops.settings_entry WHERE key = 'send.timing')
+                              AND (SELECT (value #>> '{clientHours,end}')::time FROM ops.settings_entry WHERE key = 'send.timing')
+                     ) AS desk_now
                 FROM (SELECT 1) one
                 LEFT JOIN LATERAL (SELECT "rateToAed", "rateDate" FROM ops.fx_rate
                                     WHERE currency = ${currency} AND "rateDate" <= current_date
@@ -275,6 +291,12 @@ async function load(p: Params, user: ReportViewer, c: Context): Promise<OverdueR
     slaTargetPct: c.slaTargetPct,
     deskMinutes: c.deskMinutes,
     floorPct: c.floorPct,
+    freshness: reportFreshness({
+      zohoAt: summary[0]?.zoho_at ?? null,
+      deskNow: summary[0]?.desk_now === true,
+      staleMinutes: c.zohoStaleMinutes,
+      now: new Date(),
+    }),
     items,
     rows,
     nextCursor: more && last ? encodeOverdueCursor({ m: last.overdueMinutes, id: last.subjectId }) : null,
@@ -291,12 +313,13 @@ export async function getOverdueReport(p: Params & { user: ReportViewer }): Prom
 
 /** The settings the report reads (cached rows, not counted against the page's two queries). */
 export async function reportContext(): Promise<Context> {
-  const [currency, sla, target, timing, pricing] = await getSettings([
+  const [currency, sla, target, timing, pricing, stale] = await getSettings([
     'reports.currency',
     'reports.sla',
     'reports.sla_target_pct',
     'send.timing',
     'pricing.defaults',
+    'reports.zoho_stale_minutes',
   ] as const)
   return {
     currency: currency.code,
@@ -304,6 +327,7 @@ export async function reportContext(): Promise<Context> {
     slaTargetPct: target.targetPct,
     deskMinutes: deskMinutesOf(timing.clientHours),
     floorPct: pricing.floorPct,
+    zohoStaleMinutes: stale.minutes,
   }
 }
 

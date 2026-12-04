@@ -99,8 +99,8 @@ export const EMPTY_COPY: Readonly<Record<EmptyList, EmptyCopy>> = {
   reports: {
     mark: 'Rp',
     title: 'Not enough history yet',
-    text: 'Reports fill in after about 4 weeks of enquiries.',
-    actions: [],
+    text: 'Reports start when there are a few weeks of enquiries and quotations.',
+    actions: [{ label: 'Bring in history', href: '/history-import' }],
   },
   log: {
     mark: 'Lg',

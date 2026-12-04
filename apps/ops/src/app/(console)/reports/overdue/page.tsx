@@ -14,7 +14,10 @@ import { PageHeader } from '@indus/ops-ui/shell'
 import { T1Index } from '@indus/ops-ui/templates'
 import type { Route } from 'next'
 import Link from 'next/link'
+import { EmptyState } from '@indus/ops-ui/states'
 import AgeingBars from '../../../../components/reports/AgeingBars'
+import ExportButton from '../../../../components/reports/ExportButton'
+import ReportStaleBanner from '../../../../components/reports/ReportStaleBanner'
 import { personColumn } from '../../../../components/reports/format'
 import OverdueKpis from '../../../../components/reports/OverdueKpis'
 import OverdueTable from '../../../../components/reports/OverdueTable'
@@ -84,68 +87,90 @@ export default async function ReportsOverduePage({
           crumb="Reports"
           title="Overdue work"
           actions={
-            <Segmented
-              aria-label="Whose work"
-              value={p.scope}
-              options={[
-                { value: 'everyone', label: 'Everyone' },
-                { value: 'me', label: 'Me' },
-              ]}
-              hrefFor={(v) => href({ scope: v })}
-            />
+            <span className="flex items-center gap-3">
+              <Segmented
+                aria-label="Whose work"
+                value={p.scope}
+                options={[
+                  { value: 'everyone', label: 'Everyone' },
+                  { value: 'me', label: 'Me' },
+                ]}
+                hrefFor={(v) => href({ scope: v })}
+              />
+              <ExportButton
+                request={{ report: 'overdue', scope: p.scope, ...(p.type ? { type: p.type } : {}) }}
+              />
+            </span>
           }
         />
       }
     >
       <div data-built="reports-overdue" className="flex flex-col gap-4">
-        <OverdueKpis kpis={kpis} currency={r.fx.currency} slaTargetPct={r.slaTargetPct} />
-        <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-4">
-          <WaitsOnHeatmap
-            columns={[...people.map((u) => personColumn(u.name, u.initials)), 'Assistant']}
-            rows={matrix.rows.map((row) => ({
-              key: row.type,
-              label: OVERDUE_TYPE_LABEL[row.type],
-              values: row.values,
-              total: row.total,
-            }))}
-            totals={matrix.totals}
-            total={matrix.total}
-          />
-          <AgeingBars
-            counts={ageing}
-            rule={ruleSentence(r.sla)}
-            settingsHref={user.role === 'owner' ? ('/settings#reports' as Route) : null}
-          />
-        </div>
-        <OverdueTable
-          rows={r.rows}
-          currency={r.fx.currency}
-          deskMinutes={r.deskMinutes}
-          floorPct={r.floorPct}
-          marginsHidden={r.marginsHidden}
-        />
-        <div className="flex items-center justify-between gap-3 text-[12.5px]">
-          <span className="text-io-ink-3">
-            {r.fx.currency !== 'AED' && r.fx.rateDate
-              ? `${r.fx.currency} at ${r.fx.rateToAed} AED on ${r.fx.rateDate}; book values in AED.`
-              : 'Values in AED.'}
-          </span>
-          <span className="flex gap-3">
-            {p.cursor ? (
-              <Link href={href({})} className="text-io-accent io-focus rounded-io-tag">
-                First page
+        <ReportStaleBanner freshness={r.freshness} />
+        {r.items.length === 0 ? (
+          // Copy lives here until S35-T02 moves report copy into the help content.
+          <EmptyState
+            positive
+            title="Nothing is overdue"
+            text="Everything is within its time. New items appear here when a reply, quotation, call-back or invoice runs late."
+            actions={
+              <Link href="/today" className="text-io-accent io-focus rounded-io-tag text-[12.5px]">
+                Go to Today
               </Link>
-            ) : null}
-            {r.nextCursor ? (
-              <Link
-                href={href({ cursor: r.nextCursor })}
-                className="text-io-accent io-focus rounded-io-tag"
-              >
-                Next 50
-              </Link>
-            ) : null}
-          </span>
-        </div>
+            }
+          />
+        ) : (
+          <>
+            <OverdueKpis kpis={kpis} currency={r.fx.currency} slaTargetPct={r.slaTargetPct} />
+            <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-4">
+              <WaitsOnHeatmap
+                columns={[...people.map((u) => personColumn(u.name, u.initials)), 'Assistant']}
+                rows={matrix.rows.map((row) => ({
+                  key: row.type,
+                  label: OVERDUE_TYPE_LABEL[row.type],
+                  values: row.values,
+                  total: row.total,
+                }))}
+                totals={matrix.totals}
+                total={matrix.total}
+              />
+              <AgeingBars
+                counts={ageing}
+                rule={ruleSentence(r.sla)}
+                settingsHref={user.role === 'owner' ? ('/settings#reports' as Route) : null}
+              />
+            </div>
+            <OverdueTable
+              rows={r.rows}
+              currency={r.fx.currency}
+              deskMinutes={r.deskMinutes}
+              floorPct={r.floorPct}
+              marginsHidden={r.marginsHidden}
+            />
+            <div className="flex items-center justify-between gap-3 text-[12.5px]">
+              <span className="text-io-ink-3">
+                {r.fx.currency !== 'AED' && r.fx.rateDate
+                  ? `${r.fx.currency} at ${r.fx.rateToAed} AED on ${r.fx.rateDate}; book values in AED.`
+                  : 'Values in AED.'}
+              </span>
+              <span className="flex gap-3">
+                {p.cursor ? (
+                  <Link href={href({})} className="text-io-accent io-focus rounded-io-tag">
+                    First page
+                  </Link>
+                ) : null}
+                {r.nextCursor ? (
+                  <Link
+                    href={href({ cursor: r.nextCursor })}
+                    className="text-io-accent io-focus rounded-io-tag"
+                  >
+                    Next 50
+                  </Link>
+                ) : null}
+              </span>
+            </div>
+          </>
+        )}
       </div>
     </T1Index>
   )
