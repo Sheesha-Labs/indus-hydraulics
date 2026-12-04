@@ -121,8 +121,8 @@ export default function PipelineBoard({ columns }: { columns: PipelineColumn[] }
       items.push({
         type: 'item',
         label: 'Lost…',
-        onSelect: () =>
-          toast({ kind: 'info', title: 'Closing as lost arrives with the close flow' }),
+        // Board 29: the close flow opens over the enquiry (reason, winning price, lesson).
+        onSelect: () => router.push(`/enquiries/${card.ref}?close=lost` as Route),
       })
     }
     if (items.length === 0)

@@ -252,10 +252,21 @@ export default function MatchWorkspace({ step }: { step: MatchStep }) {
               {revision.reason === 'client_ref'
                 ? 'Same client reference as an open enquiry.'
                 : `${revision.matched} of ${revision.total} part numbers are on an open enquiry.`}{' '}
-              Applying it as a revision arrives with S23.
+              Applying it records the client’s revision on {revision.enquiryRef} for you to check
+              before anything changes.
             </span>
             <span className="flex gap-2">
-              <Button size="sm" disabled title="Arrives with revisions (S23)">
+              <Button
+                size="sm"
+                onClick={async () => {
+                  const r = await revisionIntentAction({
+                    batchId: step.batchId,
+                    intent: 'revision',
+                  })
+                  if (!r.success) toast({ kind: 'error', title: r.error })
+                  else if (r.data.href) router.push(r.data.href as Route)
+                }}
+              >
                 Apply as revision
               </Button>
               <Button

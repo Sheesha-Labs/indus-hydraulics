@@ -423,6 +423,48 @@ describe.skipIf(!DB_URL)('team, invites and ownership · local database', () => 
     })
   })
 
+  it("moves a removed Helper's open RFQs, draft chasers, enquiries and tasks to the Owner", async () => {
+    await scenario(async (tx) => {
+      const helper = await makeHelper(tx, 'work')
+      const client = await tx.company.findFirstOrThrow({ select: { id: true } })
+      const enquiry = await tx.enquiry.create({
+        data: {
+          ref: `ENQ-2097-${String(Date.now()).slice(-6)}`,
+          title: 'Open work fixture',
+          clientId: client.id,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          ownerId: helper.id,
+        },
+        select: { id: true },
+      })
+      await tx.supplierRfq.create({
+        data: {
+          ref: `IH-RFQ-2097-P${String(Date.now()).slice(-6)}`,
+          enquiryId: enquiry.id,
+          status: 'sent',
+          createdById: helper.id,
+        },
+      })
+      await tx.task.create({
+        data: { title: 'Call the supplier', assigneeId: helper.id, enquiryId: enquiry.id },
+      })
+      expect(await team.countOpenWork(tx, helper.id)).toEqual({ supplierRfqs: 1, draftChasers: 0 })
+      const removed = await team.removeUser(tx, owner, helper.id)
+      expect(removed.work).toEqual({ supplierRfqs: 1, draftChasers: 0 })
+      expect(await team.countOpenWork(tx, helper.id)).toEqual({ supplierRfqs: 0, draftChasers: 0 })
+      expect(
+        (
+          await tx.enquiry.findUniqueOrThrow({
+            where: { id: enquiry.id },
+            select: { ownerId: true },
+          })
+        ).ownerId
+      ).toBe(owner.id)
+      expect(await tx.task.count({ where: { assigneeId: helper.id, status: 'open' } })).toBe(0)
+    })
+  })
+
   it('removes a Helper: status removed, sessions revoked, user_removed, sign-in refused', async () => {
     await scenario(async (tx) => {
       const helper = await makeHelper(tx, 'rm')

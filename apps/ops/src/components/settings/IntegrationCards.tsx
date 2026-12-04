@@ -4,8 +4,9 @@ import { Button, ButtonLink } from '@indus/ops-ui/controls'
 import { useToast } from '@indus/ops-ui/overlay'
 import { Chip } from '@indus/ops-ui/status'
 import { useRouter } from 'next/navigation'
-import { useTransition } from 'react'
+import { useRef, useTransition } from 'react'
 import {
+  backfillFxMonthlyAction,
   checkAnthropicAction,
   fetchFxNowAction,
 } from '../../app/(console)/settings/integrations/actions/checks'
@@ -20,8 +21,28 @@ const CHIP: Record<CardState, { tone: 'ok' | 'bad' | 'warn' | 'n'; label: string
 }
 
 /** Board 218: one card per connection with its state, last sync, the line that needs attention and its actions. */
-export default function IntegrationCards({ cards }: { cards: readonly IntegrationCard[] }) {
+export default function IntegrationCards({
+  cards,
+  isOwner = false,
+}: {
+  cards: readonly IntegrationCard[]
+  isOwner?: boolean
+}) {
   const [pending, start] = useTransition()
+  const pdf = useRef<HTMLInputElement>(null)
+  const backfill = (file: File) =>
+    start(async () => {
+      const r = await backfillFxMonthlyAction({ file })
+      toast(
+        !r.success
+          ? { kind: 'error', title: r.error }
+          : {
+              kind: r.data.failed ? 'warning' : 'success',
+              title: `${r.data.days} days read · ${r.data.stored} rates stored${r.data.failed ? ` · ${r.data.failed} failed the checks` : ''}`,
+            }
+      )
+      router.refresh()
+    })
   const { toast } = useToast()
   const router = useRouter()
   const check = (c: IntegrationCard) =>
@@ -74,6 +95,31 @@ export default function IntegrationCards({ cards }: { cards: readonly Integratio
               <Button variant="secondary" size="sm" busy={pending} onClick={() => check(c)}>
                 {c.check === 'fx_fetch' ? 'Fetch now' : 'Check now'}
               </Button>
+            ) : null}
+            {c.check === 'fx_fetch' && isOwner ? (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  busy={pending}
+                  onClick={() => pdf.current?.click()}
+                >
+                  Back-fill from the monthly PDF
+                </Button>
+                <input
+                  ref={pdf}
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="sr-only"
+                  aria-label="Central Bank monthly rates PDF"
+                  tabIndex={-1}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0]
+                    e.target.value = ''
+                    if (f) backfill(f)
+                  }}
+                />
+              </>
             ) : null}
             {c.details ? (
               <ButtonLink href={c.details} variant="ghost" size="sm">

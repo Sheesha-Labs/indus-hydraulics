@@ -61,7 +61,16 @@ export interface RfqDraftView {
       bodyText: string
       editable: boolean
     } | null
-    check: { ran: boolean; passed: boolean; rows: CheckRow[]; model: string | null; runId: string | null }
+    check: {
+      ran: boolean
+      passed: boolean
+      rows: CheckRow[]
+      model: string | null
+      runId: string | null
+      /** A model-only finding the Owner may override with a reason (ADR-13); a word-for-word hit never is. */
+      overridable: boolean
+      overrideReason: string | null
+    }
   } | null
   /** The line table as printed in the body (to render it as a table). */
   linesBlock: string
@@ -70,6 +79,8 @@ export interface RfqDraftView {
   next: DraftRecipient | null
   templateAwaitingSignoff: boolean
   canEdit: boolean
+  /** The Owner may override a model-only identifier finding. */
+  isOwner: boolean
 }
 
 const short = (name: string) => name.split(/\s+/)[0] ?? name
@@ -246,6 +257,7 @@ export async function getRfqDraftView(
     ['reserved', 'draft', 'awaiting_approval'].includes(rfq.status) &&
     (user.role === 'owner' || user.canSendSupplierMail)
   return {
+    isOwner: user.role === 'owner',
     enquiryId: rfq.enquiry.id,
     enquiryRef: rfq.enquiry.ref,
     rfqId: rfq.id,
@@ -302,6 +314,13 @@ export async function getRfqDraftView(
             ),
             model,
             runId: stored?.runId ?? null,
+            overridable:
+              !!run &&
+              !run.passed &&
+              !run.overrideReason &&
+              run.modelVerdict === 'finding' &&
+              findings.length === 0,
+            overrideReason: run?.overrideReason ?? null,
           },
         }
       : null,

@@ -82,7 +82,12 @@ export default function ReviewWorkspace({ model }: { model: ReviewModel }) {
                 {...model.revision}
                 intent={model.batch.revisionIntent?.kind ?? null}
                 onApply={() =>
-                  void run(revisionIntentAction({ batchId: model.batch.id, intent: 'revision' }))
+                  void run(
+                    revisionIntentAction({ batchId: model.batch.id, intent: 'revision' }),
+                    (d) => {
+                      if (d.href) router.push(d.href as Route)
+                    }
+                  )
                 }
                 onNew={() =>
                   void run(revisionIntentAction({ batchId: model.batch.id, intent: 'new' }))

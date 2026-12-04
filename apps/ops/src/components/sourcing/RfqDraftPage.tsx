@@ -3,6 +3,7 @@ import { SignoffTag } from '@indus/ops-ui/status'
 import type { Route } from 'next'
 import Link from 'next/link'
 import type { RfqDraftView } from '../../data/rfq-draft'
+import IdentifierOverride from '../identity/IdentifierOverride'
 import RfqEmailBody from './RfqEmailBody'
 import { DraftEditor, LanguageSwitch, RfqSwitches } from './RfqDraftControls'
 
@@ -175,6 +176,13 @@ export default function RfqDraftPage({ view }: { view: RfqDraftView }) {
             )}
             {c?.check.model ? (
               <p className="text-io-ink-3 m-0 text-[12px]">{c.check.model}</p>
+            ) : null}
+            {c?.check.overrideReason ? (
+              <p className="text-io-ink-2 m-0 text-[12px]">
+                Overridden by the Owner: {c.check.overrideReason}
+              </p>
+            ) : view.isOwner && c?.check.overridable && c.check.runId ? (
+              <IdentifierOverride runId={c.check.runId} />
             ) : null}
           </section>
 

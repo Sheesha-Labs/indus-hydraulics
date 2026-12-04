@@ -60,8 +60,11 @@ export interface RevisionChangesJson {
 const num = (d: Prisma.Decimal | null | undefined) => (d == null ? null : Number(d.toString()))
 
 /** The enquiry's live quotation: the latest sent one not superseded. */
-async function liveQuotation(enquiryId: string) {
-  return opsDb.quotation.findFirst({
+async function liveQuotation(
+  enquiryId: string,
+  db: Prisma.TransactionClient | typeof opsDb = opsDb
+) {
+  return db.quotation.findFirst({
     where: {
       enquiryId,
       sentAt: { not: null },
@@ -73,8 +76,11 @@ async function liveQuotation(enquiryId: string) {
   })
 }
 
-async function currentLines(enquiryId: string): Promise<CurrentLine[]> {
-  const lines = await opsDb.enquiryLine.findMany({
+export async function currentLines(
+  enquiryId: string,
+  db: Prisma.TransactionClient | typeof opsDb = opsDb
+): Promise<CurrentLine[]> {
+  const lines = await db.enquiryLine.findMany({
     where: { enquiryId, cancelledAt: null, status: { notIn: ['cancelled', 'regretted'] } },
     orderBy: { no: 'asc' },
     select: {
@@ -108,10 +114,30 @@ export async function recordClientRevision(
     sourceMessageId?: string | null
   }
 ): Promise<{ label: string }> {
+  return opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: actor.id })
+    return recordClientRevisionTx(tx, { kind: 'user', id: actor.id }, i)
+  }, TX_OPTIONS)
+}
+
+/**
+ * The same, inside the caller's transaction: a person on board 24, a person applying an intake as a revision
+ * (board 17), or the create-enquiry card's "Open revision impact" (actor assistant, with the card's action id).
+ */
+export async function recordClientRevisionTx(
+  tx: Prisma.TransactionClient,
+  actor: { kind: 'user'; id: string } | { kind: 'assistant'; actionId: string },
+  i: {
+    enquiryId: string
+    revised: RevisedEntry[]
+    note?: string | null
+    sourceMessageId?: string | null
+  }
+): Promise<{ label: string }> {
   if (!i.revised.length) throw new SafeError('Enter the lines as the client now wants them.')
   const [q, orders] = await Promise.all([
-    liveQuotation(i.enquiryId),
-    opsDb.order.count({ where: { enquiryId: i.enquiryId } }),
+    liveQuotation(i.enquiryId, tx),
+    tx.order.count({ where: { enquiryId: i.enquiryId } }),
   ])
   if (orders) throw new SafeError('This enquiry has an order. Client changes go through the order.')
   if (!q) throw new SafeError('A revision changes a sent quotation; none has been sent.')
@@ -121,34 +147,32 @@ export async function recordClientRevision(
     note: i.note?.trim() || null,
     quotationId: q.id,
   }
-  await opsDb.$transaction(async (tx) => {
-    await setActor(tx, { kind: 'user', id: actor.id })
-    const prior = await tx.enquiryRevision.findUnique({
-      where: { enquiryId_label: { enquiryId: i.enquiryId, label } },
-      select: { id: true, appliedAt: true },
-    })
-    if (prior?.appliedAt)
-      throw new SafeError(`Client revision ${label} was already applied; it is being quoted.`)
-    await writeTracked(
-      tx,
-      {
-        actor: { kind: 'user', id: actor.id },
-        enquiryId: i.enquiryId,
-        subjectType: 'enquiry',
-        subjectId: i.enquiryId,
-        changes: [{ field: 'revision', before: null, after: label, kind: 'other' }],
-        note: `Client revision ${label} recorded`,
-      },
-      async (t) => {
-        const data = {
-          changes: changes as unknown as Prisma.InputJsonValue,
-          sourceMessageId: i.sourceMessageId ?? null,
-        }
-        if (prior) await t.enquiryRevision.update({ where: { id: prior.id }, data })
-        else await t.enquiryRevision.create({ data: { enquiryId: i.enquiryId, label, ...data } })
+  const prior = await tx.enquiryRevision.findUnique({
+    where: { enquiryId_label: { enquiryId: i.enquiryId, label } },
+    select: { id: true, appliedAt: true },
+  })
+  if (prior?.appliedAt)
+    throw new SafeError(`Client revision ${label} was already applied; it is being quoted.`)
+  await writeTracked(
+    tx,
+    {
+      actor: actor.kind === 'user' ? { kind: 'user', id: actor.id } : { kind: 'assistant' },
+      ...(actor.kind === 'assistant' ? { actionId: actor.actionId } : {}),
+      enquiryId: i.enquiryId,
+      subjectType: 'enquiry',
+      subjectId: i.enquiryId,
+      changes: [{ field: 'revision', before: null, after: label, kind: 'other' }],
+      note: `Client revision ${label} recorded`,
+    },
+    async (t) => {
+      const data = {
+        changes: changes as unknown as Prisma.InputJsonValue,
+        sourceMessageId: i.sourceMessageId ?? null,
       }
-    )
-  }, TX_OPTIONS)
+      if (prior) await t.enquiryRevision.update({ where: { id: prior.id }, data })
+      else await t.enquiryRevision.create({ data: { enquiryId: i.enquiryId, label, ...data } })
+    }
+  )
   return { label }
 }
 

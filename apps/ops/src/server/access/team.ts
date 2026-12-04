@@ -39,21 +39,50 @@ const NO_FLAGS: HelperFlags = {
   canEditChaserRules: false,
 }
 
+const OPEN_RFQ = ['reserved', 'draft', 'awaiting_approval', 'scheduled', 'sent'] as const
+
 /**
- * Open work a person holds (supplier RFQs, draft chasers). Zero until S12 builds supplier RFQs; the
- * Remove dialog and removeUser read it, so the sentence is right from the day it is not zero.
+ * Open work a person holds: supplier RFQs they raised that are still open, and supplier chasers still in draft. The
+ * Remove dialog and removeUser read it.
  */
-export async function countOpenWork(_db: Tx, _userId: string): Promise<OpenWork> {
-  return { supplierRfqs: 0, draftChasers: 0 }
+export async function countOpenWork(db: Tx, userId: string): Promise<OpenWork> {
+  const [supplierRfqs, draftChasers] = await Promise.all([
+    db.supplierRfq.count({ where: { createdById: userId, status: { in: [...OPEN_RFQ] } } }),
+    db.outboundEmail.count({
+      where: { createdById: userId, kind: 'supplier_chaser', status: 'draft' },
+    }),
+  ])
+  return { supplierRfqs, draftChasers }
 }
 
-/** Move that open work to `toUserId`. Returns what moved (S12 fills it). */
+/**
+ * Move that open work to `toUserId`, with the enquiries they own (still open) and their open tasks, so nothing
+ * waits on someone who can no longer sign in. Returns what moved (the two counts the dialog names).
+ */
 export async function reassignOpenWork(
   db: Tx,
   fromUserId: string,
-  _toUserId: string
+  toUserId: string
 ): Promise<OpenWork> {
-  return countOpenWork(db, fromUserId)
+  const [rfqs, chasers] = await Promise.all([
+    db.supplierRfq.updateMany({
+      where: { createdById: fromUserId, status: { in: [...OPEN_RFQ] } },
+      data: { createdById: toUserId },
+    }),
+    db.outboundEmail.updateMany({
+      where: { createdById: fromUserId, kind: 'supplier_chaser', status: 'draft' },
+      data: { createdById: toUserId },
+    }),
+    db.enquiry.updateMany({
+      where: { ownerId: fromUserId, closedAt: null },
+      data: { ownerId: toUserId },
+    }),
+    db.task.updateMany({
+      where: { assigneeId: fromUserId, status: 'open' },
+      data: { assigneeId: toUserId },
+    }),
+  ])
+  return { supplierRfqs: rfqs.count, draftChasers: chasers.count }
 }
 
 /**

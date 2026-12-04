@@ -5,7 +5,8 @@ import { cn } from '@indus/ops-ui/lib/cn'
 import { Chip } from '@indus/ops-ui/status'
 import NoSourcePanel from '../../../../../components/lines/NoSourcePanel'
 import PartNumber from '../../../../../components/parts/PartNumber'
-import { getLines } from '../../../../../data/lines'
+import ChangeLinesForm from '../../../../../components/lines/ChangeLinesForm'
+import { getChangeLinesForm, getLines } from '../../../../../data/lines'
 import { requireOpsUser } from '../../../../../lib/access'
 import { signInFor } from '../../../../../lib/page-access'
 import { enquiryRef, routeParam } from '../../../../../lib/route-params'
@@ -14,7 +15,8 @@ import ListEmpty from '../../../../../components/states/ListEmpty'
 /**
  * The Lines tab (T2; S16-T05 builds boards 164 and 169 as far as Compare needs): each line with its group and a
  * status chip, the summary of lines with a source or a decision, and beside it the way out for a line with no
- * source (?line=<no> picks one; the first such line by default).
+ * source (?line=<no> picks one; the first such line by default). ?edit=1 is "Change lines" (S14-T03): quantities,
+ * spec notes, dropped and added lines, which reach the affected suppliers as RFQ updates (board 139).
  */
 const ROW =
   'border-io-line-2 grid grid-cols-[40px_minmax(0,1fr)_60px_140px_170px] items-center gap-2.5 border-b px-3.5 py-2.5 text-[12.5px]'
@@ -24,12 +26,17 @@ export default async function EnquiriesRefLinesPage({
   searchParams,
 }: {
   params: Promise<{ ref: string }>
-  searchParams: Promise<{ line?: string }>
+  searchParams: Promise<{ line?: string; edit?: string }>
 }) {
   const { ref } = await params
   const sp = await searchParams
   const user = await requireOpsUser().catch(signInFor(`/enquiries/${ref}/lines`))
   routeParam(enquiryRef, ref)
+  if (sp.edit === '1') {
+    const f = await getChangeLinesForm(ref)
+    if (!f) notFound()
+    return <ChangeLinesForm f={f} enquiryRef={ref} />
+  }
   const selected = sp.line && /^\d{1,4}$/.test(sp.line) ? Number(sp.line) : null
   const v = await getLines(ref, selected)
   if (!v) notFound()
@@ -48,12 +55,17 @@ export default async function EnquiriesRefLinesPage({
       )}
     >
       <div className="flex flex-col gap-2">
-        <Link
-          href={`/parts/catalogue-match/${ref}` as Route}
-          className="text-io-accent io-focus self-end text-[12.5px]"
-        >
-          Match to catalogue →
-        </Link>
+        <span className="flex justify-end gap-4 text-[12.5px]">
+          <Link
+            href={`/enquiries/${ref}/lines?edit=1` as Route}
+            className="text-io-accent io-focus"
+          >
+            Change lines
+          </Link>
+          <Link href={`/parts/catalogue-match/${ref}` as Route} className="text-io-accent io-focus">
+            Match to catalogue →
+          </Link>
+        </span>
         <div className="bg-io-card border-io-line rounded-io-card overflow-hidden border">
           <div role="table" aria-label="Lines">
             <div

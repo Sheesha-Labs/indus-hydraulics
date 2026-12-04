@@ -1,4 +1,7 @@
 import { Banner } from '@indus/ops-ui/status'
+import type { Route } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import FollowUpTimeline from '../../../../../components/enquiry/followup/FollowUpTimeline'
 import LogFollowUpForm from '../../../../../components/enquiry/followup/LogFollowUpForm'
 import HistoryTab from '../../../../../components/history/HistoryTab'
@@ -7,7 +10,8 @@ import {
   getFollowUpBoard,
   type FollowUpFilter,
 } from '../../../../../data/followup'
-import Arrives from '../../../../../components/skeleton/Arrives'
+import EnquiryTimeline from '../../../../../components/enquiry/EnquiryTimeline'
+import { enquiryTimeline } from '../../../../../data/enquiry-timeline'
 import { enquiryIdForRef } from '../../../../../data/history'
 import { requireOpsUser } from '../../../../../lib/access'
 import { parseHistorySearch } from '../../../../../lib/history-params'
@@ -17,8 +21,8 @@ import ListEmpty from '../../../../../components/states/ListEmpty'
 
 /**
  * Board 113 · the enquiry's Activity tab (T2): Timeline | History. History is S06's RecordHistory over every
- * change on the enquiry and the records under it. (decision) History is the default view until S09 builds
- * the Timeline, so the tab never opens on a placeholder; S09 flips the default.
+ * change on the enquiry and the records under it; Timeline is the dated list of mail, Assistant actions and tasks.
+ * (decision) History stays the default view: it is the record of who changed what, which the Owner reads most.
  */
 export default async function EnquiriesRefActivityPage({
   params,
@@ -86,11 +90,23 @@ export default async function EnquiriesRefActivityPage({
   const search = parseHistorySearch(raw)
   const path = `/enquiries/${r}/activity`
   if (search.view === 'timeline') {
+    const entries = await enquiryTimeline(r, user)
+    if (!entries) notFound()
     return (
-      <Arrives
-        sprint="S09"
-        what="Board 113: the enquiry’s timeline of mail, tasks and decisions."
-      />
+      <div data-built="enquiry-timeline" className="flex flex-col gap-3">
+        <nav aria-label="Activity view" className="flex gap-3 text-[12.5px]">
+          <span aria-current="page" className="font-medium">
+            Timeline
+          </span>
+          <Link
+            href={`${path}?view=history` as Route}
+            className="io-focus rounded-io-tag text-io-accent hover:underline"
+          >
+            History
+          </Link>
+        </nav>
+        <EnquiryTimeline entries={entries} />
+      </div>
     )
   }
   const enquiryId = await enquiryIdForRef(r)

@@ -316,8 +316,7 @@ export function RevisionCard({
         </Button>
         {intent === 'revision' ? (
           <span className="text-io-ink-3 text-[12px]">
-            Recorded on this intake. Revision handling arrives with S23; continue to create it as an
-            enquiry for now.
+            Recorded as a client revision of {enquiryRef}.
           </span>
         ) : null}
       </div>

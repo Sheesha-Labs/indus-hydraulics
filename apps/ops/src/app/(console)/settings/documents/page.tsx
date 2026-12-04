@@ -1,5 +1,4 @@
 import { Note } from '@indus/ops-ui/card'
-import { Button } from '@indus/ops-ui/controls'
 import { DataTable, type Column } from '@indus/ops-ui/table'
 import { Chip } from '@indus/ops-ui/status'
 import { requireOpsUser } from '../../../../lib/access'
@@ -118,16 +117,9 @@ export default async function SettingsDocumentsPage() {
           <h2 id="attach-eyebrow" className="io-eyebrow text-io-ink-3 m-0">
             Attach
           </h2>
-          <div className="flex flex-wrap gap-2">
-            <Button disabled title="Arrives with Tenders (S32)">
-              Add to bid pack
-            </Button>
-            <Button disabled title="Arrives with Tenders (S32)">
-              Add to vendor registration
-            </Button>
-          </div>
-          <p className="text-io-ink-3 m-0 text-[12px]">
-            Bid packs and vendor registrations arrive with Tenders.
+          <p className="text-io-ink-2 m-0 text-[12.5px]">
+            A tender’s bid pack attaches the documents from this list that its requirements call
+            for: each requirement is matched to one on the tender’s Requirements section.
           </p>
         </section>
       </div>
