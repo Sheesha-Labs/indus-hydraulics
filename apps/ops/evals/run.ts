@@ -7,7 +7,7 @@
  *   bun run --filter @indus/ops eval -- --suite learn                       (S07-T05, learn-preferences@1)
  *   bun run --filter @indus/ops eval -- --suite extract [--model …] [--repeat 2] (S08-T02; extract_lines@2 since S09-T04)
  *   bun run --filter @indus/ops eval -- --suite qualify                     (S09-T06, qualify_enquiry@1)
- *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b, identifier_check@1; recall 100%)
+ *   bun run --filter @indus/ops eval -- --suite identifier [--set golden]   (S12-T01b; identifier_check@2 since S37-T05; recall 100%; --only <id> --repeat n)
  *   bun run --filter @indus/ops eval -- --suite research [--set golden] [--live] [--limit n]  (S13-T07, research_sweep@1)
  *   bun run --filter @indus/ops eval -- --suite capture [--model …] [--limit n] [--only <variant>]  (S15-T01b, capture_supplier_quote@1)
  *   bun run --filter @indus/ops eval -- --suite recommend [--dry-run]       (S16-T04, recommend_sources@1; dry run = no model)
@@ -58,7 +58,7 @@ import {
 } from '@indus/ops-core'
 import { judgeWithModel, type CheckContent } from '../src/server/identity/check'
 import { factLines } from '../src/server/identity/fact-lines'
-import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v1'
+import { PROMPT_VERSION as IDENTIFIER_PROMPT } from '../src/server/assistant/prompts/identifier-check.v2'
 import { scoreIdentifier, type IdentifierCase, type IdentifierOutcome } from './scorers/identifier'
 import { scoreResearch } from './scorers/research'
 import {
@@ -774,10 +774,15 @@ async function main(): Promise<void> {
     return
   }
   if (suite === 'identifier') {
-    const cases =
+    const all =
       set === 'golden'
         ? await loadGolden<IdentifierFixture>('identifier')
         : loadSynthetic<IdentifierFixture>('identifier')
+    // S37-T05: `--only <id> --repeat <n>` measures one case's miss rate (a model miss can be intermittent).
+    const onlyId = arg('only')
+    const times = Number(arg('repeat') ?? 1) || 1
+    const picked = onlyId ? all.filter((c) => (c as { id?: string }).id === onlyId) : all
+    const cases = Array.from({ length: times }, () => picked).flat()
     console.log(
       `suite identifier · set ${set} · ${cases.length} cases${process.env.OPS_ANTHROPIC_API_KEY ? '' : ' · NO KEY: deterministic only'}`
     )

@@ -21,13 +21,13 @@ import {
   PROMPT_VERSION,
   SYSTEM_PARTS,
   type IdentifierFindings,
-} from '../assistant/prompts/identifier-check.v1'
+} from '../assistant/prompts/identifier-check.v2'
 import { factLines } from './fact-lines'
 import { clientDenyTerms, supplierDenyTerms } from './facts'
 
 /**
  * The identifier check (S12-T01b, ADR-13): the deterministic scan (ops-core) and the model check (Sonnet 5.5,
- * identifier_check@1) over one exact outgoing content, stored as an identifier_check_run.
+ * identifier_check@2 since S37-T05) over one exact outgoing content, stored as an identifier_check_run.
  *
  *   cache      (inputSha256, checkVersion, direction) is unique: the same bytes are checked once.
  *   blocks     any deterministic finding (never overridable: the text must change); any model finding with

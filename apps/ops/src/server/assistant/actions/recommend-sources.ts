@@ -86,9 +86,10 @@ function decide(
       quoteLineId: pick.quoteLineId,
       template,
       reason: fillReason(template, l.figures, names),
-      flags: use
-        ? [...new Set([...m!.flags, ...flagsFor(pick, l.candidates.length)])]
-        : l.deterministic.flags,
+      // S37-T05: every flag is a fact about the pick (deadline, quote count, lesson, alternative, validity), so code
+      // sets them; a flag the model adds without the fact (the launch eval saw deadline_risk on a pick that meets the
+      // deadline) is dropped.
+      flags: use ? flagsFor(pick, l.candidates.length) : l.deterministic.flags,
       source: use ? 'model' : 'code',
     }
   })

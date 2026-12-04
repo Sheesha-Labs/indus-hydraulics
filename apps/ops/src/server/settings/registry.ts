@@ -14,7 +14,7 @@ import { z } from 'zod'
  */
 
 /** Mirrors `ops."SignoffStatus"` (get.ts asserts the two stay equal). */
-export type SignoffStatus = 'awaiting' | 'signed_off' | 'not_required'
+export type SignoffStatus = 'awaiting' | 'signed_off' | 'carried' | 'not_required'
 
 /** Settings home groups (board 84 sidebar and the Settings home list). */
 export type SettingSection =
@@ -551,6 +551,13 @@ const systemStates = z.strictObject({
   zohoFailingAfterMinutes: z.number().int().min(15).max(240),
   fxStaleAfter: hhmm,
   zohoFailingCopy: z.string().trim().min(10).max(300),
+})
+
+/** S37-T05: whether Ops runs under a zero-data-retention agreement with Anthropic (docs/ai-data-use.md). */
+const aiZeroDataRetention = z.strictObject({
+  adopted: z.boolean(),
+  decidedAt: z.iso.date().nullable(),
+  note: z.string().trim().max(300),
 })
 
 /** S37-T04: how long ops-backup keeps a copy deleted at the source, and how often a restore drill is due. */
@@ -1201,6 +1208,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'First day: checklist closed',
     section: 'setup',
+  }),
+  'ai.zero_data_retention': def({
+    schema: aiZeroDataRetention,
+    ownerOnly: true,
+    signoff: true,
+    label: 'AI: zero data retention with Anthropic',
+    section: 'data',
   }),
   'backup.policy': def({
     schema: backupPolicy,

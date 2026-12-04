@@ -216,7 +216,8 @@ const STAGES: Stage[] = [
 
 export async function seedVolume(db: PrismaClient, log: (s: string) => void = console.log) {
   for (const s of STAGES) {
-    const [{ n }] = await db.$queryRawUnsafe<Array<{ n: number }>>(s.count)
+    const [row] = await db.$queryRawUnsafe<Array<{ n: number }>>(s.count)
+    const n = row?.n ?? 0
     if (n >= s.target) {
       log(`${s.name}: ${n} (complete)`)
       continue
@@ -240,7 +241,7 @@ if (import.meta.main) {
     console.error(`Refusing the volume seed: ${refusal}`)
     process.exit(2)
   }
-  const db = new PrismaClient({ datasourceUrl: url })
+  const db = new PrismaClient({ datasourceUrl: url! })
   await seedVolume(db)
   await db.$disconnect()
 }
