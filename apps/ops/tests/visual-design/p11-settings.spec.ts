@@ -71,6 +71,13 @@ const FRAMES = [
     note: 'S34-T02: values are editable fields (the board draws read-only rows); the floor is 12% by C12 where the board says 10%; hard minimum and price guard rows added; every active category is listed (the local database has many test trades); sidebar masked',
     masks: ['[data-part="sidebar"]', '#categories ~ div'],
   },
+  {
+    board: '216',
+    path: '/settings/templates?template=supplier_chaser_2',
+    limit: 0.2,
+    note: 'S34-T03: the list holds every live template (55 locally, grouped by who it goes to) where the board lists sixteen; the body is an editable text box with the variables beside it (the board inlines tags); the preview uses stand-in values (record picker not built); sidebar and template list masked',
+    masks: ['[data-part="sidebar"]', 'nav[aria-label="Email templates"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {
