@@ -321,11 +321,28 @@ export async function watchSupplierValidity(
       },
     },
     take: 200,
-    select: { id: true, validUntil: true, enquiry: { select: { decisionBy: true } } },
+    select: {
+      id: true,
+      validUntil: true,
+      enquiry: {
+        select: {
+          decisionBy: true,
+          tender: { select: { bidValidUntil: true, bidValidityDays: true, closingAt: true } },
+        },
+      },
+    },
   })
   let asked = 0
   for (const q of qs) {
-    const decide = q.enquiry.decisionBy ?? q.validUntil
+    // S32-T07: on a tender the prices must hold through the bid validity, not the client's decision date.
+    const t = q.enquiry.tender
+    const tenderUntil = t
+      ? (t.bidValidUntil ??
+        (t.bidValidityDays
+          ? new Date(t.closingAt.getTime() + t.bidValidityDays * 86_400_000)
+          : null))
+      : null
+    const decide = tenderUntil ?? q.enquiry.decisionBy ?? q.validUntil
     if (!decide) continue
     asked += await requestHolds(q.id, { until: key(decide), trigger: 'cron.validity_watch' })
   }

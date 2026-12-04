@@ -64,7 +64,7 @@ export async function followUpPlans(
   now = new Date(),
   only?: readonly string[]
 ): Promise<QuotationPlan[]> {
-  const [quotations, cadences, weekends] = await Promise.all([
+  const [quotations, cadences, weekends, noChasing] = await Promise.all([
     opsDb.quotation.findMany({
       where: {
         status: { in: [...FOLLOW_UP_STATUSES] },
@@ -92,6 +92,10 @@ export async function followUpPlans(
     }),
     loadCadences(),
     getSetting('calendar.country_weekends') as Promise<WeekendTable>,
+    // S32-T07 (P16): a tender's follow-ups wait for the award date unless the Owner turned that off.
+    getSetting('tenders')
+      .then((t) => t.noChasingBeforeAward)
+      .catch(() => true),
   ])
   if (!quotations.length) return []
   const clientIds = [...new Set(quotations.map((q) => q.clientId).filter((x): x is string => !!x))]
@@ -111,7 +115,7 @@ export async function followUpPlans(
     const own = q.client?.clientProfile?.followUpCadence
     const ownParsed = own ? cadenceStepsSchema.safeParse(own.steps) : null
     const cadence = resolveCadence({
-      isTender: q.enquiry.isTender,
+      isTender: q.enquiry.isTender && noChasing,
       clientCadence: own && ownParsed?.success ? { name: own.name, steps: ownParsed.data } : null,
       wonOrders: q.clientId ? (wonBy.get(q.clientId) ?? 0) : 0,
       cadences,
