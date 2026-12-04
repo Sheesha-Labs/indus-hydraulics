@@ -1,5 +1,5 @@
-import * as Sentry from '@sentry/nextjs'
-import { CONNECTION_ALERT, getHealthReadings } from '../../../data/health'
+import { getHealthReadings } from '../../../data/health'
+import { reportConnections } from '../../../server/monitoring/connections'
 import { AccessError, requireOpsUser } from '../../../lib/access'
 import { getCircuit } from '../../../server/integrations/provider-circuit'
 import { systemStateInputs } from '../../../server/integrations/system-states'
@@ -30,14 +30,7 @@ export async function GET() {
   } = await getHealthReadings()
   // S36-T01 (board 220): the AI circuit, Zoho and today's FX, and which system states are active.
   const [circuit, system] = await Promise.all([getCircuit('anthropic', true), systemStateInputs()])
-  const alert = opsAppConnections > CONNECTION_ALERT
-  if (alert) {
-    Sentry.captureMessage('ops_app connections above the alert line', {
-      level: 'warning',
-      tags: { job: 'health' },
-      extra: { opsAppConnections },
-    })
-  }
+  const alert = reportConnections(opsAppConnections, 'health')
   return Response.json({
     db: { opsAppConnections, alert },
     inngestHeartbeatAt,

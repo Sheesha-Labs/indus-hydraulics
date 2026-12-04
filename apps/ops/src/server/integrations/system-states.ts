@@ -28,8 +28,9 @@ export async function systemStateInputs(now = new Date()): Promise<SystemStateIn
     }),
     holidaysFor(['AE'], now, 1),
     getSetting('calendar.country_weekends'),
+    // The newest rate up to today: a row dated ahead (a fixture, a mistyped manual entry) never hides a missing day.
     opsDb.fxRate.findFirst({
-      where: { source: 'cbuae' },
+      where: { source: 'cbuae', rateDate: { lte: new Date(`${dubaiDateKey(now)}T00:00:00Z`) } },
       orderBy: { rateDate: 'desc' },
       select: { rateDate: true },
     }),

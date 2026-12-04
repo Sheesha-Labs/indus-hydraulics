@@ -2094,6 +2094,8 @@ enum ImportCandidateStatus {
 enum SignoffStatus {
   awaiting
   signed_off
+  /// S37-T06: carried past launch by the Owner, with a note and a review date (signoffNote, signoffReviewOn).
+  carried
   not_required
 
   @@schema("ops")
@@ -3108,6 +3110,7 @@ model MailMessage {
   @@index([mailboxId, internalDate])
   @@index([threadId, direction, origin], map: "mail_message_threadId_direction_origin_idx")
   @@index([classification, confidence], map: "mail_message_classification_confidence_idx")
+  @@index([receivedAt(sort: Desc)], map: "mail_message_live_inbound_received_idx")
   @@map("mail_message")
   @@schema("ops")
 }
@@ -3229,6 +3232,7 @@ model OutboundEmail {
   @@index([enquiryId])
   @@index([subjectType, subjectId])
   @@index([mailboxId, status], map: "outbound_email_mailbox_active_idx")
+  @@index([actionId], map: "outbound_email_action_idx")
   @@map("outbound_email")
   @@schema("ops")
 }
@@ -6648,6 +6652,7 @@ model AssistantAction {
   @@index([undoUntil])
   @@index([surface, state, createdAt])
   @@index([laterUntil], map: "assistant_action_later_idx")
+  @@index([decidedById, decidedAt(sort: Desc)], map: "assistant_action_decided_by_idx")
   @@index([redraftOfId], map: "assistant_action_redraftOfId_idx")
   @@index([createdAt(sort: Desc)], map: "assistant_action_createdAt_idx")
   @@map("assistant_action")
@@ -6667,6 +6672,7 @@ model AssistantActionEvent {
   at        DateTime        @default(now()) @db.Timestamptz(3)
 
   @@index([actionId, at])
+  @@index([at], map: "assistant_action_event_user_at_idx")
   @@map("assistant_action_event")
   @@schema("ops")
 }
@@ -6729,6 +6735,7 @@ model ActivityEvent {
 
   @@index([enquiryId, at])
   @@index([subjectType, subjectId, field, at], map: "activity_event_subject_field_at_idx")
+  @@index([at], map: "activity_event_user_manual_at_idx")
   @@index([subjectType, subjectId, at])
   @@map("activity_event")
   @@schema("ops")
@@ -8226,5 +8233,41 @@ model DrillRun {
   createdAt        DateTime  @default(now()) @db.Timestamptz(3)
 
   @@map("drill_run")
+  @@schema("ops")
+}
+
+/// S37-T04 · one backup or drill: storage_weekly, db_monthly, restore_drill (migration 202612041102).
+model BackupRun {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  kind       String
+  status     String
+  startedAt  DateTime  @db.Timestamptz(3)
+  finishedAt DateTime? @db.Timestamptz(3)
+  objects    Int?
+  bytes      BigInt?
+  sha256     String?
+  location   String?
+  detail     Json      @default("{}")
+  runById    String?   @db.Uuid
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([kind, startedAt(sort: Desc)], map: "backup_run_kind_started_idx")
+  @@map("backup_run")
+  @@schema("ops")
+}
+
+/// S37-T04 · the weekly storage copy's ledger: one row per (bucket, path, etag) copied to ops-backup.
+model BackupObject {
+  bucket             String
+  path               String
+  etag               String
+  size               BigInt    @default(0)
+  copiedAt           DateTime  @db.Timestamptz(3)
+  seenAt             DateTime  @db.Timestamptz(3)
+  sourceMissingSince DateTime? @db.Timestamptz(3)
+
+  @@id([bucket, path, etag])
+  @@index([sourceMissingSince], map: "backup_object_missing_idx")
+  @@map("backup_object")
   @@schema("ops")
 }

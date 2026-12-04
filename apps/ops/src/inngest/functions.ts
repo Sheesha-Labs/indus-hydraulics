@@ -33,6 +33,8 @@ import { tenderBidpackBuild } from './tenders/bidpack-build'
 import { reportsInsights } from './reports-insights'
 import { exportAll } from './export-all'
 import { retentionPurge } from './retention-purge'
+import { backupReminders } from './backup-reminders'
+import { backupStorageJob } from './backup-storage'
 import { tokenRekey } from './token-rekey'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
@@ -135,6 +137,8 @@ export const opsFunctions = [
   exportAll,
   retentionPurge,
   tokenRekey,
+  backupStorageJob,
+  backupReminders,
   paymentReminders,
   revisionReady,
   validityWatch,

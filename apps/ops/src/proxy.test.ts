@@ -172,6 +172,22 @@ describe('proxy · client pages (S18-T01)', () => {
     }
   })
 
+  it('S37: relays the Sentry tunnel only for our own DSN', async () => {
+    const before = process.env.NEXT_PUBLIC_SENTRY_DSN
+    try {
+      delete process.env.NEXT_PUBLIC_SENTRY_DSN
+      expect((await proxy(get('/monitoring?o=1&p=2'))).status).toBe(404)
+      process.env.NEXT_PUBLIC_SENTRY_DSN = 'https://k@o11.ingest.sentry.io/22'
+      expect((await proxy(get('/monitoring?o=99&p=22'))).status).toBe(404)
+      const ours = await proxy(get('/monitoring?o=11&p=22'))
+      expect(ours.status).toBe(200)
+      expect(ours.headers.get('content-security-policy')).not.toMatch(/connect-src[^;]*sentry/)
+    } finally {
+      if (before === undefined) delete process.env.NEXT_PUBLIC_SENTRY_DSN
+      else process.env.NEXT_PUBLIC_SENTRY_DSN = before
+    }
+  })
+
   it('on the docs host, 404s every console path and serves client paths', async () => {
     const prev = process.env.OPS_DOCS_HOST
     process.env.OPS_DOCS_HOST = 'docs.example.test'

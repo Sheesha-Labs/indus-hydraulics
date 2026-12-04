@@ -17,6 +17,8 @@ import WhyDrawer from '../why/WhyDrawer'
 const back = vi.fn()
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ back, push: vi.fn(), refresh: vi.fn() }),
+  // The drawer renders only on its own URL (S37-T03).
+  usePathname: () => '/why/x',
 }))
 
 // Radix gaps in jsdom (as the Overlay kit's own tests fill them).

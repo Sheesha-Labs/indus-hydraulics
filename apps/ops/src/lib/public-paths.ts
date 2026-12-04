@@ -25,9 +25,10 @@ const PUBLIC_API_PREFIXES = ['/api/auth', '/api/files', '/api/client']
 const PUBLIC_API_EXACT = [
   '/api/inngest',
   '/api/gmail/push',
-  '/api/zoho/webhook',
   '/api/webhooks/resend',
   '/api/health/live',
+  // S37-T01: the Sentry SDK tunnel (next.config tunnelRoute); it forwards only to the configured DSN's project.
+  '/monitoring',
 ]
 
 /**

@@ -5,7 +5,11 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { defineAction, SafeError } from '../../../../lib/define-action'
 import { writeAudit } from '../../../../lib/audit'
-import { confirmSignoffAny, SIGNOFF_TABLE_NAMES } from '../../../../server/settings/signoff-any'
+import {
+  carrySignoffAny,
+  confirmSignoffAny,
+  SIGNOFF_TABLE_NAMES,
+} from '../../../../server/settings/signoff-any'
 import { isSettingKey } from '../../../../server/settings/registry'
 import { SettingInvalidError, updateSetting } from '../../../../server/settings/update'
 
@@ -22,6 +26,23 @@ export const confirmSignoffAction = defineAction({
   roles: ['owner'],
   handler: async (input, ctx) => {
     const out = await confirmSignoffAny(input as Parameters<typeof confirmSignoffAny>[0], ctx.user)
+    revalidatePath('/settings')
+    return out
+  },
+})
+
+/** S37-T06: carry an awaiting default past launch with a note and a review date (Owner). */
+export const carrySignoffAction = defineAction({
+  name: 'settings.signoff.carry',
+  schema: z.object({
+    sourceTable: z.enum(SIGNOFF_TABLE_NAMES as [string, ...string[]]),
+    rowKey: z.string().min(1).max(200),
+    note: z.string().trim().min(1).max(300),
+    reviewOn: z.iso.date(),
+  }),
+  roles: ['owner'],
+  handler: async (input, ctx) => {
+    const out = await carrySignoffAny(input as Parameters<typeof carrySignoffAny>[0], ctx.user)
     revalidatePath('/settings')
     return out
   },

@@ -41,8 +41,8 @@ export default function WaitsOnHeatmap({ columns, rows, totals, total }: WaitsOn
         className={cn('grid gap-0.5 text-[12px]', GRID[Math.max(0, cols.length - 1)])}
       >
         <span />
-        {cols.map((c) => (
-          <span key={c} className="text-io-ink-3 py-1 text-center text-[11px]">
+        {cols.map((c, ci) => (
+          <span key={`${ci}-${c}`} className="text-io-ink-3 py-1 text-center text-[11px]">
             {c}
           </span>
         ))}
@@ -59,7 +59,7 @@ export default function WaitsOnHeatmap({ columns, rows, totals, total }: WaitsOn
             const level = heatLevel(v)
             return (
               <span
-                key={`${r.key}-${c}`}
+                key={`${r.key}-${i}`}
                 data-level={level}
                 className={cn(
                   'rounded-io-3 grid h-[34px] place-items-center text-[11.5px]',

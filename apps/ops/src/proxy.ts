@@ -4,7 +4,7 @@ import { opsCookieNames, secureCookiesEnabled } from './lib/auth-cookies'
 import { classify, docsHostRefuses, isClientPage } from './lib/public-paths'
 import { safeNextPath } from './lib/safe-next-path'
 import { isSessionRevoked } from './lib/session-revocation'
-import { buildHeaders } from './lib/security-headers'
+import { buildHeaders, newNonce, SENTRY_TUNNEL, sentryTunnelAllowed } from './lib/security-headers'
 import { clientLinkRefused } from './lib/client-link-gate'
 
 /**
@@ -71,14 +71,10 @@ function toSignIn(request: NextRequest, url: URL): NextResponse {
   return NextResponse.redirect(url, 307)
 }
 
-function nonce(): string {
-  return Buffer.from(crypto.randomUUID()).toString('base64')
-}
-
 export default async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
   const kind = classify(pathname, { appEnv: process.env.APP_ENV, opsKit: process.env.OPS_KIT })
-  const n = nonce()
+  const n = newNonce()
   const headers = buildHeaders({
     nonce: n,
     kind: isClientPage(pathname) ? 'client' : 'console',
@@ -98,6 +94,14 @@ export default async function proxy(request: NextRequest) {
     return done(
       new NextResponse('Not found', { status: 404, headers: { 'content-type': 'text/plain' } })
     )
+  }
+
+  // S37-T01: the Sentry tunnel forwards only to this app's own Sentry project. The SDK's rewrite would relay to any
+  // org and project named in the query; anything that is not ours (or no DSN at all) is a 404.
+  if (pathname === SENTRY_TUNNEL || pathname === `${SENTRY_TUNNEL}/`) {
+    if (!sentryTunnelAllowed(request.nextUrl.searchParams, process.env.NEXT_PUBLIC_SENTRY_DSN)) {
+      return done(new NextResponse(null, { status: 404 }))
+    }
   }
 
   // S18-T05: a client link whose token is malformed or not signed by Ops is a 404 with the "not valid" page.

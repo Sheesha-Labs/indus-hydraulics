@@ -151,11 +151,27 @@ test('board-04 parity: the pipeline', async ({ page, signedInAs }) => {
       select: { id: true },
     })
     enquiries.push(e.id)
-    if (qnum)
+    if (qnum) {
+      const number = `${qnum.replace('9', String(Date.now()).slice(-1))}`
+      // Earlier runs leave their quotations; the number has only ten variants, so move a leftover to this run's
+      // enquiry instead of colliding with it (S37-T03).
+      const left = await db.quotation.findFirst({ where: { number }, select: { id: true } })
+      if (left) {
+        await db.quotation.update({
+          where: { id: left.id },
+          data: {
+            enquiryId: e.id,
+            status: 'sent',
+            total: value,
+            ...(ask ? { clientStatus: ask as never } : {}),
+          },
+        })
+        continue
+      }
       await db.quotation.create({
         data: {
           enquiryId: e.id,
-          number: `${qnum.replace('9', String(Date.now()).slice(-1))}`,
+          number,
           currency: 'USD',
           vatTreatment: 'export_zero_rated',
           total: value,
@@ -163,6 +179,7 @@ test('board-04 parity: the pipeline', async ({ page, signedInAs }) => {
           ...(ask ? { clientStatus: ask as never } : {}),
         },
       })
+    }
   }
   await signedInAs('owner')
   await prepare(page)

@@ -61,6 +61,8 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.export.all': 'exempt',
   'ops.retention.purge': 'skip',
   'ops.token.rekey': 'exempt',
+  'ops.backup.storage': 'exempt',
+  'ops.backup.reminders': 'exempt',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',

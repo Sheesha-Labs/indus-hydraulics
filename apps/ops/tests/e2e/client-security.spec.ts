@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { opsDb as db } from '@indus/ops-db'
-import { expect, test } from '../signed-in'
+import { expect, stripDevPortal, test } from '../signed-in'
 import type { ClientLinkWorldOut, LinkStatePaths } from '../support/client-link-world'
 import { PERSON_UA, scanClientPage } from '../support/client-scan'
 import { runStep } from '../support/steps'
@@ -149,6 +149,7 @@ test('@b231 keyboard-only: the accept flow moves on with the keyboard alone', as
   browser,
 }) => {
   const ctx = await browser.newContext({ userAgent: PERSON_UA })
+  await stripDevPortal(ctx)
   const page = await ctx.newPage()
   await page.goto(`${w.path}/accept`)
   const name = page.getByLabel('Your name')

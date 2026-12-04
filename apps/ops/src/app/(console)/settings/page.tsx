@@ -16,7 +16,12 @@ export default async function SettingsPage() {
   return (
     <div data-built="settings-home" className="flex flex-col gap-4">
       <StatusList lines={home.status} />
-      <SignoffList areas={home.awaiting} total={home.awaitingTotal} />
+      <SignoffList
+        areas={home.awaiting}
+        total={home.awaitingTotal}
+        carried={home.carried}
+        defaultReviewOn={home.defaultReviewOn}
+      />
       <section className="rounded-io-card border-io-line bg-io-card flex flex-col gap-2 border px-[18px] py-4">
         <span className="io-eyebrow">Ownership</span>
         <p className="text-io-ink-2 m-0 text-[12.5px] leading-[1.55]">

@@ -1,4 +1,5 @@
 import { opsDb } from '@indus/ops-db'
+import { opsAppConnections, reportConnections } from '../server/monitoring/connections'
 import { defineOpsFunction } from './define'
 
 /**
@@ -18,6 +19,9 @@ export const heartbeat = defineOpsFunction(
       create: { key: 'system.inngest_heartbeat', value: { at } },
       update: { value: { at } },
     })
-    return { at }
+    // S37-T07: the pool alert does not wait for someone to open /api/health.
+    const connections = await opsAppConnections()
+    const alerted = reportConnections(connections, 'heartbeat')
+    return { at, connections, alerted }
   }
 )

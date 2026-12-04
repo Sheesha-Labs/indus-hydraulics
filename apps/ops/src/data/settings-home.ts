@@ -1,7 +1,12 @@
 import 'server-only'
 import { z } from 'zod'
 import { SECTION_LABEL, rulesKeys } from '../lib/settings-meta'
-import { listAwaitingAll, type AwaitingRow } from '../server/settings/signoff-any'
+import {
+  listAwaitingAll,
+  listCarriedAll,
+  type AwaitingRow,
+  type CarriedRow,
+} from '../server/settings/signoff-any'
 import { getSettingsStatus, type StatusLine } from '../server/settings/status'
 import { opsDb } from '@indus/ops-db'
 import { SETTINGS, settingDef, type SettingKey } from '../server/settings/registry'
@@ -22,19 +27,24 @@ export interface SettingsHome {
   status: StatusLine[]
   awaiting: AwaitingArea[]
   awaitingTotal: number
+  /** S37-T06: defaults the Owner carried past launch, soonest review first. */
+  carried: CarriedRow[]
+  /** The Carry form's suggested review date: 90 days from today. */
+  defaultReviewOn: string
 }
 
 /** Items shown per area before "and n more". */
 const PER_AREA = 6
 
-export async function getSettingsHome(user: Pick<OpsUser, 'role'>): Promise<SettingsHome> {
+export async function getSettingsHome(user: Pick<OpsUser, 'role'>, now = new Date()): Promise<SettingsHome> {
   const status = await getSettingsStatus()
-  if (user.role !== 'owner') return { status, awaiting: [], awaitingTotal: 0 }
-  const rows = await listAwaitingAll()
+  const defaultReviewOn = new Date(now.getTime() + 90 * 86_400_000).toISOString().slice(0, 10)
+  if (user.role !== 'owner') return { status, awaiting: [], awaitingTotal: 0, carried: [], defaultReviewOn }
+  const [rows, carried] = await Promise.all([listAwaitingAll(), listCarriedAll()])
   const by = new Map<string, AwaitingRow[]>()
   for (const r of rows) by.set(r.area, [...(by.get(r.area) ?? []), r])
   const awaiting = [...by].map(([area, items]) => ({ area, count: items.length, items: items.slice(0, PER_AREA) }))
-  return { status, awaiting, awaitingTotal: rows.length }
+  return { status, awaiting, awaitingTotal: rows.length, carried, defaultReviewOn }
 }
 
 export interface RuleEntry {
@@ -72,7 +82,10 @@ export async function getRulesSettings(): Promise<RuleGroup[]> {
         value: row.value,
         version: row.version,
         awaiting: row.signoffStatus === 'awaiting',
-        schema: z.toJSONSchema(settingDef(m.key).schema, { unrepresentable: 'any', io: 'input' }) as Record<string, unknown>,
+        // zod 4.6 returns schema objects with a non-plain prototype; a client component accepts plain objects only.
+        schema: JSON.parse(
+          JSON.stringify(z.toJSONSchema(settingDef(m.key).schema, { unrepresentable: 'any', io: 'input' }))
+        ) as Record<string, unknown>,
       },
     ])
   }

@@ -1,20 +1,27 @@
 import type { Route } from 'next'
 import Link from 'next/link'
 import type { AwaitingArea } from '../../data/settings-home'
+import type { CarriedRow } from '../../server/settings/signoff-any'
+import CarrySignoffButton from './CarrySignoffButton'
 import ConfirmSignoffButton from './ConfirmSignoffButton'
 
 /**
  * Settings home "Awaiting your sign-off · n" (ADR-28): every default the Owner has not confirmed, by area; each
- * links to its field and can be confirmed in place.
+ * links to its field and can be confirmed in place or carried past launch (S37-T06: a note and a review date,
+ * listed under "Carried" with who carried it and when to look again).
  */
 export default function SignoffList({
   areas,
   total,
+  carried = [],
+  defaultReviewOn,
 }: {
   areas: readonly AwaitingArea[]
   total: number
+  carried?: readonly CarriedRow[]
+  defaultReviewOn: string
 }) {
-  if (!total) return null
+  if (!total && !carried.length) return null
   return (
     <section
       data-part="awaiting-signoff"
@@ -25,7 +32,15 @@ export default function SignoffList({
         Awaiting your sign-off · {total}
       </h2>
       <p className="text-io-ink-3 m-0 text-[12.5px]">
-        Values shipped as defaults. Each one is in use; confirm it here or change it where it lives.
+        Values shipped as defaults. Each one is in use; confirm it here, carry it with a review
+        date, or change it where it lives.{' '}
+        <Link
+          href={'/api/settings/signoff/export' as Route}
+          prefetch={false}
+          className="io-focus rounded-io-tag text-io-accent underline underline-offset-2"
+        >
+          Download the list (CSV)
+        </Link>
       </p>
       {areas.map((a) => (
         <div key={a.area} className="border-io-line flex flex-col gap-1 border-t pt-3">
@@ -36,7 +51,7 @@ export default function SignoffList({
             {a.items.map((i) => (
               <li
                 key={`${i.sourceTable}:${i.rowKey}`}
-                className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-3 py-1.5 text-[12.5px]"
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] items-center gap-3 py-1.5 text-[12.5px]"
               >
                 <Link
                   href={i.href as Route}
@@ -49,6 +64,12 @@ export default function SignoffList({
                   sourceTable={i.sourceTable}
                   rowKey={i.rowKey}
                   label={i.label}
+                />
+                <CarrySignoffButton
+                  sourceTable={i.sourceTable}
+                  rowKey={i.rowKey}
+                  label={i.label}
+                  defaultReviewOn={defaultReviewOn}
                 />
               </li>
             ))}
@@ -63,6 +84,36 @@ export default function SignoffList({
           ) : null}
         </div>
       ))}
+      {carried.length ? (
+        <div
+          data-part="carried-signoff"
+          className="border-io-line flex flex-col gap-1 border-t pt-3"
+        >
+          <h3 className="m-0 text-[13px] font-medium">
+            Carried{' '}
+            <span className="text-io-ink-3 font-normal tabular-nums">· {carried.length}</span>
+          </h3>
+          <ul className="m-0 flex list-none flex-col p-0">
+            {carried.map((c) => (
+              <li
+                key={`${c.sourceTable}:${c.rowKey}`}
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-3 py-1.5 text-[12.5px]"
+              >
+                <Link
+                  href={c.href as Route}
+                  className="io-focus rounded-io-tag text-io-accent hover:underline"
+                >
+                  {c.label}
+                </Link>
+                <span className="text-io-ink-2 truncate">{c.note ?? ''}</span>
+                <span className="text-io-ink-3 tabular-nums">
+                  Carried{c.byInitials ? ` by ${c.byInitials}` : ''} · review on {c.reviewOn ?? '—'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   )
 }

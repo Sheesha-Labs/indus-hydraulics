@@ -21,6 +21,7 @@ import * as supplierSummary from './supplier-reliability-summary.v1'
 import * as clientQuestions from './client-questions.v1'
 import * as matchAnswers from './match-client-answers.v1'
 import * as identifierCheck from './identifier-check.v1'
+import * as identifierCheck2 from './identifier-check.v2'
 import * as groupLines from './group-lines.v1'
 import * as rfqOpener from './rfq-opener.v1'
 import * as researchSweep from './research-sweep.v1'
@@ -72,6 +73,7 @@ const RELEASED: Record<string, string> = {
   // S12-T04: the RFQ opener, from one page of the supplier's own site, with a verbatim quote.
   'rfq_opener@1': 'bbd28c88697d1b5fa6417c97822f0760aeeb985fa2453a9e6689def640db731e',
   'identifier_check@1': '16dbe68930dea5908bf914d57e7636666108106b454699fc81618988eb53d510',
+  'identifier_check@2': '8ecf222aa9579719238587368908e91246cb0f12dbff627f2462c847590d4756',
   // S13-T01: one research sweep (Opus, web search + fetch, note_candidate) and its structured pass (Sonnet).
   'research_sweep@1': '8a7749c1fe2ec09a16da2d4f717edec7a45ceb022254e0b07972defd2362476a',
   'research_extract@1': '5158fbd116626506e9197be208e71b4b20ccfe4f9e29d6f83fbe013792952002',
@@ -116,6 +118,7 @@ describe('released prompts are byte-stable', () => {
     clientQuestions,
     matchAnswers,
     identifierCheck,
+    identifierCheck2,
     groupLines,
     rfqOpener,
     researchSweep,

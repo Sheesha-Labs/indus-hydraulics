@@ -160,7 +160,10 @@ test.describe('routes · redirects and records', () => {
     }
     await page.locator('[data-part="sidebar"]').getByRole('link', { name: 'Settings' }).click()
     await expect(page).toHaveURL(/\/settings$/)
-    await expect(page.locator('main#content [data-arrives]').first()).toBeVisible()
+    // Settings home has been a built page since S34 (data-built), no longer a skeleton.
+    await expect(
+      page.locator('main#content :is([data-arrives], [data-built])').first()
+    ).toBeVisible()
     expect(errors).toEqual([])
   })
 
