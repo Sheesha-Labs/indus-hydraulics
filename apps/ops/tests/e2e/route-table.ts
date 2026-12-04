@@ -117,5 +117,8 @@ export const CONSOLE: readonly (readonly [string, string | null, Template])[] = 
     '/integrations',
     '/accounting',
     '/privacy',
+    // S34-T01.
+    '/rules',
+    '/tips',
   ].map((s) => [`/settings${s}`, 'Settings', 'T7'] as const),
 ]

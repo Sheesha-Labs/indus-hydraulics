@@ -132,6 +132,15 @@ const vat = z.strictObject({
   standardRatePct: pct,
   localWording: wording,
   exportWording: wording,
+  /** S34 (board 215): the evidence an export needs for zero rating. Filled by migration 0559. */
+  exportEvidence: z.array(z.string().trim().min(2).max(60)).max(8).optional(),
+  /** S34: a quotation in another currency also shows the VAT line in AED. */
+  aedLineWhenForeign: z.boolean().optional(),
+  /** S34: mixed treatment — goods zero-rated, local services at the standard rate. */
+  mixedGoodsPct: pct.optional(),
+  mixedServicesPct: pct.optional(),
+  /** S34: print the local wording line on offers. */
+  offerLine: z.boolean().optional(),
 })
 
 const pricingDefaults = z
@@ -393,6 +402,22 @@ const tenders = z.strictObject({
   incompletePackRule: z.enum(['warn', 'block']),
   closingDayAlertHours: wholeNumber(1, 168, 'hours'),
 })
+/** S34 (board 217): the AI provider data-use statement, drafted from the provider's current terms. */
+const privacyAiStatement = z.strictObject({
+  text: z.string().trim().min(20).max(2000),
+  checkedAt: z.iso.date().nullable(),
+  sourceUrls: z.array(z.url()).max(10),
+})
+/** S34 (board 217): where the data lives (database and functions regions). */
+const privacyDataRegion = z.strictObject({
+  database: z.string().trim().min(3).max(120),
+  functions: z.string().trim().min(3).max(120),
+  confirmedAt: z.iso.date().nullable(),
+})
+/** S34-T06: the retention purge reports what it would remove (dry_run) until the Owner turns it live. */
+const retentionPurgeMode = z.strictObject({ mode: z.enum(['dry_run', 'live']) })
+/** S34 (board 217): how long an Export-everything download link works. */
+const exportLinkHours = z.strictObject({ hours: wholeNumber(1, 168, 'hours') })
 /** S33 (boards 53–55): when work counts as overdue; the Overdue page prints the rule from these values. */
 const reportsSla = z.strictObject({
   supplierRfq: z.strictObject({
@@ -509,7 +534,11 @@ const visitorSender = z.strictObject({
   mode: z.enum(['no_reply', 'sales']),
 })
 
-const retention = z.strictObject({ years: wholeNumber(1, 20, 'years') })
+/** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
+const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
+
+/** S34: at least five years (UAE commercial and VAT record keeping). */
+const retention = z.strictObject({ years: wholeNumber(5, 20, 'years') })
 
 const auth = z.strictObject({
   /** Display only: Auth.js reads 8 h from code; making it live is an S34 item. */
@@ -1126,6 +1155,41 @@ export const SETTINGS = {
     signoff: true,
     label: 'Notifications: the brief, quiet hours, weekends and high value',
     section: 'assistant',
+  }),
+  'security.doc_token_rotated_at': def({
+    schema: docTokenRotatedAt,
+    ownerOnly: true,
+    signoff: false,
+    label: 'Client link secret: last rotated',
+    section: 'data',
+  }),
+  'privacy.ai_statement': def({
+    schema: privacyAiStatement,
+    ownerOnly: true,
+    signoff: true,
+    label: 'What the AI provider does with our data',
+    section: 'data',
+  }),
+  'privacy.data_region': def({
+    schema: privacyDataRegion,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Where the data lives',
+    section: 'data',
+  }),
+  'retention.purge_mode': def({
+    schema: retentionPurgeMode,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Retention purge: report only or remove',
+    section: 'data',
+  }),
+  'export.link_hours': def({
+    schema: exportLinkHours,
+    ownerOnly: true,
+    signoff: true,
+    label: 'How long an export link works',
+    section: 'data',
   }),
   'reports.sla': def({
     schema: reportsSla,

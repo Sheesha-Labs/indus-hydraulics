@@ -31,6 +31,9 @@ import { tenderPlanWatch } from './tenders/plan-watch'
 import { tenderMakesCheck } from './tenders/makes-check'
 import { tenderBidpackBuild } from './tenders/bidpack-build'
 import { reportsInsights } from './reports-insights'
+import { exportAll } from './export-all'
+import { retentionPurge } from './retention-purge'
+import { tokenRekey } from './token-rekey'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -125,6 +128,9 @@ export const opsFunctions = [
   tenderMakesCheck,
   tenderBidpackBuild,
   reportsInsights,
+  exportAll,
+  retentionPurge,
+  tokenRekey,
   paymentReminders,
   revisionReady,
   validityWatch,
