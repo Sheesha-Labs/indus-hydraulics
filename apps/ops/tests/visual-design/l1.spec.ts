@@ -13,6 +13,8 @@ interface Section {
   id: string
   max?: number
   mask?: string
+  /** Rows added to the kit after the reference sheet was drawn: hidden before capture (accepted deviation). */
+  hide?: string
   /**
    * Compare from this row down, on both sides: the card is cut just above `ours` (inside our card) and
    * `ref` (inside the sheet's card). For a row with its own parity spec whose height differs by decision.
@@ -41,7 +43,8 @@ const SECTIONS: Section[] = [
   // k07: the sheet prints the real letterhead and bank block; ours prints the neutral fixture. Both regions
   // are masked on both sides ([data-doc-region], widened to the page frame), not compared.
   { id: 'k07', max: 0.08, mask: '[data-doc-region]' },
-  { id: 'k08', max: 0.06 },
+  // S37-T03 accepted deviation: S30 added the WeekCalendar row (board 56) to the Timeline kit after the L1 sheet.
+  { id: 'k08', max: 0.06, hide: '[data-kit-row="WeekCalendar"]' },
   { id: 'k09', max: 0.04 },
   { id: 'k10', max: 0.04 },
   { id: 'k11', max: 0.04 },
@@ -59,6 +62,10 @@ test.describe('L1 Component Sheet parity', () => {
       await settle(page)
       expect(await isPending(page, s.id), `${s.id} renders its placeholder`).toBe(false)
       const spec = `[data-kit-section="${s.id}"] [data-kit-part="spec"]`
+      if (s.hide)
+        await page.locator(s.hide).evaluateAll((els) => {
+          for (const el of els) (el as HTMLElement).hidden = true
+        })
       let ours = await captureElement(page, spec)
       let masks = s.mask ? await maskRects(page, spec, s.mask) : []
       const refPage = await context.newPage()

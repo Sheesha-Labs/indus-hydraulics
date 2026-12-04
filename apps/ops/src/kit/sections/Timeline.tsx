@@ -25,7 +25,10 @@ function SpecRow({
   children: ReactNode
 }) {
   return (
-    <div className="border-io-line-2 grid grid-cols-[200px_minmax(0,1fr)] items-start gap-6 border-t pt-[18px] first:border-t-0 first:pt-0">
+    <div
+      data-kit-row={name}
+      className="border-io-line-2 grid grid-cols-[200px_minmax(0,1fr)] items-start gap-6 border-t pt-[18px] first:border-t-0 first:pt-0"
+    >
       <div className="flex flex-col gap-[3px]">
         <b className="text-[13px] leading-[normal] font-medium">{name}</b>
         <code className="text-io-accent text-[11.5px] leading-[normal]">{code}</code>
