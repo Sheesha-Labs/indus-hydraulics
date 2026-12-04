@@ -1,7 +1,12 @@
 import 'server-only'
 import * as Sentry from '@sentry/nextjs'
 import { opsDb } from '@indus/ops-db'
-import type { ZohoEstimatePayload, ZohoContactPayload } from '@indus/ops-core'
+import type {
+  ZohoContactPayload,
+  ZohoCreditNotePayload,
+  ZohoEstimatePayload,
+  ZohoInvoicePayload,
+} from '@indus/ops-core'
 import { raiseNotification } from '../notify/raise'
 import { getSetting } from '../settings/get'
 import { countDailyCall, zohoBucket, type ZohoBucket } from './bucket'
@@ -12,6 +17,7 @@ import {
   MODULE_KEYS,
   ZohoError,
   type ZohoContactRow,
+  type ZohoCreditNoteRow,
   type ZohoEstimateLine,
   type ZohoEstimateRow,
   type ZohoInvoiceRow,
@@ -46,6 +52,19 @@ export const ZOHO_CLIENT_METHODS = [
   'createEstimate',
   'updateEstimate',
   'createContact',
+  // S27 (board 205): reference lists for the mapping, invoices and credit notes, write-offs, bank charges.
+  'listReference',
+  'getInvoice',
+  'getInvoiceByNumber',
+  'listInvoiceNumbers',
+  'createInvoice',
+  'markInvoiceSent',
+  'writeOffInvoice',
+  'getCreditNote',
+  'getCreditNoteByNumber',
+  'createCreditNote',
+  'getCustomerPayment',
+  'setPaymentBankCharges',
 ] as const
 
 type Fetch = typeof fetch
@@ -358,6 +377,160 @@ export class ZohoClient {
       }
     )
     return r.estimate
+  }
+
+  // ── S27: reference lists (board 205 mapping) ─────────────────────────────
+
+  /** Taxes, items, chart of accounts or currencies: id and name of each, one page of up to 200. */
+  async listReference(
+    kind: 'taxes' | 'items' | 'accounts' | 'currencies'
+  ): Promise<Array<{ id: string; name: string; extra?: string }>> {
+    if (kind === 'taxes') {
+      const r = await this.request<{
+        taxes?: Array<{ tax_id: string; tax_name: string; tax_percentage?: number }>
+      }>('GET', '/settings/taxes')
+      return (r.taxes ?? []).map((t) => ({
+        id: String(t.tax_id),
+        name: t.tax_name,
+        ...(t.tax_percentage !== undefined ? { extra: `${t.tax_percentage}%` } : {}),
+      }))
+    }
+    if (kind === 'items') {
+      const r = await this.request<{ items?: Array<{ item_id: string; name: string }> }>(
+        'GET',
+        '/items',
+        { query: { per_page: 200 } }
+      )
+      return (r.items ?? []).map((t) => ({ id: String(t.item_id), name: t.name }))
+    }
+    if (kind === 'accounts') {
+      const r = await this.request<{
+        chartofaccounts?: Array<{ account_id: string; account_name: string; account_type?: string }>
+      }>('GET', '/chartofaccounts', { query: { per_page: 200 } })
+      return (r.chartofaccounts ?? []).map((t) => ({
+        id: String(t.account_id),
+        name: t.account_name,
+        ...(t.account_type ? { extra: t.account_type } : {}),
+      }))
+    }
+    const r = await this.request<{
+      currencies?: Array<{ currency_id: string; currency_code: string; currency_name?: string }>
+    }>('GET', '/settings/currencies')
+    return (r.currencies ?? []).map((t) => ({
+      id: String(t.currency_id),
+      name: t.currency_code,
+      ...(t.currency_name ? { extra: t.currency_name } : {}),
+    }))
+  }
+
+  // ── S26/S27: invoices and credit notes ───────────────────────────────────
+
+  async getInvoice(id: string): Promise<(ZohoInvoiceRow & Record<string, unknown>) | null> {
+    const r = await this.request<{ invoice?: ZohoInvoiceRow & Record<string, unknown> }>(
+      'GET',
+      `/invoices/${encodeURIComponent(id)}`
+    )
+    return r.invoice ?? null
+  }
+
+  async getInvoiceByNumber(number: string): Promise<ZohoInvoiceRow | null> {
+    const r = await this.request<{ invoices?: ZohoInvoiceRow[] }>('GET', '/invoices', {
+      query: { invoice_number: number },
+    })
+    return (r.invoices ?? []).find((e) => e.invoice_number === number) ?? null
+  }
+
+  /** The invoice numbers of the newest invoices (continuity check, ADR-15): up to `pages` pages of 200. */
+  async listInvoiceNumbers(pages = 2): Promise<string[]> {
+    const out: string[] = []
+    for (let page = 1; page <= pages; page += 1) {
+      const r = await this.request<{
+        invoices?: ZohoInvoiceRow[]
+        page_context?: { has_more_page?: boolean }
+      }>('GET', '/invoices', {
+        query: { page, per_page: 200, sort_column: 'created_time', sort_order: 'D' },
+      })
+      out.push(...(r.invoices ?? []).map((i) => i.invoice_number))
+      if (!r.page_context?.has_more_page) break
+    }
+    return out
+  }
+
+  async createInvoice(payload: ZohoInvoicePayload): Promise<ZohoInvoiceRow> {
+    const r = await this.request<{ invoice: ZohoInvoiceRow }>('POST', '/invoices', {
+      query: { ignore_auto_number_generation: true },
+      body: payload,
+    })
+    return r.invoice
+  }
+
+  /** Mark a draft invoice sent in Zoho once our email has left (never emails from Zoho). */
+  async markInvoiceSent(id: string): Promise<void> {
+    await this.request('POST', `/invoices/${encodeURIComponent(id)}/status/sent`)
+  }
+
+  /** Write an invoice off with the Owner's reason (board 203). */
+  async writeOffInvoice(id: string, reason: string): Promise<void> {
+    await this.request('POST', `/invoices/${encodeURIComponent(id)}/writeoff`, {
+      body: { reason: reason.slice(0, 500) },
+    })
+  }
+
+  async getCreditNote(id: string): Promise<(ZohoCreditNoteRow & Record<string, unknown>) | null> {
+    const r = await this.request<{ creditnote?: ZohoCreditNoteRow & Record<string, unknown> }>(
+      'GET',
+      `/creditnotes/${encodeURIComponent(id)}`
+    )
+    return r.creditnote ?? null
+  }
+
+  async getCreditNoteByNumber(number: string): Promise<ZohoCreditNoteRow | null> {
+    const r = await this.request<{ creditnotes?: ZohoCreditNoteRow[] }>('GET', '/creditnotes', {
+      query: { creditnote_number: number },
+    })
+    return (r.creditnotes ?? []).find((e) => e.creditnote_number === number) ?? null
+  }
+
+  async createCreditNote(payload: ZohoCreditNotePayload): Promise<ZohoCreditNoteRow> {
+    const r = await this.request<{ creditnote: ZohoCreditNoteRow }>('POST', '/creditnotes', {
+      query: { ignore_auto_number_generation: true },
+      body: payload,
+    })
+    return r.creditnote
+  }
+
+  // ── S27: a short payment absorbed as bank charges (board 203) ────────────
+
+  async getCustomerPayment(id: string): Promise<Record<string, unknown> | null> {
+    const r = await this.request<{ payment?: Record<string, unknown> }>(
+      'GET',
+      `/customerpayments/${encodeURIComponent(id)}`
+    )
+    return r.payment ?? null
+  }
+
+  /** Re-save a customer payment with its bank charges set (Zoho needs the payment's own fields back). */
+  async setPaymentBankCharges(id: string, bankCharges: number): Promise<void> {
+    const p = await this.getCustomerPayment(id)
+    if (!p) throw new ZohoError('ZOHO_API', 'That payment is no longer in Zoho Books.')
+    const invoices = Array.isArray(p.invoices)
+      ? (p.invoices as Array<Record<string, unknown>>).map((i) => ({
+          invoice_id: i.invoice_id,
+          amount_applied: i.amount_applied,
+        }))
+      : []
+    await this.request('PUT', `/customerpayments/${encodeURIComponent(id)}`, {
+      body: {
+        customer_id: p.customer_id,
+        payment_mode: p.payment_mode,
+        amount: p.amount,
+        date: p.date,
+        reference_number: p.reference_number,
+        account_id: p.account_id,
+        invoices,
+        bank_charges: bankCharges,
+      },
+    })
   }
 
   async createContact(payload: ZohoContactPayload): Promise<ZohoContactRow> {

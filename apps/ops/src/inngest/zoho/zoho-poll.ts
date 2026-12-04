@@ -6,6 +6,7 @@ import {
   zohoReady,
   ZOHO_MODULES,
 } from '../../server/zoho/poll'
+import { sweepDueItems } from '../../server/zoho/outbox'
 import { defineOpsFunction } from '../define'
 
 /**
@@ -29,6 +30,8 @@ export const zohoPoll = defineOpsFunction(
     { cron: 'TZ=Asia/Dubai 0 8-17 * * 0,6' },
   ],
   async ({ step }) => {
+    // S27-T01: the outbox's due pushes are asked again first (retries at their backoff; no new function).
+    await step.run('outbox', () => sweepDueItems())
     const due = await step.run('due', async () => (await zohoReady()) && zohoPollDue())
     if (!due) return { skipped: true }
     const out: Record<string, { pages: number; written: number; observations: number }> = {}

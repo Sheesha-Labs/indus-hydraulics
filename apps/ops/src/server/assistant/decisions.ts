@@ -832,10 +832,15 @@ export async function settleActionForOutbound(
 ): Promise<string | null> {
   const o = await opsDb.outboundEmail.findUnique({
     where: { id: outboundId },
-    select: { actionId: true, status: true, failureReason: true },
+    select: { actionId: true, status: true, failureReason: true, kind: true },
   })
   if (!o) return null
   if (!o.actionId) {
+    // S27: a tax invoice or credit note the Owner sent from board 46 (no card): numbered, pushed or undone here.
+    if (o.kind === 'invoice') {
+      const { onClientDocSettled } = await import('../money/invoice-send')
+      await onClientDocSettled(outboundId)
+    }
     // A send with no card of its own (an Owner's reply, a test send) that went wrong gets one (S06-T03).
     if (o.status === 'failed' || o.status === 'unknown') {
       const { createOutboundAttention } = await import('./attention')

@@ -79,6 +79,17 @@ export interface ZohoInvoiceRow {
   last_modified_time?: string
 }
 
+export interface ZohoCreditNoteRow {
+  creditnote_id: string
+  creditnote_number: string
+  date?: string
+  status?: string
+  customer_id?: string
+  total?: number
+  reference_number?: string
+  last_modified_time?: string
+}
+
 export interface ZohoContactRow {
   contact_id: string
   contact_name: string

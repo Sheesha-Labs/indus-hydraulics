@@ -1,7 +1,7 @@
 import { Card } from '@indus/ops-ui/card'
 import { Chip } from '@indus/ops-ui/status'
 import type { InvoicesView as View } from '../../../server/money/invoices'
-import { DiscardDraft, DraftInvoice, SendInvoice } from './InvoicesControls'
+import { CreditNoteForm, DiscardDraft, DraftInvoice, SendInvoice } from './InvoicesControls'
 
 /**
  * Board 46 · Invoicing (S26-T03, T5): per delivered shipment the tax invoice draft (lines, VAT rows with the AED
@@ -102,7 +102,36 @@ export default function InvoicesView({ v, isOwner }: { v: View; isOwner: boolean
             />
           </section>
         ))}
-        {!v.drafts.length ? (
+        {v.creditDrafts.map((c) => (
+          <section
+            key={c.id}
+            aria-label={`Credit note against ${c.against}`}
+            className="flex flex-col gap-2"
+          >
+            <div className="flex items-center gap-3">
+              <h3 className="m-0 text-[14px] font-semibold">Credit note against {c.against}</h3>
+              <Chip tone="n" label="Draft" />
+              <span className="flex-1" />
+              <DiscardDraft orderRef={v.ref} invoiceId={c.id} />
+              {isOwner ? (
+                <SendInvoice
+                  orderRef={v.ref}
+                  invoiceId={c.id}
+                  blocked={v.gate.reason}
+                  primary={false}
+                  label="Send credit note"
+                />
+              ) : null}
+            </div>
+            <Card
+              pairs={[
+                { label: 'Credit incl. VAT', value: money(v.currency, c.amount) },
+                { label: 'Reason', value: c.reason },
+              ]}
+            />
+          </section>
+        ))}
+        {!v.drafts.length && !v.creditDrafts.length ? (
           <p className="text-io-ink-2 m-0 text-[12.5px]">
             No draft. Draft the tax invoice of a delivered shipment.
           </p>
@@ -127,6 +156,11 @@ export default function InvoicesView({ v, isOwner }: { v: View; isOwner: boolean
             </p>
           )}
         </Card>
+        {isOwner && v.issued.length ? (
+          <Card eyebrow="Credit note">
+            <CreditNoteForm orderRef={v.ref} invoices={v.issued} />
+          </Card>
+        ) : null}
         <Card
           eyebrow="Receivables"
           items={v.receivables.map((r, n) => ({

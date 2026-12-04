@@ -38,9 +38,18 @@ export const resolveDisputeAction = defineAction({
 
 export const absorbAction = defineAction({
   name: 'invoices.absorb',
-  schema: z.object({ no, invoiceId: z.uuid(), what: z.enum(['absorb', 'write_off']) }),
+  schema: z.object({
+    no,
+    invoiceId: z.uuid(),
+    what: z.enum(['absorb', 'write_off']),
+    reason: z.string().trim().max(500).nullish(),
+  }),
   roles: ['owner'],
-  handler: async (i, ctx) => absorbOrWriteOff(ctx.user, i),
+  handler: async (i, ctx) => {
+    const out = await absorbOrWriteOff(ctx.user, i)
+    done(i.no)
+    return out
+  },
 })
 
 export const clearHoldAction = defineAction({

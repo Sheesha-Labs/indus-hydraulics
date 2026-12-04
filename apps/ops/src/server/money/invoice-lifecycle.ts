@@ -24,9 +24,8 @@ import { zohoInvoiceGate } from './invoices'
  * it); the hold clears itself when none remain. A dispute freezes the reminders; resolving it re-plans them. #31
  * payment reminders are drafted for the due steps (Draft and ask).
  *
- * (decision) Absorbing a short payment and writing an invoice off both change Zoho (bank charges on the customer
- * payment; a write-off), so they wait for the Zoho write access the Owner grants; until then they are refused with
- * the reason.
+ * Absorbing a short payment and writing an invoice off both change Zoho, so they go through the Zoho outbox
+ * (S27-T01) and the invoice moves only once Zoho confirms (completeInvoiceChange).
  */
 type Actor = { kind: 'user'; id: string; role: 'owner' | 'helper' } | { kind: 'system' }
 const key = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null)
@@ -38,7 +37,7 @@ async function moveInvoice(
   actor: Actor,
   data: Prisma.ClientInvoiceUncheckedUpdateManyInput = {},
   reason: string | null = null,
-  extra: { fullyAllocated?: boolean } = {}
+  extra: { fullyAllocated?: boolean; absorbed?: boolean } = {}
 ) {
   const c = await tx.clientInvoice.findUniqueOrThrow({
     where: { id: invoiceId },
@@ -365,16 +364,117 @@ export async function resolveDispute(
   await planInvoiceReminders(invoiceId)
 }
 
-/** Absorb a short payment as bank charges / write an invoice off: both change Zoho, so both wait for its write access. */
+/**
+ * Absorb a short payment as bank charges / write an invoice off (board 203, the Owner's). Both are recorded in Zoho
+ * first (S27-T01 outbox: bank charges on the customer payment per money.absorbMethod; POST …/writeoff with the
+ * reason); the invoice moves only once Zoho confirms (completeInvoiceChange). Refused while Zoho is not connected
+ * with write access, or in dry run.
+ */
 export async function absorbOrWriteOff(
   by: { id: string; role: 'owner' | 'helper' },
-  i: { invoiceId: string; what: 'absorb' | 'write_off' }
-): Promise<never> {
+  i: { invoiceId: string; what: 'absorb' | 'write_off'; reason?: string | null | undefined }
+): Promise<{ queued: true }> {
   if (by.role !== 'owner') throw new SafeError('Only Krishan does this.')
   const gate = await zohoInvoiceGate()
-  throw new SafeError(
-    `${i.what === 'absorb' ? 'Absorbing a short payment' : 'Writing an invoice off'} is recorded in Zoho first. ${gate.ok ? 'This step is not enabled yet.' : `${gate.reason}.`}`
-  )
+  if (!gate.ok)
+    throw new SafeError(
+      `${i.what === 'absorb' ? 'Absorbing a short payment' : 'Writing an invoice off'} is recorded in Zoho first. ${gate.reason}.`
+    )
+  const c = await opsDb.clientInvoice.findUniqueOrThrow({
+    where: { id: i.invoiceId },
+    select: { status: true, kind: true, zohoInvoiceId: true },
+  })
+  if (c.kind !== 'tax_invoice')
+    throw new SafeError('Only a tax invoice is absorbed or written off.')
+  if (!c.zohoInvoiceId) throw new SafeError('This invoice is not in Zoho yet; wait for its push.')
+  const { enqueueZohoPush } = await import('../zoho/outbox')
+  if (i.what === 'absorb') {
+    if (c.status !== 'short_paid') throw new SafeError('Only a short-paid invoice is absorbed.')
+    await enqueueZohoPush({ kind: 'bank_charges', localId: i.invoiceId, version: 1 })
+    return { queued: true }
+  }
+  const reason = (i.reason ?? '').trim()
+  if (reason.length < 3) throw new SafeError('Say why it is written off.')
+  if (!['overdue', 'disputed'].includes(c.status))
+    throw new SafeError('Only an overdue or disputed invoice is written off.')
+  await opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: by.id })
+    await tx.clientInvoice.update({
+      where: { id: i.invoiceId },
+      data: { writeOffReason: reason, writtenOffById: by.id },
+    })
+  }, TX_OPTIONS)
+  await enqueueZohoPush({ kind: 'writeoff', localId: i.invoiceId, version: 1 })
+  return { queued: true }
+}
+
+/** Zoho confirmed the write-off or the bank charges: the invoice moves through the machine as the Owner's act. */
+export async function completeInvoiceChange(
+  invoiceId: string,
+  what: 'writeoff' | 'bank_charges'
+): Promise<void> {
+  const c = await opsDb.clientInvoice.findUniqueOrThrow({
+    where: { id: invoiceId },
+    select: {
+      status: true,
+      total: true,
+      amountPaid: true,
+      writtenOffById: true,
+      writeOffReason: true,
+      allocations: {
+        orderBy: { payment: { receivedAt: 'desc' } },
+        take: 1,
+        select: { paymentId: true },
+      },
+    },
+  })
+  const owner =
+    c.writtenOffById ??
+    (
+      await opsDb.user.findFirstOrThrow({
+        where: { role: 'owner', status: 'active' },
+        select: { id: true },
+      })
+    ).id
+  const actor = { kind: 'user' as const, id: owner, role: 'owner' as const }
+  await opsDb.$transaction(async (tx) => {
+    await setActor(tx, { kind: 'user', id: owner })
+    if (what === 'writeoff') {
+      if (c.status === 'written_off') return
+      await moveInvoice(
+        tx,
+        invoiceId,
+        'written_off',
+        actor,
+        { writtenOffAt: new Date() },
+        c.writeOffReason
+      )
+      await tx.reminderStep.updateMany({
+        where: { sequence: 'payment', subjectId: invoiceId, status: 'planned' },
+        data: { status: 'cancelled' },
+      })
+      return
+    }
+    if (c.status !== 'short_paid') return
+    const short = c.total.sub(c.amountPaid)
+    const a = c.allocations[0]
+    if (a)
+      await tx.paymentAllocation.update({
+        where: { paymentId_invoiceId: { paymentId: a.paymentId, invoiceId } },
+        data: { absorbedShortfall: short },
+      })
+    await moveInvoice(
+      tx,
+      invoiceId,
+      'paid',
+      actor,
+      { amountPaid: c.total },
+      'Absorbed as bank charges',
+      {
+        absorbed: true,
+      }
+    )
+  }, TX_OPTIONS)
 }
 
 /** Apply what Zoho says was received (S24 mirror) to the invoice's status through the machine. */

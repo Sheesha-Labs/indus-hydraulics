@@ -18,6 +18,10 @@ export const undoOutboundAction = defineAction({
     if (!(await mayUndo(input.outboundId, ctx.user))) throw new SafeError(SAFE_MESSAGES.forbidden)
     const out = await undoSend(input.outboundId)
     if (!out.success) throw new SafeError(out.error)
+    // S27: a tax invoice or credit note gives its number back and nothing reaches Zoho (the send run is cancelled,
+    // so its settle step never runs).
+    const { onClientDocSettled } = await import('../server/money/invoice-send')
+    await onClientDocSettled(input.outboundId)
     return out.data
   },
 })

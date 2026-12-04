@@ -89,13 +89,29 @@ export function Absorb({
   label: string
 }) {
   const { pending, message, run } = useRun()
+  const [reason, setReason] = useState('')
+  const writeOff = what === 'write_off'
   return (
     <span className="flex flex-col gap-1">
+      {writeOff ? (
+        <input
+          aria-label="Why it is written off"
+          placeholder="Why it is written off"
+          value={reason}
+          onChange={(e) => setReason(e.currentTarget.value)}
+          className={field}
+        />
+      ) : null}
       <Button
         size="sm"
         variant="secondary"
-        disabled={pending}
-        onClick={() => run(() => absorbAction({ no, invoiceId, what }))}
+        disabled={pending || (writeOff && reason.trim().length < 3)}
+        onClick={() =>
+          run(
+            () => absorbAction({ no, invoiceId, what, reason: writeOff ? reason : null }),
+            'Sent to Zoho; the invoice moves when Zoho confirms.'
+          )
+        }
       >
         {label}
       </Button>
