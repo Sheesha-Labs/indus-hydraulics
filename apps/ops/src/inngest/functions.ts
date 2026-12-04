@@ -30,6 +30,7 @@ import { recordOperationExpire } from './record-ops/expire'
 import { tenderPlanWatch } from './tenders/plan-watch'
 import { tenderMakesCheck } from './tenders/makes-check'
 import { tenderBidpackBuild } from './tenders/bidpack-build'
+import { reportsInsights } from './reports-insights'
 import { notifyDispatch } from './notify/dispatch'
 import { notifyResolveSweep } from './notify/resolve-sweep'
 import { paymentReminders } from './money/payment-reminders'
@@ -123,6 +124,7 @@ export const opsFunctions = [
   tenderPlanWatch,
   tenderMakesCheck,
   tenderBidpackBuild,
+  reportsInsights,
   paymentReminders,
   revisionReady,
   validityWatch,

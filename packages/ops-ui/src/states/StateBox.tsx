@@ -5,7 +5,8 @@ import { cn } from '../lib/cn'
 export type HeadingLevel = 2 | 3 | 4
 
 export interface StateBoxProps {
-  tone: 'empty' | 'error' | 'offline'
+  /** positive: an empty list that is good news ("Nothing is overdue"), with an ok mark. */
+  tone: 'empty' | 'positive' | 'error' | 'offline'
   mark: string
   title: string
   text?: ReactNode
@@ -21,6 +22,7 @@ export interface StateBoxProps {
 
 const MARK = {
   empty: 'bg-io-navy text-white',
+  positive: 'bg-io-ok-tint text-io-ok',
   error: 'bg-io-bad-tint text-io-bad',
   offline: 'bg-io-fill text-io-ink-2',
 } as const

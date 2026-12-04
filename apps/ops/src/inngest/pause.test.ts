@@ -54,6 +54,7 @@ const EXPECTED: Record<string, 'exempt' | 'skip' | 'record_only' | 'wait'> = {
   'ops.tender.plan.watch': 'exempt',
   'ops.tender.makes.check': 'wait',
   'ops.tender.bidpack.build': 'exempt',
+  'ops.reports.insights': 'skip',
   'ops.revision.ready': 'wait',
   'ops.supplier.validity.watch': 'skip',
   'ops.rfq.change': 'wait',

@@ -9,6 +9,7 @@ import { z } from 'zod'
  *   A-26-11-24-0007~fclass   a field the action set (History tab for that field)
  *   ae_<uuid>                one activity_event row (a history row: a person's or the Assistant's change)
  *   sp_<uuid>                one source_span (S08: an extracted line's value, its page box, cell or text)
+ *   ri_<uuid>~i1             insight 1 of a stored report_insight row (S33: its cited facts and drills)
  *   <uuid>                   the S04 shell fixture (never resolves in production)
  */
 export type EvidenceRef =
@@ -17,6 +18,7 @@ export type EvidenceRef =
   | { kind: 'field'; ref: string; field: string }
   | { kind: 'event'; eventId: string }
   | { kind: 'span'; spanId: string }
+  | { kind: 'insight'; insightId: string; index: number }
   | { kind: 'fixture'; id: string }
 
 const ACTION_REF = /^A-[A-Za-z0-9-]{1,60}$/
@@ -34,6 +36,12 @@ export function parseEvidenceId(raw: string): EvidenceRef | null {
   if (s.startsWith('ae_')) {
     const id = s.slice(3)
     return UUID.safeParse(id).success ? { kind: 'event', eventId: id } : null
+  }
+  if (s.startsWith('ri_')) {
+    const m = /^ri_([0-9a-f-]{36})~i([0-9])$/i.exec(s)
+    return m && UUID.safeParse(m[1]).success
+      ? { kind: 'insight', insightId: m[1]!, index: Number(m[2]) }
+      : null
   }
   if (s.startsWith('sp_')) {
     const id = s.slice(3)
@@ -63,6 +71,8 @@ export function encodeEvidenceId(e: EvidenceRef): string {
       return `ae_${e.eventId}`
     case 'span':
       return `sp_${e.spanId}`
+    case 'insight':
+      return `ri_${e.insightId}~i${e.index}`
     case 'fixture':
       return e.id
   }

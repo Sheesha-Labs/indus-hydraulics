@@ -14,6 +14,7 @@ const CASES: EvidenceRef[] = [
   { kind: 'field', ref: 'A-26-11-24-0007', field: 'line.7.partNo' },
   { kind: 'event', eventId: '0190f3a2-7b1c-7000-8000-000000000001' },
   { kind: 'span', spanId: '0190f3a2-7b1c-7000-8000-0000000000aa' },
+  { kind: 'insight', insightId: '0190f3a2-7b1c-7000-8000-0000000000bb', index: 1 },
   { kind: 'fixture', id: '00000000-0000-7000-8000-00000000e001' },
 ]
 

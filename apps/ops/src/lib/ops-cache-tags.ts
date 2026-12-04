@@ -21,4 +21,6 @@ export const opsTags = {
   template: (kind: string) => `ops:template:${kind}` as const,
   /** Every document template at once. */
   templates: 'ops:templates',
+  /** The report reads (S33): purged when a `reports.*` or `pricing.defaults` setting changes. */
+  reports: 'ops:reports',
 } as const

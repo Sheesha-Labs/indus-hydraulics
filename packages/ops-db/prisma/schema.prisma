@@ -7893,3 +7893,147 @@ model BidPackBuild {
   @@map("bid_pack_build")
   @@schema("ops")
 }
+
+// ── S33 Reports (boards 53–55) ──────────────────────────────────────────────────────────────────────────────────
+// Read-only views over the tables the console writes (migration 202612040505). Thresholds come from the
+// reports.* settings inside the views. Columns noted "sensitive" are masked for a Helper without canSeeMargins.
+
+/// Board 53: one row per overdue item across eight sources (supplier RFQs, quotations not sent, lines to review,
+/// call-backs, proposals waiting, advances, invoices, inspections).
+view ReportOverdueItem {
+  itemType       String    @map("item_type")
+  subjectType    String    @map("subject_type")
+  subjectId      String    @map("subject_id") @db.Uuid
+  ref            String?
+  label          String?
+  enquiryId      String?   @map("enquiry_id") @db.Uuid
+  valueAed       Decimal?  @map("value_aed")
+  valueNote      String?   @map("value_note")
+  dueAt          DateTime? @map("due_at") @db.Timestamptz(3)
+  overdueMinutes Int?      @map("overdue_minutes")
+  waitsOn        String    @map("waits_on")
+  waitsOnUserId  String?   @map("waits_on_user_id") @db.Uuid
+  actionKey      String    @map("action_key")
+  /// sensitive
+  marginPct      Decimal?  @map("margin_pct")
+  createdAt      DateTime? @map("created_at") @db.Timestamptz(3)
+  /// The record the action opens (enquiry or order ref).
+  linkRef        String?   @map("link_ref")
+
+  @@unique([itemType, subjectId])
+  @@map("report_overdue_item")
+  @@schema("ops")
+}
+
+/// Board 54: one row per enquiry with a sent quotation and its outcome (won, lost, lapsed, open).
+view ReportQuotationOutcome {
+  enquiryId   String    @unique @map("enquiry_id") @db.Uuid
+  ref         String
+  clientId    String?   @map("client_id") @db.Uuid
+  ownerId     String?   @map("owner_id") @db.Uuid
+  outcome     String
+  lostReason  String?   @map("lost_reason")
+  decidedAt   DateTime? @map("decided_at") @db.Timestamptz(3)
+  receivedAt  DateTime  @map("received_at") @db.Timestamptz(3)
+  firstSentAt DateTime  @map("first_sent_at") @db.Timestamptz(3)
+  daysToQuote Decimal?  @map("days_to_quote")
+  ourTotalAed Decimal?  @map("our_total_aed")
+  winningAed  Decimal?  @map("winning_aed")
+  tradeId     String?   @map("trade_id") @db.Uuid
+  valueAed    Decimal?  @map("value_aed")
+  /// sensitive
+  landedAed   Decimal?  @map("landed_aed")
+  priceGapPct Decimal?  @map("price_gap_pct")
+
+  @@map("report_quotation_outcome")
+  @@schema("ops")
+}
+
+/// Board 54: priced lines of each enquiry's latest sent quotation, for win rate and won value by trade.
+view ReportOutcomeLine {
+  enquiryId String  @map("enquiry_id") @db.Uuid
+  tradeId   String? @map("trade_id") @db.Uuid
+  outcome   String
+  sellAed   Decimal @map("sell_aed")
+
+  @@unique([enquiryId, tradeId, outcome, sellAed])
+  @@map("report_outcome_line")
+  @@schema("ops")
+}
+
+/// Board 55: open enquiries with value, stage and quotation probability, and weighted value.
+view ReportPipelineEnquiry {
+  enquiryId               String    @unique @map("enquiry_id") @db.Uuid
+  ref                     String
+  stage                   String
+  pipelineColumn          String    @map("pipeline_column")
+  ownerId                 String?   @map("owner_id") @db.Uuid
+  valueAed                Decimal   @map("value_aed")
+  valueSource             String    @map("value_source")
+  stageProbabilityPct     Int?      @map("stage_probability_pct")
+  quotationProbabilityPct Decimal?  @map("quotation_probability_pct")
+  effectiveProbabilityPct Decimal?  @map("effective_probability_pct")
+  weightedAed             Decimal   @map("weighted_aed")
+  expectedPoMonth         DateTime? @map("expected_po_month") @db.Date
+  quotedAwaitingPo        Boolean   @map("quoted_awaiting_po")
+  /// sensitive
+  marginPct               Decimal?  @map("margin_pct")
+  /// sensitive
+  grossProfitAed          Decimal?  @map("gross_profit_aed")
+
+  @@map("report_pipeline_enquiry")
+  @@schema("ops")
+}
+
+/// Board 55: priced lines of sent quotations, AED sell, landed cost and gross profit.
+view ReportQuotationLineMargin {
+  quotationId String   @map("quotation_id") @db.Uuid
+  sentAt      DateTime @map("sent_at") @db.Timestamptz(3)
+  month       DateTime @db.Date
+  tradeId     String?  @map("trade_id") @db.Uuid
+  ownerId     String?  @map("owner_id") @db.Uuid
+  sellAed     Decimal  @map("sell_aed")
+  /// sensitive
+  landedAed   Decimal  @map("landed_aed")
+  /// sensitive
+  gpAed       Decimal  @map("gp_aed")
+
+  @@unique([quotationId, tradeId, sellAed, landedAed])
+  @@map("report_quotation_line_margin")
+  @@schema("ops")
+}
+
+/// Board 55: margin by month and owner; below-floor approvals against pricing.defaults.floorPct.
+view ReportMarginMonth {
+  month               DateTime @db.Date
+  ownerId             String?  @map("owner_id") @db.Uuid
+  sellAed             Decimal  @map("sell_aed")
+  /// sensitive
+  gpAed               Decimal  @map("gp_aed")
+  /// sensitive
+  avgMarginPct        Decimal? @map("avg_margin_pct")
+  quotationsSent      BigInt   @map("quotations_sent")
+  belowFloorApprovals BigInt   @map("below_floor_approvals")
+
+  @@unique([month, ownerId])
+  @@map("report_margin_month")
+  @@schema("ops")
+}
+
+/// S33: cached report insights, one per (report, period, scope, data hash), so unchanged data never pays twice.
+model ReportInsight {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  report        String
+  periodKey     String
+  scopeKey      String
+  dataHash      String
+  facts         Json
+  insights      Json
+  aiCallId      String?  @db.Uuid
+  promptVersion String
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([report, periodKey, scopeKey, dataHash], map: "report_insight_key")
+  @@map("report_insight")
+  @@schema("ops")
+}

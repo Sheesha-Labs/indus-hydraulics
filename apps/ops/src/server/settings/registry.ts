@@ -393,6 +393,40 @@ const tenders = z.strictObject({
   incompletePackRule: z.enum(['warn', 'block']),
   closingDayAlertHours: wholeNumber(1, 168, 'hours'),
 })
+/** S33 (boards 53–55): when work counts as overdue; the Overdue page prints the rule from these values. */
+const reportsSla = z.strictObject({
+  supplierRfq: z.strictObject({
+    basis: z.literal('reply_by'),
+    graceWorkingDays: wholeNumber(0, 10, 'working days'),
+  }),
+  quotationNotSent: z.strictObject({
+    afterWorkingDaysFromLastSupplierQuote: wholeNumber(1, 20, 'working days'),
+  }),
+  linesToReview: z.strictObject({ afterWorkingHours: wholeNumber(1, 40, 'working hours') }),
+  callback: z.strictObject({ afterWorkingHours: wholeNumber(1, 40, 'working hours') }),
+  proposalWaiting: z.strictObject({ afterWorkingHours: wholeNumber(1, 80, 'working hours') }),
+  advanceUnpaid: z.strictObject({ afterDaysFromProforma: wholeNumber(1, 60, 'days') }),
+  invoice: z.strictObject({ basis: z.literal('due_date') }),
+  inspectionRelease: z.strictObject({
+    afterWorkingDaysFromScheduled: wholeNumber(0, 20, 'working days'),
+  }),
+})
+/** S33: the share of overdue-eligible work the Owner aims to clear on time. */
+const reportsSlaTarget = z.strictObject({ targetPct: pct })
+/** S33 (C7): probability per pipeline column; a quotation's own probability overrides it. */
+const reportsStageProbabilities = z.strictObject({
+  enquiry: wholeNumber(0, 100, 'percent'),
+  sourcing: wholeNumber(0, 100, 'percent'),
+  quotes_in: wholeNumber(0, 100, 'percent'),
+  quoted: wholeNumber(0, 100, 'percent'),
+  negotiation: wholeNumber(0, 100, 'percent'),
+})
+/** S33: a sent quotation with no decision this many days after its validity counts as lapsed. */
+const reportsLapse = z.strictObject({ days: wholeNumber(1, 365, 'days') })
+/** S33: the currency reports display in; the book stays AED. */
+const reportsCurrency = z.strictObject({ code: ccy })
+/** S33: the reports flag Zoho figures older than this. */
+const reportsZohoStale = z.strictObject({ minutes: wholeNumber(5, 1440, 'minutes') })
 /** S29 (board 166): when a part is suggested to the website catalogue (P14; KB signs off). */
 const partsCatalogueSuggest = z.strictObject({
   minAsks: wholeNumber(1, 100, 'asks'),
@@ -1093,6 +1127,49 @@ export const SETTINGS = {
     label: 'Notifications: the brief, quiet hours, weekends and high value',
     section: 'assistant',
   }),
+  'reports.sla': def({
+    schema: reportsSla,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when work counts as overdue',
+    section: 'enquiries',
+  }),
+  'reports.sla_target_pct': def({
+    schema: reportsSlaTarget,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: on-time target',
+    section: 'enquiries',
+  }),
+  'reports.stage_probabilities': def({
+    schema: reportsStageProbabilities,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: pipeline probability by stage',
+    section: 'enquiries',
+  }),
+  'reports.lapse_after_days': def({
+    schema: reportsLapse,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when an undecided quotation lapses',
+    section: 'enquiries',
+  }),
+  'reports.currency': def({
+    schema: reportsCurrency,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: display currency',
+    section: 'money',
+    currencies: (v) => [v.code],
+  }),
+  'reports.zoho_stale_minutes': def({
+    schema: reportsZohoStale,
+    ownerOnly: true,
+    signoff: true,
+    label: 'Reports: when Zoho figures are stale',
+    section: 'money',
+  }),
   tenders: def({
     schema: tenders,
     ownerOnly: true,
@@ -1293,5 +1370,6 @@ export type MailLabelNames = SettingValue<'mail.label_names'>
 export type MailLabelKey = keyof MailLabelNames
 export type SendTiming = SettingValue<'send.timing'>
 export type CountryWeekends = SettingValue<'calendar.country_weekends'>
+export type ReportsSlaSetting = SettingValue<'reports.sla'>
 export type SendSignatures = SettingValue<'send.signatures'>
 export type AttachmentNames = SettingValue<'send.attachment_names'>
