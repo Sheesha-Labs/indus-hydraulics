@@ -1,9 +1,8 @@
 import 'server-only'
-import { unstable_cache } from 'next/cache'
 import type { Prisma } from '@indus/ops-db'
-import { OVERDUE_TYPES, type OverdueType } from '@indus/ops-core'
-import { opsTags } from '../../lib/ops-cache-tags'
-import { getSetting } from '../../server/settings/get'
+import { z } from 'zod'
+import { deskMinutesOf, OVERDUE_TYPES, type OverdueType, type ReportSla } from '@indus/ops-core'
+import { getSettings } from '../../server/settings/get'
 import { PAGE_SIZE } from '../pagination'
 import {
   displayCurrency,
@@ -12,7 +11,7 @@ import {
   maskKey,
   marginsVisible,
   num,
-  REPORT_CACHE_SECONDS,
+  reportCache,
   toDisplay,
   type DisplayCurrency,
   type ReportViewer,
@@ -25,6 +24,13 @@ import {
  */
 
 export type OverdueScope = 'everyone' | 'me'
+
+/** Board 53's URL state: scope (Everyone · Me), an optional type filter and the page cursor. */
+export const overdueParams = z.object({
+  scope: z.enum(['everyone', 'me']).catch('everyone'),
+  type: z.enum(OVERDUE_TYPES).optional().catch(undefined),
+  cursor: z.string().max(200).optional().catch(undefined),
+})
 
 /** One overdue item, as the KPIs, heatmap and ageing need it. */
 export interface OverdueSummaryItem {
@@ -39,6 +45,14 @@ export interface OverdueSummaryItem {
   ref: string | null
 }
 
+/** An active person: the heatmap columns and the Owner column of the table. */
+export interface OverduePerson {
+  id: string
+  name: string
+  initials: string
+  role: 'owner' | 'helper'
+}
+
 /** One table row. */
 export interface OverdueRow {
   key: string
@@ -49,6 +63,8 @@ export interface OverdueRow {
   label: string | null
   enquiryId: string | null
   enquiryRef: string | null
+  /** The record the action opens: the order for advances and inspections, else the enquiry. */
+  linkRef: string | null
   value: number | null
   valueNote: string | null
   dueAt: string | null
@@ -60,12 +76,23 @@ export interface OverdueRow {
   actionKey: string
   /** Null when the viewer may not see margins. */
   marginPct: number | null
+  /** A proposal's quotation is under the pricing floor (shown to every viewer, without the figure). */
+  belowFloor: boolean
 }
 
 export interface OverdueReport {
   scope: OverdueScope
+  /** When the figures were read (the report is cached for five minutes). */
+  generatedAt: string
   fx: DisplayCurrency
   marginsHidden: boolean
+  people: OverduePerson[]
+  /** Replies received, quotations sent, calls made and proposals decided today (Within SLA today). */
+  handledToday: number
+  sla: ReportSla
+  slaTargetPct: number
+  deskMinutes: number
+  floorPct: number
   items: OverdueSummaryItem[]
   rows: OverdueRow[]
   nextCursor: string | null
@@ -108,6 +135,8 @@ interface SummaryRaw {
   due_at: Date | null
   created_at: Date | null
   ref: string | null
+  people: OverduePerson[] | null
+  handled_today: number | null
 }
 
 interface RowRaw {
@@ -118,6 +147,7 @@ interface RowRaw {
   label: string | null
   enquiry_id: string | null
   enquiry_ref: string | null
+  link_ref: string | null
   value_aed: Prisma.Decimal | null
   value_note: string | null
   due_at: Date | null
@@ -130,7 +160,16 @@ interface RowRaw {
   margin_pct: Prisma.Decimal | null
 }
 
-async function load(p: Params, user: ReportViewer, currency: string): Promise<OverdueReport> {
+interface Context {
+  currency: string
+  sla: ReportSla
+  slaTargetPct: number
+  deskMinutes: number
+  floorPct: number
+}
+
+async function load(p: Params, user: ReportViewer, c: Context): Promise<OverdueReport> {
+  const currency = c.currency
   const me = p.scope === 'me' ? user.id : null
   const type = p.type ?? null
   const cursor = decodeOverdueCursor(p.cursor)
@@ -140,8 +179,20 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
     // Query 1: every item in scope, with the display rate (one row of nulls when nothing is overdue).
     const s = await tx.$queryRaw<SummaryRaw[]>`
       SELECT fx.rate AS fx_rate, fx.rate_date AS fx_date, o.item_type, o.waits_on, o.waits_on_user_id,
-             o.overdue_minutes, o.value_aed, o.due_at, o.created_at, o.ref
-        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date
+             o.overdue_minutes, o.value_aed, o.due_at, o.created_at, o.ref, fx.people, fx.handled_today
+        FROM (SELECT r."rateToAed" AS rate, r."rateDate" AS rate_date,
+                     (SELECT json_agg(json_build_object('id', u.id, 'name', u.name, 'initials', u.initials, 'role', u.role)
+                                      ORDER BY u.role DESC, u."createdAt")
+                        FROM ops."user" u WHERE u.status = 'active' AND u.role IN ('owner', 'helper')) AS people,
+                     ((SELECT count(*) FROM ops.supplier_rfq_recipient x
+                        WHERE (x."repliedAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
+                      + (SELECT count(*) FROM ops.quotation x
+                          WHERE (x."sentAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
+                      + (SELECT count(*) FROM ops.callback_request x
+                          WHERE (x."calledAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
+                      + (SELECT count(*) FROM ops.assistant_action x WHERE x.surface = 'review'
+                            AND (x."decidedAt" AT TIME ZONE 'Asia/Dubai')::date = (now() AT TIME ZONE 'Asia/Dubai')::date)
+                     )::int AS handled_today
                 FROM (SELECT 1) one
                 LEFT JOIN LATERAL (SELECT "rateToAed", "rateDate" FROM ops.fx_rate
                                     WHERE currency = ${currency} AND "rateDate" <= current_date
@@ -150,7 +201,7 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
           ON (${me}::uuid IS NULL OR o.waits_on_user_id = ${me}::uuid)`
     // Query 2: one page of the table, longest overdue first, keyset on (overdue_minutes, subject_id).
     const r = await tx.$queryRaw<RowRaw[]>`
-      SELECT o.item_type, o.subject_type, o.subject_id, o.ref, o.label, o.enquiry_id, e.ref AS enquiry_ref,
+      SELECT o.item_type, o.subject_type, o.subject_id, o.ref, o.label, o.enquiry_id, e.ref AS enquiry_ref, o.link_ref,
              o.value_aed, o.value_note, o.due_at, o.overdue_minutes, o.waits_on, o.waits_on_user_id,
              u.name AS user_name, u.initials AS user_initials, o.action_key, o.margin_pct
         FROM ops.report_overdue_item o
@@ -196,6 +247,7 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
             label: x.label,
             enquiryId: x.enquiry_id,
             enquiryRef: x.enquiry_ref,
+            linkRef: x.link_ref,
             value: toDisplay(x.value_aed, fx),
             valueNote: x.value_note,
             dueAt: iso(x.due_at),
@@ -206,6 +258,7 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
             waitsOnInitials: x.user_initials,
             actionKey: x.action_key,
             marginPct: showMargins ? num(x.margin_pct) : null,
+            belowFloor: x.margin_pct !== null && Number(x.margin_pct) < c.floorPct,
           },
         ]
       : []
@@ -213,8 +266,15 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
   const last = rows[rows.length - 1]
   return {
     scope: p.scope,
+    generatedAt: new Date().toISOString(),
     fx,
     marginsHidden: !showMargins,
+    people: (summary[0]?.people ?? []).map((u) => ({ ...u, role: u.role === 'owner' ? 'owner' : 'helper' })),
+    handledToday: summary[0]?.handled_today ?? 0,
+    sla: c.sla,
+    slaTargetPct: c.slaTargetPct,
+    deskMinutes: c.deskMinutes,
+    floorPct: c.floorPct,
     items,
     rows,
     nextCursor: more && last ? encodeOverdueCursor({ m: last.overdueMinutes, id: last.subjectId }) : null,
@@ -223,14 +283,28 @@ async function load(p: Params, user: ReportViewer, currency: string): Promise<Ov
 
 /** Board 53's data, cached five minutes per (scope, filter, page, role and margin visibility). */
 export async function getOverdueReport(p: Params & { user: ReportViewer }): Promise<OverdueReport> {
-  const { currency } = await getSetting('reports.currency').then((v) => ({ currency: v.code }))
+  const c = await reportContext()
   const params: Params = { scope: p.scope, type: p.type, cursor: p.cursor }
   const who = p.scope === 'me' ? p.user.id : 'all'
-  return unstable_cache(
-    () => load(params, p.user, currency),
-    ['ops-report-overdue', who, maskKey(p.user), currency, p.type ?? '', p.cursor ?? ''],
-    { tags: [opsTags.reports], revalidate: REPORT_CACHE_SECONDS }
-  )()
+  return reportCache(['ops-report-overdue', who, maskKey(p.user), JSON.stringify(c), p.type ?? '', p.cursor ?? ''], () => load(params, p.user, c))
+}
+
+/** The settings the report reads (cached rows, not counted against the page's two queries). */
+export async function reportContext(): Promise<Context> {
+  const [currency, sla, target, timing, pricing] = await getSettings([
+    'reports.currency',
+    'reports.sla',
+    'reports.sla_target_pct',
+    'send.timing',
+    'pricing.defaults',
+  ] as const)
+  return {
+    currency: currency.code,
+    sla: sla as ReportSla,
+    slaTargetPct: target.targetPct,
+    deskMinutes: deskMinutesOf(timing.clientHours),
+    floorPct: pricing.floorPct,
+  }
 }
 
 /** For tests and the export: the same read without the cache. */

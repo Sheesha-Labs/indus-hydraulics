@@ -7917,6 +7917,8 @@ view ReportOverdueItem {
   /// sensitive
   marginPct      Decimal?  @map("margin_pct")
   createdAt      DateTime? @map("created_at") @db.Timestamptz(3)
+  /// The record the action opens (enquiry or order ref).
+  linkRef        String?   @map("link_ref")
 
   @@unique([itemType, subjectId])
   @@map("report_overdue_item")

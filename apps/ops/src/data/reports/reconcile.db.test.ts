@@ -16,11 +16,12 @@ vi.mock('next/cache', () => ({
   revalidatePath: () => undefined,
 }))
 
-const { loadOverdueReport } = await import('./overdue')
+const { loadOverdueReport, reportContext } = await import('./overdue')
 const { loadWinLossReport } = await import('./winloss')
 const { loadPipelineReport } = await import('./pipeline')
 
 const DAY = 86_400_000
+const ctx = async () => ({ ...(await reportContext()), currency: 'AED' })
 const D = (n: number) => new Prisma.Decimal(n)
 
 describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
@@ -213,7 +214,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
   })
 
   it('overdue: the quotation not sent is listed for its owner, and invoices total their outstanding amount', async () => {
-    const r = await loadOverdueReport({ scope: 'everyone' }, owner, 'AED')
+    const r = await loadOverdueReport({ scope: 'everyone' }, owner, await ctx())
     const mine = r.items.filter((i) => i.itemType === 'quotation_not_sent' && i.ref === `ENQ-2098-${stamp}5`)
     expect(mine).toHaveLength(1)
     expect(mine[0]).toMatchObject({ waitsOn: 'owner', waitsOnUserId: ids.owner })
@@ -224,7 +225,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
        WHERE i.status IN ('sent', 'part_paid', 'short_paid', 'overdue') AND i."writtenOffAt" IS NULL
          AND i."dueAt" IS NOT NULL AND (i."dueAt" + time '23:59') AT TIME ZONE 'Asia/Dubai' < now()`
     expect(invoices).toBeCloseTo(Number(direct!.v), 2)
-    const me = await loadOverdueReport({ scope: 'me' }, owner, 'AED')
+    const me = await loadOverdueReport({ scope: 'me' }, owner, await ctx())
     expect(me.items.every((i) => i.waitsOnUserId === ids.owner)).toBe(true)
     expect(me.items.some((i) => i.waitsOn === 'assistant')).toBe(false)
   })
@@ -235,10 +236,10 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
       where: { key: 'reports.sla' },
       data: { value: { ...sla, quotationNotSent: { afterWorkingDaysFromLastSupplierQuote: 20 } } },
     })
-    const r = await loadOverdueReport({ scope: 'everyone' }, owner, 'AED')
+    const r = await loadOverdueReport({ scope: 'everyone' }, owner, await ctx())
     expect(r.items.some((i) => i.ref === `ENQ-2098-${stamp}5`)).toBe(false)
     await su.settingsEntry.update({ where: { key: 'reports.sla' }, data: { value: slaBefore as Prisma.InputJsonValue } })
-    const back = await loadOverdueReport({ scope: 'everyone' }, owner, 'AED')
+    const back = await loadOverdueReport({ scope: 'everyone' }, owner, await ctx())
     expect(back.items.some((i) => i.ref === `ENQ-2098-${stamp}5`)).toBe(true)
   })
 
@@ -250,7 +251,7 @@ describe.skipIf(!DB_URL)('reports reconcile · local database', () => {
     const w = await loadWinLossReport('12m', helper, 'AED', now)
     expect(w.marginsHidden).toBe(true)
     expect(w.enquiries.every((x) => x.landed === null)).toBe(true)
-    const o = await loadOverdueReport({ scope: 'everyone' }, helper, 'AED')
+    const o = await loadOverdueReport({ scope: 'everyone' }, helper, await ctx())
     expect(o.marginsHidden).toBe(true)
     expect(o.rows.every((x) => x.marginPct === null)).toBe(true)
     const ownerView = await loadPipelineReport('all', owner, 'AED', now)

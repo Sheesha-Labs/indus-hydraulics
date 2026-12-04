@@ -16,18 +16,14 @@ export interface ReportSla {
 const n = (k: number, word: string) => `${k} ${word}${k === 1 ? '' : 's'}`
 
 export function ruleSentence(s: ReportSla): string {
-  return [
+  return `${[
     s.supplierRfq.graceWorkingDays
-      ? `Supplier RFQ overdue ${n(s.supplierRfq.graceWorkingDays, 'working day')} after the supplier's reply time`
-      : "Supplier RFQ overdue after the supplier's reply time",
+      ? `Supplier RFQ overdue ${n(s.supplierRfq.graceWorkingDays, 'working day')} after the supplier’s reply time`
+      : 'Supplier RFQ overdue after the supplier’s reply time',
     `quotation after ${n(s.quotationNotSent.afterWorkingDaysFromLastSupplierQuote, 'working day')} from last supplier quote`,
-    `lines to review after ${n(s.linesToReview.afterWorkingHours, 'working hour')}`,
     `call-back after ${n(s.callback.afterWorkingHours, 'working hour')}`,
-    `proposal after ${n(s.proposalWaiting.afterWorkingHours, 'working hour')}`,
-    `advance after ${n(s.advanceUnpaid.afterDaysFromProforma, 'day')} from the proforma`,
     'invoice after its due date',
-    `inspection release after ${n(s.inspectionRelease.afterWorkingDaysFromScheduled, 'working day')} from the date`,
-  ].join(' · ')
+  ].join(' · ')}.`
 }
 
 export const OVERDUE_TYPES = [
@@ -44,19 +40,30 @@ export type OverdueType = (typeof OVERDUE_TYPES)[number]
 
 export const OVERDUE_TYPE_LABEL: Readonly<Record<OverdueType, string>> = {
   supplier_rfq: 'Supplier RFQs unanswered',
-  quotation_not_sent: 'Quotations not sent',
-  lines_to_review: 'Lines to review',
-  callback: 'Call-backs not made',
-  proposal: 'Proposals waiting',
-  advance: 'Advances unpaid',
+  quotation_not_sent: 'Client quotations not sent',
+  lines_to_review: 'Enquiry lines to review',
+  callback: 'Call-backs past due',
+  proposal: 'Proposals waiting on you',
+  advance: 'Advance payments unpaid',
   invoice: 'Invoices overdue',
   inspection: 'Inspection releases pending',
 }
 
-/** Ageing buckets of the Overdue bars, in working-agnostic real days. */
-export function ageingBucket(
-  overdueMinutes: number
-): '< 1 day' | '1–3 days' | '3–7 days' | '> 7 days' {
-  const d = overdueMinutes / 1440
-  return d < 1 ? '< 1 day' : d < 3 ? '1–3 days' : d < 7 ? '3–7 days' : '> 7 days'
+/** The board's short type tag in the table. */
+export const OVERDUE_TYPE_TAG: Readonly<Record<OverdueType, string>> = {
+  supplier_rfq: 'Supplier RFQ',
+  quotation_not_sent: 'Quotation',
+  lines_to_review: 'Lines',
+  callback: 'Call-back',
+  proposal: 'Approval',
+  advance: 'Advance',
+  invoice: 'Invoice',
+  inspection: 'Inspection',
 }
+
+/** Hours-based rules count working minutes; the rest count real time since the due moment. */
+export const HOURS_BASED: ReadonlySet<OverdueType> = new Set([
+  'lines_to_review',
+  'callback',
+  'proposal',
+])

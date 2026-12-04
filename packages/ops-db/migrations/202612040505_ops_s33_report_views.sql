@@ -20,7 +20,7 @@ SELECT 'supplier_rfq'::text AS item_type,
        'supplier_rfq_recipient'::text AS subject_type,
        rr.id AS subject_id,
        r.ref AS ref,
-       co.name AS label,
+       CASE rr.status WHEN 'opened' THEN 'opened, no reply' WHEN 'auto_reply' THEN 'auto-reply only' ELSE 'no reply' END AS label,
        r."enquiryId" AS enquiry_id,
        NULL::numeric AS value_aed,
        (SELECT count(*) FROM ops.supplier_rfq_line l WHERE l."rfqId" = r.id AND l."droppedAt" IS NULL)::text || ' lines' AS value_note,
@@ -33,13 +33,12 @@ SELECT 'supplier_rfq'::text AS item_type,
                             AND a.state IN ('queued', 'running'))
             THEN 'assistant' ELSE 'person' END AS waits_on,
        coalesce(p.helper_id, e."ownerId", p.owner_id) AS waits_on_user_id,
-       'chase'::text AS action_key,
+       'escalate'::text AS action_key,
        NULL::numeric AS margin_pct,
        rr."createdAt" AS created_at
   FROM ops.supplier_rfq_recipient rr
   JOIN ops.supplier_rfq r ON r.id = rr."rfqId"
   JOIN ops.enquiry e ON e.id = r."enquiryId"
-  JOIN ops.company co ON co.id = rr."supplierId"
   CROSS JOIN sla CROSS JOIN people p
  WHERE rr."removedAt" IS NULL AND rr."withdrawnAt" IS NULL AND rr."replyByPausedAt" IS NULL
    AND rr.status IN ('sent', 'opened', 'auto_reply', 'no_reply')
@@ -48,13 +47,18 @@ SELECT 'supplier_rfq'::text AS item_type,
                             ((sla.v -> 'supplierRfq' ->> 'graceWorkingDays')::int)) < now()
 UNION ALL
 -- Quotations not sent: quotes in, the last confirmed supplier quote older than N working days, nothing sent.
-SELECT 'quotation_not_sent', 'enquiry', e.id, e.ref, e.title, e.id, NULL, NULL,
+SELECT 'quotation_not_sent', 'enquiry', e.id, coalesce(dq.number, e.ref), coalesce(cl.name, e.title), e.id,
+       round(coalesce(dq."sellTotalAed", dq.total * CASE WHEN dq.currency = 'AED' THEN 1 ELSE dq."fxRateToAed" END), 2), NULL,
        ops.add_working_days(q.last_at, ((sla.v -> 'quotationNotSent' ->> 'afterWorkingDaysFromLastSupplierQuote')::int)),
        floor(extract(epoch FROM now() - ops.add_working_days(q.last_at, ((sla.v -> 'quotationNotSent' ->> 'afterWorkingDaysFromLastSupplierQuote')::int))) / 60)::int,
        'person', coalesce(e."ownerId", p.owner_id), 'send', NULL, e."createdAt"
   FROM ops.enquiry e
   JOIN LATERAL (SELECT max(sq."confirmedAt") AS last_at FROM ops.supplier_quote sq
                  WHERE sq."enquiryId" = e.id AND sq.status = 'confirmed') q ON q.last_at IS NOT NULL
+  LEFT JOIN LATERAL (SELECT x.number, x."sellTotalAed", x.total, x.currency, x."fxRateToAed" FROM ops.quotation x
+                      WHERE x."enquiryId" = e.id AND x.status IN ('draft', 'awaiting_approval', 'approved')
+                      ORDER BY x."createdAt" DESC LIMIT 1) dq ON true
+  LEFT JOIN ops.company cl ON cl.id = e."clientId"
   CROSS JOIN sla CROSS JOIN people p
  WHERE e.stage IN ('quotes_in', 'pricing') AND e."mergedIntoId" IS NULL
    AND NOT EXISTS (SELECT 1 FROM ops.quotation x WHERE x."enquiryId" = e.id AND x."sentAt" IS NOT NULL)
@@ -73,7 +77,8 @@ SELECT 'lines_to_review', 'intake_batch', b.id, coalesce(e.ref, 'Intake'), coale
    AND ops.working_minutes_between(b."createdAt", now()) > ((sla.v -> 'linesToReview' ->> 'afterWorkingHours')::int) * 60
 UNION ALL
 -- Call-backs not made past N working hours.
-SELECT 'callback', 'callback_request', c.id, coalesce(c."phoneE164", 'Call-back'), coalesce(c.name, 'Website visitor'), c."enquiryId", NULL, NULL,
+SELECT 'callback', 'callback_request', c.id, coalesce(c.name, c."phoneE164", 'Website visitor'),
+       replace(coalesce(c."trigger"::text, 'call-back'), '_', ' '), c."enquiryId", NULL, NULL,
        c."receivedAt",
        ops.working_minutes_between(c."receivedAt", now()) - ((sla.v -> 'callback' ->> 'afterWorkingHours')::int) * 60,
        'person', p.owner_id, 'call', NULL, c."receivedAt"
@@ -83,13 +88,16 @@ SELECT 'callback', 'callback_request', c.id, coalesce(c."phoneE164", 'Call-back'
    AND ops.working_minutes_between(c."receivedAt", now()) > ((sla.v -> 'callback' ->> 'afterWorkingHours')::int) * 60
 UNION ALL
 -- Proposals waiting for the Owner in Review past N working hours.
-SELECT 'proposal', 'assistant_action', a.id, a.ref, a.headline, a."enquiryId", NULL, NULL,
+SELECT 'proposal', 'assistant_action', a.id, coalesce(aq.number, a.ref), a.headline, a."enquiryId",
+       round(coalesce(aq."sellTotalAed", aq.total * CASE WHEN aq.currency = 'AED' THEN 1 ELSE aq."fxRateToAed" END), 2), NULL,
        a."createdAt",
        ops.working_minutes_between(a."createdAt", now()) - ((sla.v -> 'proposalWaiting' ->> 'afterWorkingHours')::int) * 60,
        'person', p.owner_id, 'review',
-       (SELECT q."marginPct" FROM ops.quotation q WHERE q."approvalActionId" = a.id LIMIT 1),
+       aq."marginPct",
        a."createdAt"
   FROM ops.assistant_action a
+  LEFT JOIN LATERAL (SELECT q.number, q."marginPct", q."sellTotalAed", q.total, q.currency, q."fxRateToAed"
+                       FROM ops.quotation q WHERE q."approvalActionId" = a.id LIMIT 1) aq ON true
   CROSS JOIN sla CROSS JOIN people p
  WHERE a.state = 'proposed' AND a.surface = 'review'
    AND ops.working_minutes_between(a."createdAt", now()) > ((sla.v -> 'proposalWaiting' ->> 'afterWorkingHours')::int) * 60
@@ -120,7 +128,8 @@ SELECT 'invoice', 'client_invoice', i.id, coalesce(i.number, 'Invoice'), co.name
    AND i."dueAt" IS NOT NULL AND ((i."dueAt" + time '23:59') AT TIME ZONE 'Asia/Dubai') < now()
 UNION ALL
 -- Inspection releases pending N working days after the inspection date.
-SELECT 'inspection', 'inspection', n.id, coalesce(o.ref, 'Inspection'), coalesce(n.location, 'Inspection'), o."enquiryId", NULL, NULL,
+SELECT 'inspection', 'inspection', n.id, coalesce(sp.number, o.ref, 'Inspection'),
+       coalesce(nullif(n."decisionNote", ''), n.location, 'release pending'), o."enquiryId", NULL, NULL,
        ops.add_working_days(n."scheduledAt", ((sla.v -> 'inspectionRelease' ->> 'afterWorkingDaysFromScheduled')::int)),
        floor(extract(epoch FROM now() - ops.add_working_days(n."scheduledAt", ((sla.v -> 'inspectionRelease' ->> 'afterWorkingDaysFromScheduled')::int))) / 60)::int,
        'person', coalesce(p.helper_id, p.owner_id), 'chase', NULL, n."createdAt"
@@ -135,7 +144,16 @@ SELECT i.item_type, i.subject_type, i.subject_id, i.ref, i.label, i.enquiry_id, 
        i.overdue_minutes,
        CASE WHEN i.waits_on = 'assistant' THEN 'assistant' ELSE coalesce(u.role::text, 'owner') END AS waits_on,
        CASE WHEN i.waits_on = 'assistant' THEN NULL ELSE i.waits_on_user_id END AS waits_on_user_id,
-       i.action_key, i.margin_pct, i.created_at
+       i.action_key, i.margin_pct, i.created_at,
+       -- The record the row's action opens: the order for advances and inspections, the Review card for a
+       -- proposal, else the enquiry.
+       CASE i.item_type
+         WHEN 'proposal' THEN (SELECT a.ref FROM ops.assistant_action a WHERE a.id = i.subject_id)
+         WHEN 'advance' THEN (SELECT o.ref FROM ops."order" o WHERE o.id = i.subject_id)
+         WHEN 'inspection' THEN (SELECT o.ref FROM ops.inspection n JOIN ops.supplier_po sp ON sp.id = n."supplierPoId"
+                                   JOIN ops."order" o ON o.id = sp."orderId" WHERE n.id = i.subject_id)
+         ELSE (SELECT e.ref FROM ops.enquiry e WHERE e.id = i.enquiry_id)
+       END AS link_ref
   FROM items i
   LEFT JOIN ops."user" u ON u.id = i.waits_on_user_id;
 

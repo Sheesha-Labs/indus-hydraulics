@@ -1,5 +1,7 @@
 import 'server-only'
+import { unstable_cache } from 'next/cache'
 import { opsDb, type Prisma } from '@indus/ops-db'
+import { opsTags } from '../../lib/ops-cache-tags'
 import { can, type OpsUser } from '../../lib/access-core'
 
 /**
@@ -81,3 +83,12 @@ export function maskKey(user: ReportViewer): string {
 
 /** Seconds the report reads stay cached (tag `ops:reports`). */
 export const REPORT_CACHE_SECONDS = 300
+
+/**
+ * Cache a report read for REPORT_CACHE_SECONDS under the `ops:reports` tag (purged by report settings changes).
+ * Production only: in development and tests every request reads the views, so a new record shows at once.
+ */
+export function reportCache<T>(key: readonly string[], fn: () => Promise<T>): Promise<T> {
+  if (process.env.NODE_ENV !== 'production') return fn()
+  return unstable_cache(fn, [...key], { tags: [opsTags.reports], revalidate: REPORT_CACHE_SECONDS })()
+}

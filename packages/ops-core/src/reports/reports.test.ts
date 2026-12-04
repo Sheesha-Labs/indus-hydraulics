@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { effectiveProbability, pipelineColumn } from './probabilities'
 import { outcomeOf, priceGapPct, winRate } from './outcomes'
 import { monthKey, monthKeys, periodStart } from './periods'
-import { ageingBucket, ruleSentence, type ReportSla } from './sla'
+import { ruleSentence, type ReportSla } from './sla'
 import { workingMinutesBetween } from './working-time'
 
 const SLA: ReportSla = {
@@ -21,21 +21,13 @@ describe('reports · rules', () => {
     const s = ruleSentence(SLA)
     expect(
       s.startsWith(
-        "Supplier RFQ overdue after the supplier's reply time · quotation after 2 working days from last supplier quote"
+        'Supplier RFQ overdue after the supplier’s reply time · quotation after 2 working days from last supplier quote'
       )
     ).toBe(true)
     expect(s).toContain('call-back after 1 working hour ·')
     expect(
       ruleSentence({ ...SLA, supplierRfq: { basis: 'reply_by', graceWorkingDays: 1 } })
     ).toMatch(/^Supplier RFQ overdue 1 working day after/)
-  })
-  it('ageing buckets', () => {
-    expect([30, 1500, 5000, 20000].map(ageingBucket)).toEqual([
-      '< 1 day',
-      '1–3 days',
-      '3–7 days',
-      '> 7 days',
-    ])
   })
   it('C7 pipeline columns; a quotation probability overrides the stage', () => {
     expect(

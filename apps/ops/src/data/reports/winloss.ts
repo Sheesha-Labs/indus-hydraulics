@@ -1,8 +1,6 @@
 import 'server-only'
-import { unstable_cache } from 'next/cache'
 import type { Prisma } from '@indus/ops-db'
 import { periodStart, type Outcome, type ReportPeriod } from '@indus/ops-core'
-import { opsTags } from '../../lib/ops-cache-tags'
 import { getSetting } from '../../server/settings/get'
 import {
   displayCurrency,
@@ -11,7 +9,7 @@ import {
   maskKey,
   marginsVisible,
   num,
-  REPORT_CACHE_SECONDS,
+  reportCache,
   toDisplay,
   type DisplayCurrency,
   type ReportViewer,
@@ -162,11 +160,7 @@ export async function getWinLossReport(p: { period: ReportPeriod; user: ReportVi
   const currency = (await getSetting('reports.currency')).code
   const now = p.now ?? new Date()
   const day = now.toISOString().slice(0, 10)
-  return unstable_cache(
-    () => load(p.period, p.user, currency, now),
-    ['ops-report-winloss', p.period, maskKey(p.user), currency, day],
-    { tags: [opsTags.reports], revalidate: REPORT_CACHE_SECONDS }
-  )()
+  return reportCache(['ops-report-winloss', p.period, maskKey(p.user), currency, day], () => load(p.period, p.user, currency, now))
 }
 
 /** For tests and the export: the same read without the cache. */

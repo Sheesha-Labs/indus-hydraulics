@@ -18,6 +18,9 @@ const PRIMARY = [
   ':not([data-part="drafted-email"] *)',
 ].join('')
 
+/** Routes that have no primary action at all (S33: the reports). */
+const NO_PRIMARY = /^\/reports\//
+
 const SETUP = [
   '/welcome',
   '/setup/company',
@@ -75,7 +78,8 @@ for (const who of ['owner', 'helper'] as const satisfies readonly DemoUser[]) {
             .first()
         ).toBeVisible()
         const found = await visiblePrimaries(page)
-        expect(found.length, found.join(', ')).toBeLessThanOrEqual(1)
+        // S33: report pages are read-only views with no primary at all (Export is secondary).
+        expect(found.length, found.join(', ')).toBeLessThanOrEqual(NO_PRIMARY.test(path) ? 0 : 1)
       })
     }
   })
