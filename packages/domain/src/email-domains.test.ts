@@ -147,10 +147,7 @@ describe('every app send sets Reply-To', () => {
    * Several call sites used to pass `replyTo: fromEmail`, which after moving
    * sending to the website domain would have done exactly that.
    */
-  const SEND_SITES = [
-    'apps/web/src/inngest/functions.ts',
-    'apps/web/src/lib/enquiry-email.ts',
-  ]
+  const SEND_SITES = ['apps/web/src/inngest/functions.ts', 'apps/web/src/lib/enquiry-email.ts']
 
   test('no call site mirrors the From address into Reply-To', () => {
     const offenders: string[] = []
