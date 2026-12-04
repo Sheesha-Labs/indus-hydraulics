@@ -1,4 +1,6 @@
+import { Banner } from '@indus/ops-ui/status'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import Arrives from '../../../../../../components/skeleton/Arrives'
 import BidSection from '../../../../../../components/tender/BidSection'
 import QueriesSection from '../../../../../../components/tender/QueriesSection'
@@ -7,6 +9,7 @@ import TimelineSection from '../../../../../../components/tender/TimelineSection
 import VendorsSection from '../../../../../../components/tender/VendorsSection'
 import { getRecordHeaderState } from '../../../../../../data/cockpit'
 import { getTenderCockpit } from '../../../../../../data/tender'
+import { getTenderBanner } from '../../../../../../data/tender-banner'
 import { getTenderBid } from '../../../../../../data/tender-bid'
 import { getTenderQueries } from '../../../../../../data/tender-queries'
 import { getTenderRequirements } from '../../../../../../data/tender-requirements'
@@ -42,13 +45,26 @@ export default async function EnquiriesRefTenderSectionPage({
       />
     )
   }
+  // S32-T06 (board 177): one banner under the tender header, most severe first (C23).
+  const banner = await getTenderBanner(enquiry)
+  const withBanner = (node: ReactNode) => (
+    <div className="flex flex-col gap-4">
+      {banner ? (
+        <Banner tone={banner.tone} title={banner.title}>
+          {banner.text}
+          {banner.more ? ` +${banner.more} more` : ''}
+        </Banner>
+      ) : null}
+      {node}
+    </div>
+  )
   switch (which) {
     case 'timeline':
-      return <TimelineSection c={c} />
+      return withBanner(<TimelineSection c={c} />)
     case 'requirements': {
       const v = await getTenderRequirements(enquiry)
       if (!v) notFound()
-      return (
+      return withBanner(
         <RequirementsSection
           v={v}
           reviewHref={`/review?record=${encodeURIComponent(`enquiry:${c.enquiry.id}`)}`}
@@ -60,7 +76,7 @@ export default async function EnquiriesRefTenderSectionPage({
       const v = await getTenderQueries(enquiry)
       if (!v) notFound()
       const tq = typeof sp.tq === 'string' && /^TQ-\d{2,}$/.test(sp.tq) ? sp.tq : null
-      return (
+      return withBanner(
         <QueriesSection
           v={v}
           selectedRef={tq}
@@ -73,7 +89,7 @@ export default async function EnquiriesRefTenderSectionPage({
       if (!v) notFound()
       const check =
         typeof sp.check === 'string' && /^[0-9a-f-]{36}$/.test(sp.check) ? sp.check : null
-      return (
+      return withBanner(
         <VendorsSection
           v={v}
           selectedId={check}
@@ -84,7 +100,7 @@ export default async function EnquiriesRefTenderSectionPage({
     case 'bid': {
       const v = await getTenderBid(enquiry)
       if (!v) notFound()
-      return <BidSection v={v} isOwner={user?.role === 'owner'} />
+      return withBanner(<BidSection v={v} isOwner={user?.role === 'owner'} />)
     }
   }
 }

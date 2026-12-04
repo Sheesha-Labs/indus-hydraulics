@@ -4,6 +4,8 @@ import { opsDb } from '@indus/ops-db'
 import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor } from '../assistant/write-tracked'
 import { raiseNotification } from '../notify/raise'
+import { resolveByKey } from '../notify/resolve'
+import { getSetting } from '../settings/get'
 import { recomputePlan } from './plan'
 
 /**
@@ -62,7 +64,62 @@ export async function watchTender(
       enquiryId: r.enquiryId,
       audience,
     })
+  await closingDayAlert(
+    tenderId,
+    r.enquiryId,
+    e?.ref ?? '',
+    r.tenderRef,
+    r.closingAt,
+    r.status,
+    now
+  )
   return { tenderId, changed: r.changed, newlyLate: r.newlyLate, missed }
+}
+
+export const closingKey = (tenderId: string) => `tender-closing-missing:${tenderId}`
+
+/**
+ * S32-T06: inside the closing-day window (settings tenders.closing_day_alert_hours) a tender still being prepared
+ * with a pack item missing interrupts both people once (urgent, so the dispatcher pushes it), and Today pins it
+ * first. It resolves when nothing is missing any more or the tender was submitted.
+ */
+export async function closingDayAlert(
+  tenderId: string,
+  enquiryId: string,
+  enquiryRef: string,
+  tenderRef: string,
+  closingAt: Date,
+  status: string,
+  now: Date
+): Promise<'raised' | 'resolved' | 'none'> {
+  const hours = (await getSetting('tenders')).closingDayAlertHours
+  const left = (closingAt.getTime() - now.getTime()) / 3_600_000
+  const missing =
+    status === 'preparing' && left > 0 && left <= hours
+      ? await opsDb.bidPackItem.findMany({
+          where: { tenderId, required: true, status: { in: ['missing', 'in_progress'] } },
+          orderBy: { position: 'asc' },
+          select: { label: true },
+        })
+      : []
+  if (!missing.length) {
+    const n = await resolveByKey(closingKey(tenderId), 'resolved')
+    return n ? 'resolved' : 'none'
+  }
+  await raiseNotification({
+    event: 'tender_deadline',
+    severity: 'critical',
+    title: `${missing[0]!.label} still missing · closes in ${Math.max(1, Math.floor(left))} h`,
+    body: `${tenderRef}: ${missing.length} item${missing.length === 1 ? '' : 's'} of the bid pack missing.`,
+    dedupeKey: closingKey(tenderId),
+    actionUrl: `/enquiries/${enquiryRef}/tender/bid`,
+    subjectType: 'enquiry',
+    subjectId: enquiryId,
+    enquiryId,
+    audience: 'all',
+    urgent: true,
+  })
+  return 'raised'
 }
 
 /** preparing → missed once the closing time has passed with nothing submitted. */

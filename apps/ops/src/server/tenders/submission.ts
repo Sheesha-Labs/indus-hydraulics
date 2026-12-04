@@ -12,6 +12,7 @@ import { TX_OPTIONS } from '../../lib/tx-options'
 import { setActor } from '../assistant/write-tracked'
 import { changeEnquiryStage } from '../enquiry/transition'
 import { createTask } from '../tasks/tasks'
+import { resolveByKey } from '../notify/resolve'
 import { completeness, downloadDecision } from '@indus/ops-core'
 import { incompletePackRule } from './bid-pack-build'
 
@@ -22,6 +23,11 @@ import { incompletePackRule } from './bid-pack-build'
  * reason and winning price for the win/loss report, closed on withdrawal). The Assistant never logs in to a portal.
  */
 type Actor = { id: string; role: 'owner' | 'helper' }
+
+/** After the commit: the closing-day alert has nothing left to say. */
+export async function resolveClosingAlert(tenderId: string): Promise<void> {
+  await resolveByKey(`tender-closing-missing:${tenderId}`, 'resolved')
+}
 
 export async function recordSubmission(
   tenderId: string,

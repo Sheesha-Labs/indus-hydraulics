@@ -13,6 +13,7 @@ import { opsDbReadEnquiryId } from '../../../../../../server/tenders/lookup'
 import {
   downloadBidPack,
   recordSubmission,
+  resolveClosingAlert,
   setTenderOutcome,
 } from '../../../../../../server/tenders/submission'
 
@@ -114,6 +115,7 @@ export const recordSubmissionAction = defineAction({
       ctx.user
     )
     await ctx.withTx((tx) => writeAudit(tx, ctx.user.id, audit))
+    await resolveClosingAlert(t.id)
     revalidate(i.enquiryRef)
     return { done: true }
   },

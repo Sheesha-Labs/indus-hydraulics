@@ -6,6 +6,7 @@ import Link from 'next/link'
 import type { TenderCockpit } from '../../data/tender'
 import CallSuppliersButton from './CallSuppliersButton'
 import PlanStepButton from './PlanStepButton'
+import TenderStateControls from './TenderStateControls'
 
 /**
  * Board 172 · Tender flag and timeline (S32-T01): the working-back plan (Step · Plan · Actual · Status, late rows
@@ -203,7 +204,15 @@ export default function TimelineSection({ c }: { c: TenderCockpit }) {
               : []),
           ]}
           kvLabelWidth={110}
-        />
+        >
+          {t.status === 'preparing' ? (
+            <TenderStateControls
+              enquiryRef={ref}
+              bidBondRequired={t.bidBondRequired}
+              portalRegistrationRequired={t.portalRegistrationRequired}
+            />
+          ) : null}
+        </Card>
       </div>
     </div>
   )

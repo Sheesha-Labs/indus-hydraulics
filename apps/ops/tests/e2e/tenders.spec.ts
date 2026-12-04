@@ -595,3 +595,53 @@ test.describe('tenders · bid-pack', () => {
       .toBe('under_evaluation')
   })
 })
+
+/** S32-T06 · board 177, states: an addendum moving closing shows the info banner with the new plan. */
+test.describe('tenders · states', () => {
+  const ref = `ENQ-2095-${stamp}6`
+  const ids = { buyer: '', enquiry: '' }
+
+  test.beforeAll(async () => {
+    ids.buyer = (
+      await db.company.create({ data: { name: `Sample Buyer Co ${stamp}S`, isClient: true } })
+    ).id
+    ids.enquiry = (
+      await db.enquiry.create({
+        data: {
+          ref,
+          title: 'Rig spares tender',
+          clientId: ids.buyer,
+          receivedVia: 'email',
+          receivedAt: new Date(),
+          stage: 'sourcing',
+          isTender: true,
+        },
+      })
+    ).id
+    await db.tender.create({
+      data: {
+        enquiryId: ids.enquiry,
+        tenderRef: `TND/TEST/${stamp}S`,
+        buyerCompanyId: ids.buyer,
+        closingAt: new Date(Date.now() + 9 * 86_400_000),
+      },
+    })
+  })
+
+  test('record an addendum moving closing; see the banner', async ({ page, signedInAs }) => {
+    await signedInAs('owner')
+    await page.goto(`/enquiries/${ref}/tender/timeline`)
+    const main = page.locator('main#content')
+    await main.getByRole('button', { name: 'Record addendum' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Record an addendum' })
+    await dialog.getByLabel('What it changes').fill('Closing extended by a week')
+    const w = wallTime(new Date(Date.now() + 16 * 86_400_000), 'Asia/Dubai')
+    await dialog
+      .getByLabel(/Closing moved to/)
+      .fill(`${w.year}-${pad(w.month)}-${pad(w.day)}T12:00`)
+    await dialog.getByRole('button', { name: 'Apply addendum' }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(main.getByText('Addendum applied.')).toBeVisible()
+    await expect(main.getByText(/Addendum 1 · closing moved to .* Plan recalculated/)).toBeVisible()
+  })
+})
