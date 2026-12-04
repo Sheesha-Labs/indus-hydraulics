@@ -1,4 +1,4 @@
-import { scoreProductContent, wordCount, type SeoHealthScore } from '@indus/domain'
+import { scoreProductContent, wordCount, type ContentScore } from '@indus/domain'
 
 /**
  * Adapter shape for the product content scorer. Accepts the loosely-
@@ -34,7 +34,7 @@ export type ProductScoreSource = {
   }
 }
 
-export function scoreFromProduct(p: ProductScoreSource): SeoHealthScore {
+export function scoreFromProduct(p: ProductScoreSource): ContentScore {
   const counts = p._count ?? {}
   return scoreProductContent({
     descriptionShortWords: wordCount(p.descriptionShort),

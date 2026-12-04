@@ -338,7 +338,7 @@ export function MediaEmptyState({
         <>
           <p className="text-ih-ink-2 text-[13.5px]">Trash is empty.</p>
           <p className="text-ih-muted mt-1 text-[12px]">
-            Unused files you delete land here first, and stay for 30 days.
+            Unused files you delete land here first, and stay until you delete them permanently.
           </p>
         </>
       ) : filtered ? (

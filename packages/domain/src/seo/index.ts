@@ -1,5 +1,4 @@
 export * from './types'
-export * from './health'
 export * from './sitemap'
 export * from './jsonld'
 export * from './metadata'

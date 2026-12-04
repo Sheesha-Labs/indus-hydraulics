@@ -2075,19 +2075,6 @@ model AiUsageQuota {
   @@map("ai_usage_quotas")
 }
 
-// Cached health score per entity. Recomputed on save + nightly.
-model SeoHealthScore {
-  id         String        @id @default(uuid())
-  entityType SeoEntityType
-  entityId   String
-  score      Int // 0..100
-  breakdown  Json // {checkId: {pass, weight, message}}
-  computedAt DateTime      @default(now())
-
-  @@unique([entityType, entityId])
-  @@map("seo_health_scores")
-}
-
 // Search subsystem
 model SearchSynonym {
   id       String  @id @default(uuid())

@@ -2,9 +2,12 @@
 
 Inngest runs the background jobs and cron schedules for this app.
 
-> **Status as of 2026-09-01: NOT CONNECTED.** No keys are set, so nothing below
-> is running in production. See *How to tell whether it is actually on* before
-> assuming otherwise.
+> **Status as of 2026-12-05:** connected, on the same Inngest account (free plan) as
+> Indus Operations (`apps/ops`, app `indus-operations`). The plan counts every run
+> and every step across both apps, so the website keeps **no scheduled jobs**: its
+> four crons (`seo.health.recompute_all`, `gsc.daily.sync`, `media.trash.purge`,
+> `email.retry-failed`) were removed on 2026-12-05. Only event-driven jobs remain,
+> and they run only when someone starts them from the admin.
 
 ## Read this first: the failure mode
 
@@ -29,14 +32,10 @@ if (hasBackgroundJobs) { await inngest.send(...) } else { await runInline() }
 
 ## How to tell whether it is actually on
 
-Fastest check, no dashboard needed — query the table a cron job writes to:
-
-```sql
-SELECT count(*), max("computedAt") FROM seo_health_scores;
-```
-
-`seo.health.recompute_all` runs nightly at 04:00 UTC. **If that table is empty,
-Inngest has never run.** That single query is how the outage above was found.
+The website no longer has a cron whose table proves Inngest ran (the old check,
+`seo_health_scores`, stopped updating when `seo.health.recompute_all` was
+removed). Check the app's runs in the Inngest dashboard, or start an event-driven
+job from the admin and confirm its row moves out of `queued`.
 
 ## What is already done in code
 
@@ -48,24 +47,22 @@ Inngest has never run.** That single query is how the outage above was found.
 | `apps/web/src/app/api/inngest/route.ts` | The endpoint Inngest calls into (`maxDuration = 300`) |
 | `turbo.json` `globalEnv` | Already whitelists both keys — no change needed |
 
-### Functions registered (10)
+### Functions registered (3)
 
 | Function ID | Trigger | What it does |
 |---|---|---|
-| `seo.health.recompute_all` | cron `0 4 * * *` | Per-entity SEO health scores into `seo_health_scores` |
-| `gsc.daily.sync` | cron `0 5 * * *` + event | Search Console sync |
-| `quote.expiry-reminder` | cron `0 8 * * *` | Emails customers whose quote expires within 3 days |
-| `quote.auto-expiry` | cron `0 * * * *` | Flips RFQs in `quote_sent` past their expiry |
-| `email.retry-failed` | cron `*/15 * * * *` | Retries failed transactional email |
-| `media.trash.purge` | cron `0 3 * * *` | Permanently deletes media trashed >30 days |
 | `scraper.job.run` | event `scraper/job.requested` | Competitor scrape |
 | `product.blueprint.generate` | event `product/blueprint.requested` | AI catalogue blueprint |
-| `procurement.research.start` | event `procurement/research.requested` | Fans out supplier research per enquiry |
-| `procurement.research.item` | event `procurement/research.item` | Researches one enquiry line |
+| `newsletter.campaign.send` | event `newsletter/campaign.send` | Sends a newsletter campaign in paced batches |
 
-**Two of these are customer-facing and currently dormant:** `email.retry-failed`
-means a transactional email that fails is never retried, and `quote.auto-expiry`
-means quotes never expire on their own.
+Removed on 2026-12-05 to save executions (reinstate from git history when needed):
+`seo.health.recompute_all` (nightly SEO health scores; the scorer, the admin
+SEO Health tab and `seo_health_scores` were removed with it),
+`gsc.daily.sync` (Search Console rows; `/admin/seo/gsc` still checks the
+credential), `media.trash.purge` (trashed media now stays until deleted by hand)
+and `email.retry-failed` (a failed transactional email is no longer retried).
+The quote crons and procurement research moved to Indus Operations at the S21
+cutover.
 
 ## What you need to do
 
@@ -109,10 +106,8 @@ Or connect Inngest's GitHub integration and it auto-discovers on each deploy.
 
 ### 5. Verify
 
-- **Functions** lists all ten.
+- **Functions** lists all three.
 - **Apps** shows the app connected.
-- Click **Invoke** on `seo.health.recompute_all` and re-run the SQL above — a
-  non-zero count is proof, and better proof than a green tick in a dashboard.
 
 ## Adding a new background job
 
@@ -137,16 +132,15 @@ Or connect Inngest's GitHub integration and it auto-discovers on each deploy.
 
 ## Cost notes
 
-- Free tier: 50K steps + 25 functions / month.
-- The six cron functions total roughly 1,000 steps/month.
-- Supplier research is the variable one: about 2 steps per enquiry line, so 20
-  enquiries a day at 5 lines each ≈ 6,000 steps/month. Still inside free tier.
-- Inngest steps are free; the **Claude calls inside them are not**. Research
-  cost is tracked per run in `research_runs.costUsdMicros`.
+- Free plan: 50K executions a month for the whole account, shared with Indus
+  Operations. An execution is one run plus one per step, and a cron that finds
+  nothing to do still costs at least two. Think twice before adding a cron here.
+- The **Claude calls inside a step** are billed by Anthropic on top (the AI
+  catalogue blueprint, for one).
 
 ## What this does NOT cover
 
 - **Storefront RFQ emails** still `await sendEmail()` directly. Failures are
-  logged and picked up by `email.retry-failed` — once that is running.
+  logged as `failed` on `SentEmail` and are not retried (no retry job runs).
 - **Queue depth and lag metrics.** Sentry catches errors *inside* functions;
   use Inngest's own dashboard for queue health.

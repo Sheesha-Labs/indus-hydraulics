@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { db } from '@indus/db'
-import { scoreEntity, TITLE_RANGE, DESCRIPTION_RANGE, type SeoEntityType } from '@indus/domain'
-import { Input, Select, SeoHealthBadge } from '@indus/ui'
+import { TITLE_RANGE, DESCRIPTION_RANGE, type SeoEntityType } from '@indus/domain'
+import { Input, Select } from '@indus/ui'
 import { ADMIN_PREFIX } from '../../../../../lib/admin-paths'
 
 export const metadata: Metadata = { title: 'SEO Inspector — Indus Admin' }
@@ -21,14 +21,12 @@ type EntityRow = {
   isPublished: boolean
   excludeFromSitemap: boolean
   lastModified: Date | null
-  score: number
 }
 
 type SearchParams = Promise<{
   q?: string
   type?: string
-  status?: 'ok' | 'warn' | 'danger'
-  sort?: 'score' | 'title' | 'updated'
+  sort?: 'title' | 'updated'
 }>
 
 const TYPE_LABELS: Record<SeoEntityType, string> = {
@@ -53,41 +51,16 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
             .includes(sp.q.toLowerCase())
         : true
     )
-    .filter((r) =>
-      sp.status === 'ok'
-        ? r.score >= 80
-        : sp.status === 'warn'
-          ? r.score >= 50 && r.score < 80
-          : sp.status === 'danger'
-            ? r.score < 50
-            : true
-    )
 
-  const sort = sp.sort ?? 'score'
-  filtered.sort((a, b) => {
-    if (sort === 'title') return a.title.localeCompare(b.title)
-    if (sort === 'updated')
-      return (b.lastModified?.getTime() ?? 0) - (a.lastModified?.getTime() ?? 0)
-    return a.score - b.score // score: lowest first (most needs attention)
-  })
-
-  const counts = {
-    total: rows.length,
-    ok: rows.filter((r) => r.score >= 80).length,
-    warn: rows.filter((r) => r.score >= 50 && r.score < 80).length,
-    danger: rows.filter((r) => r.score < 50).length,
-  }
+  const sort = sp.sort === 'title' ? 'title' : 'updated'
+  filtered.sort((a, b) =>
+    sort === 'title'
+      ? a.title.localeCompare(b.title)
+      : (b.lastModified?.getTime() ?? 0) - (a.lastModified?.getTime() ?? 0)
+  )
 
   return (
     <div>
-      {/* Summary tiles */}
-      <div className="mb-6 grid grid-cols-4 gap-3">
-        <SummaryTile label="Total URLs" value={counts.total} tone="neutral" />
-        <SummaryTile label="Healthy (≥ 80)" value={counts.ok} tone="success" />
-        <SummaryTile label="Needs work (50–79)" value={counts.warn} tone="warning" />
-        <SummaryTile label="Critical (< 50)" value={counts.danger} tone="danger" />
-      </div>
-
       {/* Filters */}
       <form className="mb-4 flex flex-wrap items-end gap-3" method="get">
         <div className="min-w-[240px] flex-1">
@@ -115,16 +88,9 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
             </option>
           ))}
         </SelectFilter>
-        <SelectFilter name="status" label="Health" value={sp.status ?? ''}>
-          <option value="">All</option>
-          <option value="ok">Healthy</option>
-          <option value="warn">Needs work</option>
-          <option value="danger">Critical</option>
-        </SelectFilter>
         <SelectFilter name="sort" label="Sort" value={sort}>
-          <option value="score">Lowest score</option>
-          <option value="title">Title A→Z</option>
           <option value="updated">Recently edited</option>
+          <option value="title">Title A→Z</option>
         </SelectFilter>
         <button
           type="submit"
@@ -145,7 +111,6 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
         <table className="w-full text-[13px]">
           <thead>
             <tr className="border-ih-border bg-ih-surface-2 border-b text-left">
-              <Th>Health</Th>
               <Th>Type</Th>
               <Th>Title (length)</Th>
               <Th>Description (length)</Th>
@@ -159,7 +124,7 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={9} className="text-ih-muted px-4 py-12 text-center">
+                <td colSpan={8} className="text-ih-muted px-4 py-12 text-center">
                   No URLs match those filters.
                 </td>
               </tr>
@@ -169,9 +134,6 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
                   key={`${row.entityType}-${row.entityId}`}
                   className="border-ih-border hover:bg-ih-surface-2 border-b last:border-0"
                 >
-                  <td className="px-3 py-2">
-                    <SeoHealthBadge score={row.score} size="sm" />
-                  </td>
                   <td className="px-3 py-2">
                     <span className="text-ih-muted text-[10.5px] tracking-[0.08em] uppercase tabular-nums">
                       {TYPE_LABELS[row.entityType]}
@@ -251,8 +213,7 @@ export default async function SeoInspectorPage({ searchParams }: { searchParams:
       </div>
 
       <p className="text-ih-muted mt-4 text-[11px] tabular-nums">
-        Showing {filtered.length} of {rows.length} URL(s). Health score is recomputed on every page
-        load.
+        Showing {filtered.length} of {rows.length} URL(s).
       </p>
     </div>
   )
@@ -277,8 +238,6 @@ async function loadAllRows(): Promise<EntityRow[]> {
           title: true,
           seoTitle: true,
           seoDescription: true,
-          focusKeyword: true,
-          canonicalUrl: true,
           robotsIndex: true,
           robotsFollow: true,
           ogImageMediaId: true,
@@ -323,8 +282,6 @@ async function loadAllRows(): Promise<EntityRow[]> {
         title: p.title,
         seoTitle: p.seoTitle,
         seoDescription: p.seoDescription,
-        focusKeyword: p.focusKeyword,
-        canonicalUrl: p.canonicalUrl,
         robotsIndex: p.robotsIndex,
         ogImageMediaId: p.ogImageMediaId,
         excludeFromSitemap: p.excludeFromSitemap,
@@ -352,8 +309,6 @@ async function loadAllRows(): Promise<EntityRow[]> {
         title: bp.title,
         seoTitle: bp.seoTitle,
         seoDescription: bp.seoDescription,
-        focusKeyword: bp.focusKeyword,
-        canonicalUrl: bp.canonicalUrl,
         robotsIndex: bp.robotsIndex,
         ogImageMediaId: bp.ogImageMediaId,
         excludeFromSitemap: bp.excludeFromSitemap,
@@ -374,8 +329,6 @@ async function loadAllRows(): Promise<EntityRow[]> {
         title: cp.title,
         seoTitle: cp.seoTitle,
         seoDescription: cp.seoDescription,
-        focusKeyword: cp.focusKeyword,
-        canonicalUrl: cp.canonicalUrl,
         robotsIndex: cp.robotsIndex,
         ogImageMediaId: cp.ogImageMediaId,
         excludeFromSitemap: cp.excludeFromSitemap,
@@ -398,8 +351,6 @@ function seoSelectNamed() {
     name: true,
     seoTitle: true,
     seoDescription: true,
-    focusKeyword: true,
-    canonicalUrl: true,
     robotsIndex: true,
     robotsFollow: true,
     ogImageMediaId: true,
@@ -416,8 +367,6 @@ function seoSelectTitled() {
     title: true,
     seoTitle: true,
     seoDescription: true,
-    focusKeyword: true,
-    canonicalUrl: true,
     robotsIndex: true,
     robotsFollow: true,
     ogImageMediaId: true,
@@ -436,8 +385,6 @@ function pushSimple(
     title?: string
     seoTitle: string | null
     seoDescription: string | null
-    focusKeyword: string | null
-    canonicalUrl: string | null
     robotsIndex: boolean
     ogImageMediaId: string | null
     excludeFromSitemap: boolean
@@ -456,8 +403,6 @@ function pushSimple(
       title: e.name ?? e.title ?? '',
       seoTitle: e.seoTitle,
       seoDescription: e.seoDescription,
-      focusKeyword: e.focusKeyword,
-      canonicalUrl: e.canonicalUrl,
       robotsIndex: e.robotsIndex,
       ogImageMediaId: e.ogImageMediaId,
       excludeFromSitemap: e.excludeFromSitemap,
@@ -477,8 +422,6 @@ function buildRow(p: {
   title: string
   seoTitle: string | null
   seoDescription: string | null
-  focusKeyword: string | null
-  canonicalUrl: string | null
   robotsIndex: boolean
   ogImageMediaId: string | null
   excludeFromSitemap: boolean
@@ -489,16 +432,6 @@ function buildRow(p: {
   hasStructuredData: boolean
 }): EntityRow {
   const ogImagePresent = !!p.ogImageMediaId || p.defaultOgPresent
-  const { score } = scoreEntity({
-    title: p.seoTitle ?? p.title,
-    description: p.seoDescription,
-    focusKeyword: p.focusKeyword,
-    url: `/${p.slug}`,
-    hasStructuredData: p.hasStructuredData,
-    isIndexable: p.robotsIndex && p.isPublished && !p.excludeFromSitemap,
-    canonicalCorrect: !p.canonicalUrl || p.canonicalUrl === p.url,
-    ogComplete: ogImagePresent,
-  })
   return {
     entityType: p.entityType,
     entityId: p.entityId,
@@ -513,7 +446,6 @@ function buildRow(p: {
     isPublished: p.isPublished,
     excludeFromSitemap: p.excludeFromSitemap,
     lastModified: p.lastModified,
-    score,
   }
 }
 
@@ -529,33 +461,6 @@ function Th({ children }: { children: React.ReactNode }) {
   )
 }
 
-function SummaryTile({
-  label,
-  value,
-  tone,
-}: {
-  label: string
-  value: number
-  tone: 'success' | 'warning' | 'danger' | 'neutral'
-}) {
-  const toneClass =
-    tone === 'success'
-      ? 'text-ih-success-ink'
-      : tone === 'warning'
-        ? 'text-ih-warning-ink'
-        : tone === 'danger'
-          ? 'text-ih-danger-ink'
-          : 'text-ih-ink-2'
-  return (
-    <div className="border-ih-border bg-ih-surface rounded-lg border p-4">
-      <div className="text-ih-muted text-[10.5px] tracking-[0.1em] uppercase tabular-nums">
-        {label}
-      </div>
-      <div className={`mt-1 text-[28px] font-medium ${toneClass}`}>{value}</div>
-    </div>
-  )
-}
-
 function SelectFilter({
   name,
   label,
@@ -567,8 +472,8 @@ function SelectFilter({
   value: string
   children: React.ReactNode
 }) {
-  // Server component — no hooks. The three call sites pass distinct names
-  // ("type", "status", "sort") and each renders once, so the id is unique.
+  // Server component — no hooks. The two call sites pass distinct names
+  // ("type", "sort") and each renders once, so the id is unique.
   const id = `seo-filter-${name}`
   return (
     <div className="min-w-[150px]">

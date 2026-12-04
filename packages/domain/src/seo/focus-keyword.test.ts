@@ -5,7 +5,6 @@ import {
   weighCategoryKeyword,
   CATEGORY_KEYWORD_MIN_WEIGHT,
 } from './focus-keyword'
-import { scoreEntity } from './health'
 
 describe('isSpecificKeyword', () => {
   it('accepts multi-word phrases', () => {
@@ -96,41 +95,5 @@ describe('deriveCategoryFocusKeyword', () => {
       expect(got!.inTitle, slug).toBe(true)
       expect(got!.inUrl, slug).toBe(true)
     }
-  })
-
-  it('raises the health score rather than lowering it', () => {
-    // The whole point of the min-weight gate. Score the same category with and
-    // without the derived keyword, using the input shape the category call
-    // sites actually build.
-    const slug = 'composite-hoses'
-    const title = 'Composite Hoses'
-    const base = {
-      title,
-      description: 'Composite hoses for chemical and fuel transfer.',
-      url: `/${slug}`,
-      hasStructuredData: true,
-      isIndexable: true,
-      canonicalCorrect: true,
-      ogComplete: false,
-    }
-    const without = scoreEntity({ ...base, focusKeyword: null }).score
-    const derived = deriveCategoryFocusKeyword(slug, 'Composite Hoses', title)
-    const with_ = scoreEntity({ ...base, focusKeyword: derived!.keyword }).score
-    expect(with_).toBeGreaterThan(without)
-  })
-
-  it('a mismatched keyword would lower the score — the case the gate prevents', () => {
-    const base = {
-      title: 'Composite Hoses',
-      description: 'Composite hoses for chemical and fuel transfer.',
-      url: '/composite-hoses',
-      hasStructuredData: true,
-      isIndexable: true,
-      canonicalCorrect: true,
-      ogComplete: false,
-    }
-    const without = scoreEntity({ ...base, focusKeyword: null }).score
-    const mismatched = scoreEntity({ ...base, focusKeyword: 'hydraulic adapters' }).score
-    expect(mismatched).toBeLessThan(without)
   })
 })

@@ -11,11 +11,10 @@ interface Props {
 
 /**
  * Pure-client checklist that ticks the obvious focus-keyword placement
- * checks in real time. It mirrors the logic in `scoreEntity` so admins
- * editing the drawer see exactly the same signals the Inspector grades on.
+ * checks in real time: the focus keyword in the title, the description and
+ * the URL slug.
  *
- * Keep this dependency-free — the bulk of the SEO drawer relies on the
- * shared `@indus/domain` evaluator already.
+ * Keep this dependency-free.
  */
 export default function FocusKeywordChecklist({ focusKeyword, title, description, slug }: Props) {
   const items = useMemo(() => {

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   PRODUCT_CONTENT_THRESHOLDS,
+  bandForScore,
   PRODUCT_INDEX_MIN_CONTENT_SCORE,
   PRODUCT_INDEX_MIN_SIZE_ROWS,
   isProductIndexable,
@@ -220,5 +221,16 @@ describe('isProductIndexable', () => {
   it('sits in the gap between the measured stub and content bands', () => {
     expect(PRODUCT_INDEX_MIN_CONTENT_SCORE).toBeGreaterThan(19)
     expect(PRODUCT_INDEX_MIN_CONTENT_SCORE).toBeLessThanOrEqual(31)
+  })
+})
+
+describe('bandForScore', () => {
+  it('returns good/warn/danger at thresholds', () => {
+    expect(bandForScore(100)).toBe('good')
+    expect(bandForScore(80)).toBe('good')
+    expect(bandForScore(79)).toBe('warn')
+    expect(bandForScore(50)).toBe('warn')
+    expect(bandForScore(49)).toBe('danger')
+    expect(bandForScore(0)).toBe('danger')
   })
 })

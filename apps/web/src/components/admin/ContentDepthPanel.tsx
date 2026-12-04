@@ -1,8 +1,8 @@
-import type { SeoHealthScore } from '@indus/domain'
+import type { ContentScore } from '@indus/domain'
 import ContentScoreBadge from './ContentScoreBadge'
 
 type ContentDepthPanelProps = {
-  result: SeoHealthScore
+  result: ContentScore
 }
 
 /**

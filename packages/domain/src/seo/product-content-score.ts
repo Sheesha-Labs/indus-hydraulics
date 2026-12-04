@@ -1,24 +1,39 @@
 /**
  * Product content-depth scorer. Pure function, Prisma-free.
  *
- * Sits alongside the generic `scoreEntity` SEO scorer in `health.ts`.
- * Where `scoreEntity` checks meta-level health (title length, robots,
- * structured data presence), this function checks the **commerce
- * substance** of a product page — long description, FAQs, specs,
- * cross-references, datasheets — that determines whether a PDP can
- * earn citations from AI search engines or just rank as a thin stub.
+ * Checks the **commerce substance** of a product page — long description,
+ * FAQs, specs, cross-references, datasheets — that determines whether a PDP
+ * can earn citations from AI search engines or just rank as a thin stub.
  *
  * Used by:
  *   1. Admin product list — colour the content-depth column.
  *   2. Admin product editor — show which fields are missing.
- *   3. Inngest nightly recompute (alongside scoreEntity).
- *   4. (Optional, future) Storefront `noindex` toggle below threshold.
+ *   3. `isProductIndexable` — the storefront's index gate (below).
  *
- * Like `scoreEntity`, weights live here so the meaning of a score is
- * stable across the OS — adjust here, not at call sites.
+ * Weights live here so the meaning of a score is stable across the OS —
+ * adjust here, not at call sites. (The separate meta-level SEO health scorer,
+ * `scoreEntity`, was removed with the admin SEO Health tab on 2026-12-05.)
  */
 
-import type { SeoHealthCheck, SeoHealthScore } from './health'
+export type ContentScoreCheck = {
+  id: string
+  pass: boolean
+  weight: number
+  message: string
+}
+
+export type ContentScore = {
+  /** 0..100: round(100 * Σ weight of passing checks / Σ weight). */
+  score: number
+  breakdown: ContentScoreCheck[]
+}
+
+/** Colour band for a content score: ≥ 80 good, 50–79 warn, < 50 danger. */
+export function bandForScore(score: number): 'good' | 'warn' | 'danger' {
+  if (score >= 80) return 'good'
+  if (score >= 50) return 'warn'
+  return 'danger'
+}
 
 export type ProductContentScoreInput = {
   /** Word count of `descriptionShort`. Caller does the counting. */
@@ -68,9 +83,9 @@ export const PRODUCT_CONTENT_THRESHOLDS = {
   minImages: 3,
 } as const
 
-export function scoreProductContent(input: ProductContentScoreInput): SeoHealthScore {
+export function scoreProductContent(input: ProductContentScoreInput): ContentScore {
   const t = PRODUCT_CONTENT_THRESHOLDS
-  const checks: SeoHealthCheck[] = [
+  const checks: ContentScoreCheck[] = [
     {
       id: 'descriptionShort',
       pass: input.descriptionShortWords >= t.descriptionShortMinWords,

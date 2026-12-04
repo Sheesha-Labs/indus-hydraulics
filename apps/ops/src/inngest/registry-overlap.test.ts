@@ -48,7 +48,9 @@ describe('Inngest registries never overlap', () => {
   })
 
   // S21-T05 (ADR-22, ADR-26 step 6): after the cutover the website runs no operations job. The expected list is
-  // what the Inngest dashboard shows for the website app (7 functions).
+  // what the Inngest dashboard shows for the website app: 3 functions, all event-driven, since its four crons
+  // (SEO health recompute, Search Console sync, media trash purge, failed-email retry) were removed on 2026-12-05
+  // to save executions on the shared account.
   it('leaves the website only its own jobs after the cutover', () => {
     const text = readFileSync(join(REPO, 'apps/web/src/inngest/functions.ts'), 'utf8')
     const list = text.slice(text.indexOf('export const allFunctions = ['))
@@ -57,15 +59,7 @@ describe('Inngest registries never overlap', () => {
       .split(',')
       .map((x) => x.trim())
       .filter(Boolean)
-    expect(names).toEqual([
-      'recomputeHealthScores',
-      'gscDailySync',
-      'purgeTrashedMedia',
-      'retryFailedEmails',
-      'scraperJobRun',
-      'productBlueprintGenerate',
-      'newsletterCampaignSend',
-    ])
+    expect(names).toEqual(['scraperJobRun', 'productBlueprintGenerate', 'newsletterCampaignSend'])
     expect([...web.ids].filter((id) => /^(quote\.|procurement\.)/.test(id))).toEqual([])
   })
 })

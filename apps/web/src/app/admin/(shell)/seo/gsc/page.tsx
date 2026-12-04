@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { db } from '@indus/db'
 import { GSC_PAGE_TOTAL_QUERY } from '@indus/domain'
 import { checkGscAccess, listGscSites, readGscConfig } from '../../../../../lib/gsc'
-import SyncNowButton from './SyncNowButton'
 
 export const metadata: Metadata = { title: 'Google Search Console — Indus Admin' }
 export const dynamic = 'force-dynamic'
@@ -10,10 +9,11 @@ export const dynamic = 'force-dynamic'
 /**
  * Search Console status.
  *
- * The sync itself is `gsc.daily.sync` in inngest/gscSync.ts, running at 05:00.
- * This page exists to answer one question — is it working, and if not, which
- * of the three setup steps is outstanding — so it calls the API live rather
- * than inferring readiness from whether env vars are present. A key that is
+ * The nightly sync (`gsc.daily.sync`) was removed on 2026-12-05 to save Inngest
+ * executions, so the row counts below stop at its last run. The page still
+ * answers whether the credential reaches the property, which of the three
+ * setup steps is outstanding, and calls the API live rather than inferring
+ * readiness from whether env vars are present. A key that is
  * set but not authorised on the property looks identical to a working one
  * from the environment alone, and that is the failure mode people actually
  * hit.
@@ -92,17 +92,12 @@ export default async function GscPage() {
         </div>
       )}
 
-      <div className="mb-6">
-        <SyncNowButton disabled={!access.ok} />
-      </div>
-
       <div className="border-ih-border bg-ih-surface rounded-lg border p-6">
         <h2 className="mb-2 text-[15px] font-medium">Setup</h2>
         <p className="text-ih-muted mb-4 text-[13px]">
-          The sync runs nightly at 05:00 and backfills roughly the full retention window on its
-          first successful run — the property has been verified for some time, so Google already
-          holds the history. Until the credential is configured the job logs why it skipped and does
-          nothing.
+          The nightly sync into this table is switched off, so the counts above stop at its last
+          run. The credential below is still checked against the API, so the connection can be
+          confirmed before the sync is turned back on.
         </p>
 
         <ol className="text-ih-ink-2 mb-5 list-decimal space-y-3 pl-5 text-[13px]">
@@ -136,9 +131,7 @@ GSC_SERVICE_ACCOUNT_JSON={"type":"service_account", ...}`}
 
         <p className="text-ih-muted text-[13px]">
           This page checks the credential against the API on every load, so refreshing it after each
-          step tells you whether that step worked. Once it reads Connected,{' '}
-          <strong>Sync now</strong> runs the job immediately rather than waiting for 05:00 — which
-          is the difference between confirming the setup in a minute and confirming it tomorrow.
+          step tells you whether that step worked.
         </p>
       </div>
     </div>

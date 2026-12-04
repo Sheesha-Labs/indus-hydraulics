@@ -16,7 +16,6 @@ import {
   CharCounter,
   JsonLdPreview,
   OgPreview,
-  SeoHealthBadge,
   SerpPreview,
   controlClassName,
   controlHeightClassName,
@@ -627,20 +626,6 @@ export default function SeoEntityDrawer({
             })}
           </span>
         )}
-        <span className="ml-auto flex items-center gap-2">
-          <span className="text-ih-muted text-[10.5px] tracking-[0.1em] uppercase tabular-nums">
-            Health
-          </span>
-          <SeoHealthBadge
-            score={estimateScore({
-              effectiveTitle,
-              effectiveDescription,
-              focusKeyword,
-              robotsIndex,
-              ogImagePath,
-            })}
-          />
-        </span>
       </div>
     </form>
   )
@@ -698,37 +683,4 @@ function resolveUrl(storagePath: string): string {
   if (storagePath.startsWith('http')) return storagePath
   const base = process.env.NEXT_PUBLIC_R2_PUBLIC_URL ?? ''
   return base ? `${base}/${storagePath}` : storagePath
-}
-
-/**
- * Lightweight in-drawer score estimate. The Inspector grid runs the full
- * `scoreEntity` evaluator from `@indus/domain`, but instantiating that here
- * with the same shape would force this client component to import server
- * data. The drawer's score is informational only — Inspector is the source
- * of truth.
- */
-function estimateScore(p: {
-  effectiveTitle: string
-  effectiveDescription: string
-  focusKeyword: string
-  robotsIndex: boolean
-  ogImagePath: string | null
-}): number {
-  let score = 0
-  let weight = 0
-  function check(pass: boolean, w: number) {
-    weight += w
-    if (pass) score += w
-  }
-  const titleLen = p.effectiveTitle.length
-  check(titleLen >= TITLE_RANGE.min && titleLen <= TITLE_RANGE.max, 10)
-  const descLen = p.effectiveDescription.length
-  check(descLen >= DESCRIPTION_RANGE.min && descLen <= DESCRIPTION_RANGE.max, 10)
-  if (p.focusKeyword.trim()) {
-    check(p.effectiveTitle.toLowerCase().includes(p.focusKeyword.toLowerCase()), 8)
-    check(p.effectiveDescription.toLowerCase().includes(p.focusKeyword.toLowerCase()), 4)
-  }
-  check(p.robotsIndex, 15)
-  check(!!p.ogImagePath, 5)
-  return weight === 0 ? 0 : Math.round((score * 100) / weight)
 }

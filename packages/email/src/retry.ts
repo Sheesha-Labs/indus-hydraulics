@@ -8,9 +8,10 @@ import type { RetryablePayload } from './send'
  *
  * The initial `sendEmail` flow stashes a serialisable copy of the input
  * on `SentEmail.payload`. When Resend rejects the send (rate-limit, DNS
- * blip, transient 5xx) the row is marked `status='failed'`. The hourly
- * `email.retry-failed` Inngest cron picks those rows up and calls
- * `retryFailedEmail()` per row.
+ * blip, transient 5xx) the row is marked `status='failed'`. A job calls
+ * `findRetryableEmailIds()` and `retryFailedEmail()` per row. None does at
+ * the moment: the `email.retry-failed` Inngest cron was removed on
+ * 2026-12-05, so failed rows stay failed until a job is reinstated.
  *
  * Backoff schedule (from the row's most recent attempt):
  * - retryCount=0  → eligible after 5 minutes
@@ -20,7 +21,7 @@ import type { RetryablePayload } from './send'
  *
  * Emails with attachments are never retried — the binary content isn't
  * recoverable from the audit row, so `payload` is null for those and the
- * cron skips them.
+ * queue skips them.
  */
 
 export const RETRY_BACKOFF_MS: ReadonlyArray<number> = [
