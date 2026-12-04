@@ -227,7 +227,12 @@ export function optionsFor(
           label: `Map as a set to ${ids.length} lines`,
           effect: 'One price for both; the lines can’t be awarded apart',
           suggested: true,
-          writes: { kind: 'conditional', conditionLineIds: ids.slice(1) },
+          // The line itself too: an unsure kit is captured with no line until this choice (S36).
+          writes: {
+            enquiryLineId: ids[0] ?? null,
+            kind: 'conditional',
+            conditionLineIds: ids.slice(1),
+          },
         },
         {
           id: 'ask_split',

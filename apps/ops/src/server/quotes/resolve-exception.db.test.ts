@@ -4,7 +4,7 @@ import { localDatabaseUrl } from '../mail-send/testing/fixture'
 
 /**
  * S15-T05 on the local database: an option writes the value it derives (per set → per piece) and never the printed
- * one; the last decided exception confirms the quote with the resolver; a Helper cannot apply an option that
+ * one, and nothing unsure is stored before the choice (S36: no per-set price as the unit price, no guessed line); the last decided exception confirms the quote with the resolver; a Helper cannot apply an option that
  * changes a price or a currency; the Owner names a currency only with a reason and the prices are then read from
  * what was printed; an "ask" option defers the exception and drafts the question.
  */
@@ -66,6 +66,10 @@ describe.skipIf(!DB_URL)('board 143 · apply an option · local database', () =>
       r.answer
     )
     const quoteId = persisted.quotes[0]!.quoteId
+    // Nothing unsure is written before the choice: the per-set reading is not stored as the unit price.
+    expect(
+      (await opsDb.supplierQuoteLine.findFirstOrThrow({ where: { quoteId } })).unitPrice
+    ).toBeNull()
     const ex = await opsDb.quoteException.findFirstOrThrow({
       where: { quoteId, kind: 'price_basis_conversion' },
     })
@@ -126,6 +130,47 @@ describe.skipIf(!DB_URL)('board 143 · apply an option · local database', () =>
     expect(q.currency).toBe('AED')
     expect(q.lines[0]).toMatchObject({ printedUnitPrice: '140.00', unreadable: false })
     expect(q.lines[0]!.unitPrice?.toString()).toBe('140')
+  }, 60_000)
+
+  it('an unsure mapping stores no line and does not count as quoted until a person picks one', async () => {
+    const other = s.lines[1]!
+    expect(other.partNo).toBeTruthy()
+    // Line 1's reference with line 2's part number: the mapper cannot say which line (or set of lines) it is.
+    const r = seed.replyFor(s, {
+      no: `MU-${TAG}`,
+      currency: 'USD',
+      lines: [{ line: 0, partNo: other.partNo!, price: '75.00' }],
+    })
+    const { persisted } = await seed.captureReply(
+      await seed.inboundReply(opsDb, s, r.body, { recipient: 2 }),
+      r.answer
+    )
+    const quoteId = persisted.quotes[0]!.quoteId
+    const line = await opsDb.supplierQuoteLine.findFirstOrThrow({ where: { quoteId } })
+    expect(line).toMatchObject({
+      enquiryLineId: null,
+      mappingConfidence: 'unsure',
+      kind: 'exact',
+      conditionLineIds: [],
+    })
+    expect(
+      (
+        await opsDb.supplierRfqRecipient.findUniqueOrThrow({
+          where: { id: s.recipientIds[2]! },
+          select: { linesQuoted: true },
+        })
+      ).linesQuoted
+    ).toBe(0)
+    const ex = await opsDb.quoteException.findFirstOrThrow({
+      where: { quoteId, kind: { in: ['mapping_unsure', 'kit_covers_lines'] } },
+    })
+    const pick = (
+      ex.options as Array<{ id: string; writes?: { enquiryLineId?: string | null } }>
+    ).find((o) => o.writes?.enquiryLineId)!
+    await resolve.applyOption(ex.id, pick.id, { id: owner.id, role: 'helper' })
+    const after = await opsDb.supplierQuoteLine.findUniqueOrThrow({ where: { id: line.id } })
+    expect(after.enquiryLineId).toBe(pick.writes!.enquiryLineId)
+    expect(after.mappingConfidence).toBe('sure')
   }, 60_000)
 
   it('an ask option defers the exception and drafts the question', async () => {
