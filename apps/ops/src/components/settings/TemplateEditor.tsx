@@ -14,6 +14,7 @@ import {
 } from '../../app/(console)/settings/templates/actions/templates'
 import type { TemplateView } from '../../data/settings-templates'
 import HeaderActions from '../route/HeaderActions'
+import LeaveGuard from './LeaveGuard'
 import { useDirtyForm } from './useDirtyForm'
 
 const FRAME =
@@ -60,6 +61,7 @@ export default function TemplateEditor({ t, canEdit }: { t: TemplateView; canEdi
       data-built="settings-templates-editor"
       className="grid min-w-0 grid-cols-[minmax(0,1fr)_300px] items-start gap-4"
     >
+      <LeaveGuard changes={form.changed.length} />
       <HeaderActions>
         {canEdit ? (
           form.dirty ? (

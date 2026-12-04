@@ -85,6 +85,13 @@ const FRAMES = [
     note: 'S34-T04: the region names the real database and functions regions (the board has none); the AI statement is the plan’s §10.7 text awaiting the Owner’s check; purge mode added under retention; the S31 search index card sits below; sidebar masked',
     masks: ['[data-part="sidebar"]'],
   },
+  {
+    board: '218',
+    path: '/settings/integrations',
+    limit: 0.2,
+    note: 'S34-T05: six cards as drawn with local states (test mailboxes, no Zoho connection); the S20 Zoho Books connection card sits below; sidebar masked',
+    masks: ['[data-part="sidebar"]'],
+  },
 ] as const
 
 for (const f of FRAMES) {

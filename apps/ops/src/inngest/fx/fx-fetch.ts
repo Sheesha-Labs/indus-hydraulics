@@ -19,7 +19,8 @@ function slotOf(now: Date): FxSlot {
 
 export const fxFetch = defineOpsFunction(
   { id: 'ops.fx.fetch', lane: 'house', retries: 2, pause: 'exempt' },
-  { cron: 'TZ=Asia/Dubai 0 6,8,10 * * 1-5' },
+  // S34-T05: "Fetch now" on board 218 sends ops/fx.fetch.requested (deduplicated per hour).
+  [{ cron: 'TZ=Asia/Dubai 0 6,8,10 * * 1-5' }, { event: 'ops/fx.fetch.requested' }],
   async ({ step }) => {
     const now = new Date()
     const out = await step.run('fetch', () => fetchCbuae(slotOf(now), { now }))

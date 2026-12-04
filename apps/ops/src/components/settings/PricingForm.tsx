@@ -9,6 +9,7 @@ import { useId, useTransition, type ReactNode } from 'react'
 import { savePricingSettingsAction } from '../../app/(console)/settings/pricing/actions/pricing'
 import type { PricingSettingsView } from '../../data/settings-pricing'
 import HeaderActions from '../route/HeaderActions'
+import LeaveGuard from './LeaveGuard'
 import ManualRateDialog from './ManualRateDialog'
 import { useDirtyForm } from './useDirtyForm'
 
@@ -137,6 +138,7 @@ export default function PricingForm({ view, canEdit }: { view: V; canEdit: boole
     })
   return (
     <div data-built="settings-pricing" className="grid grid-cols-2 items-start gap-4">
+      <LeaveGuard changes={form.changed.length} />
       <HeaderActions>
         {canEdit ? (
           form.dirty ? (
