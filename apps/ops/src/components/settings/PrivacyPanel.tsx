@@ -13,6 +13,10 @@ import {
   startExportAction,
   updateRetentionAction,
 } from '../../app/(console)/settings/privacy/actions/privacy'
+import {
+  requestRekeyAction,
+  runPurgeNowAction,
+} from '../../app/(console)/settings/privacy/actions/security'
 import type { PrivacyView } from '../../data/settings-privacy'
 
 const CARD = 'rounded-io-card border-io-line bg-io-card flex flex-col gap-3 border px-[18px] py-4'
@@ -178,6 +182,45 @@ export default function PrivacyPanel({ v, isOwner }: { v: PrivacyView; isOwner: 
             }}
           />
         </Card>
+        {isOwner ? (
+          <Card title="Keys and purge">
+            <div className="flex items-center justify-between gap-3 text-[12.5px]">
+              <span className="text-io-ink-2">
+                {v.lastPurge?.note ?? 'The purge has not run yet.'}
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={pending}
+                onClick={() => run(() => runPurgeNowAction({}), 'Purge started')}
+              >
+                Run purge now
+              </Button>
+            </div>
+            <div className="flex items-center justify-between gap-3 text-[12.5px]">
+              <span className="text-io-ink-2">
+                {v.lastRekey?.note ?? 'Secrets are sealed with the active key.'}
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={pending}
+                onClick={() =>
+                  run(() => requestRekeyAction({}), 'Re-encrypting with the active key')
+                }
+              >
+                Re-encrypt with the active key
+              </Button>
+            </div>
+            <span className="text-io-ink-3 text-[12px]">
+              Client link secret:{' '}
+              {v.docToken.rotatedAt
+                ? `rotated ${v.docToken.rotatedAt}; ${v.docToken.linksSignedWithPrevious} live link${v.docToken.linksSignedWithPrevious === 1 ? '' : 's'} still need the previous secret${v.docToken.safeToDropPreviousAfter ? ` until ${DAY.format(new Date(v.docToken.safeToDropPreviousAfter))}` : ''}`
+                : 'not rotated yet'}
+              {v.docToken.previousConfigured ? ' · previous secret set' : ''}
+            </span>
+          </Card>
+        ) : null}
         <Card title="Delete data from a mailbox">
           <p className="text-io-ink-2 m-0 text-[12.5px] leading-[1.55]">
             Removes everything read from one mailbox. Records created from it stay unless you choose

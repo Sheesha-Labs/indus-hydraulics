@@ -1,5 +1,6 @@
 import 'server-only'
 import { opsDb } from '@indus/ops-db'
+import { docTokenRotationStatus, type DocTokenRotation } from '../server/privacy/doc-token-rotation'
 
 /**
  * Board 217 · Data and privacy (S34-T04): the retention, purge-mode, AI statement and data-region rows with their
@@ -12,12 +13,14 @@ export interface PrivacyView {
   dataRegion: { database: string; functions: string; confirmedAt: string | null; version: number; awaiting: boolean }
   exports: Array<{ id: string; status: string; createdAt: string; finishedAt: string | null; sizeBytes: number | null }>
   lastPurge: { at: string; note: string | null } | null
+  lastRekey: { at: string; note: string | null } | null
+  docToken: DocTokenRotation
 }
 
 const KEYS = ['retention', 'retention.purge_mode', 'privacy.ai_statement', 'privacy.data_region'] as const
 
 export async function getPrivacyView(): Promise<PrivacyView> {
-  const [rows, exports, purge] = await opsDb.$transaction([
+  const [rows, exports, purge, rekey] = await opsDb.$transaction([
     opsDb.settingsEntry.findMany({
       where: { key: { in: [...KEYS] } },
       select: { key: true, value: true, version: true, signoffStatus: true },
@@ -32,7 +35,13 @@ export async function getPrivacyView(): Promise<PrivacyView> {
       orderBy: { at: 'desc' },
       select: { at: true, note: true },
     }),
+    opsDb.activityEvent.findFirst({
+      where: { kind: 'key_rotation' },
+      orderBy: { at: 'desc' },
+      select: { at: true, note: true },
+    }),
   ])
+  const docToken = await docTokenRotationStatus()
   const get = (k: (typeof KEYS)[number]) => {
     const r = rows.find((x) => x.key === k)
     if (!r) throw new Error(`setting ${k} missing`)
@@ -67,5 +76,7 @@ export async function getPrivacyView(): Promise<PrivacyView> {
       sizeBytes: e.sizeBytes === null ? null : Number(e.sizeBytes),
     })),
     lastPurge: purge ? { at: purge.at.toISOString(), note: purge.note } : null,
+    lastRekey: rekey ? { at: rekey.at.toISOString(), note: rekey.note } : null,
+    docToken,
   }
 }

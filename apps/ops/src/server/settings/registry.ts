@@ -534,6 +534,9 @@ const visitorSender = z.strictObject({
   mode: z.enum(['no_reply', 'sales']),
 })
 
+/** S34-T06: when the client-document link secret was last rotated (the runbook records it). */
+const docTokenRotatedAt = z.strictObject({ at: z.iso.date().nullable() })
+
 /** S34: at least five years (UAE commercial and VAT record keeping). */
 const retention = z.strictObject({ years: wholeNumber(5, 20, 'years') })
 
@@ -1152,6 +1155,13 @@ export const SETTINGS = {
     signoff: true,
     label: 'Notifications: the brief, quiet hours, weekends and high value',
     section: 'assistant',
+  }),
+  'security.doc_token_rotated_at': def({
+    schema: docTokenRotatedAt,
+    ownerOnly: true,
+    signoff: false,
+    label: 'Client link secret: last rotated',
+    section: 'data',
   }),
   'privacy.ai_statement': def({
     schema: privacyAiStatement,
