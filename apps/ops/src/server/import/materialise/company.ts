@@ -1,27 +1,68 @@
 import 'server-only'
-import { normaliseCompanyName } from '@indus/ops-core'
 import { SafeError } from '../../../lib/safe-message'
 import { registerMaterialiser } from '../candidates'
-import type { MaterialisedRecord } from '../types'
+import type { MaterialisedRecord, Tx } from '../types'
 import { companySourceOf } from './shared'
 
 /**
- * Accepting a company (board 118, S20-T05). An existing company with the same domain is reused (contacts added,
- * nothing created). Otherwise a company is created as a client, a supplier or a forwarder (supplier profile type
- * forwarder), with its contacts and the Zoho contact id. Merge keeps the other company and adds this one's name as an
+ * Accepting a company (board 118, S20-T05). An existing company with the same domain is reused: contacts added,
+ * its blank country, city, website and phone filled, its domains joined, nothing created. Otherwise a company is
+ * created as a client, a supplier, a principal (supplier profile type principal) or a forwarder (isForwarder,
+ * supplier profile type forwarder), with its contacts and the Zoho contact id. Directory rows (2026-12-05) also bring
+ * categories and the RFQ refs the supplier received, kept in the notes, and the first contact date. Merge keeps the other company and adds this one's name as an
  * alias and its domains (a site of the same parent). "Not a company" becomes a contact under a chosen company, or a
  * private person (a company record named for the person, no domain).
  */
 type Payload = {
   name: string
   legalName?: string
-  type: 'client' | 'supplier' | 'forwarder' | 'not_a_company'
+  type: 'client' | 'supplier' | 'principal' | 'forwarder' | 'not_a_company'
   domains?: string[]
   country?: string | null
+  city?: string | null
+  phone?: string | null
   trn?: string | null
   website?: string | null
   contacts?: Array<{ name?: string; email?: string; phone?: string; role?: string }>
   zohoContactId?: string | null
+  categories?: string[]
+  refs?: string[]
+  notes?: string | null
+  seen?: { first?: string | null; last?: string | null }
+}
+
+const SUPPLIER_SIDE = new Set(['supplier', 'principal', 'forwarder'])
+
+/** ISO-2 only: a full country name read elsewhere must not become its first two letters. */
+const iso2 = (v: string | null | undefined) =>
+  v && /^[A-Za-z]{2}$/.test(v.trim()) ? v.trim().toUpperCase() : null
+
+function notesOf(p: Payload): string | null {
+  const parts = [
+    p.categories?.length ? `Categories: ${p.categories.join(', ')}` : null,
+    p.refs?.length ? `RFQs received: ${p.refs.join(', ')}` : null,
+    p.notes?.trim() || null,
+  ].filter(Boolean)
+  return parts.length ? parts.join('\n').slice(0, 2000) : null
+}
+
+/** The supplier profile a supplier-side type needs: principal and forwarder set its type; a plain supplier keeps one. */
+async function ensureSupplierProfile(
+  tx: Tx,
+  companyId: string,
+  type: Payload['type'],
+  firstContactAt: Date | null
+) {
+  const profileType = type === 'principal' ? 'principal' : type === 'forwarder' ? 'forwarder' : null
+  await tx.supplierProfile.upsert({
+    where: { companyId },
+    create: {
+      companyId,
+      ...(profileType ? { type: profileType } : {}),
+      ...(firstContactAt ? { firstContactAt } : {}),
+    },
+    update: profileType ? { type: profileType } : {},
+  })
 }
 
 registerMaterialiser('company', async (tx, c, ctx) => {
@@ -76,21 +117,50 @@ registerMaterialiser('company', async (tx, c, ctx) => {
         })
     if (existing && type !== 'not_a_company') {
       companyId = existing.id
+      const had = await tx.company.findUniqueOrThrow({
+        where: { id: existing.id },
+        select: {
+          country: true,
+          city: true,
+          website: true,
+          phone: true,
+          domains: true,
+          notes: true,
+        },
+      })
       await tx.company.update({
         where: { id: existing.id },
         data: {
           ...(type === 'client' ? { isClient: true } : { isSupplier: true }),
+          ...(type === 'forwarder' ? { isForwarder: true } : {}),
           ...(p.zohoContactId ? { zohoContactId: p.zohoContactId } : {}),
+          // Fill blanks only: what a person or an earlier source wrote is never overwritten.
+          ...(!had.country && iso2(p.country) ? { country: iso2(p.country) } : {}),
+          ...(!had.city && p.city ? { city: p.city.slice(0, 120) } : {}),
+          ...(!had.website && p.website ? { website: p.website } : {}),
+          ...(!had.phone && p.phone ? { phone: p.phone.slice(0, 60) } : {}),
+          ...(!had.notes && notesOf(p) ? { notes: notesOf(p) } : {}),
+          domains: [...new Set([...had.domains, ...(p.domains ?? [])])],
         },
       })
+      if (SUPPLIER_SIDE.has(type))
+        await ensureSupplierProfile(
+          tx,
+          existing.id,
+          type,
+          p.seen?.first ? new Date(p.seen.first) : null
+        )
     } else {
       const created = await tx.company.create({
         data: {
           name: type === 'not_a_company' ? `${p.name} (private)` : p.name,
           ...(p.legalName ? { legalName: p.legalName } : {}),
           isClient: type === 'client' || type === 'not_a_company',
-          isSupplier: type === 'supplier' || type === 'forwarder',
-          country: p.country?.slice(0, 2).toUpperCase() ?? null,
+          isSupplier: SUPPLIER_SIDE.has(type),
+          isForwarder: type === 'forwarder',
+          country: iso2(p.country),
+          city: p.city?.slice(0, 120) ?? null,
+          phone: p.phone?.slice(0, 60) ?? null,
           trn: p.trn ?? null,
           website: p.website ?? null,
           primaryDomain: type === 'not_a_company' ? null : domain,
@@ -98,19 +168,19 @@ registerMaterialiser('company', async (tx, c, ctx) => {
           aliases: [],
           source: companySourceOf(c.sourceSystem),
           zohoContactId: p.zohoContactId ?? null,
-          notes: normaliseCompanyName(p.name) ? null : null,
+          notes: notesOf(p),
         },
         select: { id: true },
       })
       companyId = created.id
       out.push({ recordType: 'company', recordId: created.id })
-      if (type === 'forwarder' || type === 'supplier')
-        await tx.supplierProfile.create({
-          data: {
-            companyId: created.id,
-            ...(type === 'forwarder' ? { type: 'forwarder' as const } : {}),
-          },
-        })
+      if (SUPPLIER_SIDE.has(type))
+        await ensureSupplierProfile(
+          tx,
+          created.id,
+          type,
+          p.seen?.first ? new Date(p.seen.first) : null
+        )
     }
   }
 

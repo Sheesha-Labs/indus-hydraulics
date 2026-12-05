@@ -10,6 +10,8 @@ import { localDatabaseUrl } from '../../mail-send/testing/fixture'
  *              a fixed status is used; the ref keeps a legacy ENQ code or takes the reserved block
  *   quotation  number verbatim, base and revision parsed, origin set; a first issue is an issued_number, a revision
  *              is not; an orphan kept without an enquiry gets a closed placeholder enquiry
+ *   directory  a principal from a directory list sets the supplier profile type and fills an existing company's
+ *              blanks (never overwrites); a forwarder is isForwarder (2026-12-05)
  *   run again  an enquiry a later job proposes again becomes the record the first made (never a duplicate);
  *              accepting an enquiry accepts the quotation board 119 shows on its row (2026-12-05)
  */
@@ -45,6 +47,7 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
   let jobId: string
   let existingId: string
   let job2 = ''
+  let fillId = ''
 
   beforeAll(async () => {
     userId = (
@@ -86,9 +89,12 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
       await t.quotation.deleteMany({ where: { id: { in: ids('quotation') } } })
       await t.enquiryLine.deleteMany({ where: { enquiryId: { in: ids('enquiry') } } })
       await t.enquiry.deleteMany({ where: { id: { in: ids('enquiry') } } })
-      await t.contact.deleteMany({ where: { companyId: { in: [...ids('company'), existingId] } } })
-      await t.supplierProfile.deleteMany({ where: { companyId: { in: ids('company') } } })
-      await t.company.deleteMany({ where: { id: { in: [...ids('company'), existingId] } } })
+      const extra = [existingId, fillId].filter(Boolean)
+      await t.contact.deleteMany({ where: { companyId: { in: [...ids('company'), ...extra] } } })
+      await t.supplierProfile.deleteMany({
+        where: { companyId: { in: [...ids('company'), ...extra] } },
+      })
+      await t.company.deleteMany({ where: { id: { in: [...ids('company'), ...extra] } } })
       await t.importedRecord.deleteMany({ where: { jobId } })
       await t.importCandidate.deleteMany({
         where: { jobId: { in: [jobId, job2].filter(Boolean) } },
@@ -391,5 +397,97 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
     )
     expect(await opsDb.enquiry.count({ where: { title: `Fittings ${TAG}` } })).toBe(1)
     expect(await opsDb.importedRecord.count({ where: { jobId: job2 } })).toBe(0)
+  })
+
+  it("directory rows: a principal fills an existing company's blanks and types its profile; a forwarder is isForwarder", async () => {
+    fillId = (
+      await opsDb.company.create({
+        data: {
+          name: `Fill ${TAG}`,
+          isSupplier: true,
+          website: 'https://kept.example',
+          primaryDomain: `${TAG}.fill.example`,
+          domains: [`${TAG}.fill.example`],
+        },
+        select: { id: true },
+      })
+    ).id
+    const p = await cand.upsertCandidate({
+      jobId,
+      entity: 'company',
+      sourceSystem: 'uploaded_files',
+      sourceKey: `domain:${TAG}.fill.example`,
+      payload: {
+        name: 'Fill Maker',
+        type: 'principal',
+        domains: [`${TAG}.fill.example`],
+        country: 'IN',
+        city: 'Pune',
+        website: 'https://other.example',
+        phone: '+91 00000 00000',
+        categories: ['valves'],
+        refs: ['IH-RFQ-2612-P05'],
+        seen: { first: '2026-11-16', last: '2026-12-02' },
+        contacts: [{ name: 'Sales Desk', email: `sales@${TAG}.fill.example` }],
+      } as never,
+      confidence: 'sure',
+    })
+    await cand.decideCandidate({ id: p, decision: { kind: 'accept' }, userId })
+    const filled = await opsDb.company.findUniqueOrThrow({
+      where: { id: fillId },
+      select: {
+        country: true,
+        city: true,
+        website: true,
+        phone: true,
+        notes: true,
+        supplierProfile: { select: { type: true } },
+        contacts: { select: { email: true } },
+      },
+    })
+    expect(filled).toMatchObject({
+      country: 'IN',
+      city: 'Pune',
+      website: 'https://kept.example',
+      supplierProfile: { type: 'principal' },
+    })
+    expect(filled.notes).toContain('IH-RFQ-2612-P05')
+    expect(filled.contacts.map((c) => c.email)).toContain(`sales@${TAG}.fill.example`)
+    expect((await opsDb.importCandidate.findUniqueOrThrow({ where: { id: p } })).targetId).toBe(
+      fillId
+    )
+
+    const fw = await cand.upsertCandidate({
+      jobId,
+      entity: 'company',
+      sourceSystem: 'uploaded_files',
+      sourceKey: `domain:${TAG}.forwarder.example`,
+      payload: {
+        name: 'Sample Freight',
+        type: 'forwarder',
+        domains: [`${TAG}.forwarder.example`],
+        country: 'United Arab Emirates',
+        contacts: [{ email: `ops@${TAG}.forwarder.example` }],
+      } as never,
+      confidence: 'sure',
+    })
+    await cand.decideCandidate({ id: fw, decision: { kind: 'accept' }, userId })
+    const fwId = (await opsDb.importCandidate.findUniqueOrThrow({ where: { id: fw } })).targetId!
+    expect(
+      await opsDb.company.findUniqueOrThrow({
+        where: { id: fwId },
+        select: {
+          isForwarder: true,
+          isSupplier: true,
+          country: true,
+          supplierProfile: { select: { type: true } },
+        },
+      })
+    ).toEqual({
+      isForwarder: true,
+      isSupplier: true,
+      country: null,
+      supplierProfile: { type: 'forwarder' },
+    })
   })
 })
