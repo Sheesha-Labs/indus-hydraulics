@@ -1,6 +1,8 @@
 import 'server-only'
 import { opsDb } from '@indus/ops-db'
 import {
+  type HistoryMonths,
+  toHistoryMonths,
   ETA_WINDOW_MS,
   estimateFinish,
   exclusionSummary,
@@ -22,7 +24,7 @@ export type ImportSetupData = {
   draft: {
     id: string | null
     sources: ImportSourceKey[]
-    monthsBack: 12 | 24
+    monthsBack: HistoryMonths
     budgetUsd: number
     exclusions: { senderRules: ImportExclusions['senderRules']; neverImport: string[]; neverImportDomains: string[] } | null
     ruleCount: number
@@ -58,7 +60,7 @@ export async function getImportSetup(user: OpsUser): Promise<ImportSetupData> {
     draft: {
       id: draft?.id ?? null,
       sources: (draft?.sources as ImportSourceKey[] | undefined) ?? DEFAULT_SOURCES,
-      monthsBack: draft?.monthsBack === 12 ? 12 : draft ? 24 : (defaults.monthsDefault as 12 | 24),
+      monthsBack: toHistoryMonths(draft ? draft.monthsBack : defaults.monthsDefault),
       budgetUsd: draft ? Number(draft.budgetUsd) : defaults.budgetUsd,
       exclusions: isOwner ? { senderRules: x.senderRules, neverImport: x.neverImport, neverImportDomains: x.neverImportDomains } : null,
       ruleCount: sum.rules,

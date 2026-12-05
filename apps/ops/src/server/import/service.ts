@@ -1,6 +1,7 @@
 import 'server-only'
 import { opsDb, Prisma, type $Enums } from '@indus/ops-db'
 import {
+  type HistoryMonths,
   importExclusionsSchema,
   legacyDeltaSince,
   IMPORT_SOURCES,
@@ -30,7 +31,7 @@ const ACTIVE = ['running', 'paused'] as const
 
 export async function createImportJob(input: {
   sources: readonly ImportSourceKey[]
-  monthsBack: 12 | 24
+  monthsBack: HistoryMonths
   exclusions?: ImportExclusions
   budgetUsd?: number
   userId: string
@@ -69,7 +70,7 @@ export async function updateImportDraft(
   jobId: string,
   input: {
     sources?: readonly ImportSourceKey[]
-    monthsBack?: 12 | 24
+    monthsBack?: HistoryMonths
     exclusions?: ImportExclusions
     budgetUsd?: number
   }

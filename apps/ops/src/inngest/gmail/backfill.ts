@@ -1,3 +1,4 @@
+import { toHistoryMonths } from '@indus/ops-core'
 import { backfillStep, bulkQuietUntil, startBackfill } from '../../server/gmail/backfill'
 import { defineOpsFunction } from '../define'
 
@@ -18,7 +19,7 @@ export const gmailBackfill = defineOpsFunction(
   async ({ event, step }) => {
     const mailboxId = String(event.data.mailboxId)
     if (event.name === 'ops/gmail.backfill.requested') {
-      const months = Number(event.data.months) === 24 ? 24 : 12
+      const months = toHistoryMonths(event.data.months)
       await step.run('start', () => startBackfill(mailboxId, months))
     }
     const quiet = await step.run('quiet-window', () => bulkQuietUntil())

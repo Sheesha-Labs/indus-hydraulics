@@ -1,6 +1,6 @@
 import 'server-only'
 import { opsDb } from '@indus/ops-db'
-import { importEstimate, type ImportSourceKey } from '@indus/ops-core'
+import { importEstimate, type HistoryMonths, type ImportSourceKey } from '@indus/ops-core'
 import { aiLedger } from '../assistant/ai-ledger'
 import * as P1 from '../assistant/prompts/import-classify.v1'
 import * as P3 from '../assistant/prompts/import-enquiry.v1'
@@ -118,7 +118,7 @@ async function legacyCounts(): Promise<ScopeEstimate['legacy']> {
 
 export async function estimateImportScope(input: {
   sources: readonly ImportSourceKey[]
-  monthsBack: 12 | 24
+  monthsBack: HistoryMonths
 }): Promise<ScopeEstimate> {
   const key = `${[...input.sources].sort().join(',')}:${input.monthsBack}`
   const hit = cache.get(key)

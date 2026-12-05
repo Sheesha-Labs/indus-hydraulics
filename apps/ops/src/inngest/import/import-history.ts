@@ -10,9 +10,14 @@ import { defineOpsFunction } from '../define'
  * counts and a progress sample are written inside each page's step, so a pause (cancelOn ops/import.paused) loses
  * at most that page and a resume (a new ops/import.requested) continues where it stopped. A busy pooler waits five
  * minutes; a submitted Message Batch waits for ops.import.batch.poll to say it ended. Bulk lane, one run per job;
- * never emails anyone.
+ * a run hands over to a fresh one every PAGES_PER_RUN pages; never emails anyone.
  */
-const MAX_PAGES = 2_000
+/**
+ * Pages handled by one run before it hands over to a fresh run (a new ops/import.requested, the same event a resume
+ * sends). A page is up to three steps (next, page, and a sleep or wait) and Inngest stops a run at 1,000 steps, so
+ * a long import used to end at "page_limit" part-way. 300 pages keeps a run near 900 steps.
+ */
+const PAGES_PER_RUN = 300
 
 export const importHistory = defineOpsFunction(
   {
@@ -27,7 +32,7 @@ export const importHistory = defineOpsFunction(
   async ({ event, step }) => {
     const jobId = (event.data as { jobId?: unknown }).jobId
     if (typeof jobId !== 'string') return { skipped: 'bad_event' }
-    for (let n = 0; n < MAX_PAGES; n += 1) {
+    for (let n = 0; n < PAGES_PER_RUN; n += 1) {
       const key = (await step.run(`next-${n}`, () => nextStage(jobId))) as StageKey | null
       if (!key) {
         await step.run('finalise', () => finaliseImport(jobId))
@@ -54,6 +59,8 @@ export const importHistory = defineOpsFunction(
         if (!ended) return { stopped: 'batch_timeout', at: key }
       }
     }
-    return { stopped: 'page_limit' }
+    // Continue in a fresh run: the cursor is stored, so it carries on with the next page.
+    await step.sendEvent('continue', { name: IMPORT_REQUESTED, data: { jobId } })
+    return { continued: true, pages: PAGES_PER_RUN }
   }
 )

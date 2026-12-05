@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { importConfidence } from './confidence'
 import { bareAddress, exclusionSummary, importExclusionsSchema, isExcluded } from './exclusions'
 import { addSample, estimateFinish, overallPercent, type StageProgress } from './progress'
-import { stagePlan, stageSources } from './stage-plan'
+import { stagePlan, stageSources, toHistoryMonths } from './stage-plan'
 
 describe('stagePlan', () => {
   it('all sources: six stages in board 117 order', () => {
@@ -155,5 +155,12 @@ describe('exclusions', () => {
     expect(exclusionSummary(x)).toEqual({ rules: 4, neverImport: 2 })
     expect(bareAddress('Name <A@B.example>')).toBe('a@b.example')
     expect(bareAddress('not an address')).toBeNull()
+  })
+})
+
+describe('toHistoryMonths', () => {
+  it('keeps 3, 12 and 24; anything else reads 12', () => {
+    expect([3, 12, 24, '3', '24'].map(toHistoryMonths)).toEqual([3, 12, 24, 3, 24])
+    expect([0, 6, 36, null, undefined, 'x'].map(toHistoryMonths)).toEqual([12, 12, 12, 12, 12, 12])
   })
 })

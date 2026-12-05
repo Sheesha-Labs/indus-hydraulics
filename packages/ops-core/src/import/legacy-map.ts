@@ -216,6 +216,8 @@ export interface EnquiryCandidatePayload {
   status: ImportedStatus
   poSeen: boolean
   threadId?: string | null
+  /** The old admin's own enquiry code (ENQ-YYYY-NNNN), kept as the Ops ref when it is free. */
+  code?: string
 }
 
 /** The old admin's enquiry statuses in Ops words. */
@@ -252,6 +254,7 @@ export function mapLegacyEnquiry(
         })),
       status,
       poSeen: status === 'won',
+      code: e.code,
     },
     confidence: importConfidence({
       sourcesAgree: 2,

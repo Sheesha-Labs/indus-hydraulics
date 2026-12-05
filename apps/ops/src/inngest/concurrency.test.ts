@@ -4,7 +4,13 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('@indus/ops-db', () => ({ opsDb: {} }))
 
 const { opsFunctions } = await import('./functions')
-const { OPS_INNGEST_CONCURRENCY_CAP, OPS_LANES, WEBSITE_RESERVE, laneKey } = await import('./plan')
+const {
+  OPS_INNGEST_CONCURRENCY_CAP,
+  OPS_JOB_CONNECTION_BUDGET,
+  OPS_LANES,
+  WEBSITE_RESERVE,
+  laneKey,
+} = await import('./plan')
 
 type Constraint = { limit?: number; key?: string; scope?: string }
 type FnConfig = {
@@ -87,6 +93,12 @@ describe('Ops Inngest functions', () => {
   it('the lanes and the website’s reserve fit the account-wide cap (upgrade Inngest or narrow a lane otherwise)', () => {
     const total = Object.values(OPS_LANES).reduce((a, b) => a + b, 0) + WEBSITE_RESERVE
     expect(total).toBeLessThanOrEqual(OPS_INNGEST_CONCURRENCY_CAP)
+  })
+
+  it('the lanes fit the ops_app connection budget (each running step holds one connection)', () => {
+    const lanes = Object.values(OPS_LANES).reduce((a, b) => a + b, 0)
+    expect(lanes).toBeLessThanOrEqual(OPS_JOB_CONNECTION_BUDGET)
+    expect(OPS_JOB_CONNECTION_BUDGET).toBeLessThan(15)
   })
 
   it('every function declares a pause behaviour (defineOpsFunction)', async () => {

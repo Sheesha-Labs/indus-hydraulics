@@ -1,4 +1,5 @@
 import 'server-only'
+import { isExcluded, type ImportExclusions } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import type { OpsEvent } from '../../inngest/emit'
 import { emitEvents } from '../../inngest/emit-batch'
@@ -36,6 +37,11 @@ export type BackfillState = {
   alreadyStored: number
   etaMinutes: number | null
   updatedAt: string
+  /**
+   * The history import's own exclusions (board 116: sender rules and the never-import list), when the import
+   * started this backfill. Applied on metadata, like the global ones, so an excluded thread is never read in full.
+   */
+  importExclusions?: ImportExclusions
 }
 
 /** Units one surviving message costs end to end: metadata read + full read. */
@@ -51,21 +57,37 @@ const METADATA_HEADERS = [
   'Precedence',
 ]
 
-/** Calendar months back from `now`, newest first, as Gmail search epochs (UTC month edges). */
+/**
+ * The past `months` from `now` (the same day `months` calendar months ago up to now), split into calendar-month
+ * windows, newest first, as Gmail search epochs (UTC). The oldest window starts on that day rather than the 1st, so
+ * "3 months" on 5 Dec reads from 5 Sep, not from 1 Oct. (2026-12-05: the window used to be whole months counted
+ * from the current one, which read a month short.)
+ */
 export function monthWindows(months: number, now: Date): BackfillWindow[] {
+  const from = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate())
+  )
   const out: BackfillWindow[] = []
-  for (let i = 0; i < months; i += 1) {
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1))
-    const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i + 1, 1))
+  for (let i = 0; i <= months; i += 1) {
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1))
+    const monthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i + 1, 1))
+    if (monthEnd.getTime() <= from.getTime()) break
+    const start = monthStart.getTime() < from.getTime() ? from : monthStart
     out.push({
-      ym: `${start.getUTCFullYear()}-${String(start.getUTCMonth() + 1).padStart(2, '0')}`,
+      ym: `${monthStart.getUTCFullYear()}-${String(monthStart.getUTCMonth() + 1).padStart(2, '0')}`,
       after: Math.floor(start.getTime() / 1000),
-      before: Math.floor(Math.min(end.getTime(), now.getTime()) / 1000) + 1,
+      before: Math.floor(Math.min(monthEnd.getTime(), now.getTime()) / 1000) + 1,
       count: null,
     })
   }
   return out
 }
+
+const splitAddresses = (v: string | undefined): string[] =>
+  (v ?? '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean)
 
 export function initialState(months: number, now: Date): BackfillState {
   return {
@@ -158,9 +180,13 @@ async function writeState(
 export async function startBackfill(
   mailboxId: string,
   months: number,
-  now = new Date()
+  now = new Date(),
+  opts: { importExclusions?: ImportExclusions } = {}
 ): Promise<BackfillState> {
-  const state = initialState(months, now)
+  const state: BackfillState = {
+    ...initialState(months, now),
+    ...(opts.importExclusions ? { importExclusions: opts.importExclusions } : {}),
+  }
   await opsDb.mailboxSyncState.upsert({
     where: { mailboxId },
     create: { mailboxId, backfillState: state as unknown as Prisma.InputJsonValue },
@@ -286,7 +312,18 @@ export async function backfillStep(
         ignoreLabel?.gmailLabelId ?? null,
         exclusions,
         neverImport
-      )
+      ) ||
+      (state.importExclusions &&
+        isExcluded(
+          {
+            from: headers.from ?? null,
+            to: splitAddresses(headers.to),
+            cc: splitAddresses(headers.cc),
+            labelIds: meta.labelIds ?? [],
+            listId: headers['list-id'] ?? null,
+          },
+          state.importExclusions
+        ).excluded)
     )
       skipped += 1
     else survivors.push(id)
