@@ -26,6 +26,9 @@ import { startBackfill, type BackfillState } from '../../gmail/backfill'
 import { importLedger } from '../budget'
 import {
   customId,
+  hashOfCustomId,
+  sourceKeyHash,
+  threadIdOfCustomId,
   IMPORT_BATCH_SUBMITTED,
   recordOpenBatch,
   registerBatchCheck,
@@ -133,9 +136,29 @@ export async function mailBackfillPage(input: StagePageInput): Promise<StagePage
     total += Math.max(state.listed, state.queued + state.skipped + state.alreadyStored)
     if (state.phase !== 'done') pending = true
   }
-  return pending
-    ? { done, total: total || null, cursor: null, finished: false, waitMs: 120_000 }
-    : { done, total, cursor: null, finished: true }
+  if (pending) return { done, total: total || null, cursor: null, finished: false, waitMs: 120_000 }
+  // Listing is done, but each listed message is fetched by its own ops.gmail.message.fetch.backfill run in the bulk
+  // lane, hours behind. Later stages read only stored mail, so the stage waits until the stored count stops growing.
+  const stored = await storedBackfill(boxes.map((b) => b.id))
+  const c = input.cursor as { stored?: number; since?: string } | null
+  const grew = c?.stored === undefined || stored > c.stored
+  const since = grew || !c?.since ? new Date().toISOString() : c.since
+  if (Date.now() - Date.parse(since) < mailFetch.settledMs)
+    return {
+      done,
+      total: total || null,
+      cursor: { stored, since },
+      finished: false,
+      waitMs: 120_000,
+    }
+  return { done, total, cursor: null, finished: true }
+}
+
+/** How long the stored backfill count must stand still before the fetches count as finished (a test seam). */
+export const mailFetch = { settledMs: 30 * 60_000 }
+
+async function storedBackfill(mailboxIds: string[]): Promise<number> {
+  return opsDb.mailMessage.count({ where: { mailboxId: { in: mailboxIds }, origin: 'backfill' } })
 }
 
 // ── thread digests ──────────────────────────────────────────────────────────────────────────────────────
@@ -367,7 +390,7 @@ export async function mailCompaniesPage(input: StagePageInput): Promise<StagePag
       )
     }
     requests.push({
-      customId: customId(input.job.id, 'finding_companies', t.id),
+      customId: customId('finding_companies', t.id),
       params: {
         model: P1.MODEL,
         maxTokens: 600,
@@ -501,7 +524,7 @@ export async function mailEnquiriesPage(input: StagePageInput): Promise<StagePag
     })
     made += 1
     requests.push({
-      customId: customId(input.job.id, 'finding_enquiries', t.id),
+      customId: customId('finding_enquiries', t.id),
       params: {
         model: P3.MODEL,
         maxTokens: 4000,
@@ -630,7 +653,7 @@ async function submitCompanyNaming(jobId: string): Promise<string | null> {
     }))
     .filter((r) => r.signatures.length)
     .map((r) => ({
-      customId: customId(jobId, 'finding_enquiries', `co-${r.domain}`),
+      customId: customId('finding_enquiries', `co-${r.domain}`),
       params: {
         model: P2.MODEL,
         maxTokens: 300,
@@ -655,8 +678,6 @@ async function threadText(threadId: string): Promise<string> {
   return ms.map((m) => `${m.subject ?? ''}\n${m.bodyText ?? m.snippet ?? ''}`).join('\n')
 }
 
-const threadOfCustomId = (id: string) => id.split('_').slice(2).join('_')
-
 registerBatchCheck(async (b) => {
   const t = transport()
   if (!t) return 'ended'
@@ -678,7 +699,8 @@ registerBatchResultHandler('classify', async (jobId, b) => {
   let handled = 0
   for (const r of out.results ?? []) {
     if (!r.ok) continue
-    const threadId = threadOfCustomId(r.customId)
+    const threadId = threadIdOfCustomId(r.customId)
+    if (!threadId) continue
     const text = await threadText(threadId)
     const sig = verbatim(r.data.counterpart.signatureQuote, text)
       ? r.data.counterpart.signatureQuote
@@ -733,14 +755,17 @@ registerBatchResultHandler('company', async (jobId, b) => {
     ledger: importLedger(jobId),
     transport: t,
   })
+  // The custom id carries a hash of `co-<domain>`: match it against the job's pending domain candidates.
+  const pending = await opsDb.importCandidate.findMany({
+    where: { jobId, entity: 'company', status: 'pending', sourceKey: { startsWith: 'domain:' } },
+    select: { id: true, payload: true, sourceKey: true },
+  })
+  const byHash = new Map(pending.map((c) => [sourceKeyHash(`co-${c.sourceKey.slice(7)}`), c]))
   let handled = 0
   for (const r of out.results ?? []) {
     if (!r.ok) continue
-    const domain = threadOfCustomId(r.customId).replace(/^co-/, '')
-    const c = await opsDb.importCandidate.findFirst({
-      where: { jobId, entity: 'company', sourceKey: `domain:${domain}`, status: 'pending' },
-      select: { id: true, payload: true },
-    })
+    const hash = hashOfCustomId(r.customId)
+    const c = hash ? byHash.get(hash) : undefined
     if (!c) continue
     const p = c.payload as DomainPayload
     // The name is kept only when the quote it came from is one of the signatures read from the mail.
@@ -778,7 +803,8 @@ registerBatchResultHandler('enquiry', async (jobId, b) => {
   let handled = 0
   for (const r of out.results ?? []) {
     if (!r.ok) continue
-    const threadId = threadOfCustomId(r.customId)
+    const threadId = threadIdOfCustomId(r.customId)
+    if (!threadId) continue
     const text = await threadText(threadId)
     const lines = r.data.lines
       .filter((l) => verbatim(l.quote, text))

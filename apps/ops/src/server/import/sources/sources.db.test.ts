@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { BatchResultItem } from '@indus/ops-ai'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   buildQueueWorld,
@@ -47,6 +48,8 @@ const legacy = await import('./legacy-admin')
 const zoho = await import('./zoho')
 const { setStorageForTests } = await import('../../storage/storage')
 const { exclusionReason } = await import('../../gmail/backfill')
+const batches = await import('../batches')
+const P1 = await import('../../assistant/prompts/import-classify.v1')
 const { ZohoError } = await import('../../zoho/types')
 
 const TAG = `src${Date.now()}`
@@ -62,6 +65,7 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
     world = await buildQueueWorld(opsDb, TAG)
     mail.mailSource.only = [world.salesId, world.purchaseId]
     mail.mailBatches.transport = () => null
+    mail.mailFetch.settledMs = 0
     legacy.legacyOpts.url = SUPER
     legacy.legacyOpts.schema = SCHEMA
     setStorageForTests(memoryStorage(objects))
@@ -369,6 +373,7 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
         where: { value: { gte: 99_000_000n } },
       })
       await t.importCandidate.deleteMany({ where: { jobId } })
+      await t.aiCall.deleteMany({ where: { importJobId: jobId } })
       await t.importStage.deleteMany({ where: { jobId } })
       await t.storedFile.deleteMany({ where: { path: { startsWith: `${jobId}/` } } })
       await t.importJob.deleteMany({ where: { id: jobId } })
@@ -446,6 +451,88 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
       skippedSenders: 1,
       legacyCountersNote: expect.stringContaining('not trustworthy'),
     })
+  })
+
+  it('a batch result finds its thread again (the custom id keeps the thread id)', async () => {
+    const cand = await opsDb.importCandidate.findFirstOrThrow({
+      where: {
+        jobId,
+        entity: 'company',
+        sourceSystem: 'gmail_sales',
+        sourceKey: { startsWith: 'domain:' },
+      },
+    })
+    const threadId = (cand.payload as { threadIds: string[] }).threadIds[0]!
+    const msg = await opsDb.mailMessage.findFirstOrThrow({
+      where: { threadId, subject: { not: null } },
+    })
+    const quote = msg.subject!
+    const id = batches.customId('finding_companies', threadId)
+    expect(id.length).toBeLessThanOrEqual(64)
+    expect(batches.threadIdOfCustomId(id)).toBe(threadId)
+    const items: BatchResultItem[] = [
+      {
+        customId: id,
+        type: 'succeeded',
+        message: {
+          id: 'm',
+          type: 'message',
+          role: 'assistant',
+          model: P1.MODEL,
+          content: [
+            {
+              type: 'text',
+              citations: null,
+              text: JSON.stringify({
+                kind: 'client_enquiry',
+                counterpart: { name: null, type: 'client', signatureQuote: null },
+                evidence: [{ quote }],
+              }),
+            },
+          ],
+          stop_reason: 'end_turn',
+          stop_sequence: null,
+          usage: { input_tokens: 100, output_tokens: 20 },
+        } as unknown as BatchResultItem extends { message: infer M } ? M : never,
+      },
+      // A custom id in the old, cut form matches nothing and is skipped, not thrown on.
+      {
+        customId: `${jobId.replace(/-/g, '')}_finding_companies_01a2`,
+        type: 'errored',
+        error: 'x',
+      },
+    ]
+    mail.mailBatches.transport = () => ({
+      create: async () => {
+        throw new Error('not used')
+      },
+      retrieve: async (bid) => ({
+        id: bid,
+        status: 'ended',
+        counts: { processing: 0, succeeded: 1, errored: 1, canceled: 0, expired: 0 },
+      }),
+      results: async function* results() {
+        yield* items
+      },
+    })
+    try {
+      const open = {
+        batchId: `msgbatch_${TAG}`,
+        stage: 'finding_companies' as const,
+        reservationId: '',
+        promptVersion: P1.PROMPT_VERSION,
+        submittedAt: new Date().toISOString(),
+        task: 'classify',
+      }
+      await batches.recordOpenBatch(jobId, open)
+      const out = await batches.handleEndedBatch(jobId, open)
+      expect(out.handled).toBe(1)
+      const after = await opsDb.importCandidate.findUniqueOrThrow({ where: { id: cand.id } })
+      expect(after.evidence).toEqual([quote])
+      expect(await batches.openBatch(jobId, open.batchId)).toBeNull()
+    } finally {
+      mail.mailBatches.transport = () => null
+    }
   })
 
   it('a disconnected Zoho pauses only its stage', async () => {
