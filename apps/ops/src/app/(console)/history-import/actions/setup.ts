@@ -21,7 +21,7 @@ import { confirmImportUpload, createImportUploadSlot } from '../../../../server/
  * send mail: the import only reads and proposes.
  */
 const sources = z.array(z.enum(IMPORT_SOURCES)).min(1, 'Choose at least one source.').max(5)
-const months = z.union([z.literal(12), z.literal(24)])
+const months = z.union([z.literal(3), z.literal(12), z.literal(24)])
 
 export const saveImportDraftAction = defineAction({
   name: 'import.save_draft',

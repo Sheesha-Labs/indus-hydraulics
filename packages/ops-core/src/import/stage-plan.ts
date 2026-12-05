@@ -12,6 +12,19 @@ export const IMPORT_SOURCES = [
 ] as const
 export type ImportSourceKey = (typeof IMPORT_SOURCES)[number]
 
+/**
+ * How far back a history import (and the past-mail backfill it starts) reads. 3 months was added for the first
+ * real seed (2026-12-05): enough to load the open work and recent clients without a year of mail.
+ */
+export const HISTORY_MONTHS = [3, 12, 24] as const
+export type HistoryMonths = (typeof HISTORY_MONTHS)[number]
+
+/** A stored or posted range as one of the supported ones; anything else reads 12, the old default. */
+export function toHistoryMonths(n: unknown): HistoryMonths {
+  const v = Number(n)
+  return (HISTORY_MONTHS as readonly number[]).includes(v) ? (v as HistoryMonths) : 12
+}
+
 export const STAGE_KEYS = [
   'reading_mail',
   'finding_companies',

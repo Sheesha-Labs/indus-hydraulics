@@ -326,7 +326,7 @@ const intakeSources = z.strictObject({
 })
 /** S20 (P07): the history import's default range and its one-time AI budget (outside the monthly cap). */
 const historyImport = z.strictObject({
-  monthsDefault: z.union([z.literal(12), z.literal(24)]),
+  monthsDefault: z.union([z.literal(3), z.literal(12), z.literal(24)]),
   budgetUsd: positiveAmount.max(1_000),
 })
 /** S20: never read, store, count by address or show in review (family and personal threads). Owner only. */

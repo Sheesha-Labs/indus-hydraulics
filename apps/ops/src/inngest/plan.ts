@@ -1,25 +1,29 @@
 /**
- * The Inngest concurrency budget (ADR-04; decision 2026-11-23, docs/infra-decisions.md §1).
+ * The Inngest concurrency budget (ADR-04; docs/infra-decisions.md §1).
  *
- * The plan is the FREE plan: 5 concurrent steps, ACCOUNT-WIDE, shared with the website's own Inngest jobs.
- * Ops does not give each function its own slots (11+ functions can never fit 5 that way). Every Ops function
+ * The plan is Pro since 2026-12-05: 100 concurrent steps, ACCOUNT-WIDE, shared with the website's own Inngest
+ * jobs (it was the free plan's 5 until then). Ops does not give each function its own slots. Every Ops function
  * runs in one of three shared lanes: an environment-scoped concurrency key that all functions of the lane queue
  * on together, so Ops as a whole never runs more than the lanes' sum at once.
  *
- *   live   2   reading new mail, the send queue, connect / reconnect: what a person waits for
- *   bulk   1   the 12/24-month past-mail import and the delete-everything purge: never blocks live mail
- *   house  1   crons: heartbeat, safety poll, watch renewal, health, send reconcile
+ *   live   3   reading new mail, the send queue, connect / reconnect: what a person waits for
+ *   bulk   3   the past-mail import, the history import and the delete-everything purge: never blocks live mail
+ *   house  2   crons: heartbeat, safety poll, watch renewal, health, send reconcile
  *
- * 4 for Ops leaves 1 for the website. When all are busy, work waits in Inngest's queue; nothing fails.
- * `concurrency.test.ts` checks every function sits in exactly one lane and that the lanes plus the website's
- * reserve fit the cap.
+ * The lanes are no longer capped by the plan but by the database: every running step holds one `ops_app`
+ * connection (connection_limit=1) and `ops_app` allows 15, with people's page requests and /api/health beside
+ * the jobs. OPS_JOB_CONNECTION_BUDGET keeps the lanes' sum at 8 so 7 stay for requests.
+ * `concurrency.test.ts` checks every function sits in exactly one lane and that the lanes fit both limits.
  */
-export const OPS_INNGEST_CONCURRENCY_CAP = 5
+export const OPS_INNGEST_CONCURRENCY_CAP = 100
+
+/** ops_app connections the lanes may hold at once (CONNECTION LIMIT 15, less requests and health). */
+export const OPS_JOB_CONNECTION_BUDGET = 8
 
 /** Slots left for the website's jobs on the shared account. */
 export const WEBSITE_RESERVE = 1
 
-export const OPS_LANES = { live: 2, bulk: 1, house: 1 } as const
+export const OPS_LANES = { live: 3, bulk: 3, house: 2 } as const
 
 export type OpsLane = keyof typeof OPS_LANES
 

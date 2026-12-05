@@ -10,6 +10,8 @@ import { localDatabaseUrl } from '../../mail-send/testing/fixture'
  *              a fixed status is used; the ref keeps a legacy ENQ code or takes the reserved block
  *   quotation  number verbatim, base and revision parsed, origin set; a first issue is an issued_number, a revision
  *              is not; an orphan kept without an enquiry gets a closed placeholder enquiry
+ *   run again  an enquiry a later job proposes again becomes the record the first made (never a duplicate);
+ *              accepting an enquiry accepts the quotation board 119 shows on its row (2026-12-05)
  */
 const DB_URL = localDatabaseUrl()
 const SUPER = 'postgresql://postgres:postgres@localhost:54329/ops_s04'
@@ -42,6 +44,7 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
   let userId: string
   let jobId: string
   let existingId: string
+  let job2 = ''
 
   beforeAll(async () => {
     userId = (
@@ -87,8 +90,10 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
       await t.supplierProfile.deleteMany({ where: { companyId: { in: ids('company') } } })
       await t.company.deleteMany({ where: { id: { in: [...ids('company'), existingId] } } })
       await t.importedRecord.deleteMany({ where: { jobId } })
-      await t.importCandidate.deleteMany({ where: { jobId } })
-      await t.importJob.deleteMany({ where: { id: jobId } })
+      await t.importCandidate.deleteMany({
+        where: { jobId: { in: [jobId, job2].filter(Boolean) } },
+      })
+      await t.importJob.deleteMany({ where: { id: { in: [jobId, job2].filter(Boolean) } } })
     })
     await su.$disconnect()
     await opsDb.$disconnect()
@@ -324,5 +329,67 @@ describe.skipIf(!DB_URL)('history import materialisers · local database', () =>
         where: { sequenceKey: 'quotation', formatted: { startsWith: Q(2) } },
       })
     ).toBe(0)
+  })
+
+  it('run again: the enquiry an earlier job made is reused; accepting an enquiry brings its matched quotation', async () => {
+    const key = `gmail:sales:${TAG}-again`
+    const payload = {
+      title: `Fittings ${TAG}`,
+      companyKey: `domain:${TAG}.client.example`,
+      status: 'quoted',
+      date: '2025-08-01T08:00:00Z',
+      indusQ: [Q(3)],
+    }
+    const e1 = await cand.upsertCandidate({
+      jobId,
+      entity: 'enquiry',
+      sourceSystem: 'gmail_sales',
+      sourceKey: key,
+      payload: payload as never,
+      confidence: 'sure',
+    })
+    const q3 = await cand.upsertCandidate({
+      jobId,
+      entity: 'quotation',
+      sourceSystem: 'zoho_books',
+      sourceKey: `zoho.estimate:${TAG}-3`,
+      payload: {
+        number: Q(3),
+        status: 'sent',
+        currency: 'AED',
+        total: '500',
+        date: '2025-08-02',
+      } as never,
+      confidence: 'likely',
+    })
+    await cand.decideCandidate({ id: e1, decision: { kind: 'accept' }, userId })
+    const first = (await opsDb.importCandidate.findUniqueOrThrow({ where: { id: e1 } })).targetId!
+    expect((await opsDb.importCandidate.findUniqueOrThrow({ where: { id: q3 } })).status).toBe(
+      'accepted'
+    )
+    expect(
+      (
+        await opsDb.quotation.findUniqueOrThrow({
+          where: { number: Q(3) },
+          select: { enquiryId: true },
+        })
+      ).enquiryId
+    ).toBe(first)
+
+    job2 = (await svc.createImportJob({ sources: ['gmail_sales'], monthsBack: 3, userId })).id
+    const e2 = await cand.upsertCandidate({
+      jobId: job2,
+      entity: 'enquiry',
+      sourceSystem: 'gmail_sales',
+      sourceKey: key,
+      payload: payload as never,
+      confidence: 'sure',
+    })
+    await cand.decideCandidate({ id: e2, decision: { kind: 'accept' }, userId })
+    expect((await opsDb.importCandidate.findUniqueOrThrow({ where: { id: e2 } })).targetId).toBe(
+      first
+    )
+    expect(await opsDb.enquiry.count({ where: { title: `Fittings ${TAG}` } })).toBe(1)
+    expect(await opsDb.importedRecord.count({ where: { jobId: job2 } })).toBe(0)
   })
 })

@@ -1,7 +1,7 @@
 import 'server-only'
 import { Prisma } from '@indus/ops-db'
 import { registerMaterialiser } from '../candidates'
-import type { MaterialisedRecord } from '../types'
+import type { ImportSource, MaterialisedRecord, Tx } from '../types'
 import { importedEnquiryRef, originOf, requireClient } from './shared'
 
 /**
@@ -44,8 +44,39 @@ const STAGE = {
   },
 }
 
+/**
+ * The enquiry this candidate already became, if any: a run again (or a second job over the same mail) must not
+ * create it twice, and a thread already worked as a live enquiry stays that enquiry. (2026-12-05: the import had no
+ * such check, so re-running it duplicated every accepted enquiry.)
+ */
+async function alreadyThere(
+  tx: Tx,
+  c: { sourceSystem: ImportSource; sourceKey: string },
+  threadId: string | null | undefined
+): Promise<string | null> {
+  const prior = await tx.importedRecord.findFirst({
+    where: {
+      sourceSystem: c.sourceSystem,
+      sourceKey: c.sourceKey,
+      recordType: 'enquiry',
+      undoneAt: null,
+    },
+    select: { recordId: true },
+  })
+  if (
+    prior &&
+    (await tx.enquiry.findUnique({ where: { id: prior.recordId }, select: { id: true } }))
+  )
+    return prior.recordId
+  if (!threadId) return null
+  const t = await tx.mailThread.findUnique({ where: { id: threadId }, select: { enquiryId: true } })
+  return t?.enquiryId ?? null
+}
+
 registerMaterialiser('enquiry', async (tx, c, ctx) => {
   const p = c.payload as unknown as Payload
+  const existing = await alreadyThere(tx, c, p.threadId)
+  if (existing) return [{ recordType: 'enquiry', recordId: existing, existing: true }]
   const status = ((ctx.choice as { status?: Payload['status'] } | null)?.status ??
     p.status) as Payload['status']
   const clientId = await requireClient(tx, ctx.jobId, p.companyKey)

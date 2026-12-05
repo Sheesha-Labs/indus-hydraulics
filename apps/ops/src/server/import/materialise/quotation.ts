@@ -56,9 +56,25 @@ registerMaterialiser('quotation', async (tx, c, ctx) => {
   const p = c.payload as unknown as Payload
   const n = parseIndusQ(p.number)
   if (!n) throw new SafeError(`${p.number} is not an INDUS/Q number.`)
-  if (await tx.quotation.findUnique({ where: { number: n.canonical }, select: { id: true } }))
+  const there = await tx.quotation.findUnique({
+    where: { number: n.canonical },
+    select: { id: true },
+  })
+  if (there) {
+    // A run again over the same source: the quotation it already became, not an error.
+    const mine = await tx.importedRecord.findFirst({
+      where: {
+        sourceKey: c.sourceKey,
+        recordType: 'quotation',
+        recordId: there.id,
+        undoneAt: null,
+      },
+      select: { id: true },
+    })
+    if (mine) return [{ recordType: 'quotation', recordId: there.id, existing: true }]
     throw new SafeError(`${n.canonical} is already in Operations.`)
-  const choice = (ctx.choice ?? {}) as { orphan?: boolean; threadId?: string }
+  }
+  const choice = (ctx.choice ?? {}) as { orphan?: boolean; threadId?: string; enquiryId?: string }
   const at = p.date ? new Date(p.date) : new Date()
   const clientId = p.customerZohoId
     ? ((
@@ -68,7 +84,10 @@ registerMaterialiser('quotation', async (tx, c, ctx) => {
         })
       )?.id ?? null)
     : null
-  let enquiryId = await enquiryFor(tx, ctx.jobId, p.enquiryKey)
+  // The enquiry it was accepted with (board 119 accepts a matched quotation together with its enquiry).
+  let enquiryId =
+    (typeof choice.enquiryId === 'string' ? choice.enquiryId : null) ??
+    (await enquiryFor(tx, ctx.jobId, p.enquiryKey))
   const out: MaterialisedRecord[] = []
   if (!enquiryId) {
     if (!choice.orphan && p.enquiryKey)

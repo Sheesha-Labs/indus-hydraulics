@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
-import type { ImportSourceKey } from '@indus/ops-core'
+import { toHistoryMonths, type HistoryMonths, type ImportSourceKey } from '@indus/ops-core'
 import { Button, Checkbox, Segmented } from '@indus/ops-ui/controls'
 import { Dropzone } from '@indus/ops-ui/form'
 import { Banner } from '@indus/ops-ui/status'
@@ -36,7 +36,7 @@ const n = (v: number | null | undefined) =>
 export default function ImportSetup({ data }: { data: ImportSetupData }) {
   const [jobId, setJobId] = useState<string | null>(data.draft.id)
   const [sources, setSources] = useState<ImportSourceKey[]>(data.draft.sources)
-  const [months, setMonths] = useState<12 | 24>(data.draft.monthsBack)
+  const [months, setMonths] = useState<HistoryMonths>(data.draft.monthsBack)
   const [est, setEst] = useState<ScopeEstimate | null>(null)
   const [counts, setCounts] = useState({
     rules: data.draft.ruleCount,
@@ -108,9 +108,10 @@ export default function ImportSetup({ data }: { data: ImportSetupData }) {
                   <Segmented
                     size="sm"
                     aria-label="Range"
-                    value={String(months) as '12' | '24'}
-                    onValueChange={(v) => setMonths(v === '12' ? 12 : 24)}
+                    value={String(months) as '3' | '12' | '24'}
+                    onValueChange={(v) => setMonths(toHistoryMonths(v))}
                     options={[
+                      { value: '3', label: '3 months' },
                       { value: '12', label: '12 months' },
                       { value: '24', label: '24 months' },
                     ]}

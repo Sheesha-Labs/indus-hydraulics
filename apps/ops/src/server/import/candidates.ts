@@ -1,4 +1,5 @@
 import 'server-only'
+import { parseIndusQ } from '@indus/ops-core'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import { SafeError } from '../../lib/safe-message'
 import { TX_OPTIONS } from '../../lib/tx-options'
@@ -121,6 +122,68 @@ async function materialiseOne(
       ...(first ? { targetType: first.recordType, targetId: first.recordId } : {}),
     },
   })
+  if (c.entity === 'enquiry' && first?.recordType === 'enquiry')
+    await acceptMatchedQuotations(tx, c, first.recordId, userId)
+}
+
+/**
+ * Board 119 shows a quotation on its enquiry's row (same enquiry key, or an INDUS/Q the enquiry's mail names) and
+ * hides it from the list, so accepting the enquiry is the decision for both: each matched pending quotation is
+ * accepted onto that enquiry. One already in Operations is marked merged into it instead. (2026-12-05: matched
+ * quotations used to stay pending with no way to accept them.)
+ */
+async function acceptMatchedQuotations(
+  tx: Tx,
+  c: Loaded,
+  enquiryId: string,
+  userId: string
+): Promise<void> {
+  const numbers = ((c.payload as { indusQ?: unknown } | null)?.indusQ ?? []) as unknown[]
+  const quotes = await tx.importCandidate.findMany({
+    where: {
+      jobId: c.jobId,
+      entity: 'quotation',
+      status: 'pending',
+      OR: [
+        { payload: { path: ['enquiryKey'], equals: c.sourceKey } },
+        ...numbers
+          .filter((x): x is string => typeof x === 'string')
+          .map((x) => ({ payload: { path: ['number'], equals: x } })),
+      ],
+    },
+    orderBy: { id: 'asc' },
+    select: {
+      id: true,
+      jobId: true,
+      entity: true,
+      sourceSystem: true,
+      sourceKey: true,
+      payload: true,
+      confidence: true,
+      status: true,
+      mergeWithId: true,
+    },
+  })
+  for (const q of quotes) {
+    const number = parseIndusQ(String((q.payload as { number?: unknown }).number ?? ''))?.canonical
+    const there = number
+      ? await tx.quotation.findUnique({ where: { number }, select: { id: true } })
+      : null
+    if (there) {
+      await tx.importCandidate.update({
+        where: { id: q.id },
+        data: {
+          status: 'merged',
+          decidedById: userId,
+          decidedAt: new Date(),
+          targetType: 'quotation',
+          targetId: there.id,
+        },
+      })
+      continue
+    }
+    await materialiseOne(tx, q, userId, { enquiryId })
+  }
 }
 
 /**

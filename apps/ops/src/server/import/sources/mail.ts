@@ -117,10 +117,14 @@ export async function mailBackfillPage(input: StagePageInput): Promise<StagePage
     })
     const state = sync?.backfillState as BackfillState | null
     if (!state || state.months < input.job.monthsBack) {
-      await startBackfill(b.id, input.job.monthsBack)
+      // The import's own exclusions travel with the backfill state. 'continue', not 'requested': the requested
+      // handler would start the backfill again and drop them.
+      await startBackfill(b.id, input.job.monthsBack, new Date(), {
+        importExclusions: importExclusionsSchema.parse(input.job.exclusions ?? {}),
+      })
       await emitEvent({
-        name: 'ops/gmail.backfill.requested',
-        data: { mailboxId: b.id, months: input.job.monthsBack },
+        name: 'ops/gmail.backfill.continue',
+        data: { mailboxId: b.id },
       })
       pending = true
       continue
