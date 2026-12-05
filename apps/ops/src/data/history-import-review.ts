@@ -97,7 +97,7 @@ export async function getReviewCompanies(jobId: string, tab: 'clients' | 'suppli
     if (pairs.length >= 50) break
   }
   const clients = rows.filter((r) => r.type === 'client' || r.type === 'not_a_company')
-  const suppliers = rows.filter((r) => r.type === 'supplier' || r.type === 'forwarder')
+  const suppliers = rows.filter((r) => r.type === 'supplier' || r.type === 'principal' || r.type === 'forwarder')
   const counts = await candidateCounts(jobId, 'company')
   return {
     counts,

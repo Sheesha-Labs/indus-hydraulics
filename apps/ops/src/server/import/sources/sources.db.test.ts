@@ -339,6 +339,25 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
         source: 'upload',
       },
     })
+    // A dropped directory list (2026-12-05): two companies, one by domain, one by name (personal mailbox).
+    const dir = new TextEncoder().encode(
+      'name,type,domain,contact_name,contact_email,refs\n' +
+        `Example Valve Co,supplier,${TAG}.valve.example,A Buyer,a@${TAG}.valve.example,IH-RFQ-2612-P05\n` +
+        `Example Valve Co,supplier,${TAG}.valve.example,B Buyer,b@${TAG}.valve.example,\n` +
+        `Sample Traders,supplier,,,sample.${TAG}@gmail.com,\n`
+    )
+    objects.set(`ops-imports/${jobId}/directory/suppliers.csv`, dir)
+    await su.storedFile.create({
+      data: {
+        bucket: 'ops-imports',
+        path: `${jobId}/directory/suppliers.csv`,
+        filename: 'suppliers.csv',
+        mimeType: 'text/csv',
+        sizeBytes: dir.byteLength,
+        sha256: 'y'.repeat(64),
+        source: 'upload',
+      },
+    })
     await svc.confirmImportWindow(jobId)
     await svc.startImportJob(jobId, userId)
   })
@@ -393,6 +412,9 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
     expect(count('quotation', 'legacy_admin')).toBe(2)
     expect(count('quotation', 'zoho_books')).toBe(1)
     expect(count('quotation', 'uploaded_files')).toBe(1)
+    // The directory list: companies, not an enquiry.
+    expect(count('company', 'uploaded_files')).toBe(2)
+    expect(count('enquiry', 'uploaded_files')).toBe(0)
     expect(count('supplier_quote_line')).toBe(1)
     expect(count('callback')).toBe(1)
     expect(count('order')).toBe(1)

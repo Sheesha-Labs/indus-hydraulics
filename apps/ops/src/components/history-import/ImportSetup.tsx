@@ -222,13 +222,13 @@ export default function ImportSetup({ data }: { data: ImportSetupData }) {
           />
         </div>
         <Dropzone
-          title="Drop folders of old quotation PDFs or Excel trackers"
+          title="Drop folders of old quotation PDFs, Excel trackers or directory lists"
           text={
             folders.length
               ? folders.map((f) => `${f.folder} (${f.files} files) added`).join(' · ')
-              : 'PDF, Excel or Word, 20 MB a file'
+              : 'PDF, Excel, CSV or Word, 20 MB a file. A sheet with the directory columns (name, type, domain …) adds companies.'
           }
-          accept={['.pdf', '.xlsx', '.xls', '.docx']}
+          accept={['.pdf', '.xlsx', '.xls', '.docx', '.csv']}
           upload={async (file) => {
             const id = jobId ?? (await (saving.current ?? ensureDraft()))
             if (!id) return { success: false, error: 'Choose a source first.' }

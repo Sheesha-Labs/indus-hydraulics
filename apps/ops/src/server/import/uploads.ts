@@ -6,19 +6,20 @@ import { OPS_BUCKETS } from '../storage/buckets'
 import { getStorage } from '../storage/storage'
 
 /**
- * Dropped folders on board 116 (S20-T03). PDF, XLSX, XLS and DOCX only, 20 MB each, uploaded straight to
+ * Dropped folders on board 116 (S20-T03). PDF, XLSX, XLS, DOCX and CSV (directory lists, 2026-12-05) only, 20 MB each, uploaded straight to
  * ops-imports under `<jobId>/<folder>/<uuid>.<ext>` with a signed URL; on finalise the bytes are read back, the magic
  * bytes must match the extension, and the file is recorded (stored_file, source 'upload'). A refused object is
  * deleted. The import's "Reading attachments" stage reads them.
  */
 const MAX = 20 * 1024 * 1024
-const EXT = ['pdf', 'xlsx', 'xls', 'docx'] as const
+const EXT = ['pdf', 'xlsx', 'xls', 'docx', 'csv'] as const
 type Ext = (typeof EXT)[number]
 const MIME: Record<Ext, string> = {
   pdf: 'application/pdf',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   xls: 'application/vnd.ms-excel',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  csv: 'text/csv',
 }
 const extOf = (name: string) => name.split('.').pop()?.toLowerCase() ?? ''
 const slug = (s: string) =>
@@ -29,6 +30,19 @@ const slug = (s: string) =>
     .slice(0, 60) || 'files'
 
 export function magicMatches(ext: Ext, head: Uint8Array): boolean {
+  // CSV has no magic bytes: it must be text (no NUL byte in the first 4 KB) and valid UTF-8.
+  if (ext === 'csv') {
+    const start = head.slice(0, 4096)
+    if (start.includes(0)) return false
+    try {
+      new TextDecoder('utf-8', { fatal: true }).decode(
+        start.slice(0, Math.max(0, start.length - 4))
+      )
+      return true
+    } catch {
+      return false
+    }
+  }
   const b = [...head.slice(0, 4)]
   if (ext === 'pdf') return b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46
   if (ext === 'xlsx' || ext === 'docx')
@@ -42,7 +56,7 @@ export async function createImportUploadSlot(
 ) {
   const ext = extOf(file.name)
   if (!(EXT as readonly string[]).includes(ext))
-    throw new SafeError('Only PDF, Excel and Word files can be imported.')
+    throw new SafeError('Only PDF, Excel, CSV and Word files can be imported.')
   if (file.size > MAX) throw new SafeError('Files over 20 MB cannot be imported.')
   const job = await opsDb.importJob.findUnique({ where: { id: jobId }, select: { status: true } })
   if (job?.status !== 'draft') throw new SafeError('Files can be added before the import starts.')
@@ -59,7 +73,7 @@ export async function confirmImportUpload(input: {
 }): Promise<{ fileId: string }> {
   const ext = extOf(input.key) as Ext
   if (
-    !new RegExp(`^${input.jobId}/[a-z0-9-]{1,60}/[0-9a-f-]{36}\\.(pdf|xlsx|xls|docx)$`).test(
+    !new RegExp(`^${input.jobId}/[a-z0-9-]{1,60}/[0-9a-f-]{36}\\.(pdf|xlsx|xls|docx|csv)$`).test(
       input.key
     ) ||
     extOf(input.filename) !== ext
