@@ -1,4 +1,5 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import { opsDb, type Prisma } from '@indus/ops-db'
 import type { StageKey } from '@indus/ops-core'
 
@@ -34,10 +35,47 @@ export function registerBatchCheck(fn: BatchCheck): void {
   checker = fn
 }
 
-export function customId(jobId: string, stage: StageKey, sourceKey: string): string {
-  // Anthropic custom ids are at most 64 characters of [a-zA-Z0-9_-]: the source key is hashed down when long.
-  const raw = `${jobId.replace(/-/g, '')}_${stage}_${sourceKey}`.replace(/[^A-Za-z0-9_-]/g, '-')
-  return raw.length <= 64 ? raw : raw.slice(0, 64)
+/** Two letters per stage keep a custom id short; the id must never lose the source key it stands for. */
+const STAGE_CODE: Record<StageKey, string> = {
+  reading_mail: 'rm',
+  finding_companies: 'fc',
+  finding_enquiries: 'fe',
+  reading_attachments: 'ra',
+  matching_zoho: 'mz',
+  ready_to_review: 'rr',
+}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** The hashed form of a source key that is not a UUID (a company's `co-<domain>`): 40 hex characters. */
+export function sourceKeyHash(sourceKey: string): string {
+  return createHash('sha256').update(sourceKey).digest('hex').slice(0, 40)
+}
+
+/**
+ * A Message Batch custom id (at most 64 characters of [a-zA-Z0-9_-]) that keeps its source key: `<stage>_u<uuid
+ * hex>` for a thread id, which decodes back exactly, else `<stage>_h<sha256>`, which a result handler matches
+ * against the keys it holds. The batch is recorded on its job, so the job id is not in the custom id. (Until
+ * 2026-12-06 the id was `<jobId>_<stage>_<key>` cut to 64 characters: the cut fell inside the thread id, so no
+ * result could be matched back and the handler threw.)
+ */
+export function customId(stage: StageKey, sourceKey: string): string {
+  const code = STAGE_CODE[stage]
+  return UUID.test(sourceKey)
+    ? `${code}_u${sourceKey.replace(/-/g, '').toLowerCase()}`
+    : `${code}_h${sourceKeyHash(sourceKey)}`
+}
+
+/** The thread id a custom id carries, or null when it carries a hash or is not one of ours. */
+export function threadIdOfCustomId(id: string): string | null {
+  const m = /^[a-z]{2}_u([0-9a-f]{32})$/.exec(id)
+  if (!m) return null
+  const h = m[1]!
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
+
+/** The hash a custom id carries, or null. */
+export function hashOfCustomId(id: string): string | null {
+  return /^[a-z]{2}_h([0-9a-f]{40})$/.exec(id)?.[1] ?? null
 }
 
 export async function recordOpenBatch(jobId: string, batch: OpenBatch): Promise<void> {
