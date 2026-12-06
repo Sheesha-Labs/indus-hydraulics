@@ -200,6 +200,13 @@ export type RatingDimensionKey =
   | 'ropeDia'
   | 'ropeCapacityM'
   | 'brakeTorqueNm'
+  // metric ratings, as European makers print them (Bosch Rexroth data sheets)
+  | 'nominalBar'
+  | 'maxBar'
+  | 'flowLpm'
+  | 'powerKw'
+  | 'shaftTorqueNm'
+  | 'nominalVolumeL'
 
 /** Text columns for couplings, pumps, motors and cylinders. */
 export type EquipmentTextKey =
@@ -212,6 +219,7 @@ export type EquipmentTextKey =
   | 'rotation'
   | 'action'
   | 'ratio'
+  | 'nominalSize'
   | CartridgeTextKey
   | LubricationTextKey
 
@@ -594,6 +602,26 @@ function ratingColumns(): VariantColumn[] {
       grouped: true,
     },
     {
+      key: 'nominalBar',
+      label: 'Nominal pressure',
+      unit: 'bar',
+      help: `Nominal (continuous) pressure, ${RATING_HELP}`,
+      grouped: true,
+    },
+    {
+      key: 'maxBar',
+      label: 'Max pressure',
+      unit: 'bar',
+      help: `Maximum pressure, ${RATING_HELP}`,
+      grouped: true,
+    },
+    {
+      key: 'nominalVolumeL',
+      label: 'Nominal volume',
+      unit: 'L',
+      help: 'Nominal volume in litres, as published.',
+    },
+    {
       key: 'flowGpm',
       label: 'Rated flow',
       unit: 'GPM',
@@ -604,6 +632,13 @@ function ratingColumns(): VariantColumn[] {
       label: 'Max flow',
       unit: 'GPM',
       help: `Maximum flow in US gallons per minute, ${RATING_HELP}`,
+    },
+    {
+      key: 'flowLpm',
+      label: 'Flow',
+      unit: 'L/min',
+      help: `Flow in litres per minute: at maximum speed for a pump, the rated or maximum flow for a valve, ${RATING_HELP}`,
+      grouped: true,
     },
     {
       key: 'ratedRpm',
@@ -625,6 +660,19 @@ function ratingColumns(): VariantColumn[] {
       unit: 'lb-in',
       help: 'Maximum output torque, as published.',
       grouped: true,
+    },
+    {
+      key: 'shaftTorqueNm',
+      label: 'Torque',
+      unit: 'Nm',
+      help: 'Shaft torque at the pressure difference the page states, as published.',
+      grouped: true,
+    },
+    {
+      key: 'powerKw',
+      label: 'Max power',
+      unit: 'kW',
+      help: 'Maximum power, as published.',
     },
     {
       key: 'columnLoadLbs',
@@ -708,6 +756,11 @@ const EQUIPMENT_MARKERS: ReadonlySet<string> = new Set([
   'torqueLbIn',
   'outputTorqueNm',
   'linePullDan',
+  // metric-rated pumps, motors, valves and accumulators
+  'nominalBar',
+  'maxBar',
+  'flowLpm',
+  'nominalVolumeL',
 ])
 
 /**
@@ -986,6 +1039,12 @@ export const VARIANT_TEXT_COLUMNS: readonly VariantTextColumn[] = [
     key: 'bodySize',
     label: 'Body size',
     help: 'Nominal body size of the coupling, which sets which halves mate.',
+    lead: true,
+  },
+  {
+    key: 'nominalSize',
+    label: 'Size',
+    help: 'Nominal size (NG) or frame size, as the manufacturer prints it.',
     lead: true,
   },
   { key: 'mount', label: 'Mount', help: 'Mounting flange or pattern, as published.' },

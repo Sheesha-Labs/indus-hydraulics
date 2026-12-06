@@ -1,0 +1,1575 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Bosch Rexroth data sheets (filters)",
+ "imageDir": "",
+ "brandSlug": "bosch-rexroth",
+ "specTemplateSlug": "filter-spec",
+ "categories": [
+  {
+   "slug": "seals-accessories",
+   "name": "Seals & Accessories",
+   "parentSlug": null,
+   "position": 0,
+   "shortDescription": "",
+   "seoTitle": "Seals & Accessories",
+   "seoDescription": "",
+   "focusKeyword": "seals & accessories"
+  },
+  {
+   "slug": "hydraulic-filters",
+   "name": "Hydraulic Filters",
+   "parentSlug": "seals-accessories",
+   "position": 2,
+   "shortDescription": "",
+   "seoTitle": "Hydraulic Filters",
+   "seoDescription": "",
+   "focusKeyword": "hydraulic filters"
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-RX-WO-WE",
+   "slug": "bosch-rexroth-wo-we-filter-maintenance-indicator",
+   "title": "Bosch Rexroth WO / WE Filter Maintenance Indicator",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth wo / we",
+   "descriptionShort": "Bosch Rexroth WO / WE Filter Maintenance Indicator. Sizes 0.8 bar, 1.5 bar and 2.2 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth WO / WE Filter Maintenance Indicator</strong> is a filter maintenance indicator: sizes 0.8 bar, 1.5 bar and 2.2 bar.</p><h3>Key features</h3><ul><li>Modular: electrical switching element added to the standard mechanical indicator</li><li>Mechanical indicator latches (memory function)</li><li>Two-stage warning at 75 % and 100 % of switching pressure on 2SP versions</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.8 bar, 1.5 bar, 2.2 bar</li><li><strong>Nominal pressure:</strong> 10 bar (WO-S01 back-pressure version as listed in RE 51424)</li><li><strong>Mounting:</strong> WO screws into filter housing (max. 50 Nm aluminium; 35 Nm PA6.6); WE plugs onto WO and is held by locking ring DIN 471-16x1 (R900003923), rotatable 360°</li><li><strong>Actuation:</strong> WE: max. 1 A; 150 V AC/DC (M12 versions) or 250 V AC / 200 V DC (EN 175301-803); 2SP/2SPSU 10–30 V DC; max. 20 W / 70 W resistive</li><li><strong>Seals:</strong> NBR (M) or FKM (V)</li><li><strong>Standards:</strong> EN 60529 (IP65 / IP67), EN 175301-803, IEC 60947-5-2 mating connectors</li><li><strong>Weight:</strong> WE with M12x1: 0.1 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 51450.</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Type</th><th>Variant</th><th>Switching pressure / switching points</th><th>Details</th><th>Material no.</th></tr></thead><tbody><tr><td>WO-S01-0.8-M-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>0.8 bar</td><td>Seal NBR; housing Aluminium; nominal pressure 10 bar</td><td>R928038773</td></tr><tr><td>WO-S01-0.8-V-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>0.8 bar</td><td>Seal FKM; housing Aluminium; nominal pressure 10 bar</td><td>R928038772</td></tr><tr><td>WO-S01-1.5-M-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>1.5 bar</td><td>Seal NBR; housing Aluminium; nominal pressure 10 bar</td><td>R928038776</td></tr><tr><td>WO-S01-1.5-V-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>1.5 bar</td><td>Seal FKM; housing Aluminium; nominal pressure 10 bar</td><td>R928038774</td></tr><tr><td>WO-S01-2.2-M-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>2.2 bar</td><td>Seal NBR; housing Aluminium; nominal pressure 10 bar</td><td>R901025310</td></tr><tr><td>WO-S01-2.2-V-10</td><td>WO mechanical-optical (back pressure, S01)</td><td>2.2 bar</td><td>Seal FKM; housing Aluminium; nominal pressure 10 bar</td><td>R901066232</td></tr><tr><td>WO-S01-2.2-M-10-PA</td><td>WO mechanical-optical (back pressure, S01)</td><td>2.2 bar</td><td>Seal NBR; housing Plastic PA; nominal pressure 10 bar</td><td>R928038771</td></tr><tr><td>WO-S01-2.2-V-10-PA</td><td>WO mechanical-optical (back pressure, S01)</td><td>2.2 bar</td><td>Seal FKM; housing Plastic PA; nominal pressure 10 bar</td><td>R928038769</td></tr><tr><td>WE-1SP-M12x1</td><td>WE electronic switching element</td><td>1 (changeover)</td><td>Connector M12x1, 4-pole; LEDs: No</td><td>R928028409</td></tr><tr><td>WE-2SP-M12x1</td><td>WE electronic switching element</td><td>2 (NO at 75 % / NC at 100 %)</td><td>Connector M12x1, 4-pole; LEDs: 3 LEDs</td><td>R928028410</td></tr><tr><td>WE-2SPSU-M12x1</td><td>WE electronic switching element</td><td>2, with signal suppression up to 30 °C</td><td>Connector M12x1, 4-pole; LEDs: 3 LEDs</td><td>R928028411</td></tr><tr><td>WE-1SP-EN175301-803</td><td>WE electronic switching element</td><td>1 (normally closed)</td><td>Connector EN 175301-803, 2-pole; LEDs: No</td><td>R928036318</td></tr></tbody></table><h3>Controls</h3><ul><li>WO – mechanical-optical, bistable (memory) indicator</li><li>WE-1SP – 1 switching point</li><li>WE-2SP – 2 switching points (75 % / 100 %), 3 LEDs</li><li>WE-2SPSU – as 2SP with signal suppression below 30 °C (cold start)</li></ul><h3>Options</h3><ul><li>Cold-start signal suppression (2SPSU, aluminium WO only)</li><li>LED status display (green stand-by, yellow 75 %, red 100 %)</li><li>Mating connectors R900031155 (screw terminal) / R900064381 (3 m PVC cable)</li></ul><h3>Reading the type code</h3><p>A typical WO / WE type code reads <strong>WO-S01-2.2-M-10</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> W – maintenance indicator</li><li><strong>02</strong> O – mechanical-optical</li><li><strong>03</strong> S01 – back pressure, modular design</li><li><strong>04</strong> Switching pressure 0.8 / 1.5 / 2.2 bar (0.8 and 1.5 only in aluminium)</li><li><strong>05</strong> Seal M NBR, V FKM</li><li><strong>06</strong> Max. nominal pressure 10 bar</li><li><strong>07</strong> Housing: PA plastic (2.2 bar only) or aluminium (no code)</li><li><strong>WE</strong> WE – type of signal 1SP / 2SP / 2SPSU – connector M12x1 or EN175301-803 (EN connector only with 1SP)</li></ul><h3>Applications</h3><ul><li>Clogging monitoring of Rexroth return-line and inline filters</li></ul><h3>Series status</h3><p>Bosch Rexroth lists this series as legacy, with Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for this item as its successor. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-10te-tank-mounted-return-line-filter\">Bosch Rexroth 10TE Tank-Mounted Return Line Filter</a></li><li><a href=\"/p/bosch-rexroth-filter-elements-replacement-filter-elements\">Bosch Rexroth Filter Elements Replacement Filter Elements</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 51450. Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth WO / WE Filter Maintenance Indicator",
+   "seoDescription": "Bosch Rexroth WO / WE filter maintenance indicator: sizes 0.8 bar, 1.5 bar and 2.2 bar. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth WO / WE come in?",
+     "answer": "Bosch Rexroth lists the WO / WE in sizes 0.8 bar, 1.5 bar and 2.2 bar. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the WO / WE rated for?",
+     "answer": "Bosch Rexroth rates the WO / WE at 10 bar (WO-S01 back-pressure version as listed in RE 51424) nominal, per data sheet RE 51450. Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which controls are available for the WO / WE?",
+     "answer": "Rexroth offers WO – mechanical-optical, bistable (memory) indicator, WE-1SP – 1 switching point, WE-2SP – 2 switching points (75 % / 100 %), 3 LEDs and WE-2SPSU – as 2SP with signal suppression below 30 °C (cold start). The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "How do I read a WO / WE type code?",
+     "answer": "A typical code is WO-S01-2.2-M-10. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the WO / WE still available?",
+     "answer": "Bosch Rexroth lists this series as legacy; the successor is Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for this item. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth WO / WE units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Filter maintenance (clogging) indicator: mechanical-optical indicator WO with plug-on electronic switching element WE",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "WO / WE",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 51450",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "WO screws into filter housing (max. 50 Nm aluminium; 35 Nm PA6.6); WE plugs onto WO and is held by locking ring DIN 471-16x1 (R900003923), rotatable 360°",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "mount_style"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "WE with M12x1: 0.1 kg",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "NBR (M) or FKM (V)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "EN 60529 (IP65 / IP67), EN 175301-803, IEC 60947-5-2 mating connectors",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "R901025310",
+    "R901066232",
+    "R928028409",
+    "R928028410",
+    "R928028411",
+    "R928036318",
+    "R928038769",
+    "R928038771",
+    "R928038772",
+    "R928038773",
+    "R928038774",
+    "R928038776",
+    "RE 51450",
+    "RE51450",
+    "Rexroth WO / WE",
+    "WE-1SP-EN175301-803",
+    "WE-1SP-M12x1",
+    "WE-2SP-M12x1",
+    "WE-2SPSU-M12x1",
+    "WO / WE",
+    "WO-S01-0.8-M-10",
+    "WO-S01-0.8-V-10",
+    "WO-S01-1.5-M-10",
+    "WO-S01-1.5-V-10",
+    "WO-S01-2.2-M-10",
+    "WO-S01-2.2-M-10-PA",
+    "WO-S01-2.2-V-10",
+    "WO-S01-2.2-V-10-PA",
+    "WO/WE"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-0-8-M-10",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "WO-S01-0.8-M-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-0-8-V-10",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "WO-S01-0.8-V-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-1-5-M-10",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "WO-S01-1.5-M-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-1-5-V-10",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "WO-S01-1.5-V-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-2-2-M-10",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "WO-S01-2.2-M-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-2-2-V-10",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "WO-S01-2.2-V-10"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-2-2-M-10-PA",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "WO-S01-2.2-M-10-PA"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WO-S01-2-2-V-10-PA",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "WO-S01-2.2-V-10-PA"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WE-1SP-M12X1",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "WE-1SP-M12x1"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WE-2SP-M12X1",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "WE-2SP-M12x1"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WE-2SPSU-M12X1",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "WE-2SPSU-M12x1"
+     }
+    },
+    {
+     "partNumber": "IH-RX-WO-WE-WE-1SP-EN175301-803",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "WE-1SP-EN175301-803"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-7SL-50SL",
+   "slug": "bosch-rexroth-7-sl-50-sl-inline-cartridge-filter",
+   "title": "Bosch Rexroth 7 SL / 50 SL Inline Cartridge Filter",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth 7 sl / 50 sl",
+   "descriptionShort": "Bosch Rexroth 7 SL / 50 SL Inline Cartridge Filter. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth 7 SL / 50 SL Inline Cartridge Filter</strong> is an inline cartridge filter.</p><h3>Series status</h3><p>Bosch Rexroth lists this series as legacy, with Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for these series as its successor. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-filter-elements-replacement-filter-elements\">Bosch Rexroth Filter Elements Replacement Filter Elements</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p>",
+   "seoTitle": "Bosch Rexroth 7 SL / 50 SL Inline Cartridge Filter",
+   "seoDescription": "Bosch Rexroth 7 SL / 50 SL inline cartridge filter. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "Is the 7 SL / 50 SL still available?",
+     "answer": "Bosch Rexroth lists this series as legacy; the successor is Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for these series. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth 7 SL / 50 SL units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Inline cartridge (screw-in element) filters for mobile hydraulics",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "7 SL / 50 SL",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "7 SL / 50 SL",
+    "7SL/50SL",
+    "Rexroth 7 SL / 50 SL"
+   ],
+   "images": [],
+   "variants": [],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-FILTER-ELEMENTS",
+   "slug": "bosch-rexroth-filter-elements-replacement-filter-elements",
+   "title": "Bosch Rexroth Filter Elements Replacement Filter Elements",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth filter elements",
+   "descriptionShort": "Bosch Rexroth Filter Elements Replacement Filter Elements. 18 sizes (0004 to 2500). Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth Filter Elements Replacement Filter Elements</strong> is a replacement filter elements: 18 sizes (0004 to 2500).</p><h3>Key features</h3><ul><li>Radially pleated media around a perforated support tube, bonded to end caps</li><li>Preferred-program elements are zinc-free to avoid zinc-soap formation with HFA/HFC and bio-oils</li><li>Multi-layer glass-fibre media for high dirt holding and low initial Δp</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0004, 0040, 0045, 0055, 0063, 0100, 0120, 0130, 0150, 0160, 0200, 0250, 0270, 0400, 0630, 1000, 2000, 2500</li><li><strong>Maximum pressure:</strong> Element differential pressure stability 30 / 160 / 330 bar</li><li><strong>Mounting:</strong> Insert element; flow outside to inside</li><li><strong>Hydraulic fluid:</strong> Mineral oils, HFA/HFC, synthetic and bio-degradable fluids (zinc-free elements)</li><li><strong>Fluid temperature:</strong> Seal NBR –40 … +100 °C; FKM –20 … +210 °C; media limits e.g. glass fibre to +160 °C, paper to +130 °C, fleece VS to +80 °C</li><li><strong>Filtration:</strong> Glass fibre H1XL/H3XL/H6XL/H10XL/H20XL (ISO 16889 absolute); metal fibre M5/M10; paper P10/P25; fleece VS25/40/60; wire mesh G10…G800 (cleanable); water-absorbing AS3…AS20; attainable cleanliness up to ISO 12/8/3</li><li><strong>Seals:</strong> NBR (M) or FKM (V)</li><li><strong>Standards:</strong> DIN 24550, ISO 16889, ISO 3968, ISO 4406</li><li><strong>Weight:</strong> 0.1 … 9.14 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 51420 (2014-05).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Element</th><th>Type</th><th>Size standard</th><th>Δp stability options (bar)</th><th>Mat. no. H3XL</th><th>Mat. no. H6XL</th><th>Mat. no. H10XL</th></tr></thead><tbody><tr><td>1.0040</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005835</td><td>R928005836</td><td>R928005837</td></tr><tr><td>1.0063</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005853</td><td>R928005854</td><td>R928005855</td></tr><tr><td>1.0100</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005871</td><td>R928005872</td><td>R928005873</td></tr><tr><td>1.0130</td><td>1.</td><td>Rexroth standard</td><td>30 (A) or 160 (C)</td><td>R928037178</td><td>R928045104</td><td>R928037180</td></tr><tr><td>1.0150</td><td>1.</td><td>Rexroth standard</td><td>30 (A) or 160 (C)</td><td>R928037181</td><td>R928037182</td><td>R928037183</td></tr><tr><td>1.0160</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005889</td><td>R928005890</td><td>R928005891</td></tr><tr><td>1.0250</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005925</td><td>R928005926</td><td>R928005927</td></tr><tr><td>1.0400</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005961</td><td>R928005962</td><td>R928005963</td></tr><tr><td>1.0630</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928005997</td><td>R928005998</td><td>R928005999</td></tr><tr><td>1.1000</td><td>1.</td><td>DIN 24550</td><td>30 (A) or 160 (C)</td><td>R928006033</td><td>R928006034</td><td>R928006035</td></tr><tr><td>1.2000</td><td>1.</td><td>Rexroth standard</td><td>30 (A) or 160 (C)</td><td>R928041312</td><td>R928048158</td><td>R928040797</td></tr><tr><td>1.2500</td><td>1.</td><td>Rexroth standard</td><td>30 (A) or 160 (C)</td><td>R928041314</td><td>R928046806</td><td>R928040800</td></tr><tr><td>2.0040</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006645</td><td>R928006646</td><td>R928006647</td></tr><tr><td>2.0063</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006699</td><td>R928006700</td><td>R928006701</td></tr><tr><td>2.0100</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006753</td><td>R928006754</td><td>R928006755</td></tr><tr><td>2.0130</td><td>2.</td><td>Rexroth standard</td><td>30 (A) or 330 (B)</td><td>R928022274</td><td>R928022275</td><td>R928022276</td></tr><tr><td>2.0150</td><td>2.</td><td>Rexroth standard</td><td>30 (A) or 330 (B)</td><td>R928022283</td><td>R928022284</td><td>R928022285</td></tr><tr><td>2.0160</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006807</td><td>R928006808</td><td>R928006809</td></tr><tr><td>2.0250</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006861</td><td>R928006862</td><td>R928006863</td></tr><tr><td>2.0400</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006915</td><td>R928006916</td><td>R928006917</td></tr><tr><td>2.0630</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928006969</td><td>R928006970</td><td>R928006971</td></tr><tr><td>2.1000</td><td>2.</td><td>DIN 24550</td><td>30 (A) or 330 (B)</td><td>R928007023</td><td>R928007024</td><td>R928007025</td></tr></tbody></table><p><strong>Assignment of element types to filter series (RE 51420/2014-05)</strong></p><table><thead><tr><th>Element type</th><th>Filter series (data sheet)</th></tr></thead><tbody><tr><td>1.</td><td>40FLE(N) 51401, 100FLE(N) 51402, 40FLD(N) 51408, 100FLD(N) 51409, 40FLDK(N) 51407, 63FLDK(N) 51445, 10TE(N) 51424, 10FRE(N) 51425, 10TD(N) 51454</td></tr><tr><td>2.</td><td>40LE(N)/100LE(N) 51400, 50LE(N) 51447, 110LE(N) 51448, 245LE(N) 51421, 350LE(N) 51422, 445LEN 51423, 16FE 51403, 40LD/160LD 51406, 50LD 51453, 150LD 51446, 400LD 51429, 16FD 51410, 250/450FE 51405, 245PSF 51418, 350PSF 51419, 450PBF 51417</td></tr><tr><td>2.Z</td><td>320PZR sandwich plate filter 51427; 320PZR/PZL-2X 51468</td></tr></tbody></table><p><strong>Type 2.Z elements for 320PZR sandwich plate filter (RE 51420/2014-05)</strong></p><table><thead><tr><th>Element</th><th>H3PZ</th><th>H6PZ</th><th>H10PZ</th></tr></thead><tbody><tr><td>2.Z025</td><td>R928051771</td><td>R928053299</td><td>R928051773</td></tr><tr><td>2.Z075</td><td>R928051775</td><td>R928051776</td><td>R928051777</td></tr><tr><td>2.Z125</td><td>R928051779</td><td>R928051780</td><td>R928051781</td></tr></tbody></table><h3>Options</h3><ul><li>High-pressure-stable elements (160/330 bar Δp)</li><li>Special adhesive and stainless parts for high temperature</li><li>Water-absorbing Aquasorb media</li><li>Cleanable wire mesh media</li></ul><h3>Reading the type code</h3><p>A typical Filter Elements type code reads <strong>1.0040 H10XL-A00-0-M</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> Design: 1. or 2. (2.Z for sandwich plate filter)</li><li><strong>02</strong> Size: DIN 24550 0040–1000; Rexroth sizes (type 1: 0045, 0055, 0120, 0130, 0150, 0200, 0270, 2000, 2500; type 2: 0004, 0130, 0150, 0058, 0059)</li><li><strong>03</strong> Filter rating/material: G10–G800, P10/P25, VS25–VS60, H1XL–H20XL, M5/M10, AS3–AS20</li><li><strong>04</strong> Δp stability: A 30 bar; C 160 bar (type 1); B 330 bar (type 2)</li><li><strong>05</strong> Adhesive: 0 standard, H special (with FKM only)</li><li><strong>06</strong> Material: 0 standard, V stainless 1.4571</li><li><strong>07</strong> Bypass: 0 none (2.0058/2.0059: 6 = bypass 3 bar)</li><li><strong>08</strong> Seal: M NBR, V FKM</li></ul><h3>Applications</h3><ul><li>Replacement elements for Rexroth inline, duplex, return-line, block-mounting and sandwich-plate filters</li></ul><h3>Series status</h3><p>Bosch Rexroth lists this series as legacy, with Filter line continued by Hengst Filtration GmbH (Hengst RE 51424/2025-02 refers to Hengst element data sheet 51515) as its successor. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-10te-tank-mounted-return-line-filter\">Bosch Rexroth 10TE Tank-Mounted Return Line Filter</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 51420 (2014-05). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth Filter Elements Replacement Filter Elements",
+   "seoDescription": "Bosch Rexroth Filter Elements replacement filter elements: 18 sizes (0004 to 2500). Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth Filter Elements come in?",
+     "answer": "Bosch Rexroth lists the Filter Elements in 18 sizes (0004 to 2500). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the Filter Elements rated for?",
+     "answer": "Bosch Rexroth rates the Filter Elements at Element differential pressure stability 30 / 160 / 330 bar maximum, per data sheet RE 51420 (2014-05). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the Filter Elements?",
+     "answer": "The data sheet gives fluids: Mineral oils, HFA/HFC, synthetic and bio-degradable fluids (zinc-free elements); fluid temperature Seal NBR –40 … +100 °C; FKM –20 … +210 °C; media limits e.g. glass fibre to +160 °C, paper to +130 °C, fleece VS to +80 °C; cleanliness Glass fibre H1XL/H3XL/H6XL/H10XL/H20XL (ISO 16889 absolute); metal fibre M5/M10; paper P10/P25; fleece VS25/40/60; wire mesh G10…G800 (cleanable); water-absorbing AS3…AS20; attainable cleanliness up to ISO 12/8/3. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read a Filter Elements type code?",
+     "answer": "A typical code is 1.0040 H10XL-A00-0-M. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the Filter Elements still available?",
+     "answer": "Bosch Rexroth lists this series as legacy; the successor is Filter line continued by Hengst Filtration GmbH (Hengst RE 51424/2025-02 refers to Hengst element data sheet 51515). We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth Filter Elements units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Replacement filter elements for Rexroth industrial filters (DIN 24550 and Rexroth sizes)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "Filter Elements",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 51420 (2014-05)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "Glass fibre H1XL/H3XL/H6XL/H10XL/H20XL (ISO 16889 absolute); metal fibre M5/M10; paper P10/P25; fleece VS25/40/60; wire mesh G10…G800 (cleanable); water-absorbing AS3…AS20; attainable cleanliness up to ISO 12/8/3",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "Element differential pressure stability 30 / 160 / 330 bar",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Insert element; flow outside to inside",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "mount_style"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "0.1 … 9.14 kg",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils, HFA/HFC, synthetic and bio-degradable fluids (zinc-free elements)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "Seal NBR –40 … +100 °C; FKM –20 … +210 °C; media limits e.g. glass fibre to +160 °C, paper to +130 °C, fleece VS to +80 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "NBR (M) or FKM (V)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN 24550, ISO 16889, ISO 3968, ISO 4406",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "1.0040 H10XL-A00-0-M",
+    "1.0040 H3XL-A00-0-M",
+    "1.0040 H6XL-A00-0-M",
+    "1.0063 H10XL-A00-0-M",
+    "1.0063 H3XL-A00-0-M",
+    "1.0063 H6XL-A00-0-M",
+    "1.0100 H10XL-A00-0-M",
+    "1.0100 H3XL-A00-0-M",
+    "1.0100 H6XL-A00-0-M",
+    "1.0130 H10XL-A00-0-M",
+    "1.0130 H3XL-A00-0-M",
+    "1.0130 H6XL-A00-0-M",
+    "1.0150 H10XL-A00-0-M",
+    "1.0150 H3XL-A00-0-M",
+    "1.0150 H6XL-A00-0-M",
+    "1.0160 H10XL-A00-0-M",
+    "1.0160 H3XL-A00-0-M",
+    "1.0160 H6XL-A00-0-M",
+    "1.0250 H10XL-A00-0-M",
+    "1.0250 H3XL-A00-0-M",
+    "1.0250 H6XL-A00-0-M",
+    "1.0400 H10XL-A00-0-M",
+    "1.0400 H3XL-A00-0-M",
+    "1.0400 H6XL-A00-0-M",
+    "1.0630 H10XL-A00-0-M",
+    "1.0630 H3XL-A00-0-M",
+    "1.0630 H6XL-A00-0-M",
+    "1.1000 H10XL-A00-0-M",
+    "1.1000 H3XL-A00-0-M",
+    "1.1000 H6XL-A00-0-M",
+    "1.2000 H10XL-A00-0-M",
+    "1.2000 H3XL-A00-0-M",
+    "1.2000 H6XL-A00-0-M",
+    "1.2500 H10XL-A00-0-M",
+    "1.2500 H3XL-A00-0-M",
+    "1.2500 H6XL-A00-0-M",
+    "2.0040 H10XL-A00-0-M",
+    "2.0040 H3XL-A00-0-M",
+    "2.0040 H6XL-A00-0-M",
+    "2.0063 H10XL-A00-0-M",
+    "2.0063 H3XL-A00-0-M",
+    "2.0063 H6XL-A00-0-M",
+    "2.0100 H10XL-A00-0-M",
+    "2.0100 H3XL-A00-0-M",
+    "2.0100 H6XL-A00-0-M",
+    "2.0130 H10XL-A00-0-M",
+    "2.0130 H3XL-A00-0-M",
+    "2.0130 H6XL-A00-0-M",
+    "2.0150 H10XL-A00-0-M",
+    "2.0150 H3XL-A00-0-M",
+    "2.0150 H6XL-A00-0-M",
+    "2.0160 H10XL-A00-0-M",
+    "2.0160 H3XL-A00-0-M",
+    "2.0160 H6XL-A00-0-M",
+    "2.0250 H10XL-A00-0-M",
+    "2.0250 H3XL-A00-0-M",
+    "2.0250 H6XL-A00-0-M",
+    "2.0400 H10XL-A00-0-M",
+    "2.0400 H3XL-A00-0-M",
+    "2.0400 H6XL-A00-0-M",
+    "2.0630 H10XL-A00-0-M",
+    "2.0630 H3XL-A00-0-M",
+    "2.0630 H6XL-A00-0-M",
+    "2.1000 H10XL-A00-0-M",
+    "2.1000 H3XL-A00-0-M",
+    "2.1000 H6XL-A00-0-M",
+    "Filter Elements",
+    "FilterElements",
+    "R928005835",
+    "R928005836",
+    "R928005837",
+    "R928005853",
+    "R928005854",
+    "R928005855",
+    "R928005871",
+    "R928005872",
+    "R928005873",
+    "R928005889",
+    "R928005890",
+    "R928005891",
+    "R928005925",
+    "R928005926",
+    "R928005927",
+    "R928005961",
+    "R928005962",
+    "R928005963",
+    "R928005997",
+    "R928005998",
+    "R928005999",
+    "R928006033",
+    "R928006034",
+    "R928006035",
+    "R928006645",
+    "R928006646",
+    "R928006647",
+    "R928006699",
+    "R928006700",
+    "R928006701",
+    "R928006753",
+    "R928006754",
+    "R928006755",
+    "R928006807",
+    "R928006808",
+    "R928006809",
+    "R928006861",
+    "R928006862",
+    "R928006863",
+    "R928006915",
+    "R928006916",
+    "R928006917",
+    "R928006969",
+    "R928006970",
+    "R928006971",
+    "R928007023",
+    "R928007024",
+    "R928007025",
+    "R928022274",
+    "R928022275",
+    "R928022276",
+    "R928022283",
+    "R928022284",
+    "R928022285",
+    "R928037178",
+    "R928037180",
+    "R928037181",
+    "R928037182",
+    "R928037183",
+    "R928040797",
+    "R928040800",
+    "R928041312",
+    "R928041314",
+    "R928045104",
+    "R928046806",
+    "R928048158",
+    "RE 51420",
+    "RE51420",
+    "Rexroth Filter Elements"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0040",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "1.0040",
+      "weightKg": 0.16
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0063",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "1.0063",
+      "weightKg": 0.24
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0100",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "1.0100",
+      "weightKg": 0.38
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0130",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "1.0130",
+      "weightKg": 0.59
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0150",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "1.0150",
+      "weightKg": 0.67
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0160",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "1.0160",
+      "weightKg": 0.74
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0250",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "1.0250",
+      "weightKg": 1.075
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0400",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "1.0400",
+      "weightKg": 1.48
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-0630",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "1.0630",
+      "weightKg": 2.42
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-1000",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "1.1000",
+      "weightKg": 3.44
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-2000",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "1.2000",
+      "weightKg": 4.8
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-1-2500",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "1.2500",
+      "weightKg": 9.14
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0040",
+     "position": 12,
+     "dimensions": {
+      "nominalSize": "2.0040",
+      "weightKg": 0.1
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0063",
+     "position": 13,
+     "dimensions": {
+      "nominalSize": "2.0063",
+      "weightKg": 0.175
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0100",
+     "position": 14,
+     "dimensions": {
+      "nominalSize": "2.0100",
+      "weightKg": 0.28
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0130",
+     "position": 15,
+     "dimensions": {
+      "nominalSize": "2.0130",
+      "weightKg": 0.29
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0150",
+     "position": 16,
+     "dimensions": {
+      "nominalSize": "2.0150",
+      "weightKg": 0.32
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0160",
+     "position": 17,
+     "dimensions": {
+      "nominalSize": "2.0160",
+      "weightKg": 0.5
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0250",
+     "position": 18,
+     "dimensions": {
+      "nominalSize": "2.0250",
+      "weightKg": 0.75
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0400",
+     "position": 19,
+     "dimensions": {
+      "nominalSize": "2.0400",
+      "weightKg": 1.14
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-0630",
+     "position": 20,
+     "dimensions": {
+      "nominalSize": "2.0630",
+      "weightKg": 1.5
+     }
+    },
+    {
+     "partNumber": "IH-RX-FILTER-ELEMENTS-2-1000",
+     "position": 21,
+     "dimensions": {
+      "nominalSize": "2.1000",
+      "weightKg": 2.58
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-TLF",
+   "slug": "bosch-rexroth-tlf-tank-breather-filter",
+   "title": "Bosch Rexroth TLF Tank Breather Filter",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth tlf",
+   "descriptionShort": "Bosch Rexroth TLF Tank Breather Filter. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth TLF Tank Breather Filter</strong> is a tank breather filter.</p><h3>Series status</h3><p>Bosch Rexroth lists this series as legacy, with Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for TLF as its successor. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-10te-tank-mounted-return-line-filter\">Bosch Rexroth 10TE Tank-Mounted Return Line Filter</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p>",
+   "seoTitle": "Bosch Rexroth TLF Tank Breather Filter",
+   "seoDescription": "Bosch Rexroth TLF tank breather filter. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "Is the TLF still available?",
+     "answer": "Bosch Rexroth lists this series as legacy; the successor is Rexroth filter line continued by Hengst Filtration GmbH (inferred from Hengst-issued RE 51424/2025-02); not confirmed for TLF. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth TLF units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Tank breather (air) filter, versions TLF I, TLF II, TLF III",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "TLF",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "Rexroth TLF",
+    "TLF"
+   ],
+   "images": [],
+   "variants": [],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-ABUKG-4X",
+   "slug": "bosch-rexroth-abukg-filter-cooler-unit-series-4x",
+   "title": "Bosch Rexroth ABUKG Filter Cooler Unit, Series 4X",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth abukg",
+   "descriptionShort": "Bosch Rexroth ABUKG Filter Cooler Unit, Series 4X. 10 sizes (4 to 75); up to 10 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth ABUKG Filter Cooler Unit, Series 4X</strong> is a filter cooler unit: 10 sizes (4 to 75), rated up to 10 bar and flows up to 186 L/min.</p><h3>Key features</h3><ul><li>Self-contained off-line circuit: pump, low-pressure inline filter with electrical indicator, plate heat exchanger and water valve</li><li>Filtration and cooling in a bypass loop independent of the machine duty cycle</li><li>Water valve included in scope of delivery</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 4, 7.5, 11, 15, 22, 30, 37, 45, 55, 75</li><li><strong>Maximum pressure:</strong> 10 bar</li><li><strong>Maximum flow:</strong> 186 l/min</li><li><strong>Speed:</strong> 1450 min⁻¹ (50 Hz)</li><li><strong>Mounting:</strong> K – console mounting; V – tank-top mounting; vertical installation</li><li><strong>Ports:</strong> Oil side: ISO 1179 threads, DIN 2353 / ISO 8434 fittings, ISO 6162 flanges; water side ISO 228/1 thread</li><li><strong>Actuation:</strong> Motor 230/400 V 50 Hz (4–45 kW units) or 400/690 V 50 Hz (55–75 kW units), 4-pole</li><li><strong>Hydraulic fluid:</strong> Mineral oil HLP46 to DIN 51524-2 (others on request)</li><li><strong>Fluid temperature:</strong> 25 … 80 °C</li><li><strong>Filtration:</strong> Filter rating 10 µm (others on request); fluid cleanliness at least 20/18/15 (ISO 4406)</li><li><strong>Standards:</strong> DIN 24550, ISO 4406, ISO 1179, ISO 6162, ISO 8434, DIN EN ISO 11202 (noise)</li><li><strong>Weight:</strong> 38 … 156 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 50125 (2013-04).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Cooling power (kW)</th><th>Motor power (kW)</th><th>Pump</th><th>Material no. console (K)</th><th>Material no. tank top (V)</th><th>Weight (V) (kg)</th></tr></thead><tbody><tr><td>4.0</td><td>1.10</td><td>External gear pump SILENCE PLUS</td><td>R901337662</td><td>R901338099</td><td>47</td></tr><tr><td>7.5</td><td>1.10</td><td>External gear pump SILENCE PLUS</td><td>R901337663</td><td>R901338103</td><td>47</td></tr><tr><td>11.0</td><td>1.50</td><td>Gerotor pump (base)</td><td>R901355119</td><td>R901355121</td><td>75</td></tr><tr><td>15.0</td><td>2.20</td><td>Gerotor pump (base)</td><td>R901337655</td><td>R901338092</td><td>79</td></tr><tr><td>22.0</td><td>2.20</td><td>Gerotor pump (base)</td><td>R901337656</td><td>R901338093</td><td>77</td></tr><tr><td>30.0</td><td>3.00</td><td>Gerotor pump (base)</td><td>R901337657</td><td>R901338094</td><td>82</td></tr><tr><td>37.0</td><td>3.00</td><td>Gerotor pump (base)</td><td>R901337658</td><td>R901338095</td><td>86</td></tr><tr><td>45.0</td><td>3.00</td><td>Gerotor pump (base)</td><td>R901337659</td><td>R901338096</td><td>101</td></tr><tr><td>55.0</td><td>4.00</td><td>Gerotor pump (base)</td><td>R901337660</td><td>R901338097</td><td>117</td></tr><tr><td>75.0</td><td>5.50</td><td>Gerotor pump (base)</td><td>R901337661</td><td>R901338098</td><td>141</td></tr><tr><td>11.0</td><td>1.10</td><td>Screw spindle pump (noise-optimized)</td><td>R901355118</td><td>R901355120</td><td>60</td></tr><tr><td>15.0</td><td>1.10</td><td>Screw spindle pump (noise-optimized)</td><td>R901337664</td><td>R901338104</td><td>63</td></tr><tr><td>22.0</td><td>2.20</td><td>Screw spindle pump (noise-optimized)</td><td>R901337665</td><td>R901338105</td><td>80</td></tr><tr><td>30.0</td><td>3.00</td><td>Screw spindle pump (noise-optimized)</td><td>R901337666</td><td>R901338106</td><td>92</td></tr><tr><td>37.0</td><td>3.00</td><td>Screw spindle pump (noise-optimized)</td><td>R901337667</td><td>R901338107</td><td>91</td></tr><tr><td>45.0</td><td>3.00</td><td>Screw spindle pump (noise-optimized)</td><td>R901337668</td><td>R901338108</td><td>108</td></tr><tr><td>55.0</td><td>4.00</td><td>Screw spindle pump (noise-optimized)</td><td>R901337669</td><td>R901338109</td><td>132</td></tr><tr><td>75.0</td><td>5.50</td><td>Screw spindle pump (noise-optimized)</td><td>R901337670</td><td>R901338111</td><td>156</td></tr></tbody></table><p><strong>Noise guide values, sound pressure level at 1 m (RE 50125/2013-04)</strong></p><table><thead><tr><th>Cooling power (kW)</th><th>Base (gear/gerotor) (dB(A))</th><th>Noise-optimized (screw spindle) (dB(A))</th></tr></thead><tbody><tr><td>4</td><td>59</td><td>–</td></tr><tr><td>7.5</td><td>59</td><td>–</td></tr><tr><td>11</td><td>64</td><td>59</td></tr><tr><td>15</td><td>64</td><td>59</td></tr><tr><td>22</td><td>66</td><td>60</td></tr><tr><td>30</td><td>68</td><td>62</td></tr><tr><td>37</td><td>70</td><td>63</td></tr><tr><td>45</td><td>69</td><td>63</td></tr><tr><td>55</td><td>72</td><td>65</td></tr><tr><td>75</td><td>74</td><td>66</td></tr></tbody></table><h3>Controls</h3><ul><li>Electrically operated water valve ABZAW-G1-G24K4 (RE 50235)</li><li>Electrical filter maintenance indicator</li></ul><h3>Options</h3><ul><li>Console or tank-top mounting</li><li>Low-noise screw spindle pump version</li><li>Oil collecting pan (K version)</li></ul><h3>Reading the type code</h3><p>A typical ABUKG type code reads <strong>ABUKG-37K-4X/0K48/116B/3,0CA45/160 HOY</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> ABUKG – filter cooler unit</li><li><strong>02</strong> Cooling power at 35 K inlet temperature difference, 04 … 75 kW</li><li><strong>03</strong> K console mounting; V tank-top mounting</li><li><strong>04</strong> Component series 4X</li><li><strong>05–07</strong> Heat exchanger size, version and number of plates (e.g. 0 K 48)</li><li><strong>08</strong> Pump displacement in l/min at 1450 min⁻¹ (e.g. 116)</li><li><strong>09</strong> Noise behaviour: B base, G noise-optimized</li><li><strong>10</strong> Motor power in kW</li><li><strong>11</strong> Voltage: CA 230/400 V 50 Hz; CB 400/690 V 50 Hz</li><li><strong>12–13</strong> 4-pole, 50 Hz</li><li><strong>14</strong> Inline filter size to DIN 24550 per RE 51447 (e.g. 160)</li><li><strong>15</strong> Oil pan: – without, T with</li><li><strong>16</strong> Motor supplier HOY (Hoyer)</li></ul><h3>Applications</h3><ul><li>Off-line cooling and filtration of hydraulic power units with continuous heat load</li></ul><h3>Series status</h3><p>Bosch Rexroth lists this series as discontinued. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 50125 (2013-04). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth ABUKG Filter Cooler Unit",
+   "seoDescription": "Bosch Rexroth ABUKG filter cooler unit: 10 sizes (4 to 75), up to 10 bar. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth ABUKG come in?",
+     "answer": "Bosch Rexroth lists the ABUKG in 10 sizes (4 to 75). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the ABUKG rated for?",
+     "answer": "Bosch Rexroth rates the ABUKG at 10 bar maximum, per data sheet RE 50125 (2013-04). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which controls are available for the ABUKG?",
+     "answer": "Rexroth offers Electrically operated water valve ABZAW-G1-G24K4 (RE 50235) and Electrical filter maintenance indicator. The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the ABUKG?",
+     "answer": "The data sheet gives fluids: Mineral oil HLP46 to DIN 51524-2 (others on request); fluid temperature 25 … 80 °C; cleanliness Filter rating 10 µm (others on request); fluid cleanliness at least 20/18/15 (ISO 4406). For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an ABUKG type code?",
+     "answer": "A typical code is ABUKG-37K-4X/0K48/116B/3,0CA45/160 HOY. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the ABUKG still available?",
+     "answer": "Bosch Rexroth lists this series as discontinued. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth ABUKG units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Filter cooler unit: motor-pump group with low-pressure inline filter (DIN 24550) and oil/water plate heat exchanger",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "ABUKG, series 4X",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 50125 (2013-04)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "discontinued",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "Filter rating 10 µm (others on request); fluid cleanliness at least 20/18/15 (ISO 4406)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "186 l/min",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "10 bar",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "K – console mounting; V – tank-top mounting; vertical installation",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "mount_style"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "38 … 156 kg",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Oil side: ISO 1179 threads, DIN 2353 / ISO 8434 fittings, ISO 6162 flanges; water side ISO 228/1 thread",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oil HLP46 to DIN 51524-2 (others on request)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "25 … 80 °C",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN 24550, ISO 4406, ISO 1179, ISO 6162, ISO 8434, DIN EN ISO 11202 (noise)",
+     "unit": null,
+     "position": 12,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "ABUKG",
+    "ABUKG 11.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 11.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 11.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 11.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 15.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 15.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 15.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 15.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 22.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 22.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 22.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 22.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 30.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 30.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 30.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 30.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 37.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 37.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 37.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 37.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 4.0 kW, console (K), External gear pump SILENCE PLUS",
+    "ABUKG 4.0 kW, tank top (V), External gear pump SILENCE PLUS",
+    "ABUKG 45.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 45.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 45.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 45.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 55.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 55.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 55.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 55.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG 7.5 kW, console (K), External gear pump SILENCE PLUS",
+    "ABUKG 7.5 kW, tank top (V), External gear pump SILENCE PLUS",
+    "ABUKG 75.0 kW, console (K), Gerotor pump (base)",
+    "ABUKG 75.0 kW, console (K), Screw spindle pump (noise-optimized)",
+    "ABUKG 75.0 kW, tank top (V), Gerotor pump (base)",
+    "ABUKG 75.0 kW, tank top (V), Screw spindle pump (noise-optimized)",
+    "ABUKG-37K-4X/0K48/116B/3,0CA45/160 HOY",
+    "R901337655",
+    "R901337656",
+    "R901337657",
+    "R901337658",
+    "R901337659",
+    "R901337660",
+    "R901337661",
+    "R901337662",
+    "R901337663",
+    "R901337664",
+    "R901337665",
+    "R901337666",
+    "R901337667",
+    "R901337668",
+    "R901337669",
+    "R901337670",
+    "R901338092",
+    "R901338093",
+    "R901338094",
+    "R901338095",
+    "R901338096",
+    "R901338097",
+    "R901338098",
+    "R901338099",
+    "R901338103",
+    "R901338104",
+    "R901338105",
+    "R901338106",
+    "R901338107",
+    "R901338108",
+    "R901338109",
+    "R901338111",
+    "R901355118",
+    "R901355119",
+    "R901355120",
+    "R901355121",
+    "RE 50125",
+    "RE50125",
+    "Rexroth ABUKG"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-RX-ABUKG-4X-4-0",
+     "position": 0,
+     "dimensions": {
+      "powerKw": 4,
+      "flowLpm": 17,
+      "maxBar": 10,
+      "nominalSize": "90S",
+      "weightKg": 38
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-7-5",
+     "position": 1,
+     "dimensions": {
+      "powerKw": 7.5,
+      "flowLpm": 23,
+      "maxBar": 10,
+      "nominalSize": "90S",
+      "weightKg": 39
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-11-0-28",
+     "position": 2,
+     "dimensions": {
+      "powerKw": 11,
+      "flowLpm": 28,
+      "maxBar": 10,
+      "nominalSize": "90L",
+      "weightKg": 60
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-15-0-46",
+     "position": 3,
+     "dimensions": {
+      "powerKw": 15,
+      "flowLpm": 46,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 62
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-22-0-71",
+     "position": 4,
+     "dimensions": {
+      "powerKw": 22,
+      "flowLpm": 71,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 61
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-30-0-88",
+     "position": 5,
+     "dimensions": {
+      "powerKw": 30,
+      "flowLpm": 88,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 63
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-37-0-116",
+     "position": 6,
+     "dimensions": {
+      "powerKw": 37,
+      "flowLpm": 116,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 67
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-45-0-88",
+     "position": 7,
+     "dimensions": {
+      "powerKw": 45,
+      "flowLpm": 88,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 83
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-55-0-144",
+     "position": 8,
+     "dimensions": {
+      "powerKw": 55,
+      "flowLpm": 144,
+      "maxBar": 10,
+      "nominalSize": "112M",
+      "weightKg": 85
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-75-0-186",
+     "position": 9,
+     "dimensions": {
+      "powerKw": 75,
+      "flowLpm": 186,
+      "maxBar": 10,
+      "nominalSize": "132S",
+      "weightKg": 118
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-11-0-29",
+     "position": 10,
+     "dimensions": {
+      "powerKw": 11,
+      "flowLpm": 29,
+      "maxBar": 10,
+      "nominalSize": "90S",
+      "weightKg": 48
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-15-0-38",
+     "position": 11,
+     "dimensions": {
+      "powerKw": 15,
+      "flowLpm": 38,
+      "maxBar": 10,
+      "nominalSize": "90S",
+      "weightKg": 51
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-22-0-74",
+     "position": 12,
+     "dimensions": {
+      "powerKw": 22,
+      "flowLpm": 74,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 67
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-30-0-89",
+     "position": 13,
+     "dimensions": {
+      "powerKw": 30,
+      "flowLpm": 89,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 73
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-37-0-105",
+     "position": 14,
+     "dimensions": {
+      "powerKw": 37,
+      "flowLpm": 105,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 73
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-45-0-105",
+     "position": 15,
+     "dimensions": {
+      "powerKw": 45,
+      "flowLpm": 105,
+      "maxBar": 10,
+      "nominalSize": "100L",
+      "weightKg": 89
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-55-0-105",
+     "position": 16,
+     "dimensions": {
+      "powerKw": 55,
+      "flowLpm": 105,
+      "maxBar": 10,
+      "nominalSize": "112M",
+      "weightKg": 90
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABUKG-4X-75-0-166",
+     "position": 17,
+     "dimensions": {
+      "powerKw": 75,
+      "flowLpm": 166,
+      "maxBar": 10,
+      "nominalSize": "132S",
+      "weightKg": 133
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-10TE",
+   "slug": "bosch-rexroth-10te-tank-mounted-return-line-filter",
+   "title": "Bosch Rexroth 10TE Tank-Mounted Return Line Filter",
+   "category": "hydraulic-filters",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth 10te",
+   "descriptionShort": "Bosch Rexroth 10TE Tank-Mounted Return Line Filter. 10 sizes (0040 to 2500). Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth 10TE Tank-Mounted Return Line Filter</strong> is a tank-mounted return line filter: 10 sizes (0040 to 2500) and flows up to 1,100 L/min.</p><h3>Key features</h3><ul><li>Mounts directly on the tank lid; can also serve as filling or bypass filter</li><li>Flow from outside to inside of element; bypass valve in housing as standard</li><li>Plastic (CFRP) cover and bowl for small sizes, aluminium head, aluminised steel bowl from 0400</li><li>Fatigue tested to ISO 10771, 200,000 load cycles at max. pressure</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0040, 0063, 0100, 0160, 0250, 0400, 0630, 1000, 2000, 2500</li><li><strong>Nominal pressure:</strong> 10 bar [145 psi]</li><li><strong>Maximum pressure:</strong> 10 bar [145 psi] (6 bar with pressure gauge)</li><li><strong>Maximum flow:</strong> 1680 l/min (10TE2500, H20XL, ν = 30 mm²/s, Δp 0.5 bar)</li><li><strong>Mounting:</strong> Tank top mounting; filter bowl vertically downwards into tank</li><li><strong>Ports:</strong> G 3/4 … G 1 1/2, SAE 12/16/24 threads, SAE 1 1/4&quot; … 4&quot; 3000 psi flanges</li><li><strong>Actuation:</strong> Optional electronic switching element WE (1 or 2 switching points, M12x1 or EN 175301-803), 150 V AC/DC or 10–30 V DC depending on version</li><li><strong>Hydraulic fluid:</strong> HLP mineral oil (DIN 51524); HETG, HEES, HEPG (VDMA 24568); HFDU/HFDR; HFAS, HFAE, HFC (glass-fibre elements required with water-containing fluids)</li><li><strong>Fluid temperature:</strong> –10 … +100 °C (RE 51424/2020-01)</li><li><strong>Filtration:</strong> Glass fibre H3XL/H6XL/H10XL/H20XL (β≥200 to ISO 16889), paper P10/P25, wire mesh G10–G100, water-absorbing AS3–AS20</li><li><strong>Seals:</strong> NBR (M) or FKM (V)</li><li><strong>Standards:</strong> DIN 24550, ISO 16889, ISO 3968, ISO 10771, ISO 4406, EN 60529</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 51424 (2020-01).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Type</th><th>Element size (DIN 24550)</th><th>Flow, H6XL (6 µm) (l/min)</th><th>Flow, H10XL (10 µm) (l/min)</th><th>Flow, H20XL (20 µm) (l/min)</th><th>Standard (alt.) inlet</th><th>Max. operating pressure (bar)</th></tr></thead><tbody><tr><td>10TEN0040</td><td>0040</td><td>40</td><td>43</td><td>62</td><td>G 3/4 (R3); alt. SAE 12 (U4)</td><td>10</td></tr><tr><td>10TEN0063</td><td>0063</td><td>58</td><td>62</td><td>80</td><td>G 1 (R4); alt. G 3/4, SAE 12, SAE 16</td><td>10</td></tr><tr><td>10TEN0100</td><td>0100</td><td>76</td><td>80</td><td>95</td><td>G 1 (R4); alt. G 3/4, SAE 12, SAE 16</td><td>10</td></tr><tr><td>10TEN0160</td><td>0160</td><td>179</td><td>190</td><td>260</td><td>G 1 1/4 (R5); alt. G 1 1/2, SAE 1 1/4&quot;, SAE 1 1/2&quot;, SAE 24</td><td>10</td></tr><tr><td>10TEN0250</td><td>0250</td><td>248</td><td>260</td><td>320</td><td>G 1 1/2 (R6); alt. G 1 1/4, SAE 1 1/4&quot;, SAE 1 1/2&quot;, SAE 24</td><td>10</td></tr><tr><td>10TEN0400</td><td>0400</td><td>442</td><td>460</td><td>560</td><td>SAE 2&quot; (S8); alt. SAE 2 1/2&quot;</td><td>10</td></tr><tr><td>10TEN0630</td><td>0630</td><td>545</td><td>560</td><td>630</td><td>SAE 2 1/2&quot; (S9); alt. SAE 2&quot;, SAE 3&quot;</td><td>10</td></tr><tr><td>10TEN1000</td><td>1000</td><td>910</td><td>970</td><td>1270</td><td>SAE 3&quot; (S10); alt. SAE 4&quot;</td><td>10</td></tr><tr><td>10TE2000</td><td>2000</td><td>1310</td><td>1350</td><td>1600</td><td>SAE 4&quot; (S12); alt. SAE 3&quot;</td><td>10</td></tr><tr><td>10TE2500</td><td>2500</td><td>1440</td><td>1450</td><td>1680</td><td>SAE 4&quot; (S12); alt. SAE 3&quot;</td><td>10</td></tr></tbody></table><p><strong>Maintenance indicator response / bypass cracking pressure (RE 51424/2020-01)</strong></p><table><thead><tr><th>Code</th><th>Indicator response pressure (bar)</th><th>Bypass cracking pressure (bar)</th></tr></thead><tbody><tr><td>0 (none)</td><td>–</td><td>3.5 ± 0.35</td></tr><tr><td>V0.8</td><td>0.8 ± 0.15</td><td>3.5</td></tr><tr><td>V1.5</td><td>1.5 ± 0.2</td><td>3.5</td></tr><tr><td>V2.2</td><td>2.2 ± 0.3</td><td>3.5</td></tr><tr><td>P2.2</td><td>2.2 +0.45/–0.25</td><td>3.5</td></tr></tbody></table><p><strong>Achievable cleanliness, glass-fibre elements (RE 51424/2020-01)</strong></p><table><thead><tr><th>Material</th><th>Filtration ratio</th><th>Achievable ISO 4406 class</th></tr></thead><tbody><tr><td>H3XL</td><td>β5(c) ≥ 200</td><td>13/10/8 … 17/13/10</td></tr><tr><td>H6XL</td><td>β6(c) ≥ 200</td><td>15/12/10 … 19/14/11</td></tr><tr><td>H10XL</td><td>β10(c) ≥ 200</td><td>17/14/10 … 21/16/13</td></tr><tr><td>H20XL</td><td>β20(c) ≥ 200</td><td>19/16/12 … 22/17/14</td></tr></tbody></table><h3>Controls</h3><ul><li>0 – without maintenance indicator</li><li>P2.2 – mech.-optical indicator, polyamide, 2.2 bar</li><li>V0.8 / V1.5 / V2.2 – mech.-optical indicator, aluminium, 0.8/1.5/2.2 bar</li><li>MR / ML – pressure gauge 0…6 bar</li><li>MRV2,2 / MLV2.2 – aluminium indicator plus gauge</li></ul><h3>Options</h3><ul><li>Integrated breathing filter or surge-protected ventilation filter (sizes 0040–0100)</li><li>Outlet pipes 110/150/250 mm (0040–0100) or threaded outlet pipes</li><li>Version without bypass valve</li><li>Pressure gauge or mechanical-optical indicator with electronic switching element</li></ul><h3>Reading the type code</h3><p>A typical 10TE type code reads <strong>10TEN0040-H10XLA00-P2,2-M-R3</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> 10TE – return line filter 10 bar</li><li><strong>02</strong> N – element to DIN 24550 (sizes 0040–1000); omitted for 2000/2500</li><li><strong>03</strong> Size 0040, 0063, 0100, 0160, 0250, 0400, 0630, 1000, 2000, 2500</li><li><strong>04</strong> Filter rating: P10/P25 paper; G10–G100 wire mesh; H3XL–H20XL glass fibre; AS3–AS20 water-absorbing</li><li><strong>05</strong> A00 – element Δp 30 bar, with bypass</li><li><strong>06</strong> Maintenance indicator: 0, MR/ML gauge, MRV2,2/MLV2.2, P2.2, V0.8, V1.5, V2.2</li><li><strong>07</strong> Seal: M NBR, V FKM</li><li><strong>08</strong> Inlet connection code (R3…R6, U4/U6/U9, S5…S12)</li><li><strong>09</strong> Options: F breathing filter, FN ventilation filter with surge protection, MR/ML threaded coupling, NB without bypass, R110/R150/R250 outlet pipe</li></ul><h3>Applications</h3><ul><li>Return-line filtration on hydraulic and lubrication power unit tanks</li><li>Filling and bypass filtration</li></ul><h3>Series status</h3><p>Bosch Rexroth lists this series as legacy, with Same 10TE series now issued by Hengst Filtration GmbH (RE 51424, edition 2025-02) as its successor. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-filter-elements-replacement-filter-elements\">Bosch Rexroth Filter Elements Replacement Filter Elements</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 51424 (2020-01). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth 10TE Tank-Mounted Return Line Filter",
+   "seoDescription": "Bosch Rexroth 10TE tank-mounted return line filter: 10 sizes (0040 to 2500). Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth 10TE come in?",
+     "answer": "Bosch Rexroth lists the 10TE in 10 sizes (0040 to 2500). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the 10TE rated for?",
+     "answer": "Bosch Rexroth rates the 10TE at 10 bar [145 psi] nominal / 10 bar [145 psi] (6 bar with pressure gauge) maximum, per data sheet RE 51424 (2020-01). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which controls are available for the 10TE?",
+     "answer": "Rexroth offers 0 – without maintenance indicator, P2.2 – mech.-optical indicator, polyamide, 2.2 bar, V0.8 / V1.5 / V2.2 – mech.-optical indicator, aluminium, 0.8/1.5/2.2 bar, MR / ML – pressure gauge 0…6 bar and MRV2,2 / MLV2.2 – aluminium indicator plus gauge. The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the 10TE?",
+     "answer": "The data sheet gives fluids: HLP mineral oil (DIN 51524); HETG, HEES, HEPG (VDMA 24568); HFDU/HFDR; HFAS, HFAE, HFC (glass-fibre elements required with water-containing fluids); fluid temperature –10 … +100 °C (RE 51424/2020-01); cleanliness Glass fibre H3XL/H6XL/H10XL/H20XL (β≥200 to ISO 16889), paper P10/P25, wire mesh G10–G100, water-absorbing AS3–AS20. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read a 10TE type code?",
+     "answer": "A typical code is 10TEN0040-H10XLA00-P2,2-M-R3. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the 10TE still available?",
+     "answer": "Bosch Rexroth lists this series as legacy; the successor is Same 10TE series now issued by Hengst Filtration GmbH (RE 51424, edition 2025-02). We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth 10TE units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Tank-mounted return line filter, 10 bar, filter element to DIN 24550",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "10TE",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 51424 (2020-01)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "Glass fibre H3XL/H6XL/H10XL/H20XL (β≥200 to ISO 16889), paper P10/P25, wire mesh G10–G100, water-absorbing AS3–AS20",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "1680 l/min (10TE2500, H20XL, ν = 30 mm²/s, Δp 0.5 bar)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "10 bar [145 psi] (6 bar with pressure gauge)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Tank top mounting; filter bowl vertically downwards into tank",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "mount_style"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "G 3/4 … G 1 1/2, SAE 12/16/24 threads, SAE 1 1/4\" … 4\" 3000 psi flanges",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "HLP mineral oil (DIN 51524); HETG, HEES, HEPG (VDMA 24568); HFDU/HFDR; HFAS, HFAE, HFC (glass-fibre elements required with water-containing fluids)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 … +100 °C (RE 51424/2020-01)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "NBR (M) or FKM (V)",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN 24550, ISO 16889, ISO 3968, ISO 10771, ISO 4406, EN 60529",
+     "unit": null,
+     "position": 12,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "10TE",
+    "10TE2000-H10XLA00-P2,2-M-S12",
+    "10TE2500-H10XLA00-P2,2-M-S12",
+    "10TEN0040-H10XLA00-P2,2-M-R3",
+    "10TEN0040-H20XLA00-P2,2-M-R3",
+    "10TEN0040-H3XLA00-P2,2-M-R3",
+    "10TEN0063-H10XLA00-P2,2-M-R4",
+    "10TEN0100-H10XLA00-P2,2-M-R4",
+    "10TEN0160-H10XLA00-P2,2-M-R5",
+    "10TEN0250-H10XLA00-P2,2-M-R6",
+    "10TEN0400-H10XLA00-P2,2-M-S8",
+    "10TEN0630-H10XLA00-P2,2-M-S9",
+    "10TEN1000-H10XLA00-P2,2-M-S10",
+    "R928028409",
+    "R928028410",
+    "R928028411",
+    "R928036318",
+    "R928041199",
+    "R928041271",
+    "R928041273",
+    "R928041275",
+    "R928041277",
+    "R928041279",
+    "R928041281",
+    "R928041283",
+    "R928041285",
+    "R928041288",
+    "R928041290",
+    "R928041292",
+    "RE 51424",
+    "RE51424",
+    "Rexroth 10TE",
+    "WE-1SP-EN175301-803",
+    "WE-1SP-M12x1 (switching element)",
+    "WE-2SP-M12x1",
+    "WE-2SPSU-M12x1"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-RX-10TE-10TEN0040",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "10TEN0040",
+      "flowLpm": 23
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0063",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "10TEN0063",
+      "flowLpm": 35
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0100",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "10TEN0100",
+      "flowLpm": 52
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0160",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "10TEN0160",
+      "flowLpm": 105
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0250",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "10TEN0250",
+      "flowLpm": 160
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0400",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "10TEN0400",
+      "flowLpm": 290
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN0630",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "10TEN0630",
+      "flowLpm": 410
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TEN1000",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "10TEN1000",
+      "flowLpm": 560
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TE2000",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "10TE2000",
+      "flowLpm": 900
+     }
+    },
+    {
+     "partNumber": "IH-RX-10TE-10TE2500",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "10TE2500",
+      "flowLpm": 1100
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": [
+  "IH-RX-WO-WE",
+  "IH-RX-7SL-50SL",
+  "IH-RX-TLF"
+ ]
+}
