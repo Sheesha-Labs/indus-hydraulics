@@ -510,6 +510,9 @@ export type VariantUnit =
   | 'in'
   | 'lb-in'
   | 'ton'
+  | '%'
+  | 'Hz'
+  | 'A'
   | ''
 
 /**
