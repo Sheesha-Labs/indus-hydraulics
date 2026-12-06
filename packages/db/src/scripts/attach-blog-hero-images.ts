@@ -45,7 +45,7 @@ const WEB_ENV = resolve(__dirname, '../../../../apps/web/.env.local')
 /**
  * One row per published article, across the hero sprints — the 30 from
  * PR #271, the 63 commissioned on 2026-08-25, the 139 generated on 2026-10-08,
- * the 28 lifting posts on 2026-10-20, the 14 anchor chain posts on 2026-11-08 and the 6 below-the-hook posts on 2026-11-16, and the 12 drilling rig equipment posts on 2026-11-20, and the 13 search-gap articles on 2026-11-21, and the 12 Viega press-fitting articles on 2026-12-02. `alt` describes what is
+ * the 28 lifting posts on 2026-10-20, the 14 anchor chain posts on 2026-11-08 and the 6 below-the-hook posts on 2026-11-16, and the 12 drilling rig equipment posts on 2026-11-20, and the 13 search-gap articles on 2026-11-21, and the 12 Viega press-fitting articles on 2026-12-02, and the 14 frac iron and flowline articles on 2026-12-06. `alt` describes what is
  * actually in the frame: it is read aloud by a screen reader and indexed as
  * image text, so it is not the article title repeated.
  *
@@ -2125,6 +2125,90 @@ const HEROES: readonly { slug: string; alt: string; caption?: string }[] = [
     alt: "Copper-nickel seawater pipework joined with copper-nickel press elbows in a ship's engine room",
     caption:
       'On board, pressing copper-nickel removes the hot work that brazing seawater pipework would need.',
+  },
+  // 14 frac iron and flowline (TechnipFMC) articles, 2026-12-06: Higgsfield GPT Image 2.6 with the TechnipFMC catalogue renders as hardware references.
+  {
+    slug: 'technipfmc-flowline-guide',
+    alt: 'Red high-pressure flow iron with swivel joints and wing unions laid across a desert frac pad at golden hour',
+    caption:
+      'Frac iron on a pad: the unions, swivels, pups and valves that the guides in this category cover.',
+  },
+  {
+    slug: 'chiksan-swivel-joint-styles',
+    alt: 'Red long-radius swivel joints in several configurations laid out on a workshop floor',
+    caption:
+      'The style number describes how many elbows and swivels a joint has, which is what decides how many planes it moves in.',
+  },
+  {
+    slug: 'longsweep-vs-triplestep-swivels',
+    alt: 'Technician in FR coveralls inspecting a red 3-inch swivel joint on a dusty frac line',
+    caption:
+      'Abrasive frac service wears swivels in the elbows and ball races; where the wear lands is the difference between swivel designs.',
+  },
+  {
+    slug: 'weco-1502-1505-2002-2202',
+    alt: 'Close-up of a made-up hammer union with a blue three-lug nut on red frac iron',
+    caption:
+      'At 15,000 and 20,000 psi the union figure decides the rating, and figures must never be mixed in one connection.',
+  },
+  {
+    slug: 'integral-vs-nps-pup-joints',
+    alt: 'Red pup joints of several lengths stored on a pipe rack with wing nuts and thread protectors',
+    caption:
+      'Pup joints are the straight lengths of a treating line; how the ends are made is what separates integral from NPS designs.',
+  },
+  {
+    slug: 'weco-ult-plug-valve',
+    alt: 'Red 3-inch plug valve with a handwheel gear operator installed in frac iron',
+    caption:
+      'A plug valve isolates the treating line; where the seal sits when it closes decides how long its body lasts.',
+  },
+  {
+    slug: 'weco-check-valve-selection',
+    alt: 'Sectioned top-entry check valve on a workshop bench with its flapper, body cap and seal parts beside it',
+    caption:
+      'Top-entry check valves are rebuilt through the cap, which is why the repair kit matters as much as the valve.',
+  },
+  {
+    slug: 'low-temperature-flowline-lt',
+    alt: 'Frosted red flow iron with swivel joints on a snowy wellsite at dawn',
+    caption:
+      'Below freezing, steel loses impact strength; low-temperature iron is impact tested and fitted with seals for the cold.',
+  },
+  {
+    slug: 'sour-gas-flowline-nace',
+    alt: 'Olive-green sour gas flow iron with wing unions and a swivel joint on a desert wellsite',
+    caption:
+      'Sour gas iron is painted and stamped so that it can never be mistaken for standard-service equipment.',
+  },
+  {
+    slug: 'flow-iron-velocity-erosion',
+    alt: 'Sectioned steel elbow showing internal erosion beside an ultrasonic thickness gauge on an inspection bench',
+    caption:
+      'Velocity drives erosion in bends and bores; sizing the iron for the rate keeps wall loss where it can be inspected.',
+  },
+  {
+    slug: 'flowline-inspection-gcc',
+    alt: 'Inspector checking red frac iron with an ultrasonic thickness gauge in a Gulf service yard',
+    caption:
+      'Routine inspection is how worn, eroded or mismatched iron is caught before it goes back on a pad.',
+  },
+  {
+    slug: 'weco-butterfly-valves-tanks',
+    alt: 'Red lever-operated butterfly valves on the suction manifold of frac tanks',
+    caption:
+      'Butterfly valves isolate the low-pressure side: tank outlets, suction headers and mud lines.',
+  },
+  {
+    slug: 'coflexip-flexible-pipe-well-testing',
+    alt: 'Armoured flexible high-pressure pipe with flanged ends across an offshore well-test deck',
+    caption: 'Flexible pipe replaces runs of hard iron where the route bends and the deck moves.',
+  },
+  {
+    slug: 'weco-part-number-decode',
+    alt: 'Gloved hand holding a red wing union sub beside a parts list on a workbench',
+    caption:
+      'The part number is the fastest route to the right replacement; the figure, size and rating stamped on the iron confirm it.',
   },
 ] as const
 
