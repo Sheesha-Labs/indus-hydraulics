@@ -890,10 +890,10 @@
    "category": "hydraulic-piston-pumps",
    "brandSlug": "bosch-rexroth",
    "focusKeyword": "bosch rexroth sydfe1",
-   "descriptionShort": "Bosch Rexroth SYDFE1 Pressure and Flow Control System (A10VSO), Series 2X. 5 sizes (18 to 100); 280 bar maximum operating pressure maximum. Genuine Rexroth, quoted by type code or material number.",
-   "descriptionLong": "<p>The <strong>Bosch Rexroth SYDFE1 Pressure and Flow Control System (A10VSO), Series 2X</strong> is a pressure and flow control system (A10VSO): displacements of 18 to 100 cm³/rev, rated 280 bar maximum operating pressure maximum and flows up to 200 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Closed-loop control of swivel angle and pressure on an A10VSO series 31 pump</li><li>SYDFE1 version uses the separate VT 5041-3X analog card; SYDFEE/SYDFED carry the electronics on the pilot valve</li><li>Control loop: swivel-angle linearity ≤1.0%, hysteresis and repeatability ≤0.2%</li><li>IP65 protection with correctly fitted mating connectors</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 18, 28, 45, 71, 100</li><li><strong>Displacement:</strong> 18–100 cm³</li><li><strong>Maximum pressure:</strong> 280 bar maximum operating pressure</li><li><strong>Maximum flow:</strong> 200 l/min (NG100 at nnom and Vg max)</li><li><strong>Speed:</strong> Minimum 250 rpm; maximum at Vg max 3300 rpm (NG18) to 2000 rpm (NG100)</li><li><strong>Mounting:</strong> 2-hole mounting flange ISO 3019-2 (A, centering Ø80/100/125 mm) or ISO 3019-1 (C, Ø82.55/101.6/127 mm)</li><li><strong>Ports:</strong> Pressure port B and suction port S: SAE flange, laterally opposite, metric mounting thread (code 12)</li><li><strong>Actuation:</strong> SYDFE1: external analog control electronics VT 5041-3X (separate order, data sheet 30242), 24 VDC supply (21–35 VDC); command values swivel angle 0 (–10 V)…+10 V, pressure 0…10 V. SYDFEE: integrated analog electronics. SYDFED: integrated digital electronics with PROFINET RT, EtherNet/IP, EtherCAT (CANopen or ServoDrive profile)</li><li><strong>Hydraulic fluid:</strong> Mineral oil HL/HLP to DIN 51524 (ordering code P); data sheet also lists HLPD/HVLP, HETG/HEES/HEPG (ISO 15380), HFDU/HFDR and HFC (ISO 12922) with suitable seals</li><li><strong>Fluid temperature:</strong> –20 … +70 °C</li><li><strong>Viscosity:</strong> See data sheet 92711 (A10VSO); speed values apply at 16–36 mm²/s</li><li><strong>Filtration:</strong> Cleanliness class 18/16/13 to ISO 4406 (c)</li><li><strong>Seals:</strong> NBR or FKM depending on fluid (table in data sheet)</li><li><strong>Standards:</strong> ISO 3019-1 / ISO 3019-2 (flanges), SAE J744 (splined shafts), DIN 6885 (keyed shaft), DIN 51524 (fluid), ISO 4406, EN 60529 IP65</li><li><strong>Weight:</strong> 15.5 kg (NG18) to 52 kg (NG100) without through-drive, incl. pilot valve</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 30030 (2026-10 (replaces 2021-09)).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Size (NG)</th><th>Max speed at Vg &lt; Vg max (rpm)</th><th>Max flow at 1500 rpm, Vg max (l/min)</th><th>Max operating pressure (bar)</th><th>Max power at 1500 rpm, Δp 280 bar (kW)</th><th>Weight with through-drive (incl. pilot valve) (kg)</th></tr></thead><tbody><tr><td>18</td><td>3900</td><td>27</td><td>280</td><td>12.6</td><td>16.5</td></tr><tr><td>28</td><td>3600</td><td>42</td><td>280</td><td>20</td><td>22</td></tr><tr><td>45</td><td>3100</td><td>68</td><td>280</td><td>32</td><td>27.5</td></tr><tr><td>71</td><td>2600</td><td>107</td><td>280</td><td>50</td><td>40.5</td></tr><tr><td>100</td><td>2400</td><td>150</td><td>280</td><td>70</td><td>58</td></tr></tbody></table><p><strong>System variants covered by RE 30030 (component series 2X)</strong></p><table><thead><tr><th>Type</th><th>Control electronics</th><th>Interface</th></tr></thead><tbody><tr><td>SYDFE1</td><td>External analog card VT 5041-3X (separate order)</td><td>Analog</td></tr><tr><td>SYDFEE</td><td>Integrated analog electronics in pilot valve</td><td>Analog, 12-pole X1</td></tr><tr><td>SYDFED</td><td>Integrated digital electronics in pilot valve</td><td>EtherCAT (CANopen / ServoDrive profile), EtherNet/IP, PROFINET RT</td></tr><tr><td>SY2DFE. / SY3DFE.</td><td>Pump combinations (double/triple)</td><td>As per individual pumps</td></tr></tbody></table><p><strong>SYDFE1 external control electronics (RE 30030/2026-10, accessories)</strong></p><table><thead><tr><th>Type</th><th>Function</th><th>Material number</th></tr></thead><tbody><tr><td>VT 5041-3X/1</td><td>Without power limitation</td><td>R901236404</td></tr><tr><td>VT 5041-3X/2</td><td>Without power limitation</td><td>R901263598</td></tr><tr><td>VT 5041-3X/3</td><td>With power limitation</td><td>R901196678</td></tr></tbody></table><p><strong>Preload valve SYDZ with integrated pressure limitation (material numbers, RE 30030/2026-10)</strong></p><table><thead><tr><th>Version</th><th>Pressure limitation (bar)</th><th>NG18; NG28</th><th>NG45</th><th>NG71</th><th>NG100; NG140</th></tr></thead><tbody><tr><td>1</td><td>200</td><td>R900537400</td><td>R900564353</td><td>R900564499</td><td>R900538904</td></tr><tr><td>2</td><td>250</td><td>R900537402</td><td>R900562331</td><td>R900539575</td><td>R900560526</td></tr><tr><td>3</td><td>300</td><td>R900537404</td><td>R900560849</td><td>R900562156</td><td>R900538413</td></tr></tbody></table><h3>Controls</h3><ul><li>Swivel angle (flow) control</li><li>Pressure control</li><li>Torque/power limitation (with VT 5041-3X/3, or SYDFEE additional function B/C)</li><li>Speed control function (variable-speed operation, SYDFED version N)</li><li>Master-slave operation</li></ul><h3>Options</h3><ul><li>Through-drive for combination with A10VSO…31, PGF, PGH, AZPF and other pumps</li><li>Preload valve SYDZ with pressure limitation 200/250/300 bar</li><li>External pilot oil supply, with regenerative operation on NG71/100</li><li>Pressure transducer HM20-2X (separate order)</li><li>Double and triple pump combinations SY2DFE./SY3DFE.</li></ul><h3>Reading the type code</h3><p>A typical SYDFE1 type code reads <strong>SYDFE1-2X/100R-PSA12KD5-0000-A0X0XX2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> Type: SYDFE1 external analog electronics; SYDFEE internal analog; SYDFED internal digital; SY2DFE./SY3DFE. combinations</li><li><strong>02</strong> Component series 2X</li><li><strong>03</strong> Size: 018, 028, 045, 071, 100</li><li><strong>04</strong> Direction of rotation: R clockwise, L counterclockwise</li><li><strong>05</strong> Hydraulic fluid: P mineral oil DIN 51524 (HL/HLP)</li><li><strong>06</strong> Drive shaft: P cylindrical keyed DIN 6885; S splined SAE J744 (NG18, NG100); R splined SAE J744 higher torque (NG28–71)</li><li><strong>07</strong> Flange: A 2-hole ISO 3019-2; C 2-hole ISO 3019-1</li><li><strong>08</strong> Working ports B and S: 12 SAE laterally opposite, metric thread</li><li><strong>09</strong> Through-drive: N00 none; KD3, KD5 (ISO Ø100/Ø125); KC1, KC3, KC5 (SAE Ø82.55/101.6/127)</li><li><strong>10</strong> Base pump variant: 0000 standard internal pilot oil; 0479 external supply; 0487 external supply + regenerative operation</li><li><strong>11</strong> Control spool: A standard (NG28–100); B 2-notch (replacement only); C 4-notch (NG18)</li><li><strong>12</strong> Solenoid/connector orientation: 0 radial to pump axis</li><li><strong>13</strong> X0XX not used (SYDFE1)</li><li><strong>14</strong> Preload valve: 1 = 200 bar, 2 = 250 bar, 3 = 300 bar, X = without</li></ul><h3>Applications</h3><ul><li>Plastics injection moulding machines</li><li>Presses</li><li>Industrial machines needing electronically controlled pressure and flow</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-a10vso-axial-piston-variable-pump-series-32\">Bosch Rexroth A10VSO Axial Piston Variable Pump, Series 32</a></li><li><a href=\"/p/bosch-rexroth-vt-11131-vt-11132-valve-amplifier-module-series-1x\">Bosch Rexroth VT 11131 / VT 11132 Valve Amplifier Module, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 30030 (2026-10 (replaces 2021-09)). Always check the current data sheet for final design values.</em></p>",
+   "descriptionShort": "Bosch Rexroth SYDFE1 Pressure and Flow Control System (A10VSO), Series 2X. 5 sizes (18 to 100); up to 280 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth SYDFE1 Pressure and Flow Control System (A10VSO), Series 2X</strong> is a pressure and flow control system (A10VSO): displacements of 18 to 100 cm³/rev, rated up to 280 bar and flows up to 200 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Closed-loop control of swivel angle and pressure on an A10VSO series 31 pump</li><li>SYDFE1 version uses the separate VT 5041-3X analog card; SYDFEE/SYDFED carry the electronics on the pilot valve</li><li>Control loop: swivel-angle linearity ≤1.0%, hysteresis and repeatability ≤0.2%</li><li>IP65 protection with correctly fitted mating connectors</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 18, 28, 45, 71, 100</li><li><strong>Displacement:</strong> 18–100 cm³</li><li><strong>Maximum pressure:</strong> 280 bar maximum operating pressure</li><li><strong>Maximum flow:</strong> 200 l/min (NG100 at nnom and Vg max)</li><li><strong>Speed:</strong> Minimum 250 rpm; maximum at Vg max 3300 rpm (NG18) to 2000 rpm (NG100)</li><li><strong>Mounting:</strong> 2-hole mounting flange ISO 3019-2 (A, centering Ø80/100/125 mm) or ISO 3019-1 (C, Ø82.55/101.6/127 mm)</li><li><strong>Ports:</strong> Pressure port B and suction port S: SAE flange, laterally opposite, metric mounting thread (code 12)</li><li><strong>Actuation:</strong> SYDFE1: external analog control electronics VT 5041-3X (separate order, data sheet 30242), 24 VDC supply (21–35 VDC); command values swivel angle 0 (–10 V)…+10 V, pressure 0…10 V. SYDFEE: integrated analog electronics. SYDFED: integrated digital electronics with PROFINET RT, EtherNet/IP, EtherCAT (CANopen or ServoDrive profile)</li><li><strong>Hydraulic fluid:</strong> Mineral oil HL/HLP to DIN 51524 (ordering code P); data sheet also lists HLPD/HVLP, HETG/HEES/HEPG (ISO 15380), HFDU/HFDR and HFC (ISO 12922) with suitable seals</li><li><strong>Fluid temperature:</strong> –20 … +70 °C</li><li><strong>Viscosity:</strong> See data sheet 92711 (A10VSO); speed values apply at 16–36 mm²/s</li><li><strong>Filtration:</strong> Cleanliness class 18/16/13 to ISO 4406 (c)</li><li><strong>Seals:</strong> NBR or FKM depending on fluid (table in data sheet)</li><li><strong>Standards:</strong> ISO 3019-1 / ISO 3019-2 (flanges), SAE J744 (splined shafts), DIN 6885 (keyed shaft), DIN 51524 (fluid), ISO 4406, EN 60529 IP65</li><li><strong>Weight:</strong> 15.5 kg (NG18) to 52 kg (NG100) without through-drive, incl. pilot valve</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 30030 (2026-10 (replaces 2021-09)).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Size (NG)</th><th>Max speed at Vg &lt; Vg max (rpm)</th><th>Max flow at 1500 rpm, Vg max (l/min)</th><th>Max power at 1500 rpm, Δp 280 bar (kW)</th><th>Weight with through-drive (incl. pilot valve) (kg)</th></tr></thead><tbody><tr><td>18</td><td>3900</td><td>27</td><td>12.6</td><td>16.5</td></tr><tr><td>28</td><td>3600</td><td>42</td><td>20</td><td>22</td></tr><tr><td>45</td><td>3100</td><td>68</td><td>32</td><td>27.5</td></tr><tr><td>71</td><td>2600</td><td>107</td><td>50</td><td>40.5</td></tr><tr><td>100</td><td>2400</td><td>150</td><td>70</td><td>58</td></tr></tbody></table><p><strong>System variants covered by RE 30030 (component series 2X)</strong></p><table><thead><tr><th>Type</th><th>Control electronics</th><th>Interface</th></tr></thead><tbody><tr><td>SYDFE1</td><td>External analog card VT 5041-3X (separate order)</td><td>Analog</td></tr><tr><td>SYDFEE</td><td>Integrated analog electronics in pilot valve</td><td>Analog, 12-pole X1</td></tr><tr><td>SYDFED</td><td>Integrated digital electronics in pilot valve</td><td>EtherCAT (CANopen / ServoDrive profile), EtherNet/IP, PROFINET RT</td></tr><tr><td>SY2DFE. / SY3DFE.</td><td>Pump combinations (double/triple)</td><td>As per individual pumps</td></tr></tbody></table><p><strong>SYDFE1 external control electronics (RE 30030/2026-10, accessories)</strong></p><table><thead><tr><th>Type</th><th>Function</th><th>Material number</th></tr></thead><tbody><tr><td>VT 5041-3X/1</td><td>Without power limitation</td><td>R901236404</td></tr><tr><td>VT 5041-3X/2</td><td>Without power limitation</td><td>R901263598</td></tr><tr><td>VT 5041-3X/3</td><td>With power limitation</td><td>R901196678</td></tr></tbody></table><p><strong>Preload valve SYDZ with integrated pressure limitation (material numbers, RE 30030/2026-10)</strong></p><table><thead><tr><th>Version</th><th>Pressure limitation (bar)</th><th>NG18; NG28</th><th>NG45</th><th>NG71</th><th>NG100; NG140</th></tr></thead><tbody><tr><td>1</td><td>200</td><td>R900537400</td><td>R900564353</td><td>R900564499</td><td>R900538904</td></tr><tr><td>2</td><td>250</td><td>R900537402</td><td>R900562331</td><td>R900539575</td><td>R900560526</td></tr><tr><td>3</td><td>300</td><td>R900537404</td><td>R900560849</td><td>R900562156</td><td>R900538413</td></tr></tbody></table><h3>Controls</h3><ul><li>Swivel angle (flow) control</li><li>Pressure control</li><li>Torque/power limitation (with VT 5041-3X/3, or SYDFEE additional function B/C)</li><li>Speed control function (variable-speed operation, SYDFED version N)</li><li>Master-slave operation</li></ul><h3>Options</h3><ul><li>Through-drive for combination with A10VSO…31, PGF, PGH, AZPF and other pumps</li><li>Preload valve SYDZ with pressure limitation 200/250/300 bar</li><li>External pilot oil supply, with regenerative operation on NG71/100</li><li>Pressure transducer HM20-2X (separate order)</li><li>Double and triple pump combinations SY2DFE./SY3DFE.</li></ul><h3>Reading the type code</h3><p>A typical SYDFE1 type code reads <strong>SYDFE1-2X/100R-PSA12KD5-0000-A0X0XX2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> Type: SYDFE1 external analog electronics; SYDFEE internal analog; SYDFED internal digital; SY2DFE./SY3DFE. combinations</li><li><strong>02</strong> Component series 2X</li><li><strong>03</strong> Size: 018, 028, 045, 071, 100</li><li><strong>04</strong> Direction of rotation: R clockwise, L counterclockwise</li><li><strong>05</strong> Hydraulic fluid: P mineral oil DIN 51524 (HL/HLP)</li><li><strong>06</strong> Drive shaft: P cylindrical keyed DIN 6885; S splined SAE J744 (NG18, NG100); R splined SAE J744 higher torque (NG28–71)</li><li><strong>07</strong> Flange: A 2-hole ISO 3019-2; C 2-hole ISO 3019-1</li><li><strong>08</strong> Working ports B and S: 12 SAE laterally opposite, metric thread</li><li><strong>09</strong> Through-drive: N00 none; KD3, KD5 (ISO Ø100/Ø125); KC1, KC3, KC5 (SAE Ø82.55/101.6/127)</li><li><strong>10</strong> Base pump variant: 0000 standard internal pilot oil; 0479 external supply; 0487 external supply + regenerative operation</li><li><strong>11</strong> Control spool: A standard (NG28–100); B 2-notch (replacement only); C 4-notch (NG18)</li><li><strong>12</strong> Solenoid/connector orientation: 0 radial to pump axis</li><li><strong>13</strong> X0XX not used (SYDFE1)</li><li><strong>14</strong> Preload valve: 1 = 200 bar, 2 = 250 bar, 3 = 300 bar, X = without</li></ul><h3>Applications</h3><ul><li>Plastics injection moulding machines</li><li>Presses</li><li>Industrial machines needing electronically controlled pressure and flow</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-a10vso-axial-piston-variable-pump-series-32\">Bosch Rexroth A10VSO Axial Piston Variable Pump, Series 32</a></li><li><a href=\"/p/bosch-rexroth-vt-11131-vt-11132-valve-amplifier-module-series-1x\">Bosch Rexroth VT 11131 / VT 11132 Valve Amplifier Module, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 30030 (2026-10 (replaces 2021-09)). Always check the current data sheet for final design values.</em></p>",
    "seoTitle": "Bosch Rexroth SYDFE1",
-   "seoDescription": "Bosch Rexroth SYDFE1 pressure and flow control system (a10vso) with technical data for every size. Authorised Rexroth distributor in the UAE. Request a quote.",
+   "seoDescription": "Bosch Rexroth SYDFE1 pressure and flow control system (a10vso): 5 sizes (18 to 100), up to 280 bar. Authorised distributor in the UAE. Request a quote.",
    "faqs": [
     {
      "question": "What sizes does the Bosch Rexroth SYDFE1 come in?",
@@ -1119,6 +1119,7 @@
       "displacementCc": 18,
       "maxRpm": 3300,
       "flowLpm": 59.4,
+      "maxBar": 280,
       "powerKw": 27.7,
       "shaftTorqueNm": 80.1,
       "weightKg": 15.5
@@ -1132,6 +1133,7 @@
       "displacementCc": 28,
       "maxRpm": 3000,
       "flowLpm": 84,
+      "maxBar": 280,
       "powerKw": 39,
       "shaftTorqueNm": 125,
       "weightKg": 20.5
@@ -1145,6 +1147,7 @@
       "displacementCc": 45,
       "maxRpm": 2600,
       "flowLpm": 117,
+      "maxBar": 280,
       "powerKw": 55,
       "shaftTorqueNm": 200,
       "weightKg": 26
@@ -1158,6 +1161,7 @@
       "displacementCc": 71,
       "maxRpm": 2200,
       "flowLpm": 156,
+      "maxBar": 280,
       "powerKw": 73,
       "shaftTorqueNm": 316,
       "weightKg": 37.5
@@ -1171,6 +1175,7 @@
       "displacementCc": 100,
       "maxRpm": 2000,
       "flowLpm": 200,
+      "maxBar": 280,
       "powerKw": 93,
       "shaftTorqueNm": 445,
       "weightKg": 52
@@ -4233,10 +4238,10 @@
    "category": "hydraulic-vane-pumps",
    "brandSlug": "bosch-rexroth",
    "focusKeyword": "bosch rexroth pv7",
-   "descriptionShort": "Bosch Rexroth PV7 Variable Displacement Vane Pump, Series 1X. 12 sizes (10-14 to 100-150). Genuine Rexroth, quoted by type code or material number.",
-   "descriptionLong": "<p>The <strong>Bosch Rexroth PV7 Variable Displacement Vane Pump, Series 1X</strong> is a variable displacement vane pump: displacements of 14 to 150 cm³/rev and flows up to 218 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Pilot-operated pressure and flow control with low hysteresis</li><li>Very short up- and down-control times</li><li>Hydrodynamically lubricated plain bearings for long bearing life</li><li>Low operating noise</li><li>Mounting to ISO 3019-2, connections to ISO 6162-1 / ISO 228-1</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 10-14, 10-20, 16-20, 16-30, 25-30, 25-45, 40-45, 40-71, 63-71, 63-94, 100-118, 100-150</li><li><strong>Displacement:</strong> 14 … 150 cm³</li><li><strong>Nominal pressure:</strong> 160 bar (max. operating pressure for the smaller displacement of each frame size)</li><li><strong>Maximum pressure:</strong> 160 bar</li><li><strong>Maximum flow:</strong> 218 l/min (size 100-150 at 1450 rpm); data sheet headline 270 l/min</li><li><strong>Speed:</strong> 900 … 1800 rpm</li><li><strong>Mounting:</strong> 4-hole mounting flange to ISO 3019-2</li><li><strong>Ports:</strong> Pipe thread ISO 228-1 (01, frame sizes 10/16/25); SAE suction flange ISO 6162-1 + threaded pressure port (37, frame size 40); SAE flanges ISO 6162-1 (07, frame sizes 63/100)</li><li><strong>Actuation:</strong> Controller options 0 standard, 3 lockable, 5 with plate &#x27;K&#x27;, 7 lockable with plate &#x27;K&#x27;; directional cartridge valve WG (normally closed) or WH (normally open) for C5/D5/W</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG, HEES, HEPG (ISO 15380); HFDU (ISO 12922) – HETG, HEES and HFDU limited to 100 bar max. operating pressure</li><li><strong>Fluid temperature:</strong> -10 … +70 °C</li><li><strong>Viscosity:</strong> 16 … 160 mm²/s (start-up max. 800 mm²/s in pump mode, 200 mm²/s in zero-stroke mode)</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> NBR (M) or FKM shaft seal ring (K)</li><li><strong>Standards:</strong> ISO 3019-2, ISO 6162-1, ISO 228-1, DIN 5481, DIN 51524, ISO 15380, ISO 12922, ISO 4406</li><li><strong>Weight:</strong> 12.5 … 56 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10515 (2026-12).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Max. operating pressure (bar)</th><th>Max. leakage (l/min)</th></tr></thead><tbody><tr><td>10</td><td>160</td><td>2.7</td></tr><tr><td>10</td><td>100</td><td>1.9</td></tr><tr><td>16</td><td>160</td><td>4</td></tr><tr><td>16</td><td>80</td><td>2.5</td></tr><tr><td>25</td><td>160</td><td>5.3</td></tr><tr><td>25</td><td>80</td><td>3.2</td></tr><tr><td>40</td><td>160</td><td>6.5</td></tr><tr><td>40</td><td>80</td><td>4</td></tr><tr><td>63</td><td>160</td><td>8</td></tr><tr><td>63</td><td>80</td><td>5.3</td></tr><tr><td>100</td><td>160</td><td>11</td></tr><tr><td>100</td><td>80</td><td>7.3</td></tr></tbody></table><p><strong>Zero-stroke pressure ranges (ordering code position 10) (RE 10515/2026-12)</strong></p><table><thead><tr><th>Code</th><th>Zero-stroke pressure range (bar)</th><th>Available for</th></tr></thead><tbody><tr><td>08</td><td>20 … 80</td><td>16-30, 25-45, 40-71, 63-94, 100-150</td></tr><tr><td>10</td><td>20 … 100</td><td>10-20</td></tr><tr><td>16</td><td>20 … 160</td><td>10-14, 16-20, 25-30, 40-45, 63-71, 100-118</td></tr></tbody></table><p><strong>Common data (RE 10515/2026-12)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Suction pressure</td><td>0.8 … 2.5 bar</td></tr><tr><td>Min. operating pressure</td><td>20 bar</td></tr><tr><td>Max. drain port pressure</td><td>2 bar</td></tr><tr><td>Min. drive power</td><td>0.75 kW</td></tr><tr><td>Through-drive</td><td>Yes, serration DIN 5481; max. through-drive torque 45 … 340 Nm by frame size</td></tr><tr><td>Pressure change per turn of setscrew</td><td>approx. 19 bar</td></tr><tr><td>Installation</td><td>Horizontal, suction port at bottom</td></tr></tbody></table><h3>Controls</h3><ul><li>C – pressure controller</li><li>D – pressure controller for hydraulic remote pressure adjustment</li><li>N – flow controller</li><li>W – pressure controller with 2-step electric pressure adjustment</li></ul><h3>Options</h3><ul><li>Through-drive for multiple pumps (combinable with internal gear, external gear, axial and radial piston pumps)</li><li>Factory setting of zero-stroke pressure and max. flow (P/Q suffix)</li><li>Plate &#x27;K&#x27; (start assist) and lockable adjustment</li><li>Directional cartridge valve for C5/D5/W</li></ul><h3>Reading the type code</h3><p>A typical PV7 type code reads <strong>PV7-1X/63-71RE07MC0-16</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PV7 – vane pump, variable, pilot-operated</li><li><strong>02</strong> Component series 1X</li><li><strong>03</strong> Frame size–size: 10-14, 10-20, 16-20, 16-30, 25-30, 25-45, 40-45, 40-71, 63-71, 63-94, 100-118, 100-150</li><li><strong>04</strong> R – clockwise rotation</li><li><strong>05</strong> E – cylindrical shaft ISO 3019-2 with output (through-drive)</li><li><strong>06</strong> Line connections: 01, 37, 07</li><li><strong>07</strong> Seals: M NBR; K FKM shaft seal ring</li><li><strong>08</strong> Controller: C, D, N, W</li><li><strong>09</strong> Controller option: 0 standard, 3 lockable, 5 with plate K, 7 lockable with plate K</li><li><strong>10</strong> Zero-stroke pressure range: 08, 10, 16</li><li><strong>11</strong> Option: WG / WH directional cartridge valve</li><li><strong>12</strong> Setting in plain text: P*** pressure in bar, Q*** flow in l/min at 1450 rpm</li></ul><h3>Applications</h3><ul><li>Continuous-duty drives with variable flow demand and long pressure-holding phases</li><li>Machine tools</li><li>Hydrostatic bearings</li><li>Constant-pressure systems</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgh-internal-gear-pump-series-3x\">Bosch Rexroth PGH Internal Gear Pump, Series 3X</a></li><li><a href=\"/p/bosch-rexroth-pr4-radial-piston-pump-series-1x\">Bosch Rexroth PR4 Radial Piston Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10515 (2026-12). Always check the current data sheet for final design values.</em></p>",
+   "descriptionShort": "Bosch Rexroth PV7 Variable Displacement Vane Pump, Series 1X. 12 sizes (10-14 to 100-150); up to 160 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth PV7 Variable Displacement Vane Pump, Series 1X</strong> is a variable displacement vane pump: displacements of 14 to 150 cm³/rev, rated up to 160 bar and flows up to 218 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Pilot-operated pressure and flow control with low hysteresis</li><li>Very short up- and down-control times</li><li>Hydrodynamically lubricated plain bearings for long bearing life</li><li>Low operating noise</li><li>Mounting to ISO 3019-2, connections to ISO 6162-1 / ISO 228-1</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 10-14, 10-20, 16-20, 16-30, 25-30, 25-45, 40-45, 40-71, 63-71, 63-94, 100-118, 100-150</li><li><strong>Displacement:</strong> 14 … 150 cm³</li><li><strong>Nominal pressure:</strong> 160 bar (max. operating pressure for the smaller displacement of each frame size)</li><li><strong>Maximum pressure:</strong> 160 bar</li><li><strong>Maximum flow:</strong> 218 l/min (size 100-150 at 1450 rpm); data sheet headline 270 l/min</li><li><strong>Speed:</strong> 900 … 1800 rpm</li><li><strong>Mounting:</strong> 4-hole mounting flange to ISO 3019-2</li><li><strong>Ports:</strong> Pipe thread ISO 228-1 (01, frame sizes 10/16/25); SAE suction flange ISO 6162-1 + threaded pressure port (37, frame size 40); SAE flanges ISO 6162-1 (07, frame sizes 63/100)</li><li><strong>Actuation:</strong> Controller options 0 standard, 3 lockable, 5 with plate &#x27;K&#x27;, 7 lockable with plate &#x27;K&#x27;; directional cartridge valve WG (normally closed) or WH (normally open) for C5/D5/W</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG, HEES, HEPG (ISO 15380); HFDU (ISO 12922) – HETG, HEES and HFDU limited to 100 bar max. operating pressure</li><li><strong>Fluid temperature:</strong> -10 … +70 °C</li><li><strong>Viscosity:</strong> 16 … 160 mm²/s (start-up max. 800 mm²/s in pump mode, 200 mm²/s in zero-stroke mode)</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> NBR (M) or FKM shaft seal ring (K)</li><li><strong>Standards:</strong> ISO 3019-2, ISO 6162-1, ISO 228-1, DIN 5481, DIN 51524, ISO 15380, ISO 12922, ISO 4406</li><li><strong>Weight:</strong> 12.5 … 56 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10515 (2026-12).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Max. leakage (l/min)</th></tr></thead><tbody><tr><td>10</td><td>2.7</td></tr><tr><td>10</td><td>1.9</td></tr><tr><td>16</td><td>4</td></tr><tr><td>16</td><td>2.5</td></tr><tr><td>25</td><td>5.3</td></tr><tr><td>25</td><td>3.2</td></tr><tr><td>40</td><td>6.5</td></tr><tr><td>40</td><td>4</td></tr><tr><td>63</td><td>8</td></tr><tr><td>63</td><td>5.3</td></tr><tr><td>100</td><td>11</td></tr><tr><td>100</td><td>7.3</td></tr></tbody></table><p><strong>Zero-stroke pressure ranges (ordering code position 10) (RE 10515/2026-12)</strong></p><table><thead><tr><th>Code</th><th>Zero-stroke pressure range (bar)</th><th>Available for</th></tr></thead><tbody><tr><td>08</td><td>20 … 80</td><td>16-30, 25-45, 40-71, 63-94, 100-150</td></tr><tr><td>10</td><td>20 … 100</td><td>10-20</td></tr><tr><td>16</td><td>20 … 160</td><td>10-14, 16-20, 25-30, 40-45, 63-71, 100-118</td></tr></tbody></table><p><strong>Common data (RE 10515/2026-12)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Suction pressure</td><td>0.8 … 2.5 bar</td></tr><tr><td>Min. operating pressure</td><td>20 bar</td></tr><tr><td>Max. drain port pressure</td><td>2 bar</td></tr><tr><td>Min. drive power</td><td>0.75 kW</td></tr><tr><td>Through-drive</td><td>Yes, serration DIN 5481; max. through-drive torque 45 … 340 Nm by frame size</td></tr><tr><td>Pressure change per turn of setscrew</td><td>approx. 19 bar</td></tr><tr><td>Installation</td><td>Horizontal, suction port at bottom</td></tr></tbody></table><h3>Controls</h3><ul><li>C – pressure controller</li><li>D – pressure controller for hydraulic remote pressure adjustment</li><li>N – flow controller</li><li>W – pressure controller with 2-step electric pressure adjustment</li></ul><h3>Options</h3><ul><li>Through-drive for multiple pumps (combinable with internal gear, external gear, axial and radial piston pumps)</li><li>Factory setting of zero-stroke pressure and max. flow (P/Q suffix)</li><li>Plate &#x27;K&#x27; (start assist) and lockable adjustment</li><li>Directional cartridge valve for C5/D5/W</li></ul><h3>Reading the type code</h3><p>A typical PV7 type code reads <strong>PV7-1X/63-71RE07MC0-16</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PV7 – vane pump, variable, pilot-operated</li><li><strong>02</strong> Component series 1X</li><li><strong>03</strong> Frame size–size: 10-14, 10-20, 16-20, 16-30, 25-30, 25-45, 40-45, 40-71, 63-71, 63-94, 100-118, 100-150</li><li><strong>04</strong> R – clockwise rotation</li><li><strong>05</strong> E – cylindrical shaft ISO 3019-2 with output (through-drive)</li><li><strong>06</strong> Line connections: 01, 37, 07</li><li><strong>07</strong> Seals: M NBR; K FKM shaft seal ring</li><li><strong>08</strong> Controller: C, D, N, W</li><li><strong>09</strong> Controller option: 0 standard, 3 lockable, 5 with plate K, 7 lockable with plate K</li><li><strong>10</strong> Zero-stroke pressure range: 08, 10, 16</li><li><strong>11</strong> Option: WG / WH directional cartridge valve</li><li><strong>12</strong> Setting in plain text: P*** pressure in bar, Q*** flow in l/min at 1450 rpm</li></ul><h3>Applications</h3><ul><li>Continuous-duty drives with variable flow demand and long pressure-holding phases</li><li>Machine tools</li><li>Hydrostatic bearings</li><li>Constant-pressure systems</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgh-internal-gear-pump-series-3x\">Bosch Rexroth PGH Internal Gear Pump, Series 3X</a></li><li><a href=\"/p/bosch-rexroth-pr4-radial-piston-pump-series-1x\">Bosch Rexroth PR4 Radial Piston Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10515 (2026-12). Always check the current data sheet for final design values.</em></p>",
    "seoTitle": "Bosch Rexroth PV7 Variable Displacement Vane Pump",
-   "seoDescription": "Bosch Rexroth PV7 variable displacement vane pump: 12 sizes (10-14 to 100-150). Authorised distributor in the UAE. Request a quote.",
+   "seoDescription": "Bosch Rexroth PV7 variable displacement vane pump: 12 sizes (10-14 to 100-150), up to 160 bar. Authorised distributor in the UAE. Request a quote.",
    "faqs": [
     {
      "question": "What sizes does the Bosch Rexroth PV7 come in?",
@@ -4481,6 +4486,7 @@
      "dimensions": {
       "nominalSize": "14",
       "displacementCc": 14,
+      "maxBar": 160,
       "flowLpm": 21,
       "weightKg": 12.5,
       "powerKw": 6.3,
@@ -4493,6 +4499,7 @@
      "dimensions": {
       "nominalSize": "20",
       "displacementCc": 20,
+      "maxBar": 100,
       "flowLpm": 29,
       "weightKg": 12.5,
       "powerKw": 5.8,
@@ -4505,6 +4512,7 @@
      "dimensions": {
       "nominalSize": "20",
       "displacementCc": 20,
+      "maxBar": 160,
       "flowLpm": 29,
       "weightKg": 17,
       "powerKw": 8.5,
@@ -4517,6 +4525,7 @@
      "dimensions": {
       "nominalSize": "30",
       "displacementCc": 30,
+      "maxBar": 80,
       "flowLpm": 43.5,
       "weightKg": 17,
       "powerKw": 6.8,
@@ -4529,6 +4538,7 @@
      "dimensions": {
       "nominalSize": "30",
       "displacementCc": 30,
+      "maxBar": 160,
       "flowLpm": 43.5,
       "weightKg": 21,
       "powerKw": 13.7,
@@ -4541,6 +4551,7 @@
      "dimensions": {
       "nominalSize": "45",
       "displacementCc": 45,
+      "maxBar": 80,
       "flowLpm": 66,
       "weightKg": 21,
       "powerKw": 10.2,
@@ -4553,6 +4564,7 @@
      "dimensions": {
       "nominalSize": "45",
       "displacementCc": 45,
+      "maxBar": 160,
       "flowLpm": 66,
       "weightKg": 30,
       "powerKw": 20.5,
@@ -4565,6 +4577,7 @@
      "dimensions": {
       "nominalSize": "71",
       "displacementCc": 71,
+      "maxBar": 80,
       "flowLpm": 104,
       "weightKg": 30,
       "powerKw": 16.5,
@@ -4577,6 +4590,7 @@
      "dimensions": {
       "nominalSize": "71",
       "displacementCc": 71,
+      "maxBar": 160,
       "flowLpm": 108,
       "weightKg": 37,
       "powerKw": 33,
@@ -4589,6 +4603,7 @@
      "dimensions": {
       "nominalSize": "94",
       "displacementCc": 94,
+      "maxBar": 80,
       "flowLpm": 136,
       "weightKg": 37,
       "powerKw": 20.9,
@@ -4601,6 +4616,7 @@
      "dimensions": {
       "nominalSize": "118",
       "displacementCc": 118,
+      "maxBar": 160,
       "flowLpm": 171,
       "weightKg": 56,
       "powerKw": 51.5,
@@ -4613,6 +4629,7 @@
      "dimensions": {
       "nominalSize": "150",
       "displacementCc": 150,
+      "maxBar": 80,
       "flowLpm": 218,
       "weightKg": 56,
       "powerKw": 33,
@@ -4629,10 +4646,10 @@
    "category": "hydraulic-gear-pumps",
    "brandSlug": "bosch-rexroth",
    "focusKeyword": "bosch rexroth pgh",
-   "descriptionShort": "Bosch Rexroth PGH Internal Gear Pump, Series 3X. 12 sizes (20 to 250); up to 350 bar. Genuine Rexroth, quoted by type code or material number.",
-   "descriptionLong": "<p>The <strong>Bosch Rexroth PGH Internal Gear Pump, Series 3X</strong> is an internal gear pump: displacements of 20.1 to 250.5 cm³/rev, rated up to 350 bar and flows up to 359.6 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap-compensated axial and radial sealing for constant volumetric efficiency</li><li>Low operating noise and low flow pulsation</li><li>Suited to variable-speed pump drives up to 3000 rpm</li><li>High number of load cycles</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250</li><li><strong>Displacement:</strong> 20.1 … 250.5 cm³</li><li><strong>Nominal pressure:</strong> 315 bar (max. operating pressure; 280 bar size 50, 210/170/135 bar sizes 160/200/250)</li><li><strong>Maximum pressure:</strong> 350 bar pressure peak</li><li><strong>Maximum flow:</strong> 359.6 l/min (size 250, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 400 … 3000 rpm</li><li><strong>Mounting:</strong> 4-hole mounting flange ISO 3019-2 (E4) or 2-hole mounting flange ISO 3019-1 (U2)</li><li><strong>Ports:</strong> Pressure port ISO 6162-2 high-pressure series (code 11, sizes 20 … 160) or ISO 6162-1 (code 07, sizes 200, 250); suction port ISO 6162-1</li><li><strong>Hydraulic fluid:</strong> Mineral oil HLP to DIN 51524 (RE 90220); others on request</li><li><strong>Fluid temperature:</strong> -10 … +80 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to 3000 rpm; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> V = FKM shaft seal and FKM seals; W = NBR shaft seal and FKM seals (special applications, e.g. HFC)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, ISO 6162-2, DIN 51524, ISO 4406</li><li><strong>Weight:</strong> 14 … 60.5 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10227 (2025-02).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Max. operating pressure (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>4</td><td>315</td><td>400</td></tr><tr><td>4</td><td>315</td><td>400</td></tr><tr><td>4</td><td>315</td><td>400</td></tr><tr><td>4</td><td>315</td><td>400</td></tr><tr><td>4</td><td>280</td><td>400</td></tr><tr><td>5</td><td>315</td><td>400</td></tr><tr><td>5</td><td>315</td><td>400</td></tr><tr><td>5</td><td>315</td><td>400</td></tr><tr><td>5</td><td>315</td><td>400</td></tr><tr><td>5</td><td>210</td><td>400</td></tr><tr><td>5</td><td>170</td><td>400</td></tr><tr><td>5</td><td>135</td><td>400</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>2-fold and 3-fold pump combinations with PGH-2X, PGF and other pumps</li><li>Double pump in short version &#x27;PGH55&#x27;</li><li>Through-drive versions</li></ul><h3>Reading the type code</h3><p>A typical PGH type code reads <strong>PGH5-3X/100RE11VU2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> H – high-pressure pump</li><li><strong>03</strong> Frame size 4 or 5</li><li><strong>04</strong> Component series 3X</li><li><strong>05</strong> Size: 020, 025, 032, 040, 050 (FS4); 063, 080, 100, 125, 160, 200, 250 (FS5)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: E cylindrical keyed ISO 3019-2; R geared ISO 3019-1</li><li><strong>08</strong> Line connections: 11 ISO 6162-2 pressure port (sizes 20 … 160); 07 ISO 6162-1 pressure port (sizes 200, 250)</li><li><strong>09</strong> Seals: V FKM; W NBR shaft seal + FKM seals</li><li><strong>10</strong> Mounting: E4 4-hole ISO 3019-2; U2 2-hole ISO 3019-1</li><li><strong>11</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Plastics processing machines</li><li>Presses</li><li>Variable-speed pump drives</li><li>Accumulator charging</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgf-internal-gear-pump-series-2x-3x\">Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</a></li><li><a href=\"/p/bosch-rexroth-pgz-gerotor-pump-series-1x\">Bosch Rexroth PGZ Gerotor Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10227 (2025-02). Always check the current data sheet for final design values.</em></p>",
+   "descriptionShort": "Bosch Rexroth PGH Internal Gear Pump, Series 3X. 12 sizes (20 to 250); up to 315 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth PGH Internal Gear Pump, Series 3X</strong> is an internal gear pump: displacements of 20.1 to 250.5 cm³/rev, rated up to 315 bar and flows up to 359.6 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap-compensated axial and radial sealing for constant volumetric efficiency</li><li>Low operating noise and low flow pulsation</li><li>Suited to variable-speed pump drives up to 3000 rpm</li><li>High number of load cycles</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250</li><li><strong>Displacement:</strong> 20.1 … 250.5 cm³</li><li><strong>Nominal pressure:</strong> 315 bar (max. operating pressure; 280 bar size 50, 210/170/135 bar sizes 160/200/250)</li><li><strong>Maximum pressure:</strong> 350 bar pressure peak</li><li><strong>Maximum flow:</strong> 359.6 l/min (size 250, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 400 … 3000 rpm</li><li><strong>Mounting:</strong> 4-hole mounting flange ISO 3019-2 (E4) or 2-hole mounting flange ISO 3019-1 (U2)</li><li><strong>Ports:</strong> Pressure port ISO 6162-2 high-pressure series (code 11, sizes 20 … 160) or ISO 6162-1 (code 07, sizes 200, 250); suction port ISO 6162-1</li><li><strong>Hydraulic fluid:</strong> Mineral oil HLP to DIN 51524 (RE 90220); others on request</li><li><strong>Fluid temperature:</strong> -10 … +80 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to 3000 rpm; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> V = FKM shaft seal and FKM seals; W = NBR shaft seal and FKM seals (special applications, e.g. HFC)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, ISO 6162-2, DIN 51524, ISO 4406</li><li><strong>Weight:</strong> 14 … 60.5 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10227 (2025-02).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Pressure peak (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>4</td><td>350</td><td>400</td></tr><tr><td>4</td><td>350</td><td>400</td></tr><tr><td>4</td><td>350</td><td>400</td></tr><tr><td>4</td><td>350</td><td>400</td></tr><tr><td>4</td><td>315</td><td>400</td></tr><tr><td>5</td><td>350</td><td>400</td></tr><tr><td>5</td><td>350</td><td>400</td></tr><tr><td>5</td><td>350</td><td>400</td></tr><tr><td>5</td><td>350</td><td>400</td></tr><tr><td>5</td><td>260</td><td>400</td></tr><tr><td>5</td><td>210</td><td>400</td></tr><tr><td>5</td><td>170</td><td>400</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>2-fold and 3-fold pump combinations with PGH-2X, PGF and other pumps</li><li>Double pump in short version &#x27;PGH55&#x27;</li><li>Through-drive versions</li></ul><h3>Reading the type code</h3><p>A typical PGH type code reads <strong>PGH5-3X/100RE11VU2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> H – high-pressure pump</li><li><strong>03</strong> Frame size 4 or 5</li><li><strong>04</strong> Component series 3X</li><li><strong>05</strong> Size: 020, 025, 032, 040, 050 (FS4); 063, 080, 100, 125, 160, 200, 250 (FS5)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: E cylindrical keyed ISO 3019-2; R geared ISO 3019-1</li><li><strong>08</strong> Line connections: 11 ISO 6162-2 pressure port (sizes 20 … 160); 07 ISO 6162-1 pressure port (sizes 200, 250)</li><li><strong>09</strong> Seals: V FKM; W NBR shaft seal + FKM seals</li><li><strong>10</strong> Mounting: E4 4-hole ISO 3019-2; U2 2-hole ISO 3019-1</li><li><strong>11</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Plastics processing machines</li><li>Presses</li><li>Variable-speed pump drives</li><li>Accumulator charging</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgf-internal-gear-pump-series-2x-3x\">Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</a></li><li><a href=\"/p/bosch-rexroth-pgz-gerotor-pump-series-1x\">Bosch Rexroth PGZ Gerotor Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10227 (2025-02). Always check the current data sheet for final design values.</em></p>",
    "seoTitle": "Bosch Rexroth PGH Internal Gear Pump",
-   "seoDescription": "Bosch Rexroth PGH internal gear pump: 12 sizes (20 to 250), up to 350 bar. Authorised distributor in the UAE. Request a quote.",
+   "seoDescription": "Bosch Rexroth PGH internal gear pump: 12 sizes (20 to 250), up to 315 bar. Authorised distributor in the UAE. Request a quote.",
    "faqs": [
     {
      "question": "What sizes does the Bosch Rexroth PGH come in?",
@@ -4873,7 +4890,7 @@
      "dimensions": {
       "nominalSize": "20",
       "displacementCc": 20.1,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 28.9,
       "weightKg": 14,
@@ -4886,7 +4903,7 @@
      "dimensions": {
       "nominalSize": "25",
       "displacementCc": 25.3,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 36.3,
       "weightKg": 14.5,
@@ -4899,7 +4916,7 @@
      "dimensions": {
       "nominalSize": "32",
       "displacementCc": 32.7,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 46.9,
       "weightKg": 15,
@@ -4912,7 +4929,7 @@
      "dimensions": {
       "nominalSize": "40",
       "displacementCc": 40.1,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 57.6,
       "weightKg": 16,
@@ -4925,7 +4942,7 @@
      "dimensions": {
       "nominalSize": "50",
       "displacementCc": 50.7,
-      "maxBar": 315,
+      "maxBar": 280,
       "maxRpm": 3000,
       "flowLpm": 72.8,
       "weightKg": 17,
@@ -4938,7 +4955,7 @@
      "dimensions": {
       "nominalSize": "63",
       "displacementCc": 64.7,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 92.8,
       "weightKg": 42,
@@ -4951,7 +4968,7 @@
      "dimensions": {
       "nominalSize": "80",
       "displacementCc": 81.4,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 116.9,
       "weightKg": 43.5,
@@ -4964,7 +4981,7 @@
      "dimensions": {
       "nominalSize": "100",
       "displacementCc": 100.2,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 143.8,
       "weightKg": 45.5,
@@ -4977,7 +4994,7 @@
      "dimensions": {
       "nominalSize": "125",
       "displacementCc": 125.3,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 179.8,
       "weightKg": 48,
@@ -4990,7 +5007,7 @@
      "dimensions": {
       "nominalSize": "160",
       "displacementCc": 162.8,
-      "maxBar": 260,
+      "maxBar": 210,
       "maxRpm": 3000,
       "flowLpm": 233.7,
       "weightKg": 52,
@@ -5003,7 +5020,7 @@
      "dimensions": {
       "nominalSize": "200",
       "displacementCc": 200.4,
-      "maxBar": 210,
+      "maxBar": 170,
       "maxRpm": 3000,
       "flowLpm": 287.7,
       "weightKg": 55.5,
@@ -5016,7 +5033,7 @@
      "dimensions": {
       "nominalSize": "250",
       "displacementCc": 250.5,
-      "maxBar": 170,
+      "maxBar": 135,
       "maxRpm": 3000,
       "flowLpm": 359.6,
       "weightKg": 60.5,
@@ -5033,10 +5050,10 @@
    "category": "hydraulic-gear-pumps",
    "brandSlug": "bosch-rexroth",
    "focusKeyword": "bosch rexroth pgh",
-   "descriptionShort": "Bosch Rexroth PGH Internal Gear Pump, Series 2X. 6 sizes (5 to 16); up to 350 bar. Genuine Rexroth, quoted by type code or material number.",
-   "descriptionLong": "<p>The <strong>Bosch Rexroth PGH Internal Gear Pump, Series 2X</strong> is an internal gear pump: displacements of 5.2 to 16 cm³/rev, rated up to 350 bar and flows up to 23 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap-compensated axial and radial sealing for high volumetric efficiency over the operating life</li><li>Low operating noise and low flow pulsation</li><li>Suited to very high numbers of load cycles, e.g. accumulator charging</li><li>Combinable with internal gear, radial piston, gerotor and external gear pumps</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 5, 6, 8, 11, 13, 16</li><li><strong>Displacement:</strong> 5.24 … 16.0 cm³</li><li><strong>Nominal pressure:</strong> 315 bar (max. operating pressure)</li><li><strong>Maximum pressure:</strong> 350 bar pressure peak (max. 10 ms individual, 300 h total)</li><li><strong>Maximum flow:</strong> 23.0 l/min (size 16, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 600 … 3000 rpm</li><li><strong>Mounting:</strong> 2-hole mounting flange ISO 3019-1 (U2): 82-2 (SAE A) on frame size 2, 101-2 (SAE B) on frame size 3</li><li><strong>Ports:</strong> Suction and pressure ports to ISO 6162-1 (code 07)</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP, HLPD, HVLP, HVLPD to DIN 51524 (RE 90220); others on request</li><li><strong>Fluid temperature:</strong> -10 … +80 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to 3000 rpm; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> V = FKM shaft seal and FKM seals; W = NBR shaft seal and FKM seals (special applications, e.g. HFC)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, DIN 51524, ISO 4406</li><li><strong>Weight:</strong> 4.3 … 5.3 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10223 (2026-03).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Max. operating pressure (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>2</td><td>315</td><td>600</td></tr><tr><td>2</td><td>315</td><td>600</td></tr><tr><td>2</td><td>315</td><td>600</td></tr><tr><td>3</td><td>315</td><td>600</td></tr><tr><td>3</td><td>315</td><td>600</td></tr><tr><td>3</td><td>315</td><td>600</td></tr></tbody></table><p><strong>Suction pressure and drive data (RE 10223/2026-03)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Min. suction pressure (load-free)</td><td>0.8 bar (short-time at start 0.6 bar)</td></tr><tr><td>Max. suction pressure (load-free)</td><td>2 bar</td></tr><tr><td>Min. drive power</td><td>0.55 kW</td></tr><tr><td>Ambient temperature</td><td>-20 … +60 °C</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>2-fold and 3-fold pump combinations (e.g. P3GH3/016+GH2/008+GH2/005RE07+R07+R07U2)</li><li>Combination part R900886137 for stacking</li></ul><h3>Reading the type code</h3><p>A typical PGH type code reads <strong>PGH3-2X/016RE07VU2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> H – high-pressure pump</li><li><strong>03</strong> Frame size 2 or 3</li><li><strong>04</strong> Component series 2X</li><li><strong>05</strong> Size: 005, 006, 008 (FS2); 011, 013, 016 (FS3)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: E cylindrical keyed ISO 3019-2; R geared ISO 3019-1 16-4 9T 16/32DP; S geared ISO 3019-1 19-4 11T 16/32DP</li><li><strong>08</strong> Line connections: 07 ISO 6162-1</li><li><strong>09</strong> Seals: V FKM; W NBR shaft seal + FKM seals</li><li><strong>10</strong> Mounting: U2 2-hole flange ISO 3019-1</li><li><strong>11</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Plastics processing machines</li><li>Automated presses</li><li>Foundry machines</li><li>Accumulator charging circuits</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgf-internal-gear-pump-series-2x-3x\">Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10223 (2026-03). Always check the current data sheet for final design values.</em></p>",
+   "descriptionShort": "Bosch Rexroth PGH Internal Gear Pump, Series 2X. 6 sizes (5 to 16); up to 315 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth PGH Internal Gear Pump, Series 2X</strong> is an internal gear pump: displacements of 5.2 to 16 cm³/rev, rated up to 315 bar and flows up to 23 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap-compensated axial and radial sealing for high volumetric efficiency over the operating life</li><li>Low operating noise and low flow pulsation</li><li>Suited to very high numbers of load cycles, e.g. accumulator charging</li><li>Combinable with internal gear, radial piston, gerotor and external gear pumps</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 5, 6, 8, 11, 13, 16</li><li><strong>Displacement:</strong> 5.24 … 16.0 cm³</li><li><strong>Nominal pressure:</strong> 315 bar (max. operating pressure)</li><li><strong>Maximum pressure:</strong> 350 bar pressure peak (max. 10 ms individual, 300 h total)</li><li><strong>Maximum flow:</strong> 23.0 l/min (size 16, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 600 … 3000 rpm</li><li><strong>Mounting:</strong> 2-hole mounting flange ISO 3019-1 (U2): 82-2 (SAE A) on frame size 2, 101-2 (SAE B) on frame size 3</li><li><strong>Ports:</strong> Suction and pressure ports to ISO 6162-1 (code 07)</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP, HLPD, HVLP, HVLPD to DIN 51524 (RE 90220); others on request</li><li><strong>Fluid temperature:</strong> -10 … +80 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to 3000 rpm; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> V = FKM shaft seal and FKM seals; W = NBR shaft seal and FKM seals (special applications, e.g. HFC)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, DIN 51524, ISO 4406</li><li><strong>Weight:</strong> 4.3 … 5.3 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10223 (2026-03).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Pressure peak (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>2</td><td>350</td><td>600</td></tr><tr><td>2</td><td>350</td><td>600</td></tr><tr><td>2</td><td>350</td><td>600</td></tr><tr><td>3</td><td>350</td><td>600</td></tr><tr><td>3</td><td>350</td><td>600</td></tr><tr><td>3</td><td>350</td><td>600</td></tr></tbody></table><p><strong>Suction pressure and drive data (RE 10223/2026-03)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Min. suction pressure (load-free)</td><td>0.8 bar (short-time at start 0.6 bar)</td></tr><tr><td>Max. suction pressure (load-free)</td><td>2 bar</td></tr><tr><td>Min. drive power</td><td>0.55 kW</td></tr><tr><td>Ambient temperature</td><td>-20 … +60 °C</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>2-fold and 3-fold pump combinations (e.g. P3GH3/016+GH2/008+GH2/005RE07+R07+R07U2)</li><li>Combination part R900886137 for stacking</li></ul><h3>Reading the type code</h3><p>A typical PGH type code reads <strong>PGH3-2X/016RE07VU2</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> H – high-pressure pump</li><li><strong>03</strong> Frame size 2 or 3</li><li><strong>04</strong> Component series 2X</li><li><strong>05</strong> Size: 005, 006, 008 (FS2); 011, 013, 016 (FS3)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: E cylindrical keyed ISO 3019-2; R geared ISO 3019-1 16-4 9T 16/32DP; S geared ISO 3019-1 19-4 11T 16/32DP</li><li><strong>08</strong> Line connections: 07 ISO 6162-1</li><li><strong>09</strong> Seals: V FKM; W NBR shaft seal + FKM seals</li><li><strong>10</strong> Mounting: U2 2-hole flange ISO 3019-1</li><li><strong>11</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Plastics processing machines</li><li>Automated presses</li><li>Foundry machines</li><li>Accumulator charging circuits</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgf-internal-gear-pump-series-2x-3x\">Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10223 (2026-03). Always check the current data sheet for final design values.</em></p>",
    "seoTitle": "Bosch Rexroth PGH Internal Gear Pump",
-   "seoDescription": "Bosch Rexroth PGH internal gear pump: 6 sizes (5 to 16), up to 350 bar. Authorised distributor in the UAE. Request a quote.",
+   "seoDescription": "Bosch Rexroth PGH internal gear pump: 6 sizes (5 to 16), up to 315 bar. Authorised distributor in the UAE. Request a quote.",
    "faqs": [
     {
      "question": "What sizes does the Bosch Rexroth PGH come in?",
@@ -5267,7 +5284,7 @@
      "dimensions": {
       "nominalSize": "5",
       "displacementCc": 5.24,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 7.5,
       "weightKg": 4.3
@@ -5279,7 +5296,7 @@
      "dimensions": {
       "nominalSize": "6",
       "displacementCc": 6.5,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 9.3,
       "weightKg": 4.4
@@ -5291,7 +5308,7 @@
      "dimensions": {
       "nominalSize": "8",
       "displacementCc": 8.2,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 11.8,
       "weightKg": 4.6
@@ -5303,7 +5320,7 @@
      "dimensions": {
       "nominalSize": "11",
       "displacementCc": 11,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 15.8,
       "weightKg": 4.8
@@ -5315,7 +5332,7 @@
      "dimensions": {
       "nominalSize": "13",
       "displacementCc": 13.3,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 19.1,
       "weightKg": 5
@@ -5327,7 +5344,7 @@
      "dimensions": {
       "nominalSize": "16",
       "displacementCc": 16,
-      "maxBar": 350,
+      "maxBar": 315,
       "maxRpm": 3000,
       "flowLpm": 23,
       "weightKg": 5.3
@@ -5343,10 +5360,10 @@
    "category": "hydraulic-gear-pumps",
    "brandSlug": "bosch-rexroth",
    "focusKeyword": "bosch rexroth pgf",
-   "descriptionShort": "Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X. 16 sizes (1.7 to 40); up to 250 bar. Genuine Rexroth, quoted by type code or material number.",
-   "descriptionLong": "<p>The <strong>Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</strong> is an internal gear pump: displacements of 1.7 to 40.5 cm³/rev, rated up to 250 bar and flows up to 58.7 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap compensation (axial and radial) keeps efficiency high even at low viscosity</li><li>Low operating noise and low flow pulsation</li><li>Hydrodynamically lubricated plain bearings for the pinion shaft, hydrostatic support of the internal gear</li><li>Aluminium housing and covers, steel gears</li><li>Good suction behaviour over wide viscosity and speed ranges</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.7, 2.2, 2.8, 3.2, 4.1, 5.0, 6, 8, 11, 13, 16, 19, 20, 25, 32, 40</li><li><strong>Displacement:</strong> 1.7 … 40.5 cm³</li><li><strong>Nominal pressure:</strong> 210 bar (max. operating pressure; 180 bar for sizes 1.7, 5.0 and 40)</li><li><strong>Maximum pressure:</strong> 250 bar pressure peak (210 bar for sizes 1.7, 5.0, 40)</li><li><strong>Maximum flow:</strong> 58.7 l/min (size 40, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 500/600 … 4500 rpm (size-dependent)</li><li><strong>Mounting:</strong> 2-hole flange ISO 3019-1 (U2), 4-hole flange ISO 3019-2 (E4), 2-hole mounting with centring 32/52 mm (M), 2-hole centring 45.24 mm (P1), 4-hole ISO 7653 special (K4)</li><li><strong>Ports:</strong> Pipe thread ISO 228-1 (01), rectangular flange ISO 6162-1 (07), square flange DIN 3901/3902 (20)</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP (DIN 51524, RE 90220); bio-degradable HEES, HEPR (ISO 15380, RE 90221) with FKM seals</li><li><strong>Fluid temperature:</strong> -20 … +100 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to max. speed; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> FKM (code V)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, ISO 228-1, DIN 3901/3902, DIN 51524, ISO 15380, ISO 4406</li><li><strong>Weight:</strong> 1.8 … 5.6 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10213 (2025-09).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Max. operating pressure (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>1</td><td>180</td><td>600</td></tr><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>1</td><td>180</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>2</td><td>210</td><td>600</td></tr><tr><td>3</td><td>210</td><td>500</td></tr><tr><td>3</td><td>210</td><td>500</td></tr><tr><td>3</td><td>210</td><td>500</td></tr><tr><td>3</td><td>180</td><td>500</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>Through-drive for pump combinations (2- and 3-fold, P2/P3 codes)</li><li>End cover for attachment of next smaller frame size</li><li>Combinable with internal gear, vane and axial piston pumps</li></ul><h3>Reading the type code</h3><p>A typical PGF type code reads <strong>PGF2-2X/013RL01VM</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> F – medium pressure pump</li><li><strong>03</strong> Frame size 1, 2 or 3</li><li><strong>04</strong> Component series 2X (frame size 1, 2) / 3X (frame size 3)</li><li><strong>05</strong> Size: 1.7, 2.2, 2.8, 3.2, 4.1, 5.0 (FS1); 006, 008, 011, 013, 016, 019 (FS2); 020, 025, 032, 040 (FS3)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: A cylindrical keyed ISO 3019-2 without through-drive; E keyed with through-drive; J involute spline ISO 3019-1 with through-drive; L 2-face driver with through-drive; O conical 1:5 spline for truck ancillary drive</li><li><strong>08</strong> Line connections: 01 ISO 228-1 thread, 07 ISO 6162-1 rectangular flange, 20 DIN 3901/3902 square flange</li><li><strong>09</strong> Seal: V FKM shaft seal ring</li><li><strong>10</strong> Mounting: U2, E4, M, P1, K4</li><li><strong>11</strong> Option: none / K end cover for attaching next smaller frame size</li><li><strong>12</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Industrial drives of small/medium power, e.g. machine tools</li><li>Mobile applications with high operating pressure, e.g. lifting equipment, fans, spreaders</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgh-internal-gear-pump-series-3x\">Bosch Rexroth PGH Internal Gear Pump, Series 3X</a></li><li><a href=\"/p/bosch-rexroth-pgz-gerotor-pump-series-1x\">Bosch Rexroth PGZ Gerotor Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10213 (2025-09). Always check the current data sheet for final design values.</em></p>",
+   "descriptionShort": "Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X. 16 sizes (1.7 to 40); up to 210 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth PGF Internal Gear Pump, Series 2X/3X</strong> is an internal gear pump: displacements of 1.7 to 40.5 cm³/rev, rated up to 210 bar and flows up to 58.7 L/min. It is designed for open-circuit operation.</p><h3>Key features</h3><ul><li>Gap compensation (axial and radial) keeps efficiency high even at low viscosity</li><li>Low operating noise and low flow pulsation</li><li>Hydrodynamically lubricated plain bearings for the pinion shaft, hydrostatic support of the internal gear</li><li>Aluminium housing and covers, steel gears</li><li>Good suction behaviour over wide viscosity and speed ranges</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.7, 2.2, 2.8, 3.2, 4.1, 5.0, 6, 8, 11, 13, 16, 19, 20, 25, 32, 40</li><li><strong>Displacement:</strong> 1.7 … 40.5 cm³</li><li><strong>Nominal pressure:</strong> 210 bar (max. operating pressure; 180 bar for sizes 1.7, 5.0 and 40)</li><li><strong>Maximum pressure:</strong> 250 bar pressure peak (210 bar for sizes 1.7, 5.0, 40)</li><li><strong>Maximum flow:</strong> 58.7 l/min (size 40, at 10 bar and 1450 rpm)</li><li><strong>Speed:</strong> 500/600 … 4500 rpm (size-dependent)</li><li><strong>Mounting:</strong> 2-hole flange ISO 3019-1 (U2), 4-hole flange ISO 3019-2 (E4), 2-hole mounting with centring 32/52 mm (M), 2-hole centring 45.24 mm (P1), 4-hole ISO 7653 special (K4)</li><li><strong>Ports:</strong> Pipe thread ISO 228-1 (01), rectangular flange ISO 6162-1 (07), square flange DIN 3901/3902 (20)</li><li><strong>Hydraulic fluid:</strong> Mineral oils HL, HLP (DIN 51524, RE 90220); bio-degradable HEES, HEPR (ISO 15380, RE 90221) with FKM seals</li><li><strong>Fluid temperature:</strong> -20 … +100 °C</li><li><strong>Viscosity:</strong> 10 … 300 mm²/s up to 1800 rpm; 10 … 100 mm²/s up to max. speed; optimum 16 … 36 mm²/s; start ≤2000 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 (c) class 20/18/15</li><li><strong>Seals:</strong> FKM (code V)</li><li><strong>Standards:</strong> ISO 3019-1, ISO 3019-2, ISO 6162-1, ISO 228-1, DIN 3901/3902, DIN 51524, ISO 15380, ISO 4406</li><li><strong>Weight:</strong> 1.8 … 5.6 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 10213 (2025-09).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Frame size</th><th>Pressure peak (bar)</th><th>Min. speed (rpm)</th></tr></thead><tbody><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>1</td><td>250</td><td>600</td></tr><tr><td>1</td><td>250</td><td>600</td></tr><tr><td>1</td><td>250</td><td>600</td></tr><tr><td>1</td><td>250</td><td>600</td></tr><tr><td>1</td><td>210</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>2</td><td>250</td><td>600</td></tr><tr><td>3</td><td>250</td><td>500</td></tr><tr><td>3</td><td>250</td><td>500</td></tr><tr><td>3</td><td>250</td><td>500</td></tr><tr><td>3</td><td>210</td><td>500</td></tr></tbody></table><h3>Controls</h3><ul><li>Fixed displacement (no control)</li></ul><h3>Options</h3><ul><li>Through-drive for pump combinations (2- and 3-fold, P2/P3 codes)</li><li>End cover for attachment of next smaller frame size</li><li>Combinable with internal gear, vane and axial piston pumps</li></ul><h3>Reading the type code</h3><p>A typical PGF type code reads <strong>PGF2-2X/013RL01VM</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> PG – internal gear pump</li><li><strong>02</strong> F – medium pressure pump</li><li><strong>03</strong> Frame size 1, 2 or 3</li><li><strong>04</strong> Component series 2X (frame size 1, 2) / 3X (frame size 3)</li><li><strong>05</strong> Size: 1.7, 2.2, 2.8, 3.2, 4.1, 5.0 (FS1); 006, 008, 011, 013, 016, 019 (FS2); 020, 025, 032, 040 (FS3)</li><li><strong>06</strong> Rotation: R right, L left</li><li><strong>07</strong> Shaft end: A cylindrical keyed ISO 3019-2 without through-drive; E keyed with through-drive; J involute spline ISO 3019-1 with through-drive; L 2-face driver with through-drive; O conical 1:5 spline for truck ancillary drive</li><li><strong>08</strong> Line connections: 01 ISO 228-1 thread, 07 ISO 6162-1 rectangular flange, 20 DIN 3901/3902 square flange</li><li><strong>09</strong> Seal: V FKM shaft seal ring</li><li><strong>10</strong> Mounting: U2, E4, M, P1, K4</li><li><strong>11</strong> Option: none / K end cover for attaching next smaller frame size</li><li><strong>12</strong> Further details in plain text</li></ul><h3>Applications</h3><ul><li>Industrial drives of small/medium power, e.g. machine tools</li><li>Mobile applications with high operating pressure, e.g. lifting equipment, fans, spreaders</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-pgh-internal-gear-pump-series-3x\">Bosch Rexroth PGH Internal Gear Pump, Series 3X</a></li><li><a href=\"/p/bosch-rexroth-pgz-gerotor-pump-series-1x\">Bosch Rexroth PGZ Gerotor Pump, Series 1X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 10213 (2025-09). Always check the current data sheet for final design values.</em></p>",
    "seoTitle": "Bosch Rexroth PGF Internal Gear Pump",
-   "seoDescription": "Bosch Rexroth PGF internal gear pump: 16 sizes (1.7 to 40), up to 250 bar. Authorised distributor in the UAE. Request a quote.",
+   "seoDescription": "Bosch Rexroth PGF internal gear pump: 16 sizes (1.7 to 40), up to 210 bar. Authorised distributor in the UAE. Request a quote.",
    "faqs": [
     {
      "question": "What sizes does the Bosch Rexroth PGF come in?",
@@ -5579,7 +5596,7 @@
      "dimensions": {
       "nominalSize": "1.7",
       "displacementCc": 1.7,
-      "maxBar": 210,
+      "maxBar": 180,
       "maxRpm": 4500,
       "flowLpm": 2.4,
       "weightKg": 1.8
@@ -5591,7 +5608,7 @@
      "dimensions": {
       "nominalSize": "2.2",
       "displacementCc": 2.2,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 3.2,
       "weightKg": 1.8
@@ -5603,7 +5620,7 @@
      "dimensions": {
       "nominalSize": "2.8",
       "displacementCc": 2.8,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 4000,
       "flowLpm": 4.1,
       "weightKg": 1.8
@@ -5615,7 +5632,7 @@
      "dimensions": {
       "nominalSize": "3.2",
       "displacementCc": 3.2,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 4.6,
       "weightKg": 1.9
@@ -5627,7 +5644,7 @@
      "dimensions": {
       "nominalSize": "4.1",
       "displacementCc": 4.1,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 6,
       "weightKg": 2
@@ -5639,7 +5656,7 @@
      "dimensions": {
       "nominalSize": "5.0",
       "displacementCc": 5,
-      "maxBar": 210,
+      "maxBar": 180,
       "maxRpm": 3600,
       "flowLpm": 7.2,
       "weightKg": 2
@@ -5651,7 +5668,7 @@
      "dimensions": {
       "nominalSize": "6",
       "displacementCc": 6.5,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 9.4,
       "weightKg": 4.2
@@ -5663,7 +5680,7 @@
      "dimensions": {
       "nominalSize": "8",
       "displacementCc": 8.2,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 11.9,
       "weightKg": 4.2
@@ -5675,7 +5692,7 @@
      "dimensions": {
       "nominalSize": "11",
       "displacementCc": 11,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 16,
       "weightKg": 4.5
@@ -5687,7 +5704,7 @@
      "dimensions": {
       "nominalSize": "13",
       "displacementCc": 13.3,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 19.3,
       "weightKg": 4.6
@@ -5699,7 +5716,7 @@
      "dimensions": {
       "nominalSize": "16",
       "displacementCc": 16,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 23.3,
       "weightKg": 4.8
@@ -5711,7 +5728,7 @@
      "dimensions": {
       "nominalSize": "19",
       "displacementCc": 18.9,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 27.4,
       "weightKg": 4.9
@@ -5723,7 +5740,7 @@
      "dimensions": {
       "nominalSize": "20",
       "displacementCc": 20.6,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3600,
       "flowLpm": 29.9,
       "weightKg": 4.8
@@ -5735,7 +5752,7 @@
      "dimensions": {
       "nominalSize": "25",
       "displacementCc": 25.4,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3200,
       "flowLpm": 36.8,
       "weightKg": 4.9
@@ -5747,7 +5764,7 @@
      "dimensions": {
       "nominalSize": "32",
       "displacementCc": 32.5,
-      "maxBar": 250,
+      "maxBar": 210,
       "maxRpm": 3000,
       "flowLpm": 47.1,
       "weightKg": 5.3
@@ -5759,7 +5776,7 @@
      "dimensions": {
       "nominalSize": "40",
       "displacementCc": 40.5,
-      "maxBar": 210,
+      "maxBar": 180,
       "maxRpm": 2500,
       "flowLpm": 58.7,
       "weightKg": 5.6
