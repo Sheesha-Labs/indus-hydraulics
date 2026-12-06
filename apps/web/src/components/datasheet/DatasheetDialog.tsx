@@ -1,17 +1,12 @@
 'use client'
 
-import { useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { buttonVariants } from '@indus/ui'
 import { DIAL_COUNTRIES } from '@indus/domain'
 import { requestDatasheet } from '../../actions/datasheet'
 import CountryPicker, { countryPickerOpen } from '../phone/CountryPicker'
-import {
-  GCC_ORDER,
-  cleanPhoneInput,
-  defaultPhoneCountry,
-  orderCountries,
-} from '../../lib/phone'
+import { GCC_ORDER, cleanPhoneInput, defaultPhoneCountry, orderCountries } from '../../lib/phone'
 import { CALLBACK_STORAGE } from '../../lib/callback/rules'
 import { trackEvent } from '../../lib/analytics'
 import {
@@ -77,7 +72,11 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
   const [serverErrors, setServerErrors] = useState<DatasheetFieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
   const [url, setUrl] = useState<string | null>(null)
-  const openedAt = useRef(Date.now())
+  // Set when the dialog mounts, for the server's too-fast-to-be-a-person check.
+  const openedAt = useRef(0)
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [])
   const ids = { name: useId(), email: useId(), company: useId(), phone: useId(), err: useId() }
 
   const dial = ordered.find((c) => c[0] === iso)?.[1] ?? '+971'
@@ -129,9 +128,10 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
     fd.set('pageUrl', `${window.location.origin}${window.location.pathname}`)
     fd.set('referrer', document.referrer)
     try {
-      const utm = JSON.parse(
-        window.sessionStorage.getItem(CALLBACK_STORAGE.utm) ?? '{}'
-      ) as Record<string, string>
+      const utm = JSON.parse(window.sessionStorage.getItem(CALLBACK_STORAGE.utm) ?? '{}') as Record<
+        string,
+        string
+      >
       for (const [k, v] of Object.entries(utm)) fd.set(k, v)
     } catch {
       // No stored campaign.
@@ -217,9 +217,7 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
   return (
     <Dialog.Root open modal onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay
-          className="bg-ih-scrim fixed inset-0 z-[90] grid animate-[ih-fade-in_180ms_ease-out] place-items-center overflow-y-auto px-4 py-8"
-        >
+        <Dialog.Overlay className="bg-ih-scrim fixed inset-0 z-[90] grid animate-[ih-fade-in_180ms_ease-out] place-items-center overflow-y-auto px-4 py-8">
           <Dialog.Content
             aria-describedby={undefined}
             onEscapeKeyDown={(e) => {
@@ -283,8 +281,8 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
                     </>
                   ) : (
                     <>
-                      This part&rsquo;s datasheet isn&rsquo;t online yet. Our export desk will
-                      email it to {values.email.trim().toLowerCase()}.
+                      This part&rsquo;s datasheet isn&rsquo;t online yet. Our export desk will email
+                      it to {values.email.trim().toLowerCase()}.
                     </>
                   )}
                 </p>
@@ -378,11 +376,7 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
                   aria-busy={busy || undefined}
                   className={buttonVariants({ kind: 'primary', size: 'lg', block: true })}
                 >
-                  {busy
-                    ? 'Sending…'
-                    : mode === 'download'
-                      ? 'Open datasheet'
-                      : 'Request datasheet'}
+                  {busy ? 'Sending…' : mode === 'download' ? 'Open datasheet' : 'Request datasheet'}
                 </button>
                 <p className="text-ih-muted -mt-1 text-center text-[12px] leading-[1.5]">
                   We use these details only to follow up on this part.

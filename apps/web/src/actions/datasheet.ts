@@ -165,7 +165,9 @@ export async function requestDatasheet(fd: FormData): Promise<DatasheetResult> {
     try {
       const now = Date.now()
       const [hour, day] = await Promise.all([
-        db.datasheetLead.count({ where: { ipHash, createdAt: { gte: new Date(now - 3_600_000) } } }),
+        db.datasheetLead.count({
+          where: { ipHash, createdAt: { gte: new Date(now - 3_600_000) } },
+        }),
         db.datasheetLead.count({
           where: { ipHash, createdAt: { gte: new Date(now - 86_400_000) } },
         }),

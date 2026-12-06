@@ -15,7 +15,13 @@ describe('validateDatasheetFields', () => {
   })
 
   it('names every missing field', () => {
-    const errors = validateDatasheetFields({ name: '', email: 'x', company: ' ', dial: '+971', phone: '12' })
+    const errors = validateDatasheetFields({
+      name: '',
+      email: 'x',
+      company: ' ',
+      dial: '+971',
+      phone: '12',
+    })
     expect(Object.keys(errors).sort()).toEqual(['company', 'email', 'name', 'phone'])
   })
 
