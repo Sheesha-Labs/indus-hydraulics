@@ -7,23 +7,25 @@
  * on together, so Ops as a whole never runs more than the lanes' sum at once.
  *
  *   live   3   reading new mail, the send queue, connect / reconnect: what a person waits for
- *   bulk   3   the past-mail import, the history import and the delete-everything purge: never blocks live mail
+ *   bulk   6   the past-mail import, the history import and the delete-everything purge: never blocks live mail
+ *               (3 until 2026-12-06: a 3-month import fetched ~330 messages an hour, a day and a half for 13k)
  *   house  2   crons: heartbeat, safety poll, watch renewal, health, send reconcile
  *
  * The lanes are no longer capped by the plan but by the database: every running step holds one `ops_app`
  * connection (connection_limit=1) and `ops_app` allows 15, with people's page requests and /api/health beside
- * the jobs. OPS_JOB_CONNECTION_BUDGET keeps the lanes' sum at 8 so 7 stay for requests.
+ * the jobs. OPS_JOB_CONNECTION_BUDGET keeps the lanes' sum at 11 so 4 stay for requests (two people use Ops; the pool
+ * is Supavisor in transaction mode, so a step holds its server connection only while a query or transaction runs).
  * `concurrency.test.ts` checks every function sits in exactly one lane and that the lanes fit both limits.
  */
 export const OPS_INNGEST_CONCURRENCY_CAP = 100
 
 /** ops_app connections the lanes may hold at once (CONNECTION LIMIT 15, less requests and health). */
-export const OPS_JOB_CONNECTION_BUDGET = 8
+export const OPS_JOB_CONNECTION_BUDGET = 11
 
 /** Slots left for the website's jobs on the shared account. */
 export const WEBSITE_RESERVE = 1
 
-export const OPS_LANES = { live: 3, bulk: 3, house: 2 } as const
+export const OPS_LANES = { live: 3, bulk: 6, house: 2 } as const
 
 export type OpsLane = keyof typeof OPS_LANES
 

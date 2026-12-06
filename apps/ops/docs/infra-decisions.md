@@ -15,6 +15,7 @@ Whether the plan's concurrency limit applies per function or to the whole accoun
 |---|---|---|
 | Free plan, **5 concurrent steps, account-wide, shared with the website**. Ops runs in three shared lanes (live 2, bulk 1, house 1) = 4, leaving 1 for the website. | 2026-11-23 | Owner (decided to stay on the free plan) |
 | **Pro plan ($99/month): 1,000,000 executions a month and 100 concurrent steps, account-wide.** Upgraded after the free plan's 50,000 executions ran out on 2026-12-04. The lanes become live 3, bulk 3, house 2 = 8; the limit is now the `ops_app` connection budget (15, see §2), not the plan. | 2026-12-05 | Owner (upgraded; execution cuts deliberately skipped) |
+| **bulk 3 → 6** (lanes 11, 4 of `ops_app`'s 15 left for requests). The 3-month history import fetched past mail at ~330 messages an hour with 3 slots, a day and a half for 13k messages. | 2026-12-06 | Owner (asked to speed up the fetches) |
 
 How the lanes work (`src/inngest/plan.ts`): every Ops function declares one lane through `defineOpsFunction({ lane })`, an
 environment-scoped Inngest concurrency key (`"ops-live"`, `"ops-bulk"`, `"ops-house"`) that all functions of the lane
