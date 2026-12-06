@@ -224,7 +224,7 @@ export default function DatasheetDialog({ sku, productTitle, mode, onClose }: Pr
               // An open country list takes the Escape; the dialog stays.
               if (countryPickerOpen()) e.preventDefault()
             }}
-            className="bg-ih-surface relative w-[480px] max-w-full animate-[ih-cb-rise_220ms_cubic-bezier(.2,.7,.2,1)] rounded-lg px-7 pt-7 pb-6 shadow-[0_24px_64px_rgba(10,16,30,.28)] outline-none motion-reduce:animate-[ih-fade-in_180ms_ease-out] sm:px-8"
+            className="bg-ih-surface relative w-[min(480px,calc(100vw-32px))] animate-[ih-cb-rise_220ms_cubic-bezier(.2,.7,.2,1)] rounded-lg px-7 pt-7 pb-6 shadow-[0_24px_64px_rgba(10,16,30,.28)] outline-none motion-reduce:animate-[ih-fade-in_180ms_ease-out] sm:px-8"
           >
             <Dialog.Close
               aria-label="Close"
