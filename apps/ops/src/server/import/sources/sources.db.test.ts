@@ -50,6 +50,7 @@ const { setStorageForTests } = await import('../../storage/storage')
 const { exclusionReason } = await import('../../gmail/backfill')
 const batches = await import('../batches')
 const P1 = await import('../../assistant/prompts/import-classify.v1')
+const P2 = await import('../../assistant/prompts/import-company.v1')
 const { ZohoError } = await import('../../zoho/types')
 
 const TAG = `src${Date.now()}`
@@ -530,6 +531,102 @@ describe.skipIf(!DB_URL)('history import sources · local database', () => {
       const after = await opsDb.importCandidate.findUniqueOrThrow({ where: { id: cand.id } })
       expect(after.evidence).toEqual([quote])
       expect(await batches.openBatch(jobId, open.batchId)).toBeNull()
+    } finally {
+      mail.mailBatches.transport = () => null
+    }
+  })
+
+  it('a domain read from both mailboxes is named by one request, and the name reaches both candidates', async () => {
+    const domain = `both-${TAG}.example`
+    const signature = `Kind regards, Both Mailboxes Trading LLC, ${TAG}`
+    const payload = (box: string) => ({
+      name: 'both',
+      type: 'supplier',
+      domains: [domain],
+      contacts: [{ name: box, email: `${box}@${domain}` }],
+      seen: { first: null, last: null },
+      volume: { enquiries: 0, rfqs: 1, threads: 1 },
+      threadIds: [],
+      signatures: [signature],
+    })
+    const ids: string[] = []
+    for (const source of ['gmail_sales', 'gmail_purchase'] as const) {
+      const c = await opsDb.importCandidate.create({
+        data: {
+          jobId,
+          entity: 'company',
+          sourceSystem: source,
+          sourceKey: `domain:${domain}`,
+          payload: payload(source),
+          confidence: 'likely',
+          status: 'pending',
+        },
+      })
+      ids.push(c.id)
+    }
+    const sent: string[] = []
+    const id = batches.customId('finding_enquiries', `co-${domain}`)
+    const items: BatchResultItem[] = [
+      {
+        customId: id,
+        type: 'succeeded',
+        message: {
+          id: 'm',
+          type: 'message',
+          role: 'assistant',
+          model: P2.MODEL,
+          content: [
+            {
+              type: 'text',
+              citations: null,
+              text: JSON.stringify({
+                name: 'Both Mailboxes Trading LLC',
+                country: 'AE',
+                type: 'supplier',
+                quote: 'Both Mailboxes Trading LLC',
+              }),
+            },
+          ],
+          stop_reason: 'end_turn',
+          stop_sequence: null,
+          usage: { input_tokens: 100, output_tokens: 20 },
+        } as unknown as BatchResultItem extends { message: infer M } ? M : never,
+      },
+    ]
+    const ended = {
+      id: `msgbatch_both_${TAG}`,
+      status: 'ended' as const,
+      counts: { processing: 0, succeeded: 1, errored: 0, canceled: 0, expired: 0 },
+    }
+    mail.mailBatches.transport = () => ({
+      create: async (requests) => {
+        sent.push(...requests.map((r) => r.custom_id))
+        return ended
+      },
+      retrieve: async () => ended,
+      results: async function* results() {
+        yield* items
+      },
+    })
+    try {
+      const job = await opsDb.importJob.findUniqueOrThrow({ where: { id: jobId } })
+      const page = await mail.mailEnquiriesPage({
+        job,
+        stage: { key: 'finding_enquiries', done: 0, total: null },
+        cursor: null,
+      })
+      expect(page.waitForBatch).toBe(ended.id)
+      // The API refuses a batch with a repeated custom id: one request per domain.
+      expect(new Set(sent).size).toBe(sent.length)
+      expect(sent.filter((x) => x === id)).toHaveLength(1)
+      const open = await batches.openBatch(jobId, ended.id)
+      const out = await batches.handleEndedBatch(jobId, open!)
+      expect(out.handled).toBeGreaterThanOrEqual(1)
+      const after = await opsDb.importCandidate.findMany({ where: { id: { in: ids } } })
+      expect(after.map((c) => (c.payload as { name: string }).name)).toEqual([
+        'Both Mailboxes Trading LLC',
+        'Both Mailboxes Trading LLC',
+      ])
     } finally {
       mail.mailBatches.transport = () => null
     }
