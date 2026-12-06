@@ -1,0 +1,2893 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Danfoss, Vickers, Char-Lynn, Eaton and HYDAC catalogues (electronics)",
+ "imageDir": "",
+ "brandSlug": "danfoss",
+ "specTemplateSlug": "valve-spec",
+ "categories": [
+  {
+   "slug": "instrumentation-controls",
+   "name": "Instrumentation & Controls",
+   "parentSlug": null,
+   "position": 10,
+   "shortDescription": "",
+   "seoTitle": "Instrumentation & Controls",
+   "seoDescription": "",
+   "focusKeyword": "instrumentation & controls"
+  },
+  {
+   "slug": "mobile-machine-controllers",
+   "name": "Mobile Controllers & Displays",
+   "parentSlug": "instrumentation-controls",
+   "position": 17,
+   "shortDescription": "Programmable controllers, I/O modules and operator displays for mobile hydraulic machines.",
+   "seoTitle": "Mobile Machine Controllers, I/O Modules & Displays",
+   "seoDescription": "Programmable microcontrollers, I/O expansion modules and rugged operator displays for mobile hydraulic machines, with I/O and screen data. Request a quote.",
+   "focusKeyword": "mobile machine controller",
+   "bands": {
+    "hero": {
+     "intro": "Mobile controllers run the logic of an off-highway machine: they read joysticks and sensors and drive proportional valves, pumps and motors over CAN. I/O modules add inputs and outputs where the machine needs them, and rugged displays give the operator settings, alarms and diagnostics in the cab."
+    },
+    "faq": {
+     "heading": "Common questions",
+     "items": [
+      {
+       "q": "Do these controllers need special software?",
+       "a": "Yes. They are programmed with the maker's development tools and application libraries. We supply the hardware and can put you in touch with application support for the programming."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "slug": "pressure-switches-transducers",
+   "name": "Pressure Switches & Transducers",
+   "parentSlug": "instrumentation-controls",
+   "position": 15,
+   "shortDescription": "",
+   "seoTitle": "Pressure Switches & Transducers",
+   "seoDescription": "",
+   "focusKeyword": "pressure switches & transducers"
+  },
+  {
+   "slug": "temperature-level-flow-sensors",
+   "name": "Temperature, Level & Flow Sensors",
+   "parentSlug": "instrumentation-controls",
+   "position": 18,
+   "shortDescription": "Electronic temperature switches and transmitters, level sensors and flow-rate transmitters for hydraulic systems and reservoirs.",
+   "seoTitle": "Hydraulic Temperature, Level & Flow Sensors",
+   "seoDescription": "Temperature switches and transmitters, reservoir level sensors and flow-rate transmitters for hydraulic and lube systems, with ranges and outputs. Request a quote.",
+   "focusKeyword": "hydraulic temperature sensor",
+   "bands": {
+    "hero": {
+     "intro": "Electronic sensors watch the condition of a hydraulic system: oil temperature in the reservoir or return line, fluid level in the tank, and flow in a pressure or return line. Switch versions trip an alarm or a cooler at a set point; transmitter versions send a continuous 4–20 mA, 0–10 V or IO-Link signal to the control system."
+    },
+    "faq": {
+     "heading": "Common questions",
+     "items": [
+      {
+       "q": "Switch or transmitter?",
+       "a": "A switch changes state at a set point, for an alarm, a cooler fan or a shutdown. A transmitter sends the measured value continuously, so the control system can trend it and set its own limits. Many units combine both: a display, switching outputs and an analogue output."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "slug": "valve-amplifiers-joysticks",
+   "name": "Valve Amplifiers & Joysticks",
+   "parentSlug": "instrumentation-controls",
+   "position": 14,
+   "shortDescription": "",
+   "seoTitle": "Valve Amplifiers & Joysticks",
+   "seoDescription": "",
+   "focusKeyword": "valve amplifiers & joysticks"
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-VK-EEA-PAM",
+   "slug": "vickers-eea-pam-ehh-amp-proportional-valve-amplifiers",
+   "title": "Vickers EEA-PAM / EHH-AMP Proportional Valve Amplifiers",
+   "category": "valve-amplifiers-joysticks",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers eea-pam / ehh-amp",
+   "descriptionShort": "Vickers EEA-PAM / EHH-AMP Proportional Valve Amplifiers. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>EEA-PAM / EHH-AMP</strong> is an electronic power amplifiers for vickers proportional valve.</p><h3>Key features</h3><ul><li>PWM output, short-circuit and reverse-polarity protected</li><li>Front-panel LEDs, potentiometers and monitor points</li><li>Switchable ramp generator 50 ms–5 s</li><li>Power plug: max output 1,6 A, PWM 1200 Hz, dither 120 Hz, ambient –20 to +70 °C</li></ul><h3>Technical data</h3><ul><li><strong>Mounting:</strong> EEA-PAM: Eurocard with edge connector in metal housing; EHH-AMP-702: plug onto ISO 4400 / DIN 43650 solenoid</li><li><strong>Actuation:</strong> 24V DC supply (PAM: 20–40 V, 50 W; plug: 20–30 V); inputs 0 ±10 V or 0 ±20 mA (PAM); 0–10 V (plug D/J) or 4–20 mA (plug K)</li><li><strong>Standards:</strong> EMC 2014/30/EU (PAM 33 series), RoHS 2011/65/EU, IEC 529 IP67 (power plug), ISO 4400 / DIN 43650</li><li><strong>Weight:</strong> 0,07 kg (power plug)</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC444273273086en-000101 (2023 Danfoss reissue).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Amplifier</th><th>For proportional valve</th></tr></thead><tbody><tr><td>EEA-PAM-513-A-33</td><td>KCG-3, KCG-6/8, KX(C)G-6/8 (1* series)</td></tr><tr><td>EEA-PAM-523-A-33</td><td>KTG4V-3…H*, KDG4V-3…H* (6* series); KDG5V-5/7/8 (1* series)</td></tr><tr><td>EEA-PAM-525-A-33</td><td>KTG4V-5…H*, KDG4V-5…H* (3* series)</td></tr><tr><td>EEA-PAM-533-A-33</td><td>KFTG4V-3, KFDG4V-3 (2* series)</td></tr><tr><td>EEA-PAM-535-A-33</td><td>KFTG4V-5, KFDG4V-5 (2* series)</td></tr><tr><td>EEA-PAM-541-A-33</td><td>KHDG5V-5/7/8 (3* series), zero-lapped main spool</td></tr><tr><td>EEA-PAM-553-A-33</td><td>KSDG4V-3 (1* series)</td></tr><tr><td>EEA-PAM-561-A-33</td><td>KFDG5V-5 (3* series), KFDG5V-7 (1* series)</td></tr><tr><td>EEA-PAM-568-A-33</td><td>KFDG5V-8 (1* series)</td></tr><tr><td>EEA-PAM-571-A-33</td><td>CVU-**-EFP1-3*</td></tr><tr><td>EEA-PAM-581-A-33</td><td>KHDG5V-5/7/8 (3* series)</td></tr><tr><td>EHH-AMP-702-D/J/K (power plug)</td><td>KDG4V-3(S)/KTG4V-3(S)-H*-6*, KDG4V-5/KTG4V-5-H*-3*, KCG-3/6/8-H1-1*, KX(C)G-6/8-H1-1*, KDG5V-5/7/8-H1-1*, CMX***-E-G, EPV/ERV/EPFR**-12D-1*</td></tr></tbody></table><p><strong>EHH-AMP-702 power plug variants</strong></p><table><thead><tr><th>Type</th><th>Command signal</th><th>Ramp</th></tr></thead><tbody><tr><td>D</td><td>0–10 V</td><td>50 ms–5 s</td></tr><tr><td>J</td><td>0–10 V (closed loop)</td><td>none</td></tr><tr><td>K</td><td>4–20 mA</td><td>50 ms–5 s</td></tr></tbody></table><h3>Controls</h3><ul><li>Type A – basic amplifier</li><li>Type B – with command logic</li><li>Type C – command logic module with 4 ramps</li><li>Type D – PID module</li><li>Type E – strip guidance controller module</li><li>Type F – CNC adaptation module</li></ul><h3>Options</h3><ul><li>Plug-in modules for command logic, ramps, PID, strip guidance, CNC adaptation</li><li>EN special versions (e.g. EN53 4–20 mA command only)</li></ul><h3>Reading the type code</h3><p>A typical EEA-PAM / EHH-AMP type code reads <strong>EEA-PAM-523-A-33</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1</strong> EEA-PAM Eurocard power amplifier</li><li><strong>2</strong> Valve family code (511, 513, 523, 525, 533, 535, 541, 553, 561, 568, 571, 581)</li><li><strong>3</strong> Function type A–F</li><li><strong>4</strong> Series 33 (RoHS/EMC upgraded; 32 series predecessor)</li><li><strong>5</strong> EN suffix for special versions</li></ul><h3>Applications</h3><ul><li>Driving Vickers proportional directional, throttle, relief and reducing valves without on-board electronics</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-valvistor-hfv-proportional-flow-cartridge-valves\">Vickers Valvistor HFV Proportional Flow Cartridge Valves</a></li><li><a href=\"/p/vickers-axispro-digital-proportional-valves\">Vickers AxisPro Digital Proportional Valves</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The EEA-PAM / EHH-AMP keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC444273273086en-000101 (2023 Danfoss reissue). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers EEA-PAM / EHH-AMP Proportional Valve Amplifiers",
+   "seoDescription": "Vickers EEA-PAM / EHH-AMP proportional valve amplifiers. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "Which valves does the EEA-PAM / EHH-AMP drive?",
+     "answer": "Vickers matches the EEA-PAM / EHH-AMP to KDG4V/KTG4V proportional valves, KFDG4V proportional valves with feedback, Valvistor HFV, EEA-PAM-591-A servo amplifier and AxisPro (on-board electronics, no card needed). Send us the valve type code and we confirm the amplifier and its settings."
+    },
+    {
+     "question": "What supply and signals does the EEA-PAM / EHH-AMP use?",
+     "answer": "24V DC supply (PAM: 20–40 V, 50 W; plug: 20–30 V); inputs 0 ±10 V or 0 ±20 mA (PAM); 0–10 V (plug D/J) or 4–20 mA (plug K). Check the type code for the exact version."
+    },
+    {
+     "question": "What adjustments does the EEA-PAM / EHH-AMP offer?",
+     "answer": "Type A – basic amplifier, Type B – with command logic, Type C – command logic module with 4 ramps, Type D – PID module, Type E – strip guidance controller module and Type F – CNC adaptation module."
+    },
+    {
+     "question": "How do I read an EEA-PAM / EHH-AMP type code?",
+     "answer": "A typical code is EEA-PAM-523-A-33. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing EEA-PAM / EHH-AMP on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact EEA-PAM / EHH-AMP build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers EEA-PAM / EHH-AMP now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The EEA-PAM / EHH-AMP is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers EEA-PAM / EHH-AMP units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic power amplifiers for Vickers proportional valves: Eurocard PAM cards and DIN 43650 plug-mounted amplifiers",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "EEA-PAM / EHH-AMP",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC444273273086en-000101 (2023 Danfoss reissue)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic power amplifiers for Vickers proportional valves: Eurocard PAM cards and DIN 43650 plug-mounted amplifiers",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Electrical",
+     "label": "Actuation",
+     "value": "24V DC supply (PAM: 20–40 V, 50 W; plug: 20–30 V); inputs 0 ±10 V or 0 ±20 mA (PAM); 0–10 V (plug D/J) or 4–20 mA (plug K)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "voltage"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "EEA-PAM: Eurocard with edge connector in metal housing; EHH-AMP-702: plug onto ISO 4400 / DIN 43650 solenoid",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "0,07 kg (power plug)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "EMC 2014/30/EU (PAM 33 series), RoHS 2011/65/EU, IEC 529 IP67 (power plug), ISO 4400 / DIN 43650",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "105EC00013 (32 series: 02-326016)",
+    "105EC00018 (32 series: 02-326001)",
+    "105EC00038 (32 series: 02-326003)",
+    "105EC00074 (32 series: 02-326018)",
+    "BC444273273086en-000101",
+    "Danfoss EEA-PAM / EHH-AMP",
+    "EEA-PAM / EHH-AMP",
+    "EEA-PAM-513-A-33",
+    "EEA-PAM-523-A-33",
+    "EEA-PAM-535-A-33",
+    "EEA-PAM-581-A-33",
+    "EEA-PAM/EHH-AMP",
+    "Vickers",
+    "Vickers EEA-PAM / EHH-AMP"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-513-A-33",
+     "position": 0,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-513-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-523-A-33",
+     "position": 1,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-523-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-525-A-33",
+     "position": 2,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-525-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-533-A-33",
+     "position": 3,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-533-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-535-A-33",
+     "position": 4,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-535-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-541-A-33",
+     "position": 5,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-541-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-553-A-33",
+     "position": 6,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-553-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-561-A-33",
+     "position": 7,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-561-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-568-A-33",
+     "position": 8,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-568-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-571-A-33",
+     "position": 9,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-571-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EEA-PAM-581-A-33",
+     "position": 10,
+     "dimensions": {
+      "item": "Amplifier: EEA-PAM-581-A-33"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EEA-PAM-EHH-AMP-702-D-J-K-POWER-PLUG",
+     "position": 11,
+     "dimensions": {
+      "item": "Amplifier: EHH-AMP-702-D/J/K (power plug)"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-PLUS1-IO",
+   "slug": "danfoss-plus-1-i-o-expansion-modules",
+   "title": "Danfoss PLUS+1 I/O Expansion Modules",
+   "category": "mobile-machine-controllers",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss plus+1",
+   "descriptionShort": "Danfoss PLUS+1 I/O Expansion Modules. Sizes IX024-010, IOX024-020 and IOX024-120. Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PLUS+1</strong> is a CAN I/O expansion modules for PLUS+1 controller: sizes IX024-010, IOX024-020 and IOX024-120.</p><h3>Key features</h3><ul><li>Pins are read and written by the controller&#x27;s GUIDE application as if local; no CAN messages to write</li><li>Outputs selectable as digital source/sink, PWM 30–4000 Hz with current control, or PVG reference power</li><li>Analog inputs ranges 0–5.25 Vdc or 0–36 Vdc; frequency 1 Hz–10 kHz</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> IX024-010, IOX024-020, IOX024-120</li><li><strong>Mounting:</strong> Stack, end or side</li><li><strong>Ports:</strong> 24 pins: 2 individually keyed DEUTSCH DTM 12-pin connectors (A grey, B black)</li><li><strong>Standards:</strong> IEC 60068-2-64, IEC 60068-2-27 test Ea, CE</li><li><strong>Weight:</strong> 0.40 kg</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue AI152886480964 (AI00000060en-US0404 Dec 2016; AI00000158en-US0205 May 2018; AI00000010en-001301 Sep 2018).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Inputs</th><th>Outputs</th><th>Sensor supply</th><th>Supply (Vdc)</th><th>Max current source/sink (A)</th><th>Part number</th></tr></thead><tbody><tr><td>IX024-010</td><td>18: 7 DIN/AIN/FreqIN, 4 AIN/Temp/Rheo, 6 DIN, 1 AIN/CAN shield</td><td>none</td><td>5 Vdc, 200 mA</td><td>10–36</td><td>—</td><td>10100998</td></tr><tr><td>IOX024-020</td><td>8: 5 DIN/AIN/FreqIN, 2 DIN, 1 AIN/CAN shield</td><td>8 PWMOUT/DOUT/PVGOUT (3 A)</td><td>5 Vdc, 200 mA</td><td>9–36</td><td>24 / 8</td><td>11062251</td></tr><tr><td>IOX024-120</td><td>8: 5 DIN/AIN/FreqIN, 2 DIN, 1 AIN/CAN shield</td><td>8 PWMOUT/DOUT/PVGOUT (3 A)</td><td>5 Vdc, 200 mA</td><td>9–36</td><td>24 / 8</td><td>11130952</td></tr></tbody></table><h3>Options</h3><ul><li>Mating connector bag assemblies 16–20 AWG / 20–24 AWG</li></ul><h3>Applications</h3><ul><li>Adding I/O near actuators/sensors on PLUS+1 controlled machines</li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue AI152886480964 (AI00000060en-US0404 Dec 2016; AI00000158en-US0205 May 2018; AI00000010en-001301 Sep 2018). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PLUS+1 I/O Expansion Modules",
+   "seoDescription": "Danfoss PLUS+1 i/o expansion modules: sizes IX024-010, IOX024-020 and IOX024-120. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PLUS+1 come in?",
+     "answer": "Danfoss lists the PLUS+1 in sizes IX024-010, IOX024-020 and IOX024-120. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Can you replace an existing PLUS+1 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact PLUS+1 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PLUS+1 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "CAN I/O expansion modules for PLUS+1 controllers",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PLUS+1",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "AI152886480964 (AI00000060en-US0404 Dec 2016; AI00000158en-US0205 May 2018; AI00000010en-001301 Sep 2018)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "CAN I/O expansion modules for PLUS+1 controllers",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "IX024-010, IOX024-020, IOX024-120",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Stack, end or side",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "0.40 kg",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "24 pins: 2 individually keyed DEUTSCH DTM 12-pin connectors (A grey, B black)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "IEC 60068-2-64, IEC 60068-2-27 test Ea, CE",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "10100998",
+    "11062251",
+    "11130952",
+    "AI152886480964",
+    "Danfoss PLUS+1",
+    "IOX024-020",
+    "IOX024-120",
+    "IX024-010",
+    "PLUS+1"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-PLUS1-IO-IX024-010",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "IX024-010",
+      "weightKg": 0.4
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-IO-IOX024-020",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "IOX024-020",
+      "weightKg": 0.4
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-IO-IOX024-120",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "IOX024-120",
+      "weightKg": 0.4
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-PLUS1-MC",
+   "slug": "danfoss-plus-1-mc-mobile-controllers",
+   "title": "Danfoss PLUS+1 MC Mobile Controllers",
+   "category": "mobile-machine-controllers",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss plus+1 mc",
+   "descriptionShort": "Danfoss PLUS+1 MC Mobile Controllers. 7 sizes (MC012-110/112 to MC088-121). Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PLUS+1 MC</strong> is a programmable mobile machine controller: 7 sizes (MC012-110/112 to MC088-121).</p><h3>Key features</h3><ul><li>Programmed with PLUS+1 GUIDE graphical tool</li><li>Inputs configurable as digital, analog (0–5.25 V or 0–36 V), frequency or rheostat</li><li>Outputs configurable as digital, PWM with current control or PVG reference power</li><li>Short-circuit and reverse-polarity protected I/O</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> MC012-110/112, MC024-110/112, MC024-120/122, MC050-110/112, MC050-120/122, MC050-155/15B, MC088-121</li><li><strong>Mounting:</strong> Four housings: 12, 24, 50 and 88 pin; ultrasonically welded, not serviceable</li><li><strong>Standards:</strong> IEC 60068-2 series (climatic, vibration, shock, bump, free fall), IEC 60529, ISO 16750-5, ISO 13766 (EMC, earth-moving machinery), SAE J1113-13, ISO 7637-2/-3, CE</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue BC152986484529 (0702, July 2025).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Connector pins</th><th>Inputs</th><th>Outputs</th><th>CAN ports</th><th>Supply (Vdc)</th><th>Part number</th></tr></thead><tbody><tr><td>MC012-110/112</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9–36</td><td>—</td></tr><tr><td>MC024-110/112</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9–36</td><td>—</td></tr><tr><td>MC024-120/122</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9–36</td><td>—</td></tr><tr><td>MC050-110/112</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9–36</td><td>—</td></tr><tr><td>MC050-120 / MC050-122 (with application key)</td><td>50 (1 × DEUTSCH DRC)</td><td>24: 6 DIN/AIN/FreqIN, 10 DIN, 4 DIN/AIN, 2 AIN/Temp/Rheo, 2 AIN/CAN shield</td><td>14: 6 PWMOUT/DOUT/PVGOUT (3 A), 6 DOUT (3 A), 2 DOUT/PVG Pwr (3 A)</td><td>2 × CAN 2.0B</td><td>9–36</td><td>11130956 / 11130957</td></tr><tr><td>MC050-155/15B</td><td>—</td><td>—</td><td>—</td><td>—</td><td>9–36</td><td>—</td></tr><tr><td>MC088-121</td><td>—</td><td>—</td><td>—</td><td>—</td><td>max 16</td><td>—</td></tr></tbody></table><p><strong>MC050-120/122 technical data (AI152986480926, rev 0203 June 2020)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Processor</td><td>ARM 32-bit Cortex-M3, 120 MHz, 512K internal flash</td></tr><tr><td>A/D converter</td><td>12 bit</td></tr><tr><td>Sensor supply</td><td>5 Vdc, 500 mA</td></tr><tr><td>PWM range</td><td>30 to 4000 Hz, open or closed loop current control</td></tr><tr><td>Frequency inputs</td><td>1 Hz to 10 kHz</td></tr><tr><td>Max current sourcing / sinking</td><td>40 A / 8 A</td></tr><tr><td>EMI/RFI</td><td>100 V/m</td></tr><tr><td>Mounting</td><td>Stack, end or side</td></tr><tr><td>Dimensions</td><td>193.8 × 159.7 mm footprint (drawing)</td></tr></tbody></table><h3>Options</h3><ul><li>Application key variants (-112, -122) to run Danfoss-developed GUIDE applications</li><li>Vault (application log) memory on some variants</li></ul><h3>Applications</h3><ul><li>Stand-alone or distributed CAN control of mobile hydraulic machines</li></ul><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-plus-1-i-o-expansion-modules\">Danfoss PLUS+1 I/O Expansion Modules</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue BC152986484529 (0702, July 2025). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PLUS+1 MC Mobile Controllers",
+   "seoDescription": "Danfoss PLUS+1 MC mobile controllers: 7 sizes (MC012-110/112 to MC088-121). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PLUS+1 MC come in?",
+     "answer": "Danfoss lists the PLUS+1 MC in 7 sizes (MC012-110/112 to MC088-121). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Can you replace an existing PLUS+1 MC on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact PLUS+1 MC build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PLUS+1 MC units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Programmable mobile machine controllers (PLUS+1 GUIDE), CAN-based",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PLUS+1 MC",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC152986484529 (0702, July 2025)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Programmable mobile machine controllers (PLUS+1 GUIDE), CAN-based",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "MC012-110/112, MC024-110/112, MC024-120/122, MC050-110/112, MC050-120/122, MC050-155/15B, MC088-121",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Four housings: 12, 24, 50 and 88 pin; ultrasonically welded, not serviceable",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "IEC 60068-2 series (climatic, vibration, shock, bump, free fall), IEC 60529, ISO 16750-5, ISO 13766 (EMC, earth-moving machinery), SAE J1113-13, ISO 7637-2/-3, CE",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "11130956",
+    "11130957",
+    "BC152986484529",
+    "Danfoss PLUS+1 MC",
+    "MC050-120",
+    "MC050-122",
+    "PLUS+1 MC",
+    "PLUS+1MC"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC012-110-112",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "MC012-110/112"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC024-110-112",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "MC024-110/112"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC024-120-122",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "MC024-120/122"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC050-110-112",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "MC050-110/112"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC050-120-MC050-122-WITH-APPLICATION-KEY",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "MC050-120 / MC050-122 (with application key)",
+      "weightKg": 0.53
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC050-155-15B",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "MC050-155/15B"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PLUS1-MC-MC088-121",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "MC088-121"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-DP6XX",
+   "slug": "danfoss-plus-1-dp600-dp610-machine-displays",
+   "title": "Danfoss PLUS+1 DP600 / DP610 Machine Displays",
+   "category": "mobile-machine-controllers",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss plus+1 dp600 / dp610",
+   "descriptionShort": "Danfoss PLUS+1 DP600 / DP610 Machine Displays. Sizes DP600 and DP610. Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PLUS+1 DP600 / DP610</strong> is a programmable colour mobile machine display with linux OS: sizes DP600 and DP610.</p><h3>Key features</h3><ul><li>Embedded Linux (kernel 2.6) with recovery via PLUS+1 Service Tool</li><li>Screens built with GUIDE Vector Based Screen Editor</li><li>DP600 accepts camera video inputs</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> DP600, DP610</li><li><strong>Ports:</strong> USB device + host/RS232 at rear</li><li><strong>Standards:</strong> IEC 60068-2-1/-2/-14/-6/-64/-29/-27/-32, IEC 60529, ISO 16750-5</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue BC152986483984 (0105, November 2017).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Configuration code</th><th>Part number</th><th>Inputs/outputs</th><th>Screen</th></tr></thead><tbody><tr><td>DP600</td><td>09-02-06-02-04-05</td><td>11153505</td><td>2 CAN, 2 DIN/AIN/FreqIn/Rheo/4–20 mA, 2 video in</td><td>400 × 240 colour transmissive</td></tr><tr><td>DP600</td><td>09-02-06-02-04-06</td><td>11153512</td><td>2 CAN, 2 DIN/AIN/FreqIn/Rheo/4–20 mA, 2 video in</td><td>400 × 240 colour transmissive, anti-fog</td></tr><tr><td>DP610</td><td>10-02-06-02-04-05</td><td>11153502</td><td>2 CAN, 2 DIN/AIN/FreqIn/Rheo/4–20 mA, 2 AIN/CAN shield</td><td>400 × 240 colour transmissive</td></tr><tr><td>DP610</td><td>10-02-06-02-04-06</td><td>11153515</td><td>2 CAN, 2 DIN/AIN/FreqIn/Rheo/4–20 mA, 2 AIN/CAN shield</td><td>400 × 240 colour transmissive, anti-fog</td></tr></tbody></table><h3>Reading the type code</h3><p>A typical PLUS+1 DP600 / DP610 type code reads <strong>DP600-09-02-06-02-04-05</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>A</strong> DP600 or DP610</li><li><strong>B</strong> 09 2 CAN, 2 multifunction, 2 video in; 10 2 CAN, 2 multifunction, 2 AIN/CAN shield</li><li><strong>C</strong> 02 RTC</li><li><strong>D</strong> 06 512 MB without application key</li><li><strong>E</strong> 02 16 MB application log</li><li><strong>F</strong> 04 USB device, host/RS232 at rear</li><li><strong>G</strong> 05 400×240 colour transmissive; 06 same with anti-fog</li></ul><h3>Applications</h3><ul><li>Operator display with camera view for mobile machines</li></ul><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue BC152986483984 (0105, November 2017). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PLUS+1 DP600 / DP610 Machine Displays",
+   "seoDescription": "Danfoss PLUS+1 DP600 / DP610 machine displays: sizes DP600 and DP610. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PLUS+1 DP600 / DP610 come in?",
+     "answer": "Danfoss lists the PLUS+1 DP600 / DP610 in sizes DP600 and DP610. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "How do I read a PLUS+1 DP600 / DP610 type code?",
+     "answer": "A typical code is DP600-09-02-06-02-04-05. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the PLUS+1 DP600 / DP610 still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PLUS+1 DP600 / DP610 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Programmable colour mobile machine display with Linux OS (PLUS+1 GUIDE), video inputs on DP600",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PLUS+1 DP600 / DP610",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC152986483984 (0105, November 2017)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Programmable colour mobile machine display with Linux OS (PLUS+1 GUIDE), video inputs on DP600",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "DP600, DP610",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "USB device + host/RS232 at rear",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "IEC 60068-2-1/-2/-14/-6/-64/-29/-27/-32, IEC 60529, ISO 16750-5",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "11153502",
+    "11153505",
+    "11153512",
+    "11153515",
+    "BC152986483984",
+    "DP600-09-02-06-02-04-05",
+    "DP600-09-02-06-02-04-06",
+    "DP610-10-02-06-02-04-05",
+    "DP610-10-02-06-02-04-06",
+    "Danfoss PLUS+1 DP600 / DP610",
+    "PLUS+1 DP600 / DP610",
+    "PLUS+1DP600/DP610"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-DP6XX-DP600-09-02-06-02-04-05",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "DP600"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP6XX-DP600-09-02-06-02-04-06",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "DP600"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP6XX-DP610-10-02-06-02-04-05",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "DP610"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP6XX-DP610-10-02-06-02-04-06",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "DP610"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-DP250",
+   "slug": "danfoss-plus-1-dp250-machine-display",
+   "title": "Danfoss PLUS+1 DP250 Machine Display",
+   "category": "mobile-machine-controllers",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss plus+1 dp250",
+   "descriptionShort": "Danfoss PLUS+1 DP250 Machine Display. Size 3.5 in (88.9 mm). Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PLUS+1 DP250</strong> is a programmable 3.5&quot; colour mobile machine display.</p><h3>Key features</h3><ul><li>2 multifunction inputs on all models (DIN/AIN/FreqIN/CurrentIN 4–20 mA, rheostat)</li><li>1 × 0.5 A digital output, buzzer output</li><li>J1939 Engine Information Center software (application-keyed)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 3.5 in (88.9 mm)</li><li><strong>Ports:</strong> DEUTSCH DTM-12 (12-pin)</li><li><strong>Standards:</strong> CE, E-mark (DP200 data sheet)</li><li><strong>Weight:</strong> 250 g</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue AI152886480954 (Oct 2016).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model code</th><th>Part number</th><th>Inputs/outputs</th><th>RTC</th><th>App key / EIC</th><th>Application log</th><th>USB</th><th>IP</th></tr></thead><tbody><tr><td>DP250-00-00-04-00-00</td><td>11080686</td><td>1 CAN, 2 multifunction</td><td>No</td><td>No</td><td>No</td><td>No</td><td>IP67</td></tr><tr><td>DP250-00-01-05-00-00</td><td>11075899</td><td>1 CAN, 2 multifunction</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>IP67</td></tr><tr><td>DP250-01-01-04-05-00</td><td>11075900</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>No</td><td>16 MB</td><td>No</td><td>IP67</td></tr><tr><td>DP250-01-01-05-05-00</td><td>11077442</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>Yes</td><td>16 MB</td><td>No</td><td>IP67</td></tr><tr><td>DP250-05-01-04-05-00</td><td>11060814</td><td>2 CAN + 2 DIN/AIN or 1 CAN + 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>No</td><td>16 MB</td><td>No</td><td>IP67</td></tr><tr><td>DP250-05-01-05-05-00</td><td>11077443</td><td>2 CAN + 2 DIN/AIN or 1 CAN + 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>Yes</td><td>16 MB</td><td>No</td><td>IP67</td></tr><tr><td>DP250-06-01-04-05-01</td><td>11060816</td><td>1 RedCAN + 1 CAN or 1 RedCAN + 2 DIN/AIN, 2 multifunction</td><td>Yes</td><td>No</td><td>16 MB</td><td>Device, front</td><td>IP54</td></tr><tr><td>DP250-06-01-05-05-01</td><td>11077444</td><td>1 RedCAN + 1 CAN or 1 RedCAN + 2 DIN/AIN, 2 multifunction</td><td>Yes</td><td>Yes</td><td>16 MB</td><td>Device, front</td><td>IP54</td></tr><tr><td>DP250-01-01-04-05-02</td><td>11091448</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>No</td><td>16 MB</td><td>Device, rear</td><td>IP67</td></tr><tr><td>DP250-01-01-05-05-02</td><td>11094414</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>Yes</td><td>16 MB</td><td>Device, rear</td><td>IP67</td></tr></tbody></table><p><strong>Accessories</strong></p><table><thead><tr><th>Item</th><th>Part number</th></tr></thead><tbody><tr><td>DP2XX panel mounting kit</td><td>11079236</td></tr><tr><td>DEUTSCH 12-pin connector kit (DTM06-12SA)</td><td>10100944</td></tr><tr><td>Binder connector and cable kit (Series 702)</td><td>10103497</td></tr></tbody></table><h3>Controls</h3><ul><li>4 programmable soft keys</li><li>6 LEDs (2 red, 2 amber, 2 green)</li></ul><h3>Reading the type code</h3><p>A typical PLUS+1 DP250 type code reads <strong>DP250-01-01-04-05-00</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>A</strong> Model DP250</li><li><strong>B</strong> I/O: 00 1 CAN; 01 1 CAN + 4 DIN/AIN; 05 user-configurable 2 CAN + 2 DIN/AIN or 1 CAN + 4 DIN/AIN; 06 RedCAN options</li><li><strong>C</strong> 00 no RTC/LTF; 01 RTC and LTF</li><li><strong>D</strong> 04 16 MB without app key; 05 16 MB with app key</li><li><strong>E</strong> Application log 00 none / 05 16 MB</li><li><strong>F</strong> USB 00 none / 01 device front (IP54) / 02 device rear (Binder 702)</li></ul><h3>Applications</h3><ul><li>Colour operator display for mobile machines, engine monitoring</li></ul><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-plus-1-dp200-machine-display\">Danfoss PLUS+1 DP200 Machine Display</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue AI152886480954 (Oct 2016). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PLUS+1 DP250 Machine Display",
+   "seoDescription": "Danfoss PLUS+1 DP250 machine display: size 3.5 in (88.9 mm). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PLUS+1 DP250 come in?",
+     "answer": "Danfoss lists the PLUS+1 DP250 in size 3.5 in (88.9 mm). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which controls are available for the PLUS+1 DP250?",
+     "answer": "Danfoss offers 4 programmable soft keys and 6 LEDs (2 red, 2 amber, 2 green). The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "How do I read a PLUS+1 DP250 type code?",
+     "answer": "A typical code is DP250-01-01-04-05-00. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the PLUS+1 DP250 still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PLUS+1 DP250 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Programmable 3.5\" colour mobile machine display (PLUS+1 GUIDE)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PLUS+1 DP250",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "AI152886480954 (Oct 2016)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Programmable 3.5\" colour mobile machine display (PLUS+1 GUIDE)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "3.5 in (88.9 mm)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "250 g",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "DEUTSCH DTM-12 (12-pin)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "CE, E-mark (DP200 data sheet)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "11060814",
+    "11060816",
+    "11075899",
+    "11075900",
+    "11077442",
+    "11077443",
+    "11077444",
+    "11080686",
+    "11091448",
+    "11094414",
+    "AI152886480954",
+    "DP250-00-00-04-00-00",
+    "DP250-00-01-05-00-00",
+    "DP250-01-01-04-05-00",
+    "DP250-01-01-04-05-02",
+    "DP250-01-01-05-05-00",
+    "DP250-01-01-05-05-02",
+    "DP250-05-01-04-05-00",
+    "DP250-05-01-05-05-00",
+    "DP250-06-01-04-05-01",
+    "DP250-06-01-05-05-01",
+    "Danfoss PLUS+1 DP250",
+    "PLUS+1 DP250",
+    "PLUS+1DP250"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-DP250-DP250-00-00-04-00-00",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "DP250-00-00-04-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-00-01-05-00-00",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "DP250-00-01-05-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-01-01-04-05-00",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "DP250-01-01-04-05-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-01-01-05-05-00",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "DP250-01-01-05-05-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-05-01-04-05-00",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "DP250-05-01-04-05-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-05-01-05-05-00",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "DP250-05-01-05-05-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-06-01-04-05-01",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "DP250-06-01-04-05-01"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-06-01-05-05-01",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "DP250-06-01-05-05-01"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-01-01-04-05-02",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "DP250-01-01-04-05-02"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP250-DP250-01-01-05-05-02",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "DP250-01-01-05-05-02"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-DP200",
+   "slug": "danfoss-plus-1-dp200-machine-display",
+   "title": "Danfoss PLUS+1 DP200 Machine Display",
+   "category": "mobile-machine-controllers",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss plus+1 dp200",
+   "descriptionShort": "Danfoss PLUS+1 DP200 Machine Display. Size 3.8 in (96.5 mm). Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PLUS+1 DP200</strong> is a programmable 3.8&quot; grayscale mobile machine display.</p><h3>Key features</h3><ul><li>Multifunction inputs configurable as DIN/AIN/FreqIN, rheostat or 4–20 mA</li><li>1 × 0.5 A digital output, buzzer output</li><li>J1939 Engine Information Center software with application key</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 3.8 in (96.5 mm)</li><li><strong>Mounting:</strong> Panel cut-out 104 × 99 mm; mounting hardware and seal included</li><li><strong>Ports:</strong> DEUTSCH DTM-12 (12-pin)</li><li><strong>Standards:</strong> CE, E-mark (DP200 data sheet)</li><li><strong>Weight:</strong> 250 g</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue AI152886480760 (Jul 2016).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model code</th><th>Part number</th><th>Screen</th><th>Inputs/outputs</th><th>RTC</th><th>Low temp limit</th><th>Flash</th><th>Application key / EIC</th></tr></thead><tbody><tr><td>DP200-00-00-02-00-00</td><td>10107021</td><td>3.8 in</td><td>1 CAN, 2 multifunction</td><td>No</td><td>-20 °C</td><td>2 MB</td><td>No</td></tr><tr><td>DP200-00-01-03-00-00</td><td>10107380</td><td>3.8 in</td><td>1 CAN, 2 multifunction</td><td>Yes</td><td>-40 °C</td><td>2 MB</td><td>Yes</td></tr><tr><td>DP200-01-01-02-00-00</td><td>10106883</td><td>3.8 in</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>-40 °C</td><td>2 MB</td><td>No</td></tr><tr><td>DP200-01-01-03-00-00</td><td>10107381</td><td>3.8 in</td><td>1 CAN, 4 DIN/AIN, 2 multifunction</td><td>Yes</td><td>-40 °C</td><td>2 MB</td><td>Yes</td></tr><tr><td>DP200-04-01-02-00-00</td><td>10107022</td><td>3.8 in</td><td>2 CAN, 2 multifunction</td><td>Yes</td><td>-40 °C</td><td>2 MB</td><td>No</td></tr><tr><td>DP200-04-01-03-00-00</td><td>10107382</td><td>3.8 in</td><td>2 CAN, 2 multifunction</td><td>Yes</td><td>-40 °C</td><td>2 MB</td><td>Yes</td></tr></tbody></table><p><strong>Accessories</strong></p><table><thead><tr><th>Item</th><th>Part number</th></tr></thead><tbody><tr><td>DEUTSCH mating connector bag 16–20 AWG</td><td>10102025</td></tr><tr><td>DEUTSCH mating connector bag 20–24 AWG</td><td>10100944</td></tr><tr><td>DP200 mounting hardware kit</td><td>10107354</td></tr><tr><td>Panel seal gasket black / red</td><td>10107631 / 10107630</td></tr><tr><td>PLUS+1 GUIDE single user licence</td><td>10101000</td></tr></tbody></table><h3>Controls</h3><ul><li>4 programmable soft keys</li><li>6 LEDs (2 red, 2 green, 2 amber)</li></ul><h3>Reading the type code</h3><p>A typical PLUS+1 DP200 type code reads <strong>DP200-01-01-03-00-00</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>A</strong> Model DP200</li><li><strong>B</strong> I/O: 00 1 CAN; 01 1 CAN + 4 DIN/AIN; 04 2 CAN (all with 2 multifunction inputs)</li><li><strong>C</strong> 00 no RTC/LTF; 01 RTC and low-temperature functionality</li><li><strong>D</strong> 02 2 MB without application key; 03 2 MB with application key</li><li><strong>E</strong> Application log: 00 none</li><li><strong>F</strong> USB: 00 none</li></ul><h3>Applications</h3><ul><li>Operator display and machine control on mobile machines; engine monitoring</li></ul><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-plus-1-dp250-machine-display\">Danfoss PLUS+1 DP250 Machine Display</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue AI152886480760 (Jul 2016). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PLUS+1 DP200 Machine Display",
+   "seoDescription": "Danfoss PLUS+1 DP200 machine display: size 3.8 in (96.5 mm). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PLUS+1 DP200 come in?",
+     "answer": "Danfoss lists the PLUS+1 DP200 in size 3.8 in (96.5 mm). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which controls are available for the PLUS+1 DP200?",
+     "answer": "Danfoss offers 4 programmable soft keys and 6 LEDs (2 red, 2 green, 2 amber). The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "How do I read a PLUS+1 DP200 type code?",
+     "answer": "A typical code is DP200-01-01-03-00-00. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the PLUS+1 DP200 still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PLUS+1 DP200 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Programmable 3.8\" grayscale mobile machine display (PLUS+1 GUIDE)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PLUS+1 DP200",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "AI152886480760 (Jul 2016)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Programmable 3.8\" grayscale mobile machine display (PLUS+1 GUIDE)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "3.8 in (96.5 mm)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Panel cut-out 104 × 99 mm; mounting hardware and seal included",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "250 g",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "DEUTSCH DTM-12 (12-pin)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "CE, E-mark (DP200 data sheet)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "10106883",
+    "10107021",
+    "10107022",
+    "10107380",
+    "10107381",
+    "10107382",
+    "AI152886480760",
+    "DP200-00-00-02-00-00",
+    "DP200-00-01-03-00-00",
+    "DP200-01-01-02-00-00",
+    "DP200-01-01-03-00-00",
+    "DP200-04-01-02-00-00",
+    "DP200-04-01-03-00-00",
+    "Danfoss PLUS+1 DP200",
+    "PLUS+1 DP200",
+    "PLUS+1DP200"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-DP200-DP200-00-00-02-00-00",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "DP200-00-00-02-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP200-DP200-00-01-03-00-00",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "DP200-00-01-03-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP200-DP200-01-01-02-00-00",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "DP200-01-01-02-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP200-DP200-01-01-03-00-00",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "DP200-01-01-03-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP200-DP200-04-01-02-00-00",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "DP200-04-01-02-00-00"
+     }
+    },
+    {
+     "partNumber": "IH-DF-DP200-DP200-04-01-03-00-00",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "DP200-04-01-03-00-00"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-PVRE-PROF1",
+   "slug": "danfoss-pvre-prof-1-joysticks",
+   "title": "Danfoss PVRE / Prof 1 Joysticks",
+   "category": "valve-amplifiers-joysticks",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss pvre / prof 1",
+   "descriptionShort": "Danfoss PVRE / Prof 1 Joysticks. Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PVRE / Prof 1</strong> is an electrical joysticks for PVG valves with PVE actuator.</p><h3>Key features</h3><ul><li>Common mechanical base for all handle variants with neutral-return springs</li><li>Main functions are potentiometers with integrated direction switches; ~1.5° dead band before switches act</li><li>Neutral position switch acts as power-save and safety switch</li><li>PVRE/PVRET series 2 can replace series 1 units using the adapter-ring versions</li></ul><h3>Technical data</h3><ul><li><strong>Ports:</strong> 25-pin male SUB-D (MIL-DTL-24308) on all versions</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue BC152886484305 (0302, December 2020).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Proportional functions</th><th>On/off buttons</th><th>Code no. right hand</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>162F1100</td></tr><tr><td>2</td><td>1</td><td>162F1101</td></tr><tr><td>2</td><td>2</td><td>162F1102</td></tr><tr><td>2</td><td>3</td><td>162F1103</td></tr><tr><td>2</td><td>4</td><td>162F1104</td></tr><tr><td>2</td><td>5</td><td>162F1105</td></tr><tr><td>2</td><td>6</td><td>162F1106</td></tr><tr><td>3</td><td>0</td><td>162F1132</td></tr><tr><td>3</td><td>1</td><td>162F1133</td></tr><tr><td>3</td><td>2</td><td>162F1107</td></tr><tr><td>3</td><td>3</td><td>162F1108</td></tr><tr><td>3</td><td>4</td><td>162F1109</td></tr><tr><td>3</td><td>2</td><td>162F1110</td></tr><tr><td>3</td><td>3</td><td>162F1111</td></tr><tr><td>3</td><td>4</td><td>162F1112</td></tr><tr><td>4</td><td>0</td><td>162F1113</td></tr><tr><td>4</td><td>1</td><td>162F1114</td></tr><tr><td>4</td><td>2</td><td>162F1115</td></tr></tbody></table><p><strong>PVRE series 2 and PVRET series 2 versions</strong></p><table><thead><tr><th>Code no.</th><th>Code no. incl. series-1 adapter ring</th><th>Functions</th></tr></thead><tbody><tr><td>162F1310</td><td>162F1300</td><td>PVRE: Prop 1 + Prop 2 + on/off</td></tr><tr><td>162F1311</td><td>162F1301</td><td>PVRE: Prop 1 + Prop 2</td></tr><tr><td>162F1312</td><td>162F1302</td><td>PVRE: Prop 1 + on/off</td></tr><tr><td>162F1313</td><td>162F1303</td><td>PVRE: Prop 1</td></tr><tr><td>162F1314</td><td>162F1304</td><td>PVRE: Prop 1 + Prop 2 + Prop 3</td></tr><tr><td>162F1315</td><td>162F1305</td><td>PVRET</td></tr></tbody></table><p><strong>Mating cables (162B….)</strong></p><table><thead><tr><th>Code no.</th><th>Length (mm)</th><th>Plug type</th></tr></thead><tbody><tr><td>162B6013</td><td>4000</td><td>Leads</td></tr><tr><td>162B6014</td><td>4000</td><td>Leads</td></tr><tr><td>162B6015</td><td>500</td><td>Clipper</td></tr><tr><td>162B6016</td><td>230</td><td>TrimTrio</td></tr><tr><td>162B6017</td><td>230</td><td>Tabs</td></tr></tbody></table><p><strong>Electrical ratings (Standard / Extended / PVRE)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Signal current at max movement (PVE load)</td><td>±0.6 mA at 12 V; ±1.2 mA at 24 V</td></tr><tr><td>Push buttons / direction switches max load</td><td>0.6 A</td></tr><tr><td>Neutral position switch max load</td><td>3 A (can supply up to 3 PVEs)</td></tr><tr><td>Extended: factory dead-band compensation @12 V</td><td>0.42 V; signal gain 0.86</td></tr></tbody></table><h3>Controls</h3><ul><li>5000 – Basic (raw signals, no electronics)</li><li>5002 – Standard (amplifiers, inversion, signal relays, neutral switch)</li><li>5004 – Extended (adds flow adjustment gain 0.25–2.00 and dead-band compensation)</li><li>5100 – CAN enabled (CANopen)</li></ul><h3>Options</h3><ul><li>Up to 7 push buttons, or up to 2 rollers with up to 5 buttons on the Prof 1 handle</li><li>Dead-man button (Push 7)</li><li>Signal inversion per function (Standard/Extended)</li><li>CANopen electronics module</li></ul><h3>Reading the type code</h3><p>A typical PVRE / Prof 1 type code reads <strong>Prof 1 built from modules: 162B1xxx grip + 162B2xxx front plate + 162B3xxx top functions + 162B4xxx colour band + 162B5xxx electronics + 162B6xxx cable</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1</strong> Grip 162B1000/1001/1004/1005 (right hand) or 162B1100/1101/1104/1105 (left hand), grey; black 162B1050/1150</li><li><strong>2</strong> Front plate (button/roller layout)</li><li><strong>3</strong> Top functions: push button 162B3000 black, 3002 red, 3004 yellow, 3008 grey; proportional roller 162B3100</li><li><strong>4</strong> Colour band: 162B4000 black, 4002 red, 4003 yellow</li><li><strong>5</strong> Electronics: 162B5000 Basic, 5002 Standard, 5004 Extended, 5100 CAN</li><li><strong>6</strong> Cable 162B6013–6017</li></ul><h3>Applications</h3><ul><li>Operator control of PVG valve sections with PVE actuators on cranes, loaders and similar mobile machines</li></ul><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-pvres-joystick\">Danfoss PVRES Joystick</a></li><li><a href=\"/p/danfoss-pvg-128-pvg-256-proportional-valves\">Danfoss PVG 128 / PVG 256 Proportional Valves</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue BC152886484305 (0302, December 2020). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PVRE / Prof 1 Joysticks",
+   "seoDescription": "Danfoss PVRE / Prof 1 joysticks. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "Which valves does the PVRE / Prof 1 drive?",
+     "answer": "Danfoss matches the PVRE / Prof 1 to PVRES / PVREL joysticks and PVG 32 / PVG 100 valves with PVE actuators. Send us the valve type code and we confirm the amplifier and its settings."
+    },
+    {
+     "question": "What adjustments does the PVRE / Prof 1 offer?",
+     "answer": "5000 – Basic (raw signals, no electronics), 5002 – Standard (amplifiers, inversion, signal relays, neutral switch), 5004 – Extended (adds flow adjustment gain 0.25–2.00 and dead-band compensation) and 5100 – CAN enabled (CANopen)."
+    },
+    {
+     "question": "How do I read a PVRE / Prof 1 type code?",
+     "answer": "A typical code is Prof 1 built from modules: 162B1xxx grip + 162B2xxx front plate + 162B3xxx top functions + 162B4xxx colour band + 162B5xxx electronics + 162B6xxx cable. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Is the PVRE / Prof 1 still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PVRE / Prof 1 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electrical joysticks for PVG valves with PVE actuators (and general analog control)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PVRE / Prof 1",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC152886484305 (0302, December 2020)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electrical joysticks for PVG valves with PVE actuators (and general analog control)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "25-pin male SUB-D (MIL-DTL-24308) on all versions",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC152886484305",
+    "Danfoss PVRE / Prof 1",
+    "PVRE / Prof 1",
+    "PVRE/Prof1",
+    "Prof 1 built from modules: 162B1xxx grip + 162B2xxx front plate + 162B3xxx top functions + 162B4xxx colour band + 162B5xxx electronics + 162B6xxx cable"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-0",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "162F1116"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-1",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "162F1117"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-2",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "162F1118"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-3",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "162F1119"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-4",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "162F1120"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-5",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "162F1121"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-2-6",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "162F1122"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1134",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "162F1134"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1135",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "162F1135"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1123",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "162F1123"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1124",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "162F1124"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1125",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "162F1125"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1126",
+     "position": 12,
+     "dimensions": {
+      "nominalSize": "162F1126"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1127",
+     "position": 13,
+     "dimensions": {
+      "nominalSize": "162F1127"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-3-162F1128",
+     "position": 14,
+     "dimensions": {
+      "nominalSize": "162F1128"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-4-0",
+     "position": 15,
+     "dimensions": {
+      "nominalSize": "162F1129"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-4-1",
+     "position": 16,
+     "dimensions": {
+      "nominalSize": "162F1130"
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRE-PROF1-4-2",
+     "position": 17,
+     "dimensions": {
+      "nominalSize": "162F1131"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-JS2000",
+   "slug": "danfoss-js2000-joystick",
+   "title": "Danfoss JS2000 Joystick",
+   "category": "valve-amplifiers-joysticks",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss js2000",
+   "descriptionShort": "Danfoss JS2000 Joystick. Sizes Y-axis, XY-axis and XYZ-axis. Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>JS2000</strong> is a compact fingertip electronic joystick for mobile machine: sizes Y-axis, XY-axis and XYZ-axis.</p><h3>Key features</h3><ul><li>Hall-effect fingertip joystick for PLUS+1 controller systems</li><li>Pre-built PLUS+1 GUIDE function blocks for Y, XY and XYZ variants</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> Y-axis, XY-axis, XYZ-axis</li><li><strong>Ports:</strong> DEUTSCH 12-pin DTM connector (mating DTM06-12SA per drawing)</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue AQ152886481332 (Rev BA, September 2011).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Variant</th><th>Axes</th><th>Danfoss function block manual</th></tr></thead><tbody><tr><td>JS2000 Y</td><td>1 (Y)</td><td>AQ152886481280</td></tr><tr><td>JS2000 XY</td><td>2 (X, Y)</td><td>AQ152886481332</td></tr><tr><td>JS2000 XYZ</td><td>3 (X, Y, Z twist)</td><td>AQ152886481401</td></tr></tbody></table><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-js1000-joystick\">Danfoss JS1000 Joystick</a></li><li><a href=\"/p/danfoss-plus-1-i-o-expansion-modules\">Danfoss PLUS+1 I/O Expansion Modules</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue AQ152886481332 (Rev BA, September 2011). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss JS2000 Joystick",
+   "seoDescription": "Danfoss JS2000 joystick: sizes Y-axis, XY-axis and XYZ-axis. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss JS2000 come in?",
+     "answer": "Danfoss lists the JS2000 in sizes Y-axis, XY-axis and XYZ-axis. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which valves does the JS2000 drive?",
+     "answer": "Danfoss matches the JS2000 to JS1000 joystick and PLUS+1 MC controllers. Send us the valve type code and we confirm the amplifier and its settings."
+    },
+    {
+     "question": "Is the JS2000 still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss JS2000 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Compact fingertip electronic joystick (Hall-effect) for mobile machines",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "JS2000",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Sauer-Danfoss",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "AQ152886481332 (Rev BA, September 2011)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Compact fingertip electronic joystick (Hall-effect) for mobile machines",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "Y-axis, XY-axis, XYZ-axis",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "DEUTSCH 12-pin DTM connector (mating DTM06-12SA per drawing)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "AQ152886481332",
+    "Danfoss JS2000",
+    "JS2000",
+    "Sauer-Danfoss",
+    "Sauer-Danfoss JS2000"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-JS2000-JS2000-Y",
+     "position": 0,
+     "dimensions": {
+      "item": "Variant: JS2000 Y"
+     }
+    },
+    {
+     "partNumber": "IH-DF-JS2000-JS2000-XY",
+     "position": 1,
+     "dimensions": {
+      "item": "Variant: JS2000 XY"
+     }
+    },
+    {
+     "partNumber": "IH-DF-JS2000-JS2000-XYZ",
+     "position": 2,
+     "dimensions": {
+      "item": "Variant: JS2000 XYZ"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-JS1000",
+   "slug": "danfoss-js1000-joystick",
+   "title": "Danfoss JS1000 Joystick",
+   "category": "valve-amplifiers-joysticks",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss js1000",
+   "descriptionShort": "Danfoss JS1000 Joystick. Sizes NY (single axis) and XY (dual axis). Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>JS1000</strong> is an electronic joystick base: sizes NY (single axis) and XY (dual axis).</p><h3>Key features</h3><ul><li>Non-contacting Hall-effect sensing with infinite resolution</li><li>Guided X–Y axis with force rising in the corners</li><li>Factory-set CAN source address changeable with PLUS+1 Service Tool</li><li>Compact base suited to armrest and low-clearance mounting</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> NY (single axis), XY (dual axis)</li><li><strong>Mounting:</strong> Panel mount: top mount (T/U) or bottom mount (B/C), with or without IP67 vent plug</li><li><strong>Ports:</strong> Integrated 6-pin DEUTSCH DTM connector (mates with DTM06-6S)</li><li><strong>Actuation:</strong> Lever, spring return to centre; standard (A) or heavy (B) centring spring</li><li><strong>Standards:</strong> IEC 60068-2-64 (vibration), IEC 60068-2-27 test Ea (shock), SAE J1939, CANopen</li><li><strong>Weight:</strong> 0.38 kg (base without grip)</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue BC152886484104 (0703, May 2017).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Variant / code (none)</th><th>Axes</th><th>Output</th><th>Supply voltage</th><th>Max current draw</th><th>Redundant sensing</th></tr></thead><tbody><tr><td>JS1000 NY/XY … S (analog)</td><td>NY single axis or XY dual axis</td><td>0.5–4.5 Vdc nominal; null 50 % ± 2 % of supply</td><td>5.0 ± 0.5 Vdc</td><td>15 mA base, 25 mA with rocker-switch grip</td><td>No</td></tr><tr><td>JS1000 … J331 (CAN J1939)</td><td>NY or XY</td><td>CAN 2.0B, SAE J1939, 1000 counts full scale</td><td>9 to 32 Vdc</td><td>150 mA with PRO grip</td><td>Optional (code B, e.g. J33B)</td></tr><tr><td>JS1000 … P (CANopen)</td><td>NY or XY</td><td>CAN 2.0B, CANopen</td><td>9 to 32 Vdc</td><td>150 mA with PRO grip</td><td>Optional (code B)</td></tr></tbody></table><p><strong>Mechanical data (BC152886484104)</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Handle travel</td><td>18° on axis, 24.7° in corners</td></tr><tr><td>Standard spring (A)</td><td>Breakout 12 N; end of travel on axis 18 N; corners 20 N</td></tr><tr><td>Heavy spring (B)</td><td>Breakout 20 N; end of travel on axis 29 N; corners 32 N</td></tr><tr><td>Force to bend shaft</td><td>97.8 N·m at 55 mm</td></tr><tr><td>Maximum shaft torque</td><td>25.42 N·m</td></tr><tr><td>Maximum downward force</td><td>&gt; 4.45 kN</td></tr><tr><td>Weight (base without grip)</td><td>0.38 kg</td></tr></tbody></table><p><strong>Grip options (code E2)</strong></p><table><thead><tr><th>Code</th><th>Grip</th></tr></thead><tbody><tr><td>PRO</td><td>PRO ergonomic grip, CAN output, configurable buttons/roller (top mount only)</td></tr><tr><td>PR1</td><td>PRO grip without switches or proportional functions, CAN</td></tr><tr><td>K01</td><td>Ball grip</td></tr><tr><td>LSW</td><td>Grip with rocker switch (1.15–3.85 Vdc analog, or on/off on CAN)</td></tr><tr><td>LSB</td><td>Grip with banana switch (1.15–3.75 Vdc analog, or on/off on CAN)</td></tr><tr><td>PSW</td><td>Rocker switch grip, CAN only, proportional 0–1000 counts</td></tr><tr><td>PSB</td><td>Banana switch grip, CAN only, proportional 0–1000 counts</td></tr></tbody></table><h3>Controls</h3><ul><li>S – analog voltage output</li><li>J – CAN 2.0B, SAE J1939</li><li>P – CAN 2.0B, CANopen</li></ul><h3>Options</h3><ul><li>Redundant Hall sensing per axis (CAN versions)</li><li>Heavy centring spring</li><li>IP67 vent plug below panel</li><li>PRO grip with up to 5 buttons and proportional roller</li><li>Operator presence switch (PRO grip)</li></ul><h3>Reading the type code</h3><p>A typical JS1000 type code reads <strong>JS1000 XY A J331 T PRO R3RL RY YNRNG N</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>A</strong> Product family JS1000 (DEUTSCH connector, spring return to centre)</li><li><strong>B</strong> XY dual axis (guided) / NY single axis</li><li><strong>C</strong> Centring spring: A standard, B heavy</li><li><strong>D1</strong> Interface: J CAN SAE J1939, P CANopen, S analog voltage</li><li><strong>D2</strong> CAN source address: NN (analog), 33, 34, 35, 36 (hex)</li><li><strong>D3</strong> Output: N none (analog), 1 = 1000 counts, B = 1000 counts with redundant sensor</li><li><strong>E1</strong> Mounting: B/C bottom mount with/without vent plug; T/U top mount with/without vent plug</li><li><strong>E2</strong> Grip type: PRO, PR1, K01, LSW, LSB, PSW, PSB</li><li><strong>F–J</strong> PRO grip only: hand, buttons/roller layout, side switch colour, button colours, operator presence switch</li></ul><h3>Applications</h3><ul><li>Armrest and console control of mobile machine functions via PLUS+1 controllers or CAN</li></ul><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-plus-1-i-o-expansion-modules\">Danfoss PLUS+1 I/O Expansion Modules</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue BC152886484104 (0703, May 2017). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss JS1000 Joystick",
+   "seoDescription": "Danfoss JS1000 joystick: sizes NY (single axis) and XY (dual axis). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss JS1000 come in?",
+     "answer": "Danfoss lists the JS1000 in sizes NY (single axis) and XY (dual axis). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which valves does the JS1000 drive?",
+     "answer": "Danfoss matches the JS1000 to JS1-H heavy-duty joystick, JS6000 joystick (shares JS1000/JS6000 grips TI BC152886483977) and PLUS+1 MC controllers. Send us the valve type code and we confirm the amplifier and its settings."
+    },
+    {
+     "question": "What supply and signals does the JS1000 use?",
+     "answer": "Lever, spring return to centre; standard (A) or heavy (B) centring spring. Check the type code for the exact version."
+    },
+    {
+     "question": "What adjustments does the JS1000 offer?",
+     "answer": "S – analog voltage output, J – CAN 2.0B, SAE J1939 and P – CAN 2.0B, CANopen."
+    },
+    {
+     "question": "How do I read a JS1000 type code?",
+     "answer": "A typical code is JS1000 XY A J331 T PRO R3RL RY YNRNG N. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing JS1000 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact JS1000 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Danfoss JS1000 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic joystick base (Hall-effect, single or dual axis) for mobile machines",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "JS1000",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC152886484104 (0703, May 2017)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic joystick base (Hall-effect, single or dual axis) for mobile machines",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "NY (single axis), XY (dual axis)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Electrical",
+     "label": "Actuation",
+     "value": "Lever, spring return to centre; standard (A) or heavy (B) centring spring",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "voltage"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Panel mount: top mount (T/U) or bottom mount (B/C), with or without IP67 vent plug",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "0.38 kg (base without grip)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Integrated 6-pin DEUTSCH DTM connector (mates with DTM06-6S)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "IEC 60068-2-64 (vibration), IEC 60068-2-27 test Ea (shock), SAE J1939, CANopen",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC152886484104",
+    "Danfoss JS1000",
+    "JS1000",
+    "JS1000 XY A J331 T PRO R3RL RY YNRNG N"
+   ],
+   "images": [
+    {
+     "file": "ih-df-js1000-1.jpg",
+     "alt": "Danfoss JS1000 base with PRO grip",
+     "caption": "Maker image, Danfoss (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-DF-JS1000-JS1000-NY-XY-S-ANALOG",
+     "position": 0,
+     "dimensions": {
+      "item": "Variant / code: JS1000 NY/XY … S (analog) none"
+     }
+    },
+    {
+     "partNumber": "IH-DF-JS1000-JS1000-J331-CAN-J1939",
+     "position": 1,
+     "dimensions": {
+      "item": "Variant / code: JS1000 … J331 (CAN J1939) none"
+     }
+    },
+    {
+     "partNumber": "IH-DF-JS1000-JS1000-P-CANOPEN",
+     "position": 2,
+     "dimensions": {
+      "item": "Variant / code: JS1000 … P (CANopen) none"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-DF-PVRES",
+   "slug": "danfoss-pvres-joystick",
+   "title": "Danfoss PVRES Joystick",
+   "category": "valve-amplifiers-joysticks",
+   "brandSlug": "danfoss",
+   "focusKeyword": "danfoss pvres",
+   "descriptionShort": "Danfoss PVRES Joystick. Sizes 1 proportional, 2 proportional and 1 on-off-on. Genuine Danfoss, quoted by model code or part number.",
+   "descriptionLong": "<p>The Danfoss <strong>PVRES</strong> is a fingertip remote-control joystick unit for PVG proportional valves with PVE actuator: sizes 1 proportional, 2 proportional and 1 on-off-on.</p><h3>Key features</h3><ul><li>Built-in flow adjustment per direction: signal (and so valve flow) can be limited down to 25 % of maximum without limiting lever travel</li><li>One or two potentiometer functions, or switch (on-off-on) version</li><li>Must share the PVE supply point</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1 proportional, 2 proportional, 1 on-off-on</li><li><strong>Mounting:</strong> Panel mounting, modular 40 mm / 80 mm widths</li><li><strong>Ports:</strong> Flat pin A 6.3-0.8 terminals; Ø17 hole for PG 11 cable entry</li><li><strong>Weight:</strong> 0.24–0.40 kg</li></ul><p>The table on this page lists every size with its rated figures, from Danfoss catalogue BC152886484209 (0202, October 2015).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Code number</th><th>Function</th><th>Version</th><th>Dimensions (mm)</th></tr></thead><tbody><tr><td>155B4210</td><td>1 proportional</td><td>Standard</td><td>40 x 80 x 192</td></tr><tr><td>155B4218</td><td>1 proportional</td><td>Short</td><td>40 x 80 x 135</td></tr><tr><td>155B4211</td><td>1 proportional</td><td>Standard</td><td>40 x 80 x 235</td></tr><tr><td>155B4212</td><td>2 proportional</td><td>Standard</td><td>80 x 80 x 192</td></tr><tr><td>155B4219</td><td>2 proportional</td><td>Short</td><td>80 x 80 x 135</td></tr><tr><td>155B4206</td><td>1 on-off-on</td><td>Standard</td><td>40 x 80 x 192</td></tr></tbody></table><p><strong>PVRES accessories</strong></p><table><thead><tr><th>Code number</th><th>Type</th><th>Dimensions (mm)</th><th>Weight (kg)</th></tr></thead><tbody><tr><td>155B4213</td><td>Lamp module (green; 12 V and 24 V bulbs)</td><td>40 x 80</td><td>0.22</td></tr><tr><td>155B4216</td><td>Emergency stop module (10 A)</td><td>80 x 80</td><td>0.33</td></tr><tr><td>155B4214</td><td>Spacer / mounting module</td><td>40 x 80</td><td>0.15</td></tr><tr><td>155B4215</td><td>Spacer / mounting module</td><td>80 x 80</td><td>0.18</td></tr><tr><td>155B4876</td><td>Top mounting plate with seal</td><td>60 x 100</td><td>0.04</td></tr><tr><td>155B4877</td><td>Top mounting plate with seal</td><td>100 x 100</td><td>0.05</td></tr><tr><td>155B4875</td><td>PG 11 screwed cable entry</td><td>—</td><td>0.01</td></tr></tbody></table><p><strong>Electrical ratings</strong></p><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Min. load impedance to 0.5 × UDC</td><td>6 kΩ</td></tr><tr><td>Signal current max.</td><td>±0.6 mA at 12 V; ±1.2 mA at 24 V</td></tr><tr><td>Neutral position switch max. current</td><td>2 A at 12 V; 1 A at 24 V</td></tr><tr><td>On-off-on switch max. current</td><td>0.7 A at 12 V; 0.35 A at 24 V</td></tr></tbody></table><h3>Options</h3><ul><li>Lamp, emergency-stop and spacer modules to build an operating panel</li><li>Panel mounting rings 40 mm and 80 mm</li><li>Normally-on or normally-off contact versions (on-off function)</li></ul><h3>Applications</h3><ul><li>Panel/fingertip remote control of PVG 32 / PVG 100 valve sections with PVE electrical actuation</li></ul><h3>Series status</h3><p>Danfoss lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>Related Danfoss products</h3><ul><li><a href=\"/p/danfoss-pvg-128-pvg-256-proportional-valves\">Danfoss PVG 128 / PVG 256 Proportional Valves</a></li></ul><h3>How to order</h3><p>Quote the full Danfoss model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Danfoss units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Danfoss catalogue BC152886484209 (0202, October 2015). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Danfoss PVRES Joystick",
+   "seoDescription": "Danfoss PVRES joystick: sizes 1 proportional, 2 proportional and 1 on-off-on. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Danfoss PVRES come in?",
+     "answer": "Danfoss lists the PVRES in sizes 1 proportional, 2 proportional and 1 on-off-on. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which valves does the PVRES drive?",
+     "answer": "Danfoss matches the PVRES to PVREL joystick (same TI), PVRE / Prof 1 joysticks and PVG proportional valves with PVE actuators. Send us the valve type code and we confirm the amplifier and its settings."
+    },
+    {
+     "question": "Is the PVRES still available?",
+     "answer": "Danfoss lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Danfoss PVRES units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Danfoss units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Fingertip remote-control joystick unit for PVG proportional valves with PVE actuators",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "PVRES",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC152886484209 (0202, October 2015)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Fingertip remote-control joystick unit for PVG proportional valves with PVE actuators",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "1 proportional, 2 proportional, 1 on-off-on",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Construction",
+     "label": "Mounting",
+     "value": "Panel mounting, modular 40 mm / 80 mm widths",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "0.24–0.40 kg",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Flat pin A 6.3-0.8 terminals; Ø17 hole for PG 11 cable entry",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC152886484209",
+    "Danfoss PVRES",
+    "PVRES"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-DF-PVRES-155B4210",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "155B4210",
+      "weightKg": 0.27
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRES-155B4218",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "155B4218",
+      "weightKg": 0.24
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRES-155B4211",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "155B4211",
+      "weightKg": 0.4
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRES-155B4212",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "155B4212",
+      "weightKg": 0.38
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRES-155B4219",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "155B4219",
+      "weightKg": 0.32
+     }
+    },
+    {
+     "partNumber": "IH-DF-PVRES-155B4206",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "155B4206",
+      "weightKg": 0.25
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-HDA-HPT",
+   "slug": "hydac-hda-hpt-pressure-transmitters",
+   "title": "HYDAC HDA / HPT Pressure Transmitters",
+   "category": "pressure-switches-transducers",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac hda / hpt",
+   "descriptionShort": "HYDAC HDA / HPT Pressure Transmitters. 13 sizes (HDA 4100 to HPT 500). Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>HDA / HPT</strong> is an electronic pressure transmitters for hydraulics and pneumatic: 13 sizes (HDA 4100 to HPT 500).</p><h3>Key features</h3><ul><li>Thin-film strain gauge on stainless steel membrane for high-pressure models; ceramic thick-film cell for low-pressure HDA 4100/4300</li><li>Reverse polarity, overvoltage and short-circuit protection (HDA 4400)</li><li>Life &gt; 10 million load cycles (HDA 4400, &lt;1000 bar ranges)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> HDA 4100, HDA 4300, HDA 4400, HDA 4700, HDA 4800, HDA 7400 (OEM), HDA 7700 (OEM), HDA 8400 (OEM), HDA 8700 (OEM), HPT 1400, HPT 1700, HPI 700 (OEM, miniature), HPT 500</li><li><strong>Maximum pressure:</strong> 2000 bar measuring range (HDA 4x00); overload up to 3000 bar (2000 bar range, HDA 4400)</li><li><strong>Seals:</strong> FKM standard (HDA 4400); Cu/FKM/EPDM by model code (HDA 4100)</li><li><strong>Standards:</strong> DIN 16086 (accuracy), DIN EN 60529, UL 61010 / UL 1310/1585 / UL 60950 (UL-recognised versions), 2014/30/EU EMC, DIN EN 60068-2-6/-27</li><li><strong>Weight:</strong> ~55 g (HDA 8x00) to ~150 g (HDA 4x00)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.305.7/03.24 (03.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Pressure</th><th>Sensor cell</th><th>Measuring range (product page)</th><th>Ranges in data sheet (bar)</th><th>Accuracy</th><th>Output</th><th>Supply</th><th>Pressure connection</th><th>Protection</th></tr></thead><tbody><tr><td>HDA 4100</td><td>Absolute</td><td>Ceramic, thick-film</td><td>1.0…2.5 bar</td><td>1; 2.5 bar abs</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>4–20 mA 2-wire or 0–10 V 3-wire (IO-Link/CAN versions per separate data sheets)</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2; G1/2 B DIN EN 837</td><td>IP65 (Binder 714 M18) / IP67 (M12x1, EN 175301-803)</td></tr><tr><td>HDA 4300</td><td>Relative</td><td>Ceramic, thick-film</td><td>1.0…40 bar</td><td>1; 2.5; 4; 6; 10; 16; 25; 40 bar; -1…1; -1…5; -1…9 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>4–20 mA 2-wire or 0–10 V 3-wire (IO-Link/CAN versions per separate data sheets)</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2; G1/2 B DIN EN 837</td><td>IP65 / IP67 (by connector)</td></tr><tr><td>HDA 4400</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>2.5…2000 bar</td><td>-1…1; 2.5; 6; 10; 16; 25; 40; 60; 100; 250; 400; 600; 1000; 1600; 2000 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>4–20 mA 2-wire or 0–10 V 3-wire (IO-Link/CAN versions per separate data sheets)</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2; G1/2 B DIN EN 837 (1600/2000 bar)</td><td>IP65 (Binder 714 M18) / IP67 (M12x1, EN 175301-803)</td></tr><tr><td>HDA 4700</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>2.5…2000 bar</td><td>6; 16; 25; 40; 60; 100; 160; 250; 400; 600; 1000; 1600; 2000 bar</td><td>±0.25 % FS typ; ±0.5 % FS max</td><td>4–20 mA 2-wire or 0–10 V 3-wire (IO-Link/CAN versions per separate data sheets); HART versions</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2; G1/2 B DIN EN 837</td><td>IP65 / IP67 (by connector)</td></tr><tr><td>HDA 4800</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>2.5…2000 bar</td><td>6; 16; 40; 60; 100; 250; 400; 600; 1000; 1600; 2000 bar</td><td>±0.125 % FS typ; ±0.25 % FS max</td><td>4–20 mA 2-wire; 0–10 V 3-wire; 0–20 mA 3-wire</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2; G1/2 B DIN EN 837</td><td>IP65 / IP67 (by connector)</td></tr><tr><td>HDA 7400 (OEM)</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>6…1000 bar</td><td>40; 60; 100; 160; 250; 400; 600; 1000 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>e.g. 4–20 mA; 0–5 V; 0.5–4.5 V; 1–6 V; 0–10 V; CAN versions</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>G1/4 A ISO 1179-2</td><td>IP65 / IP67 (by connector)</td></tr><tr><td>HDA 7700 (OEM)</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>6…1000 bar</td><td>—</td><td>±0.25 % FS typ; ±0.5 % FS max</td><td>Analogue / CAN</td><td>—</td><td>—</td><td>—</td></tr><tr><td>HDA 8400 (OEM)</td><td>Relative</td><td>Stainless steel, thin-film, welded</td><td>16…1000 bar (smaller on request)</td><td>25; 40; 60; 100; 160; 250; 400; 600 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>e.g. 4–20 mA, 0–5 V, 1–6 V, 0–10 V; ratiometric 0.5–4.5 V at 5 V</td><td>8–30 V DC; 12–30 V DC for 0–10 V; 5 V ±5 % ratiometric</td><td>e.g. G1/4 A ISO 1179-2; M14x1.5; 9/16-18 UNF (SAE 6)</td><td>IP65 / IP67; IP6K9K; E13 road approval</td></tr><tr><td>HDA 8700 (OEM)</td><td>Relative</td><td>Stainless steel, thin-film, welded</td><td>25…600 bar (smaller on request)</td><td>25; 40; 60; 100; 160; 250; 400; 600 bar</td><td>±0.25 % FS typ; ±0.5 % FS max</td><td>e.g. 4–20 mA, 0–5 V, 1–6 V, 0–10 V; ratiometric 0.5–4.5 V at 5 V</td><td>8–30 V DC; 12–30 V DC for 0–10 V; 5 V ±5 % ratiometric</td><td>e.g. G1/4 A ISO 1179-2; M14x1.5; 9/16-18 UNF (SAE 6)</td><td>IP65 / IP67; IP6K9K; E13 road approval</td></tr><tr><td>HPT 1400</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>2.5…600 bar</td><td>2.5; 4; 6; 10; 16; 25; 40; 60; 100; 250; 400; 600 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>e.g. 4–20 mA, 0–5 V, 1–6 V, 0–10 V, ratiometric 0.5–4.5 V; IO-Link, CANopen/J1939, SENT versions</td><td>8–36 V DC (2-wire); 8(12)–36 V DC (3-wire)</td><td>e.g. G1/4 A ISO 1179-2; M14x1.5</td><td>IP67, IP69, IP6K9K (by connector)</td></tr><tr><td>HPT 1700</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>2.5…600 bar</td><td>2.5; 4; 6; 10; 16; 25; 40; 60; 100; 250; 400; 600 bar</td><td>±0.25 % FS typ; ±0.5 % FS max</td><td>e.g. 4–20 mA, 0–5 V, 1–6 V, 0–10 V, ratiometric 0.5–4.5 V; IO-Link, CANopen/J1939, SENT versions</td><td>8–36 V DC (2-wire); 8(12)–36 V DC (3-wire)</td><td>e.g. G1/4 A ISO 1179-2; M14x1.5</td><td>IP67, IP69, IP6K9K (by connector)</td></tr><tr><td>HPI 700 (OEM, miniature)</td><td>Relative</td><td>Stainless steel, thin-film strain gauge</td><td>250…900 bar</td><td>250; 400; 600; 750; 900 bar</td><td>±0.5 % FS typ; ±1.0 % FS max</td><td>0.5–4.5 V (HPI 700-G); I²C 3 V digital</td><td>8–15 V DC (analogue); 4.5–6 V</td><td>M6 x 1</td><td>—</td></tr><tr><td>HPT 500</td><td>Differential</td><td>Hall sensor (piston)</td><td>2.0…8.0 bar differential</td><td>2; 5; 8 bar differential; pressure resistance 420 bar</td><td>±3.0 % FS typ; ±5.0 % FS max</td><td>4–20 mA; 0–10 V; 0.5–4.5 V ratiometric; IO-Link and CANopen versions</td><td>—</td><td>G ½ HN 28-22</td><td>—</td></tr></tbody></table><p><strong>HDA 4400 ranges, overload and burst pressures (EN 18.305.7/03.24)</strong></p><table><thead><tr><th>Measuring range (bar)</th><th>Overload pressure (bar)</th><th>Burst pressure (bar)</th></tr></thead><tbody><tr><td>-1 .. 1</td><td>8</td><td>100</td></tr><tr><td>2.5</td><td>8</td><td>100</td></tr><tr><td>6</td><td>12</td><td>100</td></tr><tr><td>10</td><td>20</td><td>100</td></tr><tr><td>16</td><td>32</td><td>100</td></tr><tr><td>25</td><td>50</td><td>125</td></tr><tr><td>40</td><td>80</td><td>200</td></tr><tr><td>60</td><td>120</td><td>300</td></tr><tr><td>100</td><td>200</td><td>500</td></tr><tr><td>250</td><td>500</td><td>1250</td></tr><tr><td>400</td><td>800</td><td>2000</td></tr><tr><td>600</td><td>1000</td><td>2000</td></tr><tr><td>1000</td><td>1600</td><td>3000</td></tr><tr><td>1600</td><td>2400</td><td>3000</td></tr><tr><td>2000</td><td>3000</td><td>4000</td></tr></tbody></table><h3>Options</h3><ul><li>Flush membrane (HDA 4400/4700)</li><li>Explosion-proof versions (ATEX/IECEx/CSA: Ex ia, Ex db)</li><li>Hydrogen versions</li><li>Ship-approved versions</li><li>Increased functional safety (SIL 2/PLd, SIL 3/PLe CANopen Safety, redundant PLd Cat.3)</li><li>IO-Link, CANopen/SAE J1939, HART, SENT versions</li><li>PSI-scaled devices on request</li></ul><h3>Reading the type code</h3><p>A typical HDA / HPT type code reads <strong>HDA 4 4 4 5 - A - 400 - 000</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>HDA 44</strong> Series HDA 4400</li><li><strong>Mechanical connection</strong> 1 = G1/2 B DIN EN 837 (1600/2000 bar only); 4 = G1/4 A ISO 1179-2</li><li><strong>Electrical connection</strong> 4 = Binder 714 M18 4-pole; 5 = EN 175301-803 3-pole + PE (with mating connector); 6 = M12x1 4-pole</li><li><strong>Output</strong> A = 4–20 mA 2-wire; B = 0–10 V 3-wire</li><li><strong>Range</strong> 001 (-1..1), 2.5, 006 … 2000 bar</li><li><strong>Modification</strong> 000 = standard</li></ul><h3>Applications</h3><ul><li>Pressure measurement in mobile and industrial hydraulics and pneumatics</li><li>OEM series integration (HDA 7x00, HDA 8x00, HPT, HPI)</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.305.7/03.24 (03.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC HDA / HPT Pressure Transmitters",
+   "seoDescription": "HYDAC HDA / HPT pressure transmitters: 13 sizes (HDA 4100 to HPT 500). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC HDA / HPT come in?",
+     "answer": "HYDAC lists the HDA / HPT in 13 sizes (HDA 4100 to HPT 500). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HDA / HPT rated for?",
+     "answer": "HYDAC catalogue EN 18.305.7/03.24 (03.24) gives maximum 2000 bar measuring range (HDA 4x00); overload up to 3000 bar (2000 bar range, HDA 4400). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read an HDA / HPT type code?",
+     "answer": "A typical code is HDA 4 4 4 5 - A - 400 - 000. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing HDA / HPT on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact HDA / HPT build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC HDA / HPT units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic pressure transmitters (analogue / IO-Link / CAN) for hydraulics and pneumatics",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HDA / HPT",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.305.7/03.24 (03.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic pressure transmitters (analogue / IO-Link / CAN) for hydraulics and pneumatics",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "HDA 4100, HDA 4300, HDA 4400, HDA 4700, HDA 4800, HDA 7400 (OEM), HDA 7700 (OEM), HDA 8400 (OEM), HDA 8700 (OEM), HPT 1400, HPT 1700, HPI 700 (OEM, miniature), HPT 500",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "2000 bar measuring range (HDA 4x00); overload up to 3000 bar (2000 bar range, HDA 4400)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "~55 g (HDA 8x00) to ~150 g (HDA 4x00)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "FKM standard (HDA 4400); Cu/FKM/EPDM by model code (HDA 4100)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN 16086 (accuracy), DIN EN 60529, UL 61010 / UL 1310/1585 / UL 60950 (UL-recognised versions), 2014/30/EU EMC, DIN EN 60068-2-6/-27",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 18.305.7/03.24",
+    "EN18.305.7/03.24",
+    "HDA / HPT",
+    "HDA 4 4 4 5 - A - 400 - 000",
+    "HDA/HPT",
+    "HYDAC HDA / HPT"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-hda-hpt-1.jpg",
+     "alt": "HYDAC HDA / HPT pressure transmitters, hDA 4400 pressure transmitter",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-hda-hpt-2.jpg",
+     "alt": "HYDAC HDA / HPT pressure transmitters, hDA 7446",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-4100",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "HDA 4100"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-4300",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "HDA 4300"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-4400",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HDA 4400"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-4700",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HDA 4700"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-4800",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "HDA 4800"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-7400-OEM",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "HDA 7400 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-7700-OEM",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "HDA 7700 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-8400-OEM",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "HDA 8400 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HDA-8700-OEM",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "HDA 8700 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HPT-1400",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "HPT 1400"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HPT-1700",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "HPT 1700"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HPI-700-OEM-MINIATURE",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "HPI 700 (OEM, miniature)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-HDA-HPT-HPT-500",
+     "position": 12,
+     "dimensions": {
+      "nominalSize": "HPT 500"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-EVS-HFT",
+   "slug": "hydac-evs-hft-flow-rate-transmitters",
+   "title": "HYDAC EVS / HFT Flow Rate Transmitters",
+   "category": "temperature-level-flow-sensors",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac evs / hft",
+   "descriptionShort": "HYDAC EVS / HFT Flow Rate Transmitters. 5 sizes (EVS 3100 to HFT 2500); 400 bar (EVS) maximum. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>EVS / HFT</strong> is a flow rate transmitters with analogue output: 5 sizes (EVS 3100 to HFT 2500), rated 400 bar (EVS) maximum and flow up to 600 l/min (EVS 3100/3110).</p><h3>Key features</h3><ul><li>EVS turbine sensors measure in one flow direction with accuracy relative to reading</li><li>HFT float sensors can be installed in any orientation</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> EVS 3100, EVS 3110, HFT 2100, HFT 250, HFT 2500</li><li><strong>Maximum pressure:</strong> 400 bar (EVS)</li><li><strong>Maximum flow:</strong> 600 l/min (EVS 3100/3110)</li><li><strong>Standards:</strong> DIN EN 60529</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.331.3/02.18 (02.18).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Principle</th><th>Media</th><th>Measuring ranges</th><th>Max operating pressure</th><th>Accuracy</th><th>Output</th><th>Supply</th><th>Protection</th></tr></thead><tbody><tr><td>EVS 3100</td><td>Turbine, aluminium housing</td><td>Oils</td><td>1.2–20; 6–60; 15–300; 40–600 l/min</td><td>400 bar (315 bar for 40–600 l/min)</td><td>≤ 2 % of reading</td><td>4–20 mA 2-wire</td><td>10–32 V DC</td><td>IP65 (Binder 714 M18) / IP67 (M12x1)</td></tr><tr><td>EVS 3110</td><td>Turbine, stainless steel</td><td>Water, oils, fuels</td><td>1.2–20; 6–60; 15–300; 40–600 l/min</td><td>400 bar</td><td>≤ 2 % of reading</td><td>4–20 mA 2-wire</td><td>10–32 V DC</td><td>IP65 / IP67</td></tr><tr><td>HFT 2100</td><td>Float (variable area), viscosity-compensated</td><td>Oils / lubricants 30–600 cSt</td><td>Size 1: 0.5–1.6; 0.8–3.0; 2.0–7.0 l/min. Size 2: 0.5–1.5; 1–4; 2–8; 3–10; 5–15; 8–24; 10–30; 15–45; 20–60; 30–90; 35–110 l/min</td><td>Size 1: 160 bar brass / 350 bar stainless; Size 2: 100 / 300 bar</td><td>≤ ±10 % FS</td><td>4–20 mA 3-wire and/or 0–10 V</td><td>24 V DC (19–30 V DC)</td><td>IP65 / IP67</td></tr><tr><td>HFT 250</td><td>Float in Y-configuration, low pressure loss</td><td>Water / coolant</td><td>2.5–25; 10–100 l/min</td><td>10 bar</td><td>≤ ±10 % FS</td><td>4–20 mA 3-wire and/or 0–10 V; display</td><td>24 V DC (19–30 V DC)</td><td>IP65 / IP67</td></tr><tr><td>HFT 2500</td><td>Float (variable area), four sizes</td><td>Water / water-based media</td><td>0.005–0.06 l/min (smallest, size 1) up to 35–250 l/min</td><td>Size 1–2: 160 bar brass / 350 bar stainless; Size 3–4: 100 / 300 bar</td><td>≤ ±10 % FS; ≤ ±5 % FS (size 4)</td><td>4–20 mA 3-wire and/or 0–10 V</td><td>24 V DC (19–30 V DC)</td><td>IP65 / IP67</td></tr></tbody></table><h3>Options</h3><ul><li>EVS: two G1/4 ports for additional pressure/temperature sensors</li><li>HFT: brass (nickel-plated) or stainless-steel housing</li><li>HFT: local display / mechanical indicator</li></ul><h3>Applications</h3><ul><li>Flow monitoring in hydraulic test rigs, lubrication and cooling circuits</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.331.3/02.18 (02.18). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC EVS / HFT Flow Rate Transmitters",
+   "seoDescription": "HYDAC EVS / HFT flow rate transmitters: 5 sizes (EVS 3100 to HFT 2500), 400 bar (EVS) maximum. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC EVS / HFT come in?",
+     "answer": "HYDAC lists the EVS / HFT in 5 sizes (EVS 3100 to HFT 2500). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the EVS / HFT rated for?",
+     "answer": "HYDAC catalogue EN 18.331.3/02.18 (02.18) gives maximum 400 bar (EVS). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Can you replace an existing EVS / HFT on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact EVS / HFT build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC EVS / HFT units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Flow rate transmitters (turbine and float principle) with analogue output",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "EVS / HFT",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.331.3/02.18 (02.18)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Flow rate transmitters (turbine and float principle) with analogue output",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "EVS 3100, EVS 3110, HFT 2100, HFT 250, HFT 2500",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "400 bar (EVS)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "600 l/min (EVS 3100/3110)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN EN 60529",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 18.331.3/02.18",
+    "EN18.331.3/02.18",
+    "EVS / HFT",
+    "EVS/HFT",
+    "HYDAC EVS / HFT"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-evs-hft-1.jpg",
+     "alt": "HYDAC EVS / HFT flow rate transmitters, eVS 3100 turbine flow transmitter, red aluminium body",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-evs-hft-2.jpg",
+     "alt": "HYDAC EVS / HFT flow rate transmitters, hFT 2500 float flow transmitters",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-EVS-HFT-EVS-3100",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "EVS 3100"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EVS-HFT-EVS-3110",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "EVS 3110"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EVS-HFT-HFT-2100",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HFT 2100"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EVS-HFT-HFT-250",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HFT 250"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EVS-HFT-HFT-2500",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "HFT 2500"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-ENS-HNS",
+   "slug": "hydac-ens-hns-level-sensors",
+   "title": "HYDAC ENS / HNS Level Sensors",
+   "category": "temperature-level-flow-sensors",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac ens / hns",
+   "descriptionShort": "HYDAC ENS / HNS Level Sensors. 4 sizes (ENS 3000 to HNT 200). Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>ENS / HNS</strong> is an electronic continuous level sensors and transmitter: 4 sizes (ENS 3000 to HNT 200).</p><h3>Key features</h3><ul><li>Continuous level plus configurable switch points on display models</li><li>HNT 200 radar sensor is PFAS-free and measures without contact</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> ENS 3000, HNS 3000, HNT 1000 (HNT 1200 / HNT 1100 CANopen), HNT 200</li><li><strong>Hydraulic fluid:</strong> Mineral oils, synthetic oils, emulsions, aqueous media (per model); HNT 200 also bulk solids and chips</li><li><strong>Standards:</strong> DIN EN 60529</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.061.6/06.26 (06.26).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Principle</th><th>Measuring ranges</th><th>Rod lengths</th><th>Accuracy</th><th>Outputs</th><th>Mechanical connection</th><th>Supply</th><th>Protection</th></tr></thead><tbody><tr><td>ENS 3000</td><td>Capacitive, no moving parts, with display</td><td>170 / 290 / 390 / 590 mm</td><td>250 / 410 / 520 / 730 mm</td><td>Level ≤ ±2 % FS; temperature ±1.5 °C</td><td>1, 2 or 4 outputs: PNP; analogue U/I; option temperature sensor, IO-Link</td><td>22 mm tube for cutting-ring fitting</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>HNS 3000</td><td>Float (PP float on stainless rod), with display</td><td>178 / 208 / 298 / 338 / 448 / 658 mm</td><td>250 / 280 / 370 / 410 / 520 / 730 mm</td><td>Level ≤ ±1.0 % FS; temperature ±1.5 °C</td><td>1, 2 or 4 outputs: PNP; analogue U/I; options temperature sensor, IO-Link</td><td>G ¾ ISO 1179-2</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>HNT 1000 (HNT 1200 / HNT 1100 CANopen)</td><td>Float (PP float on stainless rod), transmitter</td><td>178 / 208 / 298 / 338 / 448 / 658 mm</td><td>250 / 280 / 370 / 410 / 520 / 730 mm</td><td>≤ ±1 % FS</td><td>Analogue (e.g. 0–10 V 3-wire) or CANopen</td><td>G ¾ A ISO 1179-2</td><td>—</td><td>IP67</td></tr><tr><td>HNT 200</td><td>Radar 60 GHz, contactless</td><td>2 / 5 / 10 / 15 m</td><td>— (blind zone 0.05 m, beam ±6°)</td><td>&lt; ±2 mm (2 m variant); resolution 1 mm</td><td>Out 1 IO-Link or switching (PNP/NPN/push-pull); Out 2 analogue 4–20 mA / 0–10 V or switching</td><td>G1 A ISO 228</td><td>18–30 V DC</td><td>IP67</td></tr></tbody></table><h3>Options</h3><ul><li>Integrated temperature sensor (ENS 3000, HNS 3000, HNT 1000)</li><li>Stainless-steel float for aggressive media (HNS/HNT)</li><li>IO-Link versions</li><li>Other rod lengths on request</li></ul><h3>Applications</h3><ul><li>Hydraulic reservoir level and temperature monitoring</li><li>Coolant and lubricant tanks</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.061.6/06.26 (06.26). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC ENS / HNS Level Sensors",
+   "seoDescription": "HYDAC ENS / HNS level sensors: 4 sizes (ENS 3000 to HNT 200). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC ENS / HNS come in?",
+     "answer": "HYDAC lists the ENS / HNS in 4 sizes (ENS 3000 to HNT 200). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the ENS / HNS?",
+     "answer": "The data sheet gives fluids: Mineral oils, synthetic oils, emulsions, aqueous media (per model); HNT 200 also bulk solids and chips. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing ENS / HNS on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact ENS / HNS build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC ENS / HNS units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic continuous level sensors and transmitters (capacitive, float, radar)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "ENS / HNS",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.061.6/06.26 (06.26)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic continuous level sensors and transmitters (capacitive, float, radar)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "ENS 3000, HNS 3000, HNT 1000 (HNT 1200 / HNT 1100 CANopen), HNT 200",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils, synthetic oils, emulsions, aqueous media (per model); HNT 200 also bulk solids and chips",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN EN 60529",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 18.061.6/06.26",
+    "EN18.061.6/06.26",
+    "ENS / HNS",
+    "ENS/HNS",
+    "HYDAC ENS / HNS"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-ens-hns-1.jpg",
+     "alt": "HYDAC ENS / HNS level sensors, eNS 3000 capacitive level sensor with display head",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-ens-hns-2.jpg",
+     "alt": "HYDAC ENS / HNS level sensors, hNS 3000 float level sensor with display head",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-ENS-HNS-ENS-3000",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "ENS 3000"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ENS-HNS-HNS-3000",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "HNS 3000"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ENS-HNS-HNT-1000-HNT-1200-HNT-1100-CANOPEN",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HNT 1000 (HNT 1200 / HNT 1100 CANopen)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ENS-HNS-HNT-200",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HNT 200"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-ETS-HTS",
+   "slug": "hydac-ets-hts-temperature-switches",
+   "title": "HYDAC ETS / HTS Temperature Switches",
+   "category": "temperature-level-flow-sensors",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac ets / hts",
+   "descriptionShort": "HYDAC ETS / HTS Temperature Switches. 5 sizes (ETS 1700 to HTS 2800). Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>ETS / HTS</strong> is an electronic temperature switches with display: 5 sizes (ETS 1700 to HTS 2800).</p><h3>Key features</h3><ul><li>Integrated display and keypad for set-point adjustment</li><li>Internal-probe models screw directly into tank or line; external-probe models take a separate PT 100</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> ETS 1700, ETS 3200, ETS 3800, HTS 2200, HTS 2800</li><li><strong>Standards:</strong> DIN EN 60529</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.436.2/03.26 (03.26).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Sensor</th><th>Measuring range</th><th>Accuracy</th><th>Probe / connection</th><th>Outputs</th><th>Display</th><th>Supply</th><th>Protection</th></tr></thead><tbody><tr><td>ETS 1700</td><td>External PT 100 probe</td><td>0 … +100 °C</td><td>±1.0 °C at RT (+ probe error)</td><td>Separate probe (Binder 423/723 5-pole)</td><td>4 relays change-over (2 groups), 0.01–2 A, 0.1–250 V AC / 12–32 V DC, 500 VA / 64 W; analogue U/I</td><td>4-digit 7-segment, panel mount</td><td>22–32 V DC</td><td>IP65</td></tr><tr><td>ETS 3200</td><td>Internal PT 1000</td><td>-25 … +100 °C (option -40 … +100 °C)</td><td>±1.0 °C at RT</td><td>18 / 100 / 250 / 350 mm; Ø6 / 8 mm; 600 bar (18 mm) / 50 bar</td><td>1, 2 or 3 outputs: PNP 1.2 A; analogue U/I</td><td>Rotatable display</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>ETS 3800</td><td>External PT 100 probe</td><td>-30 … +150 °C</td><td>±1.0 °C at RT (+ probe error)</td><td>Separate probe via M12x1 4-pole</td><td>1, 2 or 3 outputs: PNP 1.2 A; analogue U/I</td><td>Rotatable display</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>HTS 2200</td><td>Internal</td><td>-25 … +100 °C</td><td>±1.0 °C at RT</td><td>18 / 100 / 250 / 350 mm; Ø6 / 8 mm; 600 bar (18 mm) / 50 bar; G1/2 A ISO 1179-2</td><td>2 outputs PNP/NPN/push-pull, 250 mA; output 2 also analogue U/I; IO-Link</td><td>Dual-colour, invertible</td><td>9–35 V DC (pin 2 = SP2)</td><td>IP67</td></tr><tr><td>HTS 2800</td><td>External PT 100 probe</td><td>-30 … +150 °C</td><td>±1.0 °C at RT (+ probe error)</td><td>External probe via M12x1 4-pole</td><td>2 outputs PNP/NPN/push-pull, 250 mA; output 2 also analogue U/I; IO-Link</td><td>Dual-colour, invertible</td><td>9–35 V DC (pin 2 = SP2)</td><td>IP67</td></tr></tbody></table><h3>Options</h3><ul><li>IO-Link versions of ETS 3200/3800</li><li>VDMA menu navigation</li><li>Extended range -40 … +100 °C (ETS 3200)</li></ul><h3>Applications</h3><ul><li>Oil temperature monitoring in hydraulic power units and cooling circuits</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.436.2/03.26 (03.26). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC ETS / HTS Temperature Switches",
+   "seoDescription": "HYDAC ETS / HTS temperature switches: 5 sizes (ETS 1700 to HTS 2800). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC ETS / HTS come in?",
+     "answer": "HYDAC lists the ETS / HTS in 5 sizes (ETS 1700 to HTS 2800). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Can you replace an existing ETS / HTS on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact ETS / HTS build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC ETS / HTS units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic temperature switches with display, switching and analogue outputs",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "ETS / HTS",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.436.2/03.26 (03.26)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic temperature switches with display, switching and analogue outputs",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "ETS 1700, ETS 3200, ETS 3800, HTS 2200, HTS 2800",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN EN 60529",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 18.436.2/03.26",
+    "EN18.436.2/03.26",
+    "ETS / HTS",
+    "ETS/HTS",
+    "HYDAC ETS / HTS"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-ets-hts-1.jpg",
+     "alt": "HYDAC ETS / HTS temperature switches, eTS 3200 temperature switch with 18 mm probe",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-ets-hts-2.jpg",
+     "alt": "HYDAC ETS / HTS temperature switches, hTS 2200 temperature switch, vertical display",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-ETS-HTS-ETS-1700",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "ETS 1700"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTS-ETS-3200",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "ETS 3200"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTS-ETS-3800",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "ETS 3800"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTS-HTS-2200",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HTS 2200"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTS-HTS-2800",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "HTS 2800"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-ETS-HTT",
+   "slug": "hydac-ets-htt-temperature-transmitters",
+   "title": "HYDAC ETS / HTT Temperature Transmitters",
+   "category": "temperature-level-flow-sensors",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac ets / htt",
+   "descriptionShort": "HYDAC ETS / HTT Temperature Transmitters. 4 sizes (ETS 4100 to HTT 1200). Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>ETS / HTT</strong> is an electronic temperature transmitters with analogue: 4 sizes (ETS 4100 to HTT 1200).</p><h3>Key features</h3><ul><li>Pressure-resistant probes allow direct installation in pressurised lines</li><li>Compact designs (ETS 7200, HTT 1200) for OEM/mobile use</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> ETS 4100, ETS 4500, ETS 7200, HTT 1200</li><li><strong>Standards:</strong> DIN EN 60529</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.302.1.2/07.26 (07.26).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Element</th><th>Measuring range</th><th>Accuracy</th><th>Output</th><th>Probe length / diameter / pressure resistance</th><th>Connection</th><th>Supply</th><th>Protection</th></tr></thead><tbody><tr><td>ETS 4100</td><td>PT 1000</td><td>-25 … +100 °C (option -40 … +100 °C)</td><td>±0.4 % FS typ; ±0.8 % FS max</td><td>4–20 mA 2-wire; 0–10 V 3-wire; IO-Link, CANopen/J1939, HART versions</td><td>6 / 50 / 100 / 250 / 350 mm; Ø4.5 / 8 mm; 600 bar (6 mm) / 125 bar</td><td>G1/4 A ISO 1179-2</td><td>8–32 V DC (2-wire)</td><td>IP65 (Binder 714 M18) / IP67</td></tr><tr><td>ETS 4500</td><td>PT 1000</td><td>-25 … +100 °C (option -40 … +100 °C)</td><td>±1.0 % FS typ; ±2.0 % FS max</td><td>4–20 mA 2-wire; 0–10 V 3-wire</td><td>10.7 / 50 / 100 / 250 / 350 mm; Ø8 mm; 600 bar (10.7 mm) / 125 bar</td><td>G1/4 A ISO 1179-2</td><td>8–32 V DC (2-wire)</td><td>IP67</td></tr><tr><td>ETS 7200</td><td>PT 1000</td><td>-25 … +100 °C (option -40 … +100 °C)</td><td>±1.0 % FS typ; ±2.0 % FS max</td><td>4–20 mA 2-wire; 0–10 V 3-wire</td><td>10 mm; Ø6.7 mm; 600 bar</td><td>G1/4 A ISO 1179-2</td><td>8–30 V DC (2-wire); 12–30 V DC (3-wire)</td><td>IP67</td></tr><tr><td>HTT 1200</td><td>PT 1000</td><td>-25 … +125 °C (option -40 … +125 °C)</td><td>±1.0 % FS typ; ±2.0 % FS max</td><td>Analogue; IO-Link; CANopen/J1939 versions</td><td>16 / 40 / 50 mm; Ø6.7 / 6.7 / 6.0 mm; 600 / 600 / 50 bar</td><td>G1/4 A ISO 1179-2</td><td>9–35 V DC (IO-Link version)</td><td>IP67</td></tr></tbody></table><h3>Options</h3><ul><li>Extended range -40 °C</li><li>Explosion-proof versions (ETS 4100, ETS 4500: Ex ia / Ex db)</li><li>SMART versions (ETS 4100, HTT 1200)</li><li>HART (ETS 4100)</li></ul><h3>Applications</h3><ul><li>Oil and coolant temperature measurement in hydraulic systems, mobile machines and test rigs</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.302.1.2/07.26 (07.26). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC ETS / HTT Temperature Transmitters",
+   "seoDescription": "HYDAC ETS / HTT temperature transmitters: 4 sizes (ETS 4100 to HTT 1200). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC ETS / HTT come in?",
+     "answer": "HYDAC lists the ETS / HTT in 4 sizes (ETS 4100 to HTT 1200). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Can you replace an existing ETS / HTT on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact ETS / HTT build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC ETS / HTT units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic temperature transmitters (PT 1000) with analogue, IO-Link or CAN output",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "ETS / HTT",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.302.1.2/07.26 (07.26)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic temperature transmitters (PT 1000) with analogue, IO-Link or CAN output",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "ETS 4100, ETS 4500, ETS 7200, HTT 1200",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN EN 60529",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 18.302.1.2/07.26",
+    "EN18.302.1.2/07.26",
+    "ETS / HTT",
+    "ETS/HTT",
+    "HYDAC ETS / HTT"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-ets-htt-1.jpg",
+     "alt": "HYDAC ETS / HTT temperature transmitters, eTS 4000 series temperature transmitter",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-ets-htt-2.jpg",
+     "alt": "HYDAC ETS / HTT temperature transmitters, hTT 1248",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-ETS-HTT-ETS-4100",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "ETS 4100"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTT-ETS-4500",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "ETS 4500"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTT-ETS-7200",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "ETS 7200"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ETS-HTT-HTT-1200",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HTT 1200"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-EDS-HPS",
+   "slug": "hydac-eds-hps-electronic-pressure-switches",
+   "title": "HYDAC EDS / HPS Electronic Pressure Switches",
+   "category": "pressure-switches-transducers",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac eds / hps",
+   "descriptionShort": "HYDAC EDS / HPS Electronic Pressure Switches. 12 sizes (EDS 1700 to HPS 2400). Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>EDS / HPS</strong> is an electronic pressure switches with transistor/relay output: 12 sizes (EDS 1700 to HPS 2400).</p><h3>Key features</h3><ul><li>High-pressure models use stainless-steel thin-film strain gauge cells; low-pressure models ceramic cells</li><li>Display models: rotatable display and mechanical connection</li><li>HPS 2400 supports IO-Link smart sensor profile and can be mounted in two orientations</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> EDS 1700, EDS 3100, EDS 3300, EDS 3400, EDS 410 (OEM), EDS 4300, EDS 4400, EDS 710 (OEM), EDS 810 (OEM), EDS 820, EDS 8400, HPS 2400</li><li><strong>Maximum pressure:</strong> 1000 bar measuring range (EDS 3400, EDS 4400, HPS 2400)</li><li><strong>Standards:</strong> DIN 16086, DIN EN 60529, ISO 20653 (EDS 810)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 18.060.5/11.21 (11.21).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Type</th><th>Pressure range (product page)</th><th>Ranges in data sheet (bar)</th><th>Switching / analogue outputs</th><th>Accuracy</th><th>Display</th><th>Supply</th><th>Protection</th></tr></thead><tbody><tr><td>EDS 1700</td><td>Panel-mount, display</td><td>16…600 bar rel.</td><td>16; 40; 100; 250; 400; 600</td><td>4 relays, change-over (2 groups); 0.01–2 A; 0.1–250 V AC / 12–32 V DC; analogue 4–20 mA or 0–10 V</td><td>±0.25 % or ±0.5 % FS (2 classes)</td><td>4-digit 7-segment</td><td>—</td><td>IP65</td></tr><tr><td>EDS 3100</td><td>Configurable, display, absolute</td><td>1…2.5 bar abs.</td><td>1; 2.5</td><td>1, 2 or 3 outputs: PNP 1.2 A; analogue U/I</td><td>Switching ±0.5 % FS typ</td><td>Rotatable display</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>EDS 3300</td><td>Configurable, display, ceramic cell</td><td>1…40 bar rel.</td><td>-1…1; 1; 2.5; 6; 10; 16</td><td>1, 2 or 3 outputs: PNP 1.2 A; analogue U/I</td><td>Switching ±0.5 % FS typ</td><td>Rotatable display</td><td>—</td><td>IP67</td></tr><tr><td>EDS 3400</td><td>Adjustable, display, high pressure</td><td>1…1000 bar rel.</td><td>-1…1; 2.5; 6; 10; 16; 25; 40; 100; 250; 400; 600; 1000</td><td>1, 2 or 3 outputs: PNP 1.2 A; analogue U/I</td><td>Switching ±0.5 % FS typ</td><td>Rotatable display</td><td>9–35 V DC (without analogue output)</td><td>IP67</td></tr><tr><td>EDS 410 (OEM)</td><td>Fixed switch points, AF 27</td><td>1…40 bar (ceramic); 40…600 bar (thin-film)</td><td>1; 2.5; 6; 10; 16; 40; 60; 100; 250; 400; 600</td><td>1 or 2 transistor outputs PNP or NPN; 1 × 1.2 A or 2 × 1.0 A</td><td>Switching ±0.5 % FS typ</td><td>None</td><td>8–42 V DC</td><td>IP65 / IP67</td></tr><tr><td>EDS 4300</td><td>Configurable, low pressure, AF 27</td><td>1…16 bar rel.</td><td>1; 2.5; 6; 10; 16; -1…1; -1…9</td><td>1 or 2 adjustable transistor outputs PNP or NPN; 1 × 1.2 A or 2 × 1 A</td><td>Switching ±0.5 % FS typ</td><td>None</td><td>—</td><td>IP67</td></tr><tr><td>EDS 4400</td><td>Configurable, high pressure, AF 27</td><td>40…1000 bar rel.</td><td>40; 100; 250; 400; 600; 1000</td><td>1 or 2 adjustable transistor outputs PNP or NPN; 1 × 1.2 A or 2 × 1 A</td><td>Switching ±0.5 % FS typ</td><td>None</td><td>—</td><td>IP67</td></tr><tr><td>EDS 710 (OEM)</td><td>Fixed, compact AF 19</td><td>40…600 bar rel.</td><td>40; 60; 100; 160; 250; 400; 600</td><td>1 PNP transistor output, 400 mA</td><td>Switching ±0.5 % FS typ</td><td>None</td><td>8–32 V DC</td><td>IP67</td></tr><tr><td>EDS 810 (OEM)</td><td>Fixed, short AF 27</td><td>40…600 bar rel.</td><td>40; 60; 100; 160; 250; 400; 600</td><td>1 PNP or NPN, or 2 PNP transistor outputs; ≤ 500 mA</td><td>Switching ±0.5 % FS typ</td><td>None</td><td>—</td><td>IP65, IP67, IP6K9K</td></tr><tr><td>EDS 820</td><td>Adjustable, IO-Link, LED status</td><td>16…600 bar rel.</td><td>16; 25; 40; 60; 100; 250; 400; 600</td><td>2 adjustable PNP outputs, 250 mA; IO-Link</td><td>Switching ±0.5 % FS typ</td><td>LED status</td><td>10–32 V DC</td><td>IP67</td></tr><tr><td>EDS 8400</td><td>Adjustable, compact full-metal, AF 27</td><td>40…600 bar rel.</td><td>25; 40; 100; 250; 400; 600</td><td>1 or 2 adjustable PNP outputs (NPN option), 250 mA</td><td>Switching ±0.5 % FS typ</td><td>2-colour LCD</td><td>—</td><td>IP67</td></tr><tr><td>HPS 2400</td><td>Adjustable, IO-Link, display</td><td>1…1000 bar rel.</td><td>-1…1; 2.5; 6; 10; 16; 25; 40; 100; 160; 250; 400; 600; 1000</td><td>2 outputs PNP/NPN/push-pull switchable, 250 mA each; output 2 also analogue U/I; IO-Link</td><td>Switching ±0.5 % FS typ</td><td>Dual-colour, invertible</td><td>9–35 V DC (if pin 2 = SP2)</td><td>IP67</td></tr></tbody></table><h3>Options</h3><ul><li>IO-Link versions (EDS 3100/3300/3400)</li><li>VDMA menu navigation</li><li>Flush membrane (EDS 3300/3400/4400, &#x27;Z&#x27;)</li><li>Accumulator pre-fill (P0) monitoring and clamping-pressure teach function (EDS 3400)</li><li>Explosion-proof versions (EDS 410/4300/4400: Ex ia; EDS 4400: Ex db/Ex tb)</li><li>Hydrogen versions (EDS 4400)</li><li>Ship approval (HPS 2400)</li><li>G1/4 female thread</li></ul><h3>Applications</h3><ul><li>Pressure monitoring and switching in hydraulic power units, machine tools, mobile machines</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 18.060.5/11.21 (11.21). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC EDS / HPS Electronic Pressure Switches",
+   "seoDescription": "HYDAC EDS / HPS electronic pressure switches: 12 sizes (EDS 1700 to HPS 2400). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC EDS / HPS come in?",
+     "answer": "HYDAC lists the EDS / HPS in 12 sizes (EDS 1700 to HPS 2400). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the EDS / HPS rated for?",
+     "answer": "HYDAC catalogue EN 18.060.5/11.21 (11.21) gives maximum 1000 bar measuring range (EDS 3400, EDS 4400, HPS 2400). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Can you replace an existing EDS / HPS on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact EDS / HPS build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC EDS / HPS units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electronic pressure switches with transistor/relay outputs, optional analogue output and display",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "EDS / HPS",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 18.060.5/11.21 (11.21)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Function",
+     "value": "Electronic pressure switches with transistor/relay outputs, optional analogue output and display",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "valve_function"
+    },
+    {
+     "group": "Dimensions",
+     "label": "Nominal sizes",
+     "value": "EDS 1700, EDS 3100, EDS 3300, EDS 3400, EDS 410 (OEM), EDS 4300, EDS 4400, EDS 710 (OEM), EDS 810 (OEM), EDS 820, EDS 8400, HPS 2400",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "cetop_size"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "1000 bar measuring range (EDS 3400, EDS 4400, HPS 2400)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN 16086, DIN EN 60529, ISO 20653 (EDS 810)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EDS / HPS",
+    "EDS/HPS",
+    "EN 18.060.5/11.21",
+    "EN18.060.5/11.21",
+    "HYDAC EDS / HPS"
+   ],
+   "images": [
+    {
+     "file": "ih-hy-eds-hps-1.jpg",
+     "alt": "HYDAC EDS / HPS electronic pressure switches, eDS 3000 series display pressure switches",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    },
+    {
+     "file": "ih-hy-eds-hps-2.jpg",
+     "alt": "HYDAC EDS / HPS electronic pressure switches, eDS 8400 compact pressure switch with LCD",
+     "caption": "Maker image, HYDAC (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-1700",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "EDS 1700"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-3100",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "EDS 3100"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-3300",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "EDS 3300"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-3400",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "EDS 3400"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-410-OEM",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "EDS 410 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-4300",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "EDS 4300"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-4400",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "EDS 4400"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-710-OEM",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "EDS 710 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-810-OEM",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "EDS 810 (OEM)"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-820",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "EDS 820"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-EDS-8400",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "EDS 8400"
+     }
+    },
+    {
+     "partNumber": "IH-HY-EDS-HPS-HPS-2400",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "HPS 2400"
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": [
+  "IH-DF-JS2000"
+ ]
+}

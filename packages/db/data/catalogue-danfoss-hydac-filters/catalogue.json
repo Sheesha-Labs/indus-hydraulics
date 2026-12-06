@@ -1,0 +1,1256 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Danfoss, Vickers, Char-Lynn, Eaton and HYDAC catalogues (filters)",
+ "imageDir": "",
+ "brandSlug": "danfoss",
+ "specTemplateSlug": "filter-spec",
+ "categories": [
+  {
+   "slug": "seals-accessories",
+   "name": "Seals & Accessories",
+   "parentSlug": null,
+   "position": 0,
+   "shortDescription": "",
+   "seoTitle": "Seals & Accessories",
+   "seoDescription": "",
+   "focusKeyword": "seals & accessories"
+  },
+  {
+   "slug": "hydraulic-filters",
+   "name": "Filters & Filter Gauges",
+   "parentSlug": "seals-accessories",
+   "position": 2,
+   "shortDescription": "",
+   "seoTitle": "Filters & Filter Gauges",
+   "seoDescription": "",
+   "focusKeyword": "filters & filter gauges"
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-VK-OFRS15-HS22",
+   "slug": "vickers-ofrs15-hs22-spin-on-filters",
+   "title": "Vickers OFRS15 / HS22 Spin-On Filters",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers ofrs15 / hs22",
+   "descriptionShort": "Vickers OFRS15 / HS22 Spin-On Filters. 4 sizes (OFRS15 length 1 to HS22 length 2); up to 14 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>OFRS15 / HS22</strong> is a low-pressure spin-on return line filter: 4 sizes (OFRS15 length 1 to HS22 length 2), rated up to 14 bar nominal and flows up to 454 L/min.</p><h3>Key features</h3><ul><li>OFRS15: die-cast aluminium head, carbon steel bowl; two 1/8 NPT ports for gauge or diagnostics</li><li>HS22: twin spin-on with a dual flow path; aluminium head</li><li>HS22 offers a water-removal spin-on element (length 2, code 10)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> OFRS15 length 1, OFRS15 length 2, HS22 length 1, HS22 length 2</li><li><strong>Maximum pressure:</strong> 14 bar (HS22); 7 bar (OFRS15)</li><li><strong>Maximum flow:</strong> 454 L/min (HS22 length 2)</li><li><strong>Ports:</strong> OFRS15: G1 (ISO 228), 1 in NPT, SAE-16; HS22: 1-1/2 in SAE 4-bolt flange code 61 (UNC) and others per model code</li><li><strong>Hydraulic fluid:</strong> Petroleum oil, water glycol, oil-in-water and water-in-oil fluids</li><li><strong>Fluid temperature:</strong> OFRS15 -40 to +107 °C; HS22 -32 to +107 °C</li><li><strong>Filtration:</strong> R-Pak elements, codes 03/05/10 (OFRS15), 03/05/10/20 (HS22) = target cleanliness 16/14/12 to 22/19/16</li><li><strong>Seals:</strong> Buna-N</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Element length</th><th>Bypass setting</th><th>Element</th></tr></thead><tbody><tr><td>OFRS15</td><td>1 (assembly 194.6 mm)</td><td>0.6 bar or 1.7 bar</td><td>V0191B1R** (147 mm)</td></tr><tr><td>OFRS15</td><td>2 (assembly 250.4 mm)</td><td>0.6 bar or 1.7 bar</td><td>V0191B2R** (203 mm)</td></tr><tr><td>HS22</td><td>1 (253 mm)</td><td>1.7 bar or 3 bar</td><td>V021 series R-Pak</td></tr><tr><td>HS22</td><td>2 (355 mm)</td><td>1.7 bar or 3 bar</td><td>V021 series R-Pak; W water-removal (code 10, length 2 only)</td></tr></tbody></table><h3>Reading the type code</h3><p>A typical OFRS15 / HS22 type code reads <strong>OFRS15S2R03PBE1010</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1</strong> OFRS series</li><li><strong>2</strong> 15 = 57 L/min flow rating</li><li><strong>3</strong> Port: B G1, P 1 in NPT, S SAE-16</li><li><strong>4</strong> Assembly length 1 or 2, X no element</li><li><strong>5</strong> Cleanliness rating R03/R05/R10</li><li><strong>6</strong> Gauge: P 0-8 bar, C colour-coded (1.7 bar bypass only), X none</li><li><strong>7-8</strong> Inlet/outlet 1/8 NPT gauge port locations B/E</li><li><strong>9</strong> Bypass 10 = 0.6 bar, 25 = 1.7 bar</li><li><strong>10</strong> Design number 10</li></ul><h3>Applications</h3><ul><li>Agricultural machines</li><li>Metal forming presses</li><li>Small power units</li><li>Turf equipment</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers OFRS15 / HS22 Spin-On Filters",
+   "seoDescription": "Vickers OFRS15 / HS22 spin-on filters: 4 sizes (OFRS15 length 1 to HS22 length 2), up to 14 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers OFRS15 / HS22 come in?",
+     "answer": "Vickers lists the OFRS15 / HS22 in 4 sizes (OFRS15 length 1 to HS22 length 2). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the OFRS15 / HS22 rated for?",
+     "answer": "Vickers catalogue E-FIFI-MC002-E2 (February 2022) gives maximum 14 bar (HS22); 7 bar (OFRS15). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the OFRS15 / HS22?",
+     "answer": "The data sheet gives fluids: Petroleum oil, water glycol, oil-in-water and water-in-oil fluids; fluid temperature OFRS15 -40 to +107 °C; HS22 -32 to +107 °C; cleanliness R-Pak elements, codes 03/05/10 (OFRS15), 03/05/10/20 (HS22) = target cleanliness 16/14/12 to 22/19/16. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an OFRS15 / HS22 type code?",
+     "answer": "A typical code is OFRS15S2R03PBE1010. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing OFRS15 / HS22 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact OFRS15 / HS22 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers OFRS15 / HS22 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Low-pressure spin-on return line filters (single and twin spin-on)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "OFRS15 / HS22",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "R-Pak elements, codes 03/05/10 (OFRS15), 03/05/10/20 (HS22) = target cleanliness 16/14/12 to 22/19/16",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "454 L/min (HS22 length 2)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "14 bar (HS22); 7 bar (OFRS15)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "OFRS15: G1 (ISO 228), 1 in NPT, SAE-16; HS22: 1-1/2 in SAE 4-bolt flange code 61 (UNC) and others per model code",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Petroleum oil, water glycol, oil-in-water and water-in-oil fluids",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "OFRS15 -40 to +107 °C; HS22 -32 to +107 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Buna-N",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "E-FIFI-MC002-E2",
+    "OFRS15 / HS22",
+    "OFRS15/HS22",
+    "OFRS15S2R03PBE1010",
+    "Vickers",
+    "Vickers OFRS15 / HS22"
+   ],
+   "images": [
+    {
+     "file": "ih-vk-ofrs15-hs22-1.jpg",
+     "alt": "Vickers OFRS15 / HS22 spin-on filters, oFRS15 spin-on filter head with canister",
+     "caption": "Maker image, Vickers (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VK-OFRS15-HS22-OFRS15-1-ASSEMBLY-194-6-MM",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "OFRS15",
+      "flowLpm": 57,
+      "nominalBar": 7,
+      "weightKg": 1
+     }
+    },
+    {
+     "partNumber": "IH-VK-OFRS15-HS22-OFRS15-2-ASSEMBLY-250-4-MM",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "OFRS15",
+      "flowLpm": 57,
+      "nominalBar": 7,
+      "weightKg": 1
+     }
+    },
+    {
+     "partNumber": "IH-VK-OFRS15-HS22-HS22-1-253-MM",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HS22",
+      "flowLpm": 227,
+      "nominalBar": 14,
+      "weightKg": 7.3
+     }
+    },
+    {
+     "partNumber": "IH-VK-OFRS15-HS22-HS22-2-355-MM",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "HS22",
+      "flowLpm": 454,
+      "nominalBar": 14,
+      "weightKg": 8.6
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-OF3",
+   "slug": "vickers-of3-suction-strainers",
+   "title": "Vickers OF3 Suction Strainers",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers of3",
+   "descriptionShort": "Vickers OF3 Suction Strainers. 6 sizes (OF3-08 to OF3-24). Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>OF3</strong> is an immersed inlet strainers for pump inlet line: 6 sizes (OF3-08 to OF3-24) and flows up to 379 L/min.</p><h3>Key features</h3><ul><li>Nylon head with pleated stainless-steel element; element can be cleaned and reused</li><li>Flows above 379 L/min are handled with several strainers in parallel</li><li>Installed below oil level on the pump inlet line</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> OF3-08, OF3-10, OF3-12, OF3-16, OF3-20, OF3-24</li><li><strong>Maximum flow:</strong> 379 L/min (OF3-24)</li><li><strong>Ports:</strong> NPTF pipe thread 1 in to 3 in</li><li><strong>Hydraulic fluid:</strong> All common hydraulic fluids incl. phosphate esters and water-based fluids</li><li><strong>Fluid temperature:</strong> -40 to +107 °C</li><li><strong>Filtration:</strong> 149 µm (100 mesh) pleated stainless steel wire cloth, cleanable</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Port (NPTF)</th><th>Min. screen area (cm²)</th></tr></thead><tbody><tr><td>OF3-08</td><td>1&quot;</td><td>710</td></tr><tr><td>OF3-10</td><td>1-1/4&quot;</td><td>1032</td></tr><tr><td>OF3-12</td><td>1-1/2&quot;</td><td>2194</td></tr><tr><td>OF3-16</td><td>2&quot;</td><td>2194</td></tr><tr><td>OF3-20</td><td>2-1/2&quot;</td><td>2581</td></tr><tr><td>OF3-24</td><td>3&quot;</td><td>3226</td></tr></tbody></table><h3>Options</h3><ul><li>Integral bypass valve, opens at 3 psi pressure drop</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers OF3 Suction Strainers",
+   "seoDescription": "Vickers OF3 suction strainers: 6 sizes (OF3-08 to OF3-24). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers OF3 come in?",
+     "answer": "Vickers lists the OF3 in 6 sizes (OF3-08 to OF3-24). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the OF3?",
+     "answer": "The data sheet gives fluids: All common hydraulic fluids incl. phosphate esters and water-based fluids; fluid temperature -40 to +107 °C; cleanliness 149 µm (100 mesh) pleated stainless steel wire cloth, cleanable. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing OF3 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact OF3 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers OF3 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Immersed inlet (suction) strainers for pump inlet lines",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "OF3",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "149 µm (100 mesh) pleated stainless steel wire cloth, cleanable",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "379 L/min (OF3-24)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "NPTF pipe thread 1 in to 3 in",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "All common hydraulic fluids incl. phosphate esters and water-based fluids",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "-40 to +107 °C",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "E-FIFI-MC002-E2",
+    "OF3",
+    "Vickers",
+    "Vickers OF3"
+   ],
+   "images": [
+    {
+     "file": "ih-vk-of3-1.jpg",
+     "alt": "Vickers OF3 inlet strainer",
+     "caption": "Maker image, Vickers (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VK-OF3-OF3-08",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "OF3-08",
+      "flowLpm": 38,
+      "weightKg": 0.3
+     }
+    },
+    {
+     "partNumber": "IH-VK-OF3-OF3-10",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "OF3-10",
+      "flowLpm": 76,
+      "weightKg": 0.4
+     }
+    },
+    {
+     "partNumber": "IH-VK-OF3-OF3-12",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "OF3-12",
+      "flowLpm": 114,
+      "weightKg": 0.6
+     }
+    },
+    {
+     "partNumber": "IH-VK-OF3-OF3-16",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "OF3-16",
+      "flowLpm": 189,
+      "weightKg": 0.8
+     }
+    },
+    {
+     "partNumber": "IH-VK-OF3-OF3-20",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "OF3-20",
+      "flowLpm": 284,
+      "weightKg": 1
+     }
+    },
+    {
+     "partNumber": "IH-VK-OF3-OF3-24",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "OF3-24",
+      "flowLpm": 379,
+      "weightKg": 1.4
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-OLF15V",
+   "slug": "vickers-olf-15v-off-line-filtration-unit",
+   "title": "Vickers OLF 15V Off-Line Filtration Unit",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers olf 15v",
+   "descriptionShort": "Vickers OLF 15V Off-Line Filtration Unit. Sizes OLF 15V and Clean Cart; up to 4.5 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>OLF 15V</strong> is an off-line filtration package and portable filter transfer cart: sizes OLF 15V and Clean Cart and rated up to 4.5 bar nominal.</p><h3>Key features</h3><ul><li>OLF 15V works on low flow with a very fine membrane element; Eaton expects about two ISO codes of cleanliness improvement</li><li>Clean Cart combines pump, motor, inlet strainer and filter on a wheeled cart for filling, flushing and kidney-loop cleaning</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> OLF 15V, Clean Cart</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue OLF 15V Technical Bulletin (OLF 15V undated; 601 released 11/94).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Flow</th><th>Filtration</th></tr></thead><tbody><tr><td>OLF 15V</td><td>approx. 5 USgpm (metric not printed)</td><td>Membrane element, β &gt; 1000 at 2 µm; water-removal and 20 µm (gearbox) elements available</td></tr><tr><td>Clean Cart (bulletin 601, released 11/94)</td><td>28.0 L/min</td><td>OFRS-60, H023, OFR-30 or F3-OFR-30 filter options; 3–25 µm and H2O-Pro water-removal elements</td></tr></tbody></table><h3>Applications</h3><ul><li>Injection moulding and in-plant presses (OLF 15V)</li><li>Oil transfer and flushing (Clean Cart)</li></ul><h3>Series status</h3><p>Vickers lists this series as legacy. We supply both the original build, where it is still available, and the current equivalent. Send the nameplate and we confirm which.</p><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue OLF 15V Technical Bulletin (OLF 15V undated; 601 released 11/94). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers OLF 15V Off-Line Filtration Unit",
+   "seoDescription": "Vickers OLF 15V off-line filtration unit: sizes OLF 15V and Clean Cart, up to 4.5 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers OLF 15V come in?",
+     "answer": "Vickers lists the OLF 15V in sizes OLF 15V and Clean Cart. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Is the OLF 15V still available?",
+     "answer": "Vickers lists this series as legacy. We source the original build where it is still available, and otherwise confirm the current equivalent against your nameplate."
+    },
+    {
+     "question": "Do you supply genuine Vickers OLF 15V units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Off-line (kidney-loop) filtration package and portable filter transfer cart",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "OLF 15V",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "OLF 15V Technical Bulletin (OLF 15V undated; 601 released 11/94)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Status",
+     "value": "legacy",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "OLF 15V",
+    "OLF 15V Technical Bulletin",
+    "OLF15V",
+    "OLF15VTechnicalBulletin",
+    "Vickers",
+    "Vickers OLF 15V"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-OLF15V-OLF-15V",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "OLF 15V"
+     }
+    },
+    {
+     "partNumber": "IH-VK-OLF15V-CLEAN-CART-BULLETIN-601-RELEASED-11-94",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "Clean Cart (bulletin 601, released 11/94)",
+      "nominalBar": 4.5
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-HF4RT",
+   "slug": "vickers-hf4rt-in-tank-return-filters",
+   "title": "Vickers HF4RT In-Tank Return Filters",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers hf4rt",
+   "descriptionShort": "Vickers HF4RT In-Tank Return Filters. Sizes HF4RT length 3, HF4RT length 6 and HF4RT length 7; up to 7 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>HF4RT</strong> is a tank-top return line filter: sizes HF4RT length 3, HF4RT length 6 and HF4RT length 7, rated up to 7 bar nominal and flows up to 454 L/min.</p><h3>Key features</h3><ul><li>Head and cover outside the reservoir, bowl inside: element changed from the top</li><li>Conforms to HF4 specifications</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> HF4RT length 3, HF4RT length 6, HF4RT length 7</li><li><strong>Maximum pressure:</strong> 7 bar operating and fatigue</li><li><strong>Maximum flow:</strong> 454 L/min (length 7)</li><li><strong>Ports:</strong> BC G1-1/4; SD SAE-24 thread; ME/FE 1-1/2 in SAE 4-bolt flange code 61 (metric/UNC); optional secondary port</li><li><strong>Hydraulic fluid:</strong> Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional</li><li><strong>Fluid temperature:</strong> -30 to +121 °C</li><li><strong>Filtration:</strong> V405 C-Pak 03/05/10/20, 10 bar collapse; βx(c)=1000</li><li><strong>Seals:</strong> Buna-N or Viton-A</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Element length (mm)</th><th>Inlet connection (p. 22)</th></tr></thead><tbody><tr><td>HF4RT</td><td>3 (229)</td><td>1&quot; hose</td></tr><tr><td>HF4RT</td><td>6 (457)</td><td>1-1/2&quot; NPT</td></tr><tr><td>HF4RT</td><td>7 (686)</td><td>1-1/2&quot; NPT</td></tr></tbody></table><p><strong>Legacy Vickers OFMT tank-top return filters: recommended flow by micron code, 7 bar max (OFP/OFMT/OFRT catalogue, pp. 16–18)</strong></p><table><thead><tr><th>Model</th><th>Bowl length code</th><th>H dim. (mm)</th><th>Flow A03 (L/min)</th><th>Flow A10 (L/min)</th><th>Flow P10 (L/min)</th><th>Port</th><th>Weight (kg)</th></tr></thead><tbody><tr><td>OFMT020</td><td>1</td><td>102</td><td>17</td><td>30</td><td>35</td><td>3/8&quot;</td><td>0.3</td></tr><tr><td>OFMT020</td><td>2</td><td>165</td><td>20</td><td>35</td><td>45</td><td>3/8&quot; (1/2&quot; P10)</td><td>0.4</td></tr><tr><td>OFMT020</td><td>3</td><td>210</td><td>30</td><td>50</td><td>75</td><td>3/8&quot;–1/2&quot;</td><td>0.5</td></tr><tr><td>OFMT100</td><td>1</td><td>102</td><td>25</td><td>35</td><td>50</td><td>3/4&quot;</td><td>1.0</td></tr><tr><td>OFMT100</td><td>2</td><td>145</td><td>32</td><td>45</td><td>100</td><td>3/4&quot; (1&quot; P10)</td><td>1.2</td></tr><tr><td>OFMT100</td><td>3</td><td>225</td><td>45</td><td>70</td><td>125</td><td>1&quot;–1-1/4&quot;</td><td>1.3</td></tr></tbody></table><p><strong>Legacy Vickers OFRT in-tank return filters: recommended flow by micron code, 10 bar max (same catalogue, pp. 21–29)</strong></p><table><thead><tr><th>Model</th><th>Bowl length code</th><th>Flow A06 (L/min)</th><th>Flow A10 (L/min)</th><th>Flow P10/P25 (L/min)</th><th>Port</th><th>Weight (single/dual port) (kg)</th></tr></thead><tbody><tr><td>OFRT100</td><td>1</td><td>27</td><td>35</td><td>80</td><td>3/4&quot;</td><td>1.0</td></tr><tr><td>OFRT100</td><td>2</td><td>35</td><td>40</td><td>100</td><td>3/4&quot;</td><td>1.2</td></tr><tr><td>OFRT100</td><td>3</td><td>55</td><td>75</td><td>130</td><td>1&quot;</td><td>1.3</td></tr><tr><td>OFRT100</td><td>4</td><td>70</td><td>105</td><td>190</td><td>1-1/4&quot;</td><td>1.5</td></tr><tr><td>OFRT250</td><td>1</td><td>100</td><td>115</td><td>180</td><td>1-1/2&quot;</td><td>3.9 / 4.3</td></tr><tr><td>OFRT250</td><td>2</td><td>120</td><td>160</td><td>200</td><td>1-1/2&quot;</td><td>4.1 / 4.5</td></tr><tr><td>OFRT250</td><td>3</td><td>170</td><td>205</td><td>260</td><td>1-1/2&quot;</td><td>4.6 / 5.0</td></tr><tr><td>OFRT250</td><td>4</td><td>300</td><td>360</td><td>450</td><td>1-1/2&quot;</td><td>4.8 / 5.2</td></tr><tr><td>OFRT630</td><td>1</td><td>220</td><td>320</td><td>320</td><td>2-1/2&quot;</td><td>8.2</td></tr><tr><td>OFRT630</td><td>2</td><td>250</td><td>400</td><td>440</td><td>2-1/2&quot;</td><td>8.7</td></tr><tr><td>OFRT630</td><td>3</td><td>280</td><td>440</td><td>540</td><td>2-1/2&quot;</td><td>9.0</td></tr><tr><td>OFRT630</td><td>4</td><td>325</td><td>480</td><td>800</td><td>2-1/2&quot;</td><td>9.5</td></tr><tr><td>OFRT850</td><td>1</td><td>450</td><td>650</td><td>800</td><td>4&quot;</td><td>30</td></tr><tr><td>OFRT850</td><td>2</td><td>700</td><td>1000</td><td>1000</td><td>4&quot;</td><td>34</td></tr><tr><td>OFRT850</td><td>3</td><td>850</td><td>1200</td><td>1500</td><td>4&quot;</td><td>37</td></tr><tr><td>OFRT850</td><td>4</td><td>1000</td><td>1500</td><td>1800</td><td>4&quot;</td><td>41</td></tr></tbody></table><h3>Options</h3><ul><li>Bypass 1.7 or 3 bar</li><li>Gauge 0-4 or 0-10 bar, or electrical indicator (Brad Harrison / Hirschmann)</li><li>Secondary port</li><li>Extend tube</li><li>Diffuser</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers HF4RT In-Tank Return Filters",
+   "seoDescription": "Vickers HF4RT in-tank return filters: sizes HF4RT length 3, HF4RT length 6 and HF4RT length 7, up to 7 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers HF4RT come in?",
+     "answer": "Vickers lists the HF4RT in sizes HF4RT length 3, HF4RT length 6 and HF4RT length 7. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HF4RT rated for?",
+     "answer": "Vickers catalogue E-FIFI-MC002-E2 (February 2022) gives maximum 7 bar operating and fatigue. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the HF4RT?",
+     "answer": "The data sheet gives fluids: Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional; fluid temperature -30 to +121 °C; cleanliness V405 C-Pak 03/05/10/20, 10 bar collapse; βx(c)=1000. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing HF4RT on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact HF4RT build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers HF4RT units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Tank-top (in-tank) return line filter",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HF4RT",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "V405 C-Pak 03/05/10/20, 10 bar collapse; βx(c)=1000",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "454 L/min (length 7)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "7 bar operating and fatigue",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "BC G1-1/4; SD SAE-24 thread; ME/FE 1-1/2 in SAE 4-bolt flange code 61 (metric/UNC); optional secondary port",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "-30 to +121 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Buna-N or Viton-A",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "E-FIFI-MC002-E2",
+    "HF4RT",
+    "Vickers",
+    "Vickers HF4RT"
+   ],
+   "images": [
+    {
+     "file": "ih-vk-hf4rt-1.jpg",
+     "alt": "Vickers HF4RT in-tank filter",
+     "caption": "Maker image, Vickers (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-VK-HF4RT-HF4RT-3-229",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "HF4RT",
+      "flowLpm": 189,
+      "nominalBar": 7,
+      "weightKg": 4.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF4RT-HF4RT-6-457",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "HF4RT",
+      "flowLpm": 379,
+      "nominalBar": 7,
+      "weightKg": 6.6
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF4RT-HF4RT-7-686",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HF4RT",
+      "flowLpm": 454,
+      "nominalBar": 7,
+      "weightKg": 8.4
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-BR110-BR210",
+   "slug": "vickers-br110-br210-reservoir-breathers",
+   "title": "Vickers BR110 / BR210 Reservoir Breathers",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers br110 / br210",
+   "descriptionShort": "Vickers BR110 / BR210 Reservoir Breathers. 4 sizes (BR110 to MBR120). Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>BR110 / BR210</strong> is a reservoir vent breather: 4 sizes (BR110 to MBR120).</p><h3>Key features</h3><ul><li>H2O-gate and Mobile-gate media block water vapour on inhalation and release reservoir moisture on exhalation, keeping the reservoir dew point below ambient</li><li>BR110 and BR210 have a visual mechanical clogging indicator and a plastic housing</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> BR110, BR210, MBR110, MBR120</li><li><strong>Ports:</strong> BR110/BR210: 1-1/2-16 UN thread onto bayonet adapter 924710 or threaded pipe adapter P-077002 (1-1/4 NPT); MBR110: 3/4 NPT; MBR120: flange</li><li><strong>Fluid temperature:</strong> Effective up to 121 °C (BR110/BR210)</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Name</th><th>Removes</th><th>Rated air flow (SCFM)</th><th>Particle efficiency</th><th>Connection</th></tr></thead><tbody><tr><td>BR110</td><td>H2O-gate reservoir breather</td><td>Moisture and particles</td><td>25</td><td>99.7% at 3 µm and larger</td><td>1-1/2-16 UN; adapters 924710 / P-077002</td></tr><tr><td>BR210</td><td>Dirt-gate reservoir breather</td><td>Particles only</td><td>25</td><td>99% at 2 µm</td><td>1-1/2-16 UN; adapters 924710 / P-077002</td></tr><tr><td>MBR110</td><td>Mobile-gate filler breather</td><td>Moisture and particles</td><td>16.7</td><td>99.7% at 10 µm and larger</td><td>3/4 NPT</td></tr><tr><td>MBR120</td><td>Mobile-gate filler breather</td><td>Moisture and particles</td><td>16.7</td><td>99.7% at 10 µm and larger</td><td>Flange</td></tr></tbody></table><p><strong>Mobile-gate fluid displacement rating (p. 14)</strong></p><table><thead><tr><th>Model</th><th>Flow (L/min)</th></tr></thead><tbody><tr><td>MBR110</td><td>475</td></tr><tr><td>MBR120</td><td>475</td></tr></tbody></table><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers BR110 / BR210 Reservoir Breathers",
+   "seoDescription": "Vickers BR110 / BR210 reservoir breathers: 4 sizes (BR110 to MBR120). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers BR110 / BR210 come in?",
+     "answer": "Vickers lists the BR110 / BR210 in 4 sizes (BR110 to MBR120). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the BR110 / BR210?",
+     "answer": "The data sheet gives fluid temperature Effective up to 121 °C (BR110/BR210). For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing BR110 / BR210 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact BR110 / BR210 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers BR110 / BR210 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Reservoir vent breathers (moisture and particle barrier)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "BR110 / BR210",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "BR110/BR210: 1-1/2-16 UN thread onto bayonet adapter 924710 or threaded pipe adapter P-077002 (1-1/4 NPT); MBR110: 3/4 NPT; MBR120: flange",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "Effective up to 121 °C (BR110/BR210)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BR110 / BR210",
+    "BR110/BR210",
+    "E-FIFI-MC002-E2",
+    "Vickers",
+    "Vickers BR110 / BR210"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-BR110-BR210-BR110",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "BR110"
+     }
+    },
+    {
+     "partNumber": "IH-VK-BR110-BR210-BR210",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "BR210"
+     }
+    },
+    {
+     "partNumber": "IH-VK-BR110-BR210-MBR110",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "MBR110"
+     }
+    },
+    {
+     "partNumber": "IH-VK-BR110-BR210-MBR120",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "MBR120"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-HV3R",
+   "slug": "vickers-hv3r-return-line-filters",
+   "title": "Vickers HV3R Return Line Filters",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers hv3r",
+   "descriptionShort": "Vickers HV3R Return Line Filters. Sizes HV3R length 1, HV3R length 2 and HV3R length 4; up to 50 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>HV3R</strong> is an in-line low/medium-pressure return line filter: sizes HV3R length 1, HV3R length 2 and HV3R length 4, rated up to 50 bar nominal and flows up to 280 L/min.</p><h3>Key features</h3><ul><li>Aluminium head, carbon-steel bowl and collar</li><li>Serviceable without tools; zero-leak bypass valve</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> HV3R length 1, HV3R length 2, HV3R length 4</li><li><strong>Maximum pressure:</strong> 50 bar operating and fatigue</li><li><strong>Maximum flow:</strong> 280 L/min</li><li><strong>Ports:</strong> BC G1-1/4 (ISO 228); SC SAE-20 thread (1-5/8-12 UN)</li><li><strong>Hydraulic fluid:</strong> Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional</li><li><strong>Fluid temperature:</strong> -30 to +121 °C</li><li><strong>Filtration:</strong> C-Pak 03/05/10/20 or H-Pak 03/05/10; βx(c)=1000 to ISO 16889</li><li><strong>Seals:</strong> Buna-N or Viton-A</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Element length (mm)</th><th>Element</th></tr></thead><tbody><tr><td>HV3R</td><td>1 (114)</td><td>V3R*1***</td></tr><tr><td>HV3R</td><td>2 (173)</td><td>V3R*2***</td></tr><tr><td>HV3R</td><td>4 (356)</td><td>V3R*4***</td></tr></tbody></table><h3>Options</h3><ul><li>Bypass 1.7, 3 or 6 bar, or non-bypass with high-collapse (207 bar) element</li><li>Visual and electrical (Brad Harrison or Hirschmann, with 24/115/230 V lamp) indicators</li></ul><h3>Reading the type code</h3><p>A typical HV3R type code reads <strong>HV3R1SC4RLB2C05</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1</strong> HV3R series</li><li><strong>2</strong> Element collapse: 1 = 17 bar, 4 = 207 bar</li><li><strong>3</strong> Ports BC G1-1/4 / SC SAE-20</li><li><strong>4</strong> Valve: 1 non-bypass, 3 = 1.7 bar, 4 = 3 bar, 6 = 6 bar bypass</li><li><strong>5</strong> Indicator: JN plug, Q* electrical 1 bar, R* electrical 2 bar, LN visual, etc.</li><li><strong>6</strong> Seals B Buna-N / V Viton</li><li><strong>7</strong> Element length 1/2/4</li><li><strong>8</strong> Element C-Pak / H-Pak + cleanliness code</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers HV3R Return Line Filters",
+   "seoDescription": "Vickers HV3R return line filters: sizes HV3R length 1, HV3R length 2 and HV3R length 4, up to 50 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers HV3R come in?",
+     "answer": "Vickers lists the HV3R in sizes HV3R length 1, HV3R length 2 and HV3R length 4. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HV3R rated for?",
+     "answer": "Vickers catalogue E-FIFI-MC002-E2 (February 2022) gives maximum 50 bar operating and fatigue. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the HV3R?",
+     "answer": "The data sheet gives fluids: Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional; fluid temperature -30 to +121 °C; cleanliness C-Pak 03/05/10/20 or H-Pak 03/05/10; βx(c)=1000 to ISO 16889. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an HV3R type code?",
+     "answer": "A typical code is HV3R1SC4RLB2C05. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing HV3R on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact HV3R build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers HV3R units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "In-line low/medium-pressure return line filter",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HV3R",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "C-Pak 03/05/10/20 or H-Pak 03/05/10; βx(c)=1000 to ISO 16889",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "280 L/min",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "50 bar operating and fatigue",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "BC G1-1/4 (ISO 228); SC SAE-20 thread (1-5/8-12 UN)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Petroleum oil, oil-in-water and water-in-oil; phosphate-ester seals optional",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "-30 to +121 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Buna-N or Viton-A",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "E-FIFI-MC002-E2",
+    "HV3R",
+    "HV3R1SC4RLB2C05",
+    "Vickers",
+    "Vickers HV3R"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-HV3R-HV3R-1-114",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "HV3R",
+      "flowLpm": 160,
+      "nominalBar": 50,
+      "weightKg": 2.3
+     }
+    },
+    {
+     "partNumber": "IH-VK-HV3R-HV3R-2-173",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "HV3R",
+      "flowLpm": 240,
+      "nominalBar": 50,
+      "weightKg": 2.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HV3R-HV3R-4-356",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "HV3R",
+      "flowLpm": 280,
+      "nominalBar": 50,
+      "weightKg": 3.4
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-HF2P-HF4P",
+   "slug": "vickers-hf2p-hf4p-mf2p-ecf-pressure-filters",
+   "title": "Vickers HF2P / HF4P / MF2P / ECF Pressure Filters",
+   "category": "hydraulic-filters",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers hf2p / hf4p / mf2p / ecf",
+   "descriptionShort": "Vickers HF2P / HF4P / MF2P / ECF Pressure Filters. 5 sizes (ECF to HF3P 1/2/4/5); up to 410 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>HF2P / HF4P / MF2P / ECF</strong> is a high-pressure in-line: 5 sizes (ECF to HF3P 1/2/4/5), rated up to 410 bar nominal and flows up to 568 L/min.</p><h3>Key features</h3><ul><li>HF2P is compact for servo and proportional valve protection and can be subplate (manifold) mounted</li><li>HF4P is top-loading, fatigue rated to 240 bar; HF3P fatigue rated to 410 bar</li><li>ECF is a last-chance filter that screws straight into a manifold cavity</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> ECF, HF2P 1/2, MF2P 5/7, HF4P 3/6/7, HF3P 1/2/4/5</li><li><strong>Maximum pressure:</strong> 410 bar operating (HF3P; contents page says 420 bar)</li><li><strong>Maximum flow:</strong> 568 L/min (HF4P length 7)</li><li><strong>Hydraulic fluid:</strong> Petroleum oil, water glycol (not MF2P), oil-in-water and water-in-oil; phosphate-ester seals optional</li><li><strong>Fluid temperature:</strong> -26 to +121 °C (HF2P, MF2P, HF4P, HF3P); -30 to +121 °C (ECF)</li><li><strong>Filtration:</strong> C-Pak 03/05/10/20 and H-Pak (high collapse 207 bar) elements; βx(c)=1000 to ISO 16889</li><li><strong>Seals:</strong> Buna-N or Viton-A (ECF Viton only)</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue E-FIFI-MC002-E2 (February 2022).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Model</th><th>Fatigue rating (bar)</th><th>Ports</th><th>Element series</th></tr></thead><tbody><tr><td>ECF</td><td>—</td><td>Screws into cavity BC20-S3 (SAE-16 thread)</td><td>Integral throwaway, 015 C-Pak or 025/100 wire screen</td></tr><tr><td>HF2P</td><td>280</td><td>G3/4, SAE-12, subplate (WS)</td><td>V304</td></tr><tr><td>HF2P</td><td>280</td><td>G3/4, SAE-12, subplate (WS)</td><td>V304</td></tr><tr><td>MF2P</td><td>276</td><td>SAE-12</td><td>V051</td></tr><tr><td>MF2P</td><td>276</td><td>SAE-12</td><td>V051</td></tr><tr><td>HF4P</td><td>240</td><td>G1-1/2, SAE-24, 1-1/2&quot; SAE flange code 61/62, subplate</td><td>V405</td></tr><tr><td>HF4P</td><td>240</td><td>as length 3</td><td>V405</td></tr><tr><td>HF4P</td><td>240</td><td>as length 3</td><td>V405</td></tr><tr><td>HF3P</td><td>410</td><td>G1, G1-1/2, SAE-16/-24, 1-1/2&quot; and 2&quot; SAE flange code 61/62</td><td>V602</td></tr><tr><td>HF3P</td><td>410</td><td>as length 1</td><td>V602</td></tr><tr><td>HF3P</td><td>410</td><td>as length 1</td><td>V602</td></tr><tr><td>HF3P</td><td>410</td><td>as length 1</td><td>V602</td></tr></tbody></table><p><strong>Legacy Vickers OFP pressure line filters, 420 bar max, cast-iron head: recommended flow (N element), ports and weight (OFP/OFMT/OFRT catalogue, pp. 6–12)</strong></p><table><thead><tr><th>Model</th><th>Bowl length code</th><th>H dim. (mm)</th><th>Flow A03 (L/min)</th><th>Flow A10 (L/min)</th><th>Flow A25 (L/min)</th><th>Port size</th><th>Weight with element (kg)</th></tr></thead><tbody><tr><td>OFP065</td><td>1</td><td>200</td><td>18</td><td>35</td><td>50</td><td>1/2&quot;</td><td>3.9</td></tr><tr><td>OFP065</td><td>2</td><td>230</td><td>22</td><td>50</td><td>75</td><td>1/2&quot;</td><td>4.2</td></tr><tr><td>OFP065</td><td>3</td><td>330</td><td>35</td><td>75</td><td>90</td><td>3/4&quot;</td><td>5.7</td></tr><tr><td>OFP135</td><td>1</td><td>260</td><td>50</td><td>80</td><td>100</td><td>3/4&quot;</td><td>7.5</td></tr><tr><td>OFP135</td><td>2</td><td>375</td><td>100</td><td>140</td><td>180</td><td>1&quot;</td><td>9.4</td></tr><tr><td>OFP320/321</td><td>1</td><td>300</td><td>100</td><td>140</td><td>180</td><td>1-1/4&quot;</td><td>14.5</td></tr><tr><td>OFP320/321</td><td>2</td><td>420</td><td>210</td><td>300</td><td>350</td><td>1-1/4&quot;</td><td>16.5</td></tr><tr><td>OFP320/321</td><td>3</td><td>561</td><td>250</td><td>320</td><td>350</td><td>1-1/2&quot;</td><td>22.5</td></tr><tr><td>OFP320/321</td><td>4</td><td>691</td><td>300</td><td>375</td><td>450</td><td>1-1/2&quot;</td><td>25.5</td></tr><tr><td>OFP325</td><td>1</td><td>328</td><td>100</td><td>140</td><td>180</td><td>1-1/4&quot;</td><td>14.5</td></tr><tr><td>OFP325</td><td>2</td><td>448</td><td>210</td><td>300</td><td>350</td><td>1-1/4&quot;</td><td>16.5</td></tr><tr><td>OFP325</td><td>3</td><td>589</td><td>250</td><td>320</td><td>350</td><td>1-1/2&quot;</td><td>22.5</td></tr><tr><td>OFP325</td><td>4</td><td>691</td><td>300</td><td>375</td><td>450</td><td>1-1/2&quot;</td><td>25.5</td></tr></tbody></table><h3>Options</h3><ul><li>Bypass 2.9 or 6 bar, or non-bypass with 207 bar high-collapse elements (HF2P, HF4P, HF3P); MF2P bypass 7 bar</li><li>Reverse-flow valve (HF3P) for hydrostatic transmissions</li><li>Visual and electrical clogging indicators</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Vickers catalogue E-FIFI-MC002-E2 (February 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers HF2P / HF4P / MF2P / ECF Pressure Filters",
+   "seoDescription": "Vickers HF2P / HF4P / MF2P / ECF pressure filters: 5 sizes (ECF to HF3P 1/2/4/5), up to 410 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers HF2P / HF4P / MF2P / ECF come in?",
+     "answer": "Vickers lists the HF2P / HF4P / MF2P / ECF in 5 sizes (ECF to HF3P 1/2/4/5). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HF2P / HF4P / MF2P / ECF rated for?",
+     "answer": "Vickers catalogue E-FIFI-MC002-E2 (February 2022) gives maximum 410 bar operating (HF3P; contents page says 420 bar). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the HF2P / HF4P / MF2P / ECF?",
+     "answer": "The data sheet gives fluids: Petroleum oil, water glycol (not MF2P), oil-in-water and water-in-oil; phosphate-ester seals optional; fluid temperature -26 to +121 °C (HF2P, MF2P, HF4P, HF3P); -30 to +121 °C (ECF); cleanliness C-Pak 03/05/10/20 and H-Pak (high collapse 207 bar) elements; βx(c)=1000 to ISO 16889. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing HF2P / HF4P / MF2P / ECF on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact HF2P / HF4P / MF2P / ECF build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Vickers HF2P / HF4P / MF2P / ECF units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "High-pressure in-line, subplate and cartridge (screw-in) pressure filters",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HF2P / HF4P / MF2P / ECF",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "E-FIFI-MC002-E2 (February 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Filter ratings",
+     "value": "C-Pak 03/05/10/20 and H-Pak (high collapse 207 bar) elements; βx(c)=1000 to ISO 16889",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "filtration_micron"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "568 L/min (HF4P length 7)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "410 bar operating (HF3P; contents page says 420 bar)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Petroleum oil, water glycol (not MF2P), oil-in-water and water-in-oil; phosphate-ester seals optional",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "-26 to +121 °C (HF2P, MF2P, HF4P, HF3P); -30 to +121 °C (ECF)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Buna-N or Viton-A (ECF Viton only)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "E-FIFI-MC002-E2",
+    "HF2P / HF4P / MF2P / ECF",
+    "HF2P/HF4P/MF2P/ECF",
+    "Vickers",
+    "Vickers HF2P / HF4P / MF2P / ECF"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-ECF",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "3 (80.2 mm)",
+      "flowLpm": 19,
+      "nominalBar": 200,
+      "weightKg": 0.11
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF2P-1",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "1",
+      "flowLpm": 45,
+      "nominalBar": 280,
+      "weightKg": 4.6
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF2P-2",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "2",
+      "flowLpm": 91,
+      "nominalBar": 280,
+      "weightKg": 5.9
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-MF2P-5",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "5",
+      "flowLpm": 68,
+      "nominalBar": 276,
+      "weightKg": 3.9
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-MF2P-7",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "7",
+      "flowLpm": 113.5,
+      "nominalBar": 276,
+      "weightKg": 4.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF4P-3",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "3",
+      "flowLpm": 189,
+      "nominalBar": 345,
+      "weightKg": 28.8
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF4P-6",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "6",
+      "flowLpm": 379,
+      "nominalBar": 345,
+      "weightKg": 38.7
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF4P-7",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "7",
+      "flowLpm": 568,
+      "nominalBar": 345,
+      "weightKg": 51.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF3P-1",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "1",
+      "flowLpm": 106,
+      "nominalBar": 410,
+      "weightKg": 20.3
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF3P-2",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "2",
+      "flowLpm": 208,
+      "nominalBar": 410,
+      "weightKg": 22.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF3P-4",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "4",
+      "flowLpm": 344,
+      "nominalBar": 410,
+      "weightKg": 28.5
+     }
+    },
+    {
+     "partNumber": "IH-VK-HF2P-HF4P-HF3P-5",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "5",
+      "flowLpm": 454,
+      "nominalBar": 410,
+      "weightKg": 43.4
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": [
+  "IH-VK-OLF15V"
+ ]
+}

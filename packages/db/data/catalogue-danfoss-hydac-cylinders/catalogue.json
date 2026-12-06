@@ -1,0 +1,1723 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Danfoss, Vickers, Char-Lynn, Eaton and HYDAC catalogues (cylinders)",
+ "imageDir": "",
+ "brandSlug": "danfoss",
+ "specTemplateSlug": "cylinder-spec",
+ "categories": [
+  {
+   "slug": "cylinders",
+   "name": "Hydraulic Cylinders",
+   "parentSlug": null,
+   "position": 18,
+   "shortDescription": "",
+   "seoTitle": "Hydraulic Cylinders",
+   "seoDescription": "",
+   "focusKeyword": "hydraulic cylinders"
+  },
+  {
+   "slug": "tie-rod-cylinders",
+   "name": "Tie-Rod Hydraulic Cylinders",
+   "parentSlug": "cylinders",
+   "position": 2,
+   "shortDescription": "",
+   "seoTitle": "Tie-Rod Hydraulic Cylinders",
+   "seoDescription": "",
+   "focusKeyword": "tie-rod hydraulic cylinders"
+  },
+  {
+   "slug": "welded-hydraulic-cylinders",
+   "name": "Welded Hydraulic Cylinders",
+   "parentSlug": "cylinders",
+   "position": 1,
+   "shortDescription": "",
+   "seoTitle": "Welded Hydraulic Cylinders",
+   "seoDescription": "",
+   "focusKeyword": "welded hydraulic cylinders"
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-VK-WH",
+   "slug": "vickers-wh-welded-hydraulic-cylinders",
+   "title": "Vickers WH Welded Hydraulic Cylinders",
+   "category": "welded-hydraulic-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers wh",
+   "descriptionShort": "Vickers WH Welded Hydraulic Cylinders. 11 sizes (1.5 to 12); 3,000 psi (207 bar) hydraulic nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>WH</strong> is an industrial welded hydraulic cylinder: 11 sizes (1.5 to 12) and rated 3,000 psi (207 bar) hydraulic nominal.</p><h3>Key features</h3><ul><li>No tie rods: tube is welded to the cap, so nothing collects dirt on the outside</li><li>Ductile iron gland with long bearing length to resist side load</li><li>Mechanically energized rod and piston seals</li><li>Bi-directional piston seal with outboard wear bands standard from 9 in bore up</li><li>High-yield steel tube, hydraulically straightened before honing</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.5, 2, 2.5, 3.25, 4, 5, 6, 7, 8, 10, 12</li><li><strong>Nominal pressure:</strong> 3,000 psi (207 bar) hydraulic</li><li><strong>Mounting:</strong> Catalog 2022 (1.5–8 in): WH10 cap fixed clevis, WH11 cap spherical bearing, WH24 no mount, WH46 cross tube, WH47 cap fixed eye. Technical information 2023 (4–12 in): WH08 head flange, WH10 cap clevis, WH47 cap fixed eye</li><li><strong>Ports:</strong> NPTF, SAE/UN O-ring boss, SAE 4-bolt flange (4–12 in range); port sizes #12 to #32 SAE on the 4–12 in range</li><li><strong>Hydraulic fluid:</strong> Filtered hydraulic oil</li><li><strong>Seals:</strong> Normal (polyurethane rod seal, nitrile wiper, glass-filled PTFE piston seal), low friction, high temperature; 4–12 in range adds dirty/dusty environment option</li><li><strong>Standards:</strong> ASTM A513 tubing (exceeded)</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC431180704757en-000102 / BC457460433208en-000101 (September 2022).</p><p><strong>WH bore and rod combinations, 4–12 in range, 3,000 psi, with SAE port size (BC457460433208en / V-CC-MC-0002-E, July 2023)</strong></p><table><thead><tr><th>Bore (in)</th><th>Rod diameters (in)</th><th>SAE port</th></tr></thead><tbody><tr><td>4</td><td>1.75, 2.00, 2.50</td><td>#12</td></tr><tr><td>5</td><td>3.00, 3.50</td><td>#12</td></tr><tr><td>6</td><td>3.50, 4.00</td><td>#16</td></tr><tr><td>7</td><td>4.00, 5.00</td><td>#20</td></tr><tr><td>8</td><td>5.00, 5.50</td><td>#20</td></tr><tr><td>10</td><td>5.50, 7.00</td><td>#32</td></tr><tr><td>12</td><td>7.00, 9.00</td><td>#32</td></tr></tbody></table><h3>Options</h3><ul><li>Wear bands or SAE 660 bronze gland for extra side-load resistance</li><li>Heavy chrome, stainless steel or chrome-over-nickel rods</li><li>Proximity switches and linear displacement transducers</li><li>Port blocks / valve manifolds</li><li>Stop tubes</li><li>Pressures above 3,000 psi on application review</li></ul><h3>Reading the type code</h3><p>A typical WH type code reads <strong>WH 10 HM 5 N 3 K A 08 00</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-2</strong> WH – welded hydraulic cylinder</li><li><strong>3-4</strong> Mounting style code (08, 10, 11, 24, 46, 47 depending on range)</li><li><strong>5-6</strong> Bore/rod code, e.g. CC 1-1/2 x 5/8, HM 4 x 2, S7 12 x 9</li><li><strong>7</strong> Rod end type (2 short female UN, 5 small male UN; 4–12 in range adds 4, 6, 9, G, K, M, P)</li><li><strong>8</strong> Seals: N normal, L low friction, T high temperature (D dirty/dusty on 4–12 in)</li><li><strong>9</strong> Ports: 1 NPTF, 3 SAE/UN O-ring, 6 SAE 4-bolt</li><li><strong>10</strong> Port location head/cap</li><li><strong>11</strong> Cushions (A = non-cushioned)</li><li><strong>12-14</strong> Stroke, inches plus fraction code</li><li><strong>15-16</strong> Extra rod projection</li></ul><h3>Applications</h3><ul><li>Mining and bulk material handling (high-wall mining systems)</li><li>Wind turbines</li><li>Mobile and industrial equipment with side loads</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-nz-heavy-duty-tie-rod-cylinders\">Vickers NZ Heavy-Duty Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The WH keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC431180704757en-000102 / BC457460433208en-000101 (September 2022). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers WH Welded Hydraulic Cylinders",
+   "seoDescription": "Vickers WH welded hydraulic cylinders: 11 sizes (1.5 to 12), 3,000 psi (207 bar) hydraulic nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers WH come in?",
+     "answer": "Vickers lists the WH in 11 sizes (1.5 to 12). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the WH rated for?",
+     "answer": "Vickers catalogue BC431180704757en-000102 / BC457460433208en-000101 (September 2022) gives nominal 3,000 psi (207 bar) hydraulic. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the WH?",
+     "answer": "The data sheet gives fluids: Filtered hydraulic oil. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read a WH type code?",
+     "answer": "A typical code is WH 10 HM 5 N 3 K A 08 00. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing WH on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact WH build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers WH now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The WH is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers WH units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Industrial welded hydraulic cylinder (welded cap, threaded/bolted gland)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "WH",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC431180704757en-000102 / BC457460433208en-000101 (September 2022)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "NPTF, SAE/UN O-ring boss, SAE 4-bolt flange (4–12 in range); port sizes #12 to #32 SAE on the 4–12 in range",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Filtered hydraulic oil",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Normal (polyurethane rod seal, nitrile wiper, glass-filled PTFE piston seal), low friction, high temperature; 4–12 in range adds dirty/dusty environment option",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ASTM A513 tubing (exceeded)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC431180704757en-000102 / BC457460433208en-000101",
+    "BC431180704757en-000102/BC457460433208en-000101",
+    "Danfoss WH",
+    "Vickers",
+    "Vickers WH",
+    "WH",
+    "WH 10 HM 5 N 3 K A 08 00"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-WH-1-50",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 1.5,
+      "item": "Bore: 1.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-2-00",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 2,
+      "item": "Bore: 2.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-2-50",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 2.5,
+      "item": "Bore: 2.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-3-25",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 3.25,
+      "item": "Bore: 3.25 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-4-00",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 4,
+      "item": "Bore: 4.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-5-00",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 5,
+      "item": "Bore: 5.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-6-00",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 6,
+      "item": "Bore: 6.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-7-00",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 7,
+      "item": "Bore: 7.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-WH-8-00",
+     "position": 8,
+     "dimensions": {
+      "boreIn": 8,
+      "item": "Bore: 8.00 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-IM25",
+   "slug": "vickers-im25-mill-duty-cylinders-iso-6022",
+   "title": "Vickers IM25 Mill-Duty Cylinders, ISO 6022",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers im25",
+   "descriptionShort": "Vickers IM25 Mill-Duty Cylinders, ISO 6022. 14 sizes (40 to 320); up to 250 bar nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>IM25</strong> is a heavy-duty metric mill-type hydraulic cylinder: 14 sizes (40 to 320) and rated up to 250 bar nominal.</p><h3>Key features</h3><ul><li>One-piece round heads and caps piloted into the bore</li><li>Threaded steel body flanges instead of welded flanges for higher bending and shear margins</li><li>Wide-spaced wear bands on rod and piston eliminate metal-to-metal contact</li><li>Bi-directional piston seals prevent trapped pressure</li><li>Captive cushion adjustment screws</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 40, 50, 63, 80, 100, 125, 140, 160, 180, 200, 220, 250, 280, 320</li><li><strong>Nominal pressure:</strong> 25 MPa (250 bar) design pressure</li><li><strong>Maximum pressure:</strong> 37.5 MPa (375 bar) proof pressure</li><li><strong>Speed:</strong> max. rod speed 1.0 m/s</li><li><strong>Mounting:</strong> MS2 side lug (AS), MP3 cap fixed plain eye (CM), MP5 cap fixed eye with spherical bearing (CS), MF3 head circular flange (FS), MF4 cap circular flange (RS), MT4 intermediate trunnion (TT); double-rod AD, FD, TD; XX custom</li><li><strong>Ports:</strong> See port selection in catalogue (BSPP/metric/flange options)</li><li><strong>Seals:</strong> Rod and piston sealing systems: N normal, L low friction, T high temperature, X custom</li><li><strong>Standards:</strong> ISO 6022, DIN 24333, ISO 10100:2001 acceptance test</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC458059250641en-000101 (September 2010).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Bore (mm)</th><th>Rod diameters (mm)</th></tr></thead><tbody><tr><td>40</td><td>25, 28</td></tr><tr><td>50</td><td>32, 36</td></tr><tr><td>63</td><td>40, 45</td></tr><tr><td>80</td><td>50, 56</td></tr><tr><td>100</td><td>63, 70</td></tr><tr><td>125</td><td>80, 90</td></tr><tr><td>140</td><td>90, 100</td></tr><tr><td>160</td><td>100, 110</td></tr><tr><td>180</td><td>110, 125</td></tr><tr><td>200</td><td>125, 140</td></tr><tr><td>220</td><td>140, 160</td></tr><tr><td>250</td><td>160, 180</td></tr><tr><td>280</td><td>180, 200</td></tr><tr><td>320</td><td>200, 220</td></tr></tbody></table><h3>Options</h3><ul><li>Position feedback transducers</li><li>Adjustable cushions with floating ring cushion seal</li><li>Stainless steel or heavier-chrome rods</li><li>Double rod</li></ul><h3>Reading the type code</h3><p>A typical IM25 type code reads <strong>IM25 040 028 0100.1 AS A N N 7 1 1 0 C 000 A</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-4</strong> IM25 – heavy-duty cylinder 25 MPa</li><li><strong>5-7</strong> Bore, mm</li><li><strong>8-10</strong> Rod, mm</li><li><strong>11-15</strong> Stroke, mm with one decimal</li><li><strong>16-17</strong> Mounting (AS, CM, CS, FS, RS, TT, AD, FD, TD, XX)</li><li><strong>18</strong> Cushion location</li><li><strong>19</strong> Rod sealing system N/L/T/X</li><li><strong>20</strong> Piston sealing system</li><li><strong>21-29</strong> Ports, port positions, rod end, rod material, options and design level (see catalogue p.6)</li></ul><h3>Applications</h3><ul><li>Rolling mills and steel processing</li><li>Extrusion and forging presses</li><li>Stacker reclaimers</li><li>Hydropower and civil gate drives</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-em-mill-duty-hydraulic-cylinders\">Vickers EM Mill-Duty Hydraulic Cylinders</a></li><li><a href=\"/p/vickers-tv-ihm-metric-tie-rod-cylinders\">Vickers TV / IHM Metric Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The IM25 keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC458059250641en-000101 (September 2010). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers IM25 Mill-Duty Cylinders, ISO 6022",
+   "seoDescription": "Vickers IM25 mill-duty cylinders, iso 6022: 14 sizes (40 to 320), up to 250 bar nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers IM25 come in?",
+     "answer": "Vickers lists the IM25 in 14 sizes (40 to 320). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the IM25 rated for?",
+     "answer": "Vickers catalogue BC458059250641en-000101 (September 2010) gives nominal 25 MPa (250 bar) design pressure; maximum 37.5 MPa (375 bar) proof pressure. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read an IM25 type code?",
+     "answer": "A typical code is IM25 040 028 0100.1 AS A N N 7 1 1 0 C 000 A. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing IM25 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact IM25 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers IM25 now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The IM25 is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers IM25 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Heavy-duty metric mill-type hydraulic cylinder, ISO 6022",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "IM25",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC458059250641en-000101 (September 2010)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "See port selection in catalogue (BSPP/metric/flange options)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Rod and piston sealing systems: N normal, L low friction, T high temperature, X custom",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ISO 6022, DIN 24333, ISO 10100:2001 acceptance test",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC458059250641en-000101",
+    "Danfoss IM25",
+    "IM25",
+    "IM25 040 028 0100.1 AS A N N 7 1 1 0 C 000 A",
+    "Vickers",
+    "Vickers IM25"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-IM25-40",
+     "position": 0,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 40 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-50",
+     "position": 1,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 50 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-63",
+     "position": 2,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 63 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-80",
+     "position": 3,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 80 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-100",
+     "position": 4,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 100 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-125",
+     "position": 5,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 125 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-140",
+     "position": 6,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 140 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-160",
+     "position": 7,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 160 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-180",
+     "position": 8,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 180 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-200",
+     "position": 9,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 200 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-220",
+     "position": 10,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 220 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-250",
+     "position": 11,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 250 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-280",
+     "position": 12,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 280 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-IM25-320",
+     "position": 13,
+     "dimensions": {
+      "nominalBar": 250,
+      "item": "Bore: 320 mm"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-EM",
+   "slug": "vickers-em-mill-duty-hydraulic-cylinders",
+   "title": "Vickers EM Mill-Duty Hydraulic Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers em",
+   "descriptionShort": "Vickers EM Mill-Duty Hydraulic Cylinders. 11 sizes (2 to 16). Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>EM</strong> is a heavy-duty imperial mill-type cylinder: 11 sizes (2 to 16).</p><h3>Key features</h3><ul><li>Separate design for 2–8 in and 10–16 in bores</li><li>Integral bearing and seal design with widely spaced heavy-duty wear bands</li><li>Threaded body flanges rather than welded flanges</li><li>Same frame offered for 250 psi air, 2,000 psi and 3,000 psi hydraulic service</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16</li><li><strong>Nominal pressure:</strong> EM30 3,000 psi hydraulic; EM20 2,000 psi hydraulic; EM02 250 psi pneumatic</li><li><strong>Mounting:</strong> AS side lug (foot), GS head rectangular, CM cap clevis, CS spherical bearing, PS cap rectangular, TS intermediate trunnion, US head trunnion, FS head circular flange, KS no mount; double-rod AD, GD, TD, KD; XX custom</li><li><strong>Ports:</strong> N NPTF, P oversize NPTF, S SAE, U oversize SAE, F SAE 4-bolt flange, G BSPP, H oversize BSPP, X custom</li><li><strong>Seals:</strong> N-N normal, L-N low friction, T-T high temperature, N-H load holding</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC430169683331en-000101 (000101).</p><p><strong>EM30 (3,000 psi) bore and rod combinations (BC430169683331en, AS mount tables)</strong></p><table><thead><tr><th>Bore (in)</th><th>Rod diameters (in)</th><th>Rated pressure (psi)</th></tr></thead><tbody><tr><td>3.00</td><td>1.75, 2.00</td><td>3,000</td></tr><tr><td>4.00</td><td>2.00, 2.50</td><td>3,000</td></tr><tr><td>5.00</td><td>2.50, 3.50</td><td>3,000</td></tr><tr><td>6.00</td><td>3.00, 4.00</td><td>3,000</td></tr><tr><td>7.00</td><td>3.50, 5.00</td><td>3,000</td></tr><tr><td>8.00</td><td>4.00, 5.50</td><td>3,000</td></tr><tr><td>10.00</td><td>5.00, 7.00</td><td>3,000</td></tr><tr><td>12.00</td><td>5.50, 8.00</td><td>3,000</td></tr><tr><td>14.00</td><td>7.00, 9.00</td><td>3,000</td></tr><tr><td>16.00</td><td>9.00, 10.00</td><td>3,000</td></tr></tbody></table><h3>Options</h3><ul><li>Proximity switches</li><li>Transducers</li><li>Gland drain, air bleeds</li><li>Keyed piston to rod (grub screw, weld, roll pin)</li><li>Bronze bushing</li><li>Stop tubes</li></ul><h3>Reading the type code</h3><p>A typical EM type code reads <strong>EM30 04.00 02.00 099.00 AS ...</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-4</strong> Series: EM30 3000 psi hydraulic, EM20 2000 psi hydraulic, EM02 250 psi pneumatic</li><li><strong>5-8</strong> Bore, inches (02.00–16.00)</li><li><strong>9-12</strong> Rod diameter, inches</li><li><strong>13-17</strong> Stroke, inches</li><li><strong>18-19</strong> Mounting style</li><li><strong>20</strong> Cushion location</li><li><strong>21-22</strong> Rod and piston sealing system</li><li><strong>23</strong> Port type</li><li><strong>24-25</strong> Head and cap port position</li><li><strong>26</strong> Rod end type</li><li><strong>27</strong> Rod material (chrome, heavy chrome, case hardened, nickel-chrome, nitride, 17-4 stainless)</li><li><strong>28-29</strong> Extra rod projection</li><li><strong>30</strong> Design level</li><li><strong>31-36</strong> Design number for custom cylinders</li></ul><h3>Applications</h3><ul><li>Primary metals and steel mills</li><li>Extrusion presses</li><li>Stacker reclaimers</li><li>Wave power</li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The EM keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC430169683331en-000101 (000101). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers EM Mill-Duty Hydraulic Cylinders",
+   "seoDescription": "Vickers EM mill-duty hydraulic cylinders: 11 sizes (2 to 16). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers EM come in?",
+     "answer": "Vickers lists the EM in 11 sizes (2 to 16). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the EM rated for?",
+     "answer": "Vickers catalogue BC430169683331en-000101 (000101) gives nominal EM30 3,000 psi hydraulic; EM20 2,000 psi hydraulic; EM02 250 psi pneumatic. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read an EM type code?",
+     "answer": "A typical code is EM30 04.00 02.00 099.00 AS .... Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing EM on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact EM build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers EM now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The EM is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers EM units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Heavy-duty imperial mill-type cylinder, hydraulic and pneumatic",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "EM",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC430169683331en-000101 (000101)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "N NPTF, P oversize NPTF, S SAE, U oversize SAE, F SAE 4-bolt flange, G BSPP, H oversize BSPP, X custom",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "N-N normal, L-N low friction, T-T high temperature, N-H load holding",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC430169683331en-000101",
+    "Danfoss EM",
+    "EM",
+    "EM30 04.00 02.00 099.00 AS ...",
+    "Vickers",
+    "Vickers EM"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-EM-2-00",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 2,
+      "item": "Bore: 2.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-3-00",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 3,
+      "item": "Bore: 3.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-4-00",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 4,
+      "item": "Bore: 4.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-5-00",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 5,
+      "item": "Bore: 5.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-6-00",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 6,
+      "item": "Bore: 6.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-7-00",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 7,
+      "item": "Bore: 7.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-8-00",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 8,
+      "item": "Bore: 8.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-10-00",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 10,
+      "item": "Bore: 10.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-12-00",
+     "position": 8,
+     "dimensions": {
+      "boreIn": 12,
+      "item": "Bore: 12.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-14-00",
+     "position": 9,
+     "dimensions": {
+      "boreIn": 14,
+      "item": "Bore: 14.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EM-16-00",
+     "position": 10,
+     "dimensions": {
+      "boreIn": 16,
+      "item": "Bore: 16.00 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-RE-RF",
+   "slug": "vickers-re-rf-tie-rod-cylinders",
+   "title": "Vickers RE / RF Tie-Rod Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers re / rf",
+   "descriptionShort": "Vickers RE / RF Tie-Rod Cylinders. 11 sizes (1.50 to 14.00). Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>RE / RF</strong> is a medium-duty NFPA tie-rod cylinder: 11 sizes (1.50 to 14.00).</p><h3>Key features</h3><ul><li>Unitized, threadless rod cartridge piloted into the head</li><li>Fully adjustable cushions with captive screws</li><li>PTFE tube seals</li><li>Bores 1-1/2 to 14 in</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.50, 2.00, 2.50, 3.25, 4.00, 5.00, 6.00, 8.00, 10.00, 12.00, 14.00</li><li><strong>Nominal pressure:</strong> RF hydraulic: up to 1,500 psi nominal working pressure; RE pneumatic: 250 psi</li><li><strong>Mounting:</strong> Over 30 NFPA mounting codes: 01 side lug, 02 side tapped, 03 end lug, 04/05 keyed, 07/08/09 head flange/rectangular, 10 cap fixed clevis, 11 cap spherical bushing, 12/13/14 cap flange/rectangular, 15/16/17 trunnions, 19 centerline lug, 21/22/23 extended tie rods, 24 no mount, 25–41 double-rod versions, 50 cap detachable clevis</li><li><strong>Ports:</strong> Standard NPTF, SAE/UN O-ring boss, standard manifold</li><li><strong>Seals:</strong> Normal, high temperature, Polypak (rod and piston separately coded)</li><li><strong>Standards:</strong> ANSI B93.15 / NFPA interchangeable</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC458076969657en-000102 (000102).</p><p><strong>Recommended push-stroke pressure for RE/RF07 head rectangular flange mount</strong></p><table><thead><tr><th>Bore (in)</th><th>Recommended pressure (psi)</th></tr></thead><tbody><tr><td>1.50–2.00</td><td>1,500</td></tr><tr><td>2.50</td><td>1,000</td></tr><tr><td>3.25</td><td>1,500</td></tr><tr><td>4.00</td><td>1,000</td></tr><tr><td>5.00–6.00</td><td>750</td></tr></tbody></table><p><strong>Recommended pressure for RE/RF15 intermediate trunnion mount (as printed before p.32)</strong></p><table><thead><tr><th>Bore (in)</th><th>Recommended pressure (psi)</th></tr></thead><tbody><tr><td>1.50–5.00</td><td>1,500</td></tr><tr><td>6.00–12.00</td><td>1,200</td></tr><tr><td>14.00</td><td>1,000</td></tr></tbody></table><h3>Options</h3><ul><li>Proximity switches</li><li>Transducers</li><li>Manifolds</li><li>Stop tubes and tie-rod spacers</li><li>Case-hardened or stainless rods</li></ul><h3>Reading the type code</h3><p>A typical RE / RF type code reads <strong>CYL-F RF IH IM 01 ...</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-5</strong> CYL-F tie-rod cylinder</li><li><strong>7-10</strong> Series: RE pneumatic 250 psi, RF medium-duty hydraulic</li><li><strong>12-13</strong> Bore code IC 1.50 … IT 14.00</li><li><strong>15-16</strong> Rod code IC 0.63 … I1 5.50</li><li><strong>18-19</strong> Mounting style</li><li><strong>21-25</strong> Stroke</li><li><strong>27</strong> Rod end type</li><li><strong>29</strong> Rod material</li><li><strong>31-32</strong> Rod and piston seals</li><li><strong>34-36</strong> Port type and size</li><li><strong>38-39</strong> Port location</li></ul><h3>Applications</h3><ul><li>Metal forming</li><li>Nuclear power</li><li>General industrial machinery</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-nz-heavy-duty-tie-rod-cylinders\">Vickers NZ Heavy-Duty Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The RE / RF keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC458076969657en-000102 (000102). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers RE / RF Tie-Rod Cylinders",
+   "seoDescription": "Vickers RE / RF tie-rod cylinders: 11 sizes (1.50 to 14.00). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers RE / RF come in?",
+     "answer": "Vickers lists the RE / RF in 11 sizes (1.50 to 14.00). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the RE / RF rated for?",
+     "answer": "Vickers catalogue BC458076969657en-000102 (000102) gives nominal RF hydraulic: up to 1,500 psi nominal working pressure; RE pneumatic: 250 psi. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read an RE / RF type code?",
+     "answer": "A typical code is CYL-F RF IH IM 01 .... Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing RE / RF on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact RE / RF build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers RE / RF now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The RE / RF is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers RE / RF units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Medium-duty NFPA tie-rod cylinder (RE pneumatic, RF hydraulic)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "RE / RF",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC458076969657en-000102 (000102)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Standard NPTF, SAE/UN O-ring boss, standard manifold",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Normal, high temperature, Polypak (rod and piston separately coded)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ANSI B93.15 / NFPA interchangeable",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC458076969657en-000102",
+    "CYL-F RF IH IM 01 ...",
+    "Danfoss RE / RF",
+    "RE / RF",
+    "RE/RF",
+    "Vickers",
+    "Vickers RE / RF"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-RE-RF-1-50",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 1.5,
+      "item": "Bore: 1.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-2-00",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 2,
+      "item": "Bore: 2.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-2-50",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 2.5,
+      "item": "Bore: 2.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-3-25",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 3.25,
+      "item": "Bore: 3.25 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-4-00",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 4,
+      "item": "Bore: 4.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-5-00",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 5,
+      "item": "Bore: 5.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-6-00",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 6,
+      "item": "Bore: 6.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-8-00",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 8,
+      "item": "Bore: 8.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-10-00",
+     "position": 8,
+     "dimensions": {
+      "boreIn": 10,
+      "item": "Bore: 10.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-12-00",
+     "position": 9,
+     "dimensions": {
+      "boreIn": 12,
+      "item": "Bore: 12.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-RE-RF-14-00",
+     "position": 10,
+     "dimensions": {
+      "boreIn": 14,
+      "item": "Bore: 14.00 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-VG",
+   "slug": "vickers-vg-large-bore-tie-rod-cylinders",
+   "title": "Vickers VG Large-Bore Tie-Rod Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers vg",
+   "descriptionShort": "Vickers VG Large-Bore Tie-Rod Cylinders. 8 sizes (10 to 30); 3,000 psi nominal hydraulic nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>VG</strong> is a heavy-duty large-bore NFPA tie-rod hydraulic cylinder: 8 sizes (10 to 30) and rated 3,000 psi nominal hydraulic nominal.</p><h3>Key features</h3><ul><li>Nitrided bolt-on rod cartridge with outboard bearing</li><li>Bi-directional PTFE piston seal with outboard wear bands and cast-iron rings</li><li>Ductile iron piston, pilot fitted</li><li>Adjustable cushions on every bore/rod combination</li><li>Steel heads and caps, high-yield tube</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 10, 12, 14, 16, 18, 20, 24, 30</li><li><strong>Nominal pressure:</strong> 3,000 psi nominal hydraulic</li><li><strong>Mounting:</strong> 01 side lug, 08 head square, 09 head rectangular, 10 clevis, 13 cap square, 14 cap rectangular, 15 intermediate trunnion, 16 cap trunnion, 17 head trunnion, 19 centerline lug, 21/22/23 extended tie rods, 24 no mount; double rod 25, 32–35, 37, 39–41</li><li><strong>Ports:</strong> NPTF, oversize NPTF, SAE/UNF O-ring, undersize SAE/UNF, SAE 4-bolt flange, undersize SAE 4-bolt</li><li><strong>Seals:</strong> N normal, L low friction, T high temperature</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC458059655643en-000102 (August 2007 content, Danfoss re-issue 000102).</p><h3>Options</h3><ul><li>Metallic rod scraper</li><li>Set-screw staking of piston to rod</li><li>Chrome-plated bore</li><li>Thick chrome, case-hardened or stainless rods</li><li>PS200 proximity switches, limit switches</li><li>Stop tubes, tie-rod spacers</li></ul><h3>Reading the type code</h3><p>A typical VG type code reads <strong>VG 01 RY 5 N 1 K A 882 1E</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-2</strong> VG – 3000 psi tie rod</li><li><strong>3-4</strong> Mounting style</li><li><strong>5-6</strong> Bore/rod code (RY 10 x 4-1/2 … Q3 30 x 14)</li><li><strong>7</strong> Rod end type (2, 5, 6, 9, G, K, M)</li><li><strong>8</strong> Seals N/L/T</li><li><strong>9</strong> Port style</li><li><strong>10</strong> Port location</li><li><strong>11</strong> Cushion location</li><li><strong>12-14</strong> Stroke, inches + fraction</li><li><strong>15-16</strong> Extra rod projection or option codes (proximity, gland drain, air bleed, rod material RH/RP/RS/RT, stop tube, tail rod)</li></ul><h3>Applications</h3><ul><li>Metal forming and forging presses</li><li>Pulp and paper</li><li>Civil (bridges, gates)</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-nz-heavy-duty-tie-rod-cylinders\">Vickers NZ Heavy-Duty Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The VG keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC458059655643en-000102 (August 2007 content, Danfoss re-issue 000102). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers VG Large-Bore Tie-Rod Cylinders",
+   "seoDescription": "Vickers VG large-bore tie-rod cylinders: 8 sizes (10 to 30), 3,000 psi nominal hydraulic nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers VG come in?",
+     "answer": "Vickers lists the VG in 8 sizes (10 to 30). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the VG rated for?",
+     "answer": "Vickers catalogue BC458059655643en-000102 (August 2007 content, Danfoss re-issue 000102) gives nominal 3,000 psi nominal hydraulic. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read a VG type code?",
+     "answer": "A typical code is VG 01 RY 5 N 1 K A 882 1E. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing VG on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact VG build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers VG now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The VG is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers VG units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Heavy-duty large-bore NFPA tie-rod hydraulic cylinder",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "VG",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC458059655643en-000102 (August 2007 content, Danfoss re-issue 000102)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "NPTF, oversize NPTF, SAE/UNF O-ring, undersize SAE/UNF, SAE 4-bolt flange, undersize SAE 4-bolt",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "N normal, L low friction, T high temperature",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC458059655643en-000102",
+    "Danfoss VG",
+    "VG",
+    "VG 01 RY 5 N 1 K A 882 1E",
+    "Vickers",
+    "Vickers VG"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-VG-10",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 10,
+      "item": "Bore: 10 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-12",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 12,
+      "item": "Bore: 12 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-14",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 14,
+      "item": "Bore: 14 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-16",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 16,
+      "item": "Bore: 16 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-18",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 18,
+      "rodIn": 9.1,
+      "item": "Bore: 18 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-20",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 20,
+      "rodIn": 10,
+      "item": "Bore: 20 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-24",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 24,
+      "rodIn": 11,
+      "item": "Bore: 24 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-VG-30",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 30,
+      "rodIn": 14,
+      "item": "Bore: 30 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-TA-TB",
+   "slug": "vickers-ta-tb-threaded-body-cylinders",
+   "title": "Vickers TA / TB Threaded-Body Cylinders",
+   "category": "welded-hydraulic-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers ta / tb",
+   "descriptionShort": "Vickers TA / TB Threaded-Body Cylinders. Size 3/4–8 in bore (range only); 250 psi air; 1,000 psi hydraulic nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>TA / TB</strong> is a threaded-body cylinder: rated 250 psi air; 1,000 psi hydraulic nominal.</p><h3>Key features</h3><ul><li>No tie rods: heads and caps thread onto the body tube for a smooth, compact profile suited to wash-down</li><li>Nitrided cast-iron rod cartridge</li><li>Hardened piston rod</li><li>Long threaded heads spread side load and guide the rod</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 3/4–8 in bore (range only)</li><li><strong>Nominal pressure:</strong> 250 psi air; 1,000 psi hydraulic</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue AD428062409403en-000203 (000203).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Bore range (in)</th><th>Rated pressure</th></tr></thead><tbody><tr><td>3/4 – 8</td><td>250 psi air; 1,000 psi hydraulic</td></tr></tbody></table><h3>Options</h3><ul><li>Fully adjustable cushions</li></ul><h3>Applications</h3><ul><li>Food processing equipment</li><li>Clamping</li><li>Blow mould machines</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-re-rf-tie-rod-cylinders\">Vickers RE / RF Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The TA / TB keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue AD428062409403en-000203 (000203). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers TA / TB Threaded-Body Cylinders",
+   "seoDescription": "Vickers TA / TB threaded-body cylinders: size 3/4–8 in bore (range only), 250 psi air; 1,000 psi hydraulic nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers TA / TB come in?",
+     "answer": "Vickers lists the TA / TB in size 3/4–8 in bore (range only). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the TA / TB rated for?",
+     "answer": "Vickers catalogue AD428062409403en-000203 (000203) gives nominal 250 psi air; 1,000 psi hydraulic. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Can you replace an existing TA / TB on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact TA / TB build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers TA / TB now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The TA / TB is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers TA / TB units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Threaded-body cylinder (head and cap threaded onto the tube), air and hydraulic",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "TA / TB",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "AD428062409403en-000203 (000203)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "AD428062409403en-000203",
+    "Danfoss TA / TB",
+    "TA / TB",
+    "TA/TB",
+    "Vickers",
+    "Vickers TA / TB"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-TA-TB-3-4-8",
+     "position": 0,
+     "dimensions": {
+      "item": "Bore range: 3/4 – 8 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-NZ",
+   "slug": "vickers-nz-heavy-duty-tie-rod-cylinders",
+   "title": "Vickers NZ Heavy-Duty Tie-Rod Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers nz",
+   "descriptionShort": "Vickers NZ Heavy-Duty Tie-Rod Cylinders. 9 sizes (1.50 to 8.00). Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>NZ</strong> is a heavy-duty NFPA tie-rod hydraulic cylinder: 9 sizes (1.50 to 8.00).</p><h3>Key features</h3><ul><li>Unitized rod cartridge piloted into the head</li><li>SureSeal rod wiper/seal combination</li><li>Fully adjustable cushions with captive screws</li><li>Rod diameters 0.63–5.5 in</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.50, 2.00, 2.50, 3.25, 4.00, 5.00, 6.00, 7.00, 8.00</li><li><strong>Nominal pressure:</strong> 3,000 psi (207 bar)</li><li><strong>Maximum pressure:</strong> Above 3,000 psi on application review</li><li><strong>Mounting:</strong> Over 30 NFPA styles: 01 side lug, 02 side tapped, 03 end lug, 04/05 keyed, 07 head rectangular flange (MF1), 08 head square flange (MF5), 09 head rectangular (ME5), 10 cap fixed clevis, 11 cap spherical bearing, 12/13/14 cap flange/rectangular, 15 intermediate trunnion, 16 cap trunnion, 17 head trunnion, 19 centre lug, 21/22/23 extended tie rods, 24 no mount, 25 double rod, 47 cap fixed eye, 48 cap detachable eye, 50 cap detachable clevis</li><li><strong>Ports:</strong> NPTF, NFPA standard SAE/UN, SAE 4-bolt manifold, BSPP and metric to ISO 6149 / DIN 3852</li><li><strong>Seals:</strong> Rod seal N normal / L low friction / T high temperature; piston seal N / L / T / C cast-iron rings; PTFE tube seals (to 500 °F)</li><li><strong>Standards:</strong> ANSI B93.15 / NFPA interchangeable</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC430963419704en-000103 (000103).</p><h3>Options</h3><ul><li>12 standard rod ends</li><li>Double rod in all mounts except 10</li><li>Case-hardened, non-case-hardened or 17-4 stainless rods</li><li>Proximity switches, transducers</li><li>Stop tubes</li></ul><h3>Reading the type code</h3><p>A typical NZ type code reads <strong>See catalogue: positions 7-10 series NZ, 12-13 bore code, 15-16 rod code, 18-19 mount</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>7-10</strong> NZ – ANSI B93.15/NFPA interchangeable hydraulic cylinder</li><li><strong>12-13</strong> Bore: IC 1.50, ID 2.00, IE 2.50, IG 3.25, IH 4.00, IK 5.00, IL 6.00, IM 7.00, IN 8.00</li><li><strong>15-16</strong> Rod: IC 0.63 … I1 5.50</li><li><strong>18-19</strong> Mounting style</li><li><strong>31-32</strong> Rod seal / piston seal</li><li><strong>34-36</strong> Port type and size</li></ul><h3>Applications</h3><ul><li>Injection moulding</li><li>Metal forming</li><li>Machine tools</li><li>Pulp and paper</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-vg-large-bore-tie-rod-cylinders\">Vickers VG Large-Bore Tie-Rod Cylinders</a></li><li><a href=\"/p/vickers-eh-electrohydraulic-cylinders\">Vickers EH Electrohydraulic Cylinders</a></li><li><a href=\"/p/vickers-re-rf-tie-rod-cylinders\">Vickers RE / RF Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The NZ keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC430963419704en-000103 (000103). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers NZ Heavy-Duty Tie-Rod Cylinders",
+   "seoDescription": "Vickers NZ heavy-duty tie-rod cylinders: 9 sizes (1.50 to 8.00). Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers NZ come in?",
+     "answer": "Vickers lists the NZ in 9 sizes (1.50 to 8.00). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the NZ rated for?",
+     "answer": "Vickers catalogue BC430963419704en-000103 (000103) gives nominal 3,000 psi (207 bar); maximum Above 3,000 psi on application review. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How do I read an NZ type code?",
+     "answer": "A typical code is See catalogue: positions 7-10 series NZ, 12-13 bore code, 15-16 rod code, 18-19 mount. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing NZ on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact NZ build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers NZ now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The NZ is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers NZ units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Heavy-duty NFPA tie-rod hydraulic cylinder",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "NZ",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC430963419704en-000103 (000103)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "NPTF, NFPA standard SAE/UN, SAE 4-bolt manifold, BSPP and metric to ISO 6149 / DIN 3852",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Rod seal N normal / L low friction / T high temperature; piston seal N / L / T / C cast-iron rings; PTFE tube seals (to 500 °F)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ANSI B93.15 / NFPA interchangeable",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC430963419704en-000103",
+    "Danfoss NZ",
+    "NZ",
+    "See catalogue: positions 7-10 series NZ, 12-13 bore code, 15-16 rod code, 18-19 mount",
+    "Vickers",
+    "Vickers NZ"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-NZ-1-50",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 1.5,
+      "item": "Bore: 1.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-2-00",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 2,
+      "item": "Bore: 2.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-2-50",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 2.5,
+      "item": "Bore: 2.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-3-25",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 3.25,
+      "item": "Bore: 3.25 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-4-00",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 4,
+      "item": "Bore: 4.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-5-00",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 5,
+      "item": "Bore: 5.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-6-00",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 6,
+      "item": "Bore: 6.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-7-00",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 7,
+      "item": "Bore: 7.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-NZ-8-00",
+     "position": 8,
+     "dimensions": {
+      "boreIn": 8,
+      "item": "Bore: 8.00 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-TV-IHM",
+   "slug": "vickers-tv-ihm-metric-tie-rod-cylinders",
+   "title": "Vickers TV / IHM Metric Tie-Rod Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers tv / ihm",
+   "descriptionShort": "Vickers TV / IHM Metric Tie-Rod Cylinders. 10 sizes (25 to 200); up to 160 bar nominal / 210 bar maximum. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>TV / IHM</strong> is a metric tie-rod hydraulic cylinder: 10 sizes (25 to 200) and rated up to 160 bar nominal / 210 bar maximum.</p><h3>Key features</h3><ul><li>Quick-change rod cartridge: rod seals replaced without further disassembly</li><li>Rod and piston seal grooves to ISO standard dimensions</li><li>Floating-ring or ball-check cushions, fully adjustable, captive screws</li><li>Case-hardened, chrome-plated rods 12–140 mm</li><li>IHM is the Hydro-Line-branded equivalent (ISO 6020-2, 25–200 mm, 210 bar hydraulic rating, IHM mount codes such as IHMA, IHMG, IHMC)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 25, 32, 40, 50, 63, 80, 100, 125, 160, 200</li><li><strong>Nominal pressure:</strong> 160 bar</li><li><strong>Maximum pressure:</strong> Working pressure up to 210 bar</li><li><strong>Mounting:</strong> TV ISO: 01 side lug MS2, 04 keyed side lug, 09 head rectangular ME5, 10 cap clevis MP1, 11 spherical bearing MP5, 14 cap rectangular ME6, 15 intermediate trunnion MT4, 16 cap trunnion MT2, 17 head trunnion MT1, 21/22/23 extended tie rods MX2/MX3/MX1, 24 no mount, 47 cap fixed eye MP3, double-rod 25/33/34/35/39/40/41. TV DIN 24554: 01, 07, 11, 14, 15</li><li><strong>Ports:</strong> SAE/UN O-ring, oversize SAE, NFPA SAE, SAE 4-bolt, BSPP (ISO 228-1), oversize BSPP, metric (DIN 3852), ISO 6149 O-ring</li><li><strong>Fluid temperature:</strong> Seal N: –35 to 80 °C (mineral oil); L: –35 to 120 °C mineral oil, 10 to 70 °C HFC; T: –25 to 200 °C mineral oil, 0 to 200 °C phosphate ester</li><li><strong>Seals:</strong> N normal, L low friction / water glycol, T high temperature</li><li><strong>Standards:</strong> ISO 6020-2, DIN 24554</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC458059058640en-000101 (TV 000101; IHM October 2011 content).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Bore (mm)</th><th>Rod diameters (mm)</th></tr></thead><tbody><tr><td>25</td><td>12, 18</td></tr><tr><td>32</td><td>14, 22</td></tr><tr><td>40</td><td>18, 22, 28</td></tr><tr><td>50</td><td>22, 28, 36</td></tr><tr><td>63</td><td>28, 36, 45</td></tr><tr><td>80</td><td>36, 45, 56</td></tr><tr><td>100</td><td>45, 56, 70</td></tr><tr><td>125</td><td>56, 70, 90</td></tr><tr><td>160</td><td>70, 90, 110</td></tr><tr><td>200</td><td>90, 110, 140</td></tr></tbody></table><p><strong>TV DIN 24554 version: bore/rod with rod thread</strong></p><table><thead><tr><th>Code</th><th>Bore (mm)</th><th>Rod (mm)</th><th>Rod thread</th></tr></thead><tbody><tr><td>BB0</td><td>25</td><td>12</td><td>M10 x 1,25</td></tr><tr><td>BE7</td><td>25</td><td>18</td><td>M10 x 1,25</td></tr><tr><td>2C0</td><td>32</td><td>14</td><td>M12 x 1,25</td></tr><tr><td>2G7</td><td>32</td><td>22</td><td>M12 x 1,25</td></tr><tr><td>CE0</td><td>40</td><td>18</td><td>M14 x 1,5</td></tr><tr><td>CJ7</td><td>40</td><td>28</td><td>M14 x 1,5</td></tr><tr><td>DG0</td><td>50</td><td>22</td><td>M16 x 1,5</td></tr><tr><td>DL7</td><td>50</td><td>36</td><td>M16 x 1,5</td></tr><tr><td>EJ0</td><td>63</td><td>28</td><td>M20 x 1,5</td></tr><tr><td>EN7</td><td>63</td><td>45</td><td>M20 x 1,5</td></tr><tr><td>GL0</td><td>80</td><td>36</td><td>M27 x 2</td></tr><tr><td>GQ7</td><td>80</td><td>56</td><td>M27 x 2</td></tr><tr><td>HN0</td><td>100</td><td>45</td><td>M33 x 2</td></tr><tr><td>HS7</td><td>100</td><td>70</td><td>M33 x 2</td></tr><tr><td>KQ0</td><td>125</td><td>56</td><td>M42 x 2</td></tr><tr><td>KU7</td><td>125</td><td>90</td><td>M42 x 2</td></tr><tr><td>LS0</td><td>160</td><td>70</td><td>M48 x 2</td></tr><tr><td>LW7</td><td>160</td><td>110</td><td>M48 x 2</td></tr><tr><td>NU0</td><td>200</td><td>90</td><td>M64 x 3</td></tr><tr><td>NZ7</td><td>200</td><td>140</td><td>M64 x 3</td></tr></tbody></table><h3>Options</h3><ul><li>Gland drain</li><li>Air bleeds</li><li>PS200 proximity switches (210 bar, –20 to +70 °C)</li><li>Double rod</li><li>Oversize ports</li></ul><h3>Reading the type code</h3><p>A typical TV / IHM type code reads <strong>TV 01 BB 0 N 7 K A 100 00</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-2</strong> TV – ISO 6020-2 interchangeable</li><li><strong>3-4</strong> Mounting style</li><li><strong>5-6</strong> Bore/rod code (BB 25x12 … NZ 200x140)</li><li><strong>7</strong> Rod end: 0 intermediate male, 1 short female, 6 plain, 7 small male, N extended intermediate male (metric threads)</li><li><strong>8</strong> Seals N/L/T</li><li><strong>9</strong> Port type</li><li><strong>10</strong> Port location</li><li><strong>11</strong> Cushion location</li><li><strong>12-14</strong> Stroke 001–999 mm</li><li><strong>15-16</strong> Extra rod projection, or air bleed / gland drain / proximity switch position</li></ul><h3>Applications</h3><ul><li>Injection moulding</li><li>Machine tools</li><li>Steel and pulp and paper processing</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-nz-heavy-duty-tie-rod-cylinders\">Vickers NZ Heavy-Duty Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The TV / IHM keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC458059058640en-000101 (TV 000101; IHM October 2011 content). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers TV / IHM Metric Tie-Rod Cylinders",
+   "seoDescription": "Vickers TV / IHM metric tie-rod cylinders: 10 sizes (25 to 200), up to 160 bar nominal / 210 bar maximum. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers TV / IHM come in?",
+     "answer": "Vickers lists the TV / IHM in 10 sizes (25 to 200). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the TV / IHM rated for?",
+     "answer": "Vickers catalogue BC458059058640en-000101 (TV 000101; IHM October 2011 content) gives nominal 160 bar; maximum Working pressure up to 210 bar. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the TV / IHM?",
+     "answer": "The data sheet gives fluid temperature Seal N: –35 to 80 °C (mineral oil); L: –35 to 120 °C mineral oil, 10 to 70 °C HFC; T: –25 to 200 °C mineral oil, 0 to 200 °C phosphate ester. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read a TV / IHM type code?",
+     "answer": "A typical code is TV 01 BB 0 N 7 K A 100 00. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing TV / IHM on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact TV / IHM build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers TV / IHM now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The TV / IHM is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers TV / IHM units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Metric tie-rod hydraulic cylinder, ISO 6020-2 / DIN 24554 interchangeable",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "TV / IHM",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC458059058640en-000101 (TV 000101; IHM October 2011 content)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "SAE/UN O-ring, oversize SAE, NFPA SAE, SAE 4-bolt, BSPP (ISO 228-1), oversize BSPP, metric (DIN 3852), ISO 6149 O-ring",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "Seal N: –35 to 80 °C (mineral oil); L: –35 to 120 °C mineral oil, 10 to 70 °C HFC; T: –25 to 200 °C mineral oil, 0 to 200 °C phosphate ester",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "N normal, L low friction / water glycol, T high temperature",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ISO 6020-2, DIN 24554",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC458059058640en-000101",
+    "Danfoss TV / IHM",
+    "TV / IHM",
+    "TV 01 BB 0 N 7 K A 100 00",
+    "TV/IHM",
+    "Vickers",
+    "Vickers TV / IHM"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-TV-IHM-25",
+     "position": 0,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 25 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-32",
+     "position": 1,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 32 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-40",
+     "position": 2,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 40 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-50",
+     "position": 3,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 50 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-63",
+     "position": 4,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 63 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-80",
+     "position": 5,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 80 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-100",
+     "position": 6,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 100 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-125",
+     "position": 7,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 125 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-160",
+     "position": 8,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 160 mm"
+     }
+    },
+    {
+     "partNumber": "IH-VK-TV-IHM-200",
+     "position": 9,
+     "dimensions": {
+      "nominalBar": 160,
+      "maxBar": 210,
+      "item": "Bore: 200 mm"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-VK-EH",
+   "slug": "vickers-eh-electrohydraulic-cylinders",
+   "title": "Vickers EH Electrohydraulic Cylinders",
+   "category": "tie-rod-cylinders",
+   "brandSlug": "vickers",
+   "focusKeyword": "vickers eh",
+   "descriptionShort": "Vickers EH Electrohydraulic Cylinders. 9 sizes (1.50 to 8.00); 3,000 psi nominal. Genuine Vickers, quoted by model code or part number.",
+   "descriptionLong": "<p>The Vickers <strong>EH</strong> is an electro-hydraulic tie-rod cylinder with integrated magnetostrictive position transducer and valve manifold: 9 sizes (1.50 to 8.00) and rated 3,000 psi nominal.</p><h3>Key features</h3><ul><li>Combines cylinder, non-contact magnetostrictive position sensor and valve mounting in one unit</li><li>Machined manifold lets the valve sit directly on the cap, removing external piping</li><li>Case-hardened chrome-plated rods 1–5.5 in</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1.50, 2.00, 2.50, 3.25, 4.00, 5.00, 6.00, 7.00, 8.00</li><li><strong>Nominal pressure:</strong> 3,000 psi</li><li><strong>Mounting:</strong> 01 side lug, 08 head square flange, 09 head rectangular, 10 cap clevis, 15 intermediate trunnion, 16 cap trunnion, 17 head trunnion</li><li><strong>Ports:</strong> 5 SAE/UN O-ring; P with manifold and piping. Valve mounting patterns: SM4-20 (Ø.875 bolt circle), SM4-40 (Ø1.750), CETOP 3, CETOP 5, CETOP 8</li><li><strong>Seals:</strong> N normal, L low friction</li></ul><p>The table on this page lists every size with its rated figures, from Vickers catalogue BC458077300659en-000101 (March 2018).</p><h3>Controls</h3><ul><li>Sensor B – Balluff analog</li><li>D – Balluff digital</li><li>S – Temposonics GH</li><li>T – Temposonics RH</li><li>Outputs: 0–10 V, 10–0 V, 4–20 mA, 20–4 mA, 0–20 mA, ±10 V, ±5 V, SSI, start/stop, EtherNet/IP, EtherCAT, CANopen, DeviceNet, Profinet, Profibus</li></ul><h3>Options</h3><ul><li>Cast aluminium transducer cover</li><li>Cables 5/10/15 ft, straight or right-angle connectors</li><li>Valve manifold on the cap</li></ul><h3>Reading the type code</h3><p>A typical EH type code reads <strong>EH 09 KM 5 L 5 K A 99A 09 - B A A 0 0</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>1-2</strong> EH – 3000 psi electro-hydraulic cylinder</li><li><strong>3-4</strong> Mounting style</li><li><strong>5-6</strong> Bore/rod code (CE 1.50x1.00 … N1 8.00x5.50)</li><li><strong>7</strong> Rod end: 5 small male UN, 2 short female UN</li><li><strong>8</strong> Seals N/L</li><li><strong>9</strong> Ports 5 SAE/UN, P manifold &amp; piping</li><li><strong>10</strong> Port location</li><li><strong>11</strong> Cushion location</li><li><strong>12-14</strong> Stroke</li><li><strong>15-16</strong> Special features (extra rod projection, stop tube, flats, gland drain, air bleed)</li><li><strong>18</strong> Sensor type</li><li><strong>19</strong> Output</li><li><strong>20</strong> Cable</li><li><strong>21</strong> Cover</li></ul><h3>Applications</h3><ul><li>Injection moulding</li><li>Metal forming presses</li><li>Turbine governor control</li><li>Simulators and motion bases</li></ul><h3>Related Vickers products</h3><ul><li><a href=\"/p/vickers-nz-heavy-duty-tie-rod-cylinders\">Vickers NZ Heavy-Duty Tie-Rod Cylinders</a></li></ul><h3>How to order</h3><p>Quote the full Vickers model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Vickers units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p>Vickers is part of Danfoss Power Solutions since Danfoss acquired Eaton's hydraulics business in 2021. The EH keeps its Vickers name and part numbers.</p><p><em>Technical data: Vickers catalogue BC458077300659en-000101 (March 2018). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Vickers EH Electrohydraulic Cylinders",
+   "seoDescription": "Vickers EH electrohydraulic cylinders: 9 sizes (1.50 to 8.00), 3,000 psi nominal. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Vickers EH come in?",
+     "answer": "Vickers lists the EH in 9 sizes (1.50 to 8.00). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the EH rated for?",
+     "answer": "Vickers catalogue BC458077300659en-000101 (March 2018) gives nominal 3,000 psi. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which controls are available for the EH?",
+     "answer": "Vickers offers Sensor B – Balluff analog, D – Balluff digital, S – Temposonics GH, T – Temposonics RH and Outputs: 0–10 V, 10–0 V, 4–20 mA, 20–4 mA, 0–20 mA, ±10 V, ±5 V, SSI, start/stop, EtherNet/IP, EtherCAT, CANopen, DeviceNet, Profinet, Profibus. The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "How do I read an EH type code?",
+     "answer": "A typical code is EH 09 KM 5 L 5 K A 99A 09 - B A A 0 0. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing EH on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact EH build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Who makes the Vickers EH now?",
+     "answer": "Danfoss Power Solutions. Danfoss bought Eaton's hydraulics business, including Vickers, in 2021. The EH is still sold under its Vickers name and part numbers."
+    },
+    {
+     "question": "Do you supply genuine Vickers EH units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Vickers units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Electro-hydraulic tie-rod cylinder with integrated magnetostrictive position transducer and valve manifold",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "EH",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Product line",
+     "value": "Vickers",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "BC458077300659en-000101 (March 2018)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "5 SAE/UN O-ring; P with manifold and piping. Valve mounting patterns: SM4-20 (Ø.875 bolt circle), SM4-40 (Ø1.750), CETOP 3, CETOP 5, CETOP 8",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "N normal, L low friction",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "BC458077300659en-000101",
+    "Danfoss EH",
+    "EH",
+    "EH 09 KM 5 L 5 K A 99A 09 - B A A 0 0",
+    "Vickers",
+    "Vickers EH"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-VK-EH-1-50",
+     "position": 0,
+     "dimensions": {
+      "boreIn": 1.5,
+      "rodIn": 1,
+      "item": "Bore: 1.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-2-00",
+     "position": 1,
+     "dimensions": {
+      "boreIn": 2,
+      "item": "Bore: 2.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-2-50",
+     "position": 2,
+     "dimensions": {
+      "boreIn": 2.5,
+      "item": "Bore: 2.50 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-3-25",
+     "position": 3,
+     "dimensions": {
+      "boreIn": 3.25,
+      "item": "Bore: 3.25 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-4-00",
+     "position": 4,
+     "dimensions": {
+      "boreIn": 4,
+      "item": "Bore: 4.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-5-00",
+     "position": 5,
+     "dimensions": {
+      "boreIn": 5,
+      "item": "Bore: 5.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-6-00",
+     "position": 6,
+     "dimensions": {
+      "boreIn": 6,
+      "item": "Bore: 6.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-7-00",
+     "position": 7,
+     "dimensions": {
+      "boreIn": 7,
+      "item": "Bore: 7.00 in"
+     }
+    },
+    {
+     "partNumber": "IH-VK-EH-8-00",
+     "position": 8,
+     "dimensions": {
+      "boreIn": 8,
+      "item": "Bore: 8.00 in"
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": [
+  "IH-VK-TA-TB"
+ ]
+}
