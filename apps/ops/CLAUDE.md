@@ -187,7 +187,7 @@ The Supavisor pooler is shared with the storefront and has failed three times. O
 5. Every Inngest function is defined with `defineOpsFunction()`, which requires a `lane` (live / bulk / house,
    `src/inngest/plan.ts`) and a `pause` behaviour, and may add one `perKey` limit inside the lane. The plan is
    Inngest Pro since 2026-12-05 (100 concurrent steps and 1M executions a month, account-wide, shared with the
-   website); the lanes (3 + 3 + 2) are capped by the `ops_app` connection budget (`OPS_JOB_CONNECTION_BUDGET`, 8 of
+   website); the lanes (3 + 6 + 2) are capped by the `ops_app` connection budget (`OPS_JOB_CONNECTION_BUDGET`, 11 of
    15), not the plan (`docs/infra-decisions.md` §1). `src/inngest/concurrency.test.ts` checks every
    function sits in one lane. A new function picks its lane and adds its row to §16 below; never a slot of its own.
 6. Bulk work runs in transactions of at most 500 rows with `step.sleep` between batches, and never within an hour of
