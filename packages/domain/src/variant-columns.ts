@@ -352,6 +352,15 @@ export type LiftingDimensionKey =
   | 'motorKw'
   | 'minHookDistance'
   | 'minCurveRadius'
+  | 'travelSpeedMpm'
+  | 'travelMotorKw'
+  | 'dutyRatingEd'
+  | 'testLoadKn'
+  | 'wheelDiaMm'
+  | 'phase'
+  | 'frequencyHz'
+  | 'currentA'
+  | 'divisionKg'
   | 'extraWeightPerMetre'
   | 'energyKnm'
   | 'reactionKn'
@@ -1403,6 +1412,40 @@ export const LIFTING_PERFORMANCE_COLUMNS: readonly VariantColumn[] = [
     label: 'Min. curve radius',
     unit: 'm',
     help: 'Tightest beam curve the trolley runs round.',
+  },
+  {
+    key: 'travelSpeedMpm',
+    label: 'Travel speed',
+    unit: 'm/min',
+    help: 'Travel speed of the motorised trolley, end carriage or crane, as published.',
+  },
+  {
+    key: 'travelMotorKw',
+    label: 'Travel motor',
+    unit: 'kW',
+    help: 'Power of the travel (traverse) motor, separate from the hoist motor.',
+  },
+  {
+    key: 'dutyRatingEd',
+    label: 'Duty (ED)',
+    unit: '%',
+    help: 'Intermittent duty rating: the share of each cycle the motor may run at rated load.',
+  },
+  {
+    key: 'testLoadKn',
+    label: 'Test load',
+    unit: 'kN',
+    help: 'Static test load applied at manufacture. A test figure, never a working limit.',
+  },
+  { key: 'wheelDiaMm', label: 'Wheel', unit: 'mm', help: 'Running wheel diameter.' },
+  { key: 'phase', label: 'Phase', unit: '', help: 'Supply phases: 1 or 3.' },
+  { key: 'frequencyHz', label: 'Frequency', unit: 'Hz', help: 'Supply frequency.' },
+  { key: 'currentA', label: 'Rated current', unit: 'A', help: 'Rated current, as published.' },
+  {
+    key: 'divisionKg',
+    label: 'Division',
+    unit: 'kg',
+    help: 'Smallest weight step the scale displays.',
   },
   {
     key: 'extraWeightPerMetre',
