@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import type { DatasheetLink } from '../lib/datasheet-link'
+
 type Props = {
   title: string
   sku: string
-  datasheetUrl?: string
+  datasheet: DatasheetLink
   whatsappUrl?: string | null
   emailUrl: string
 }
@@ -27,7 +29,8 @@ const POPUP_BEFORE_FOOTER_PX = 320
  * The PDP's enquiry dock.
  *
  * - Past the first screen: a slim bar with the part and its two routes
- *   (WhatsApp, email; datasheet on wide screens).
+ *   (WhatsApp, email; on wide screens the datasheet — a download, or a
+ *   request when none is attached).
  * - Near the end of the page — related parts, footer — the bar becomes a
  *   pop-up card with the same two routes, larger (owner call, 2026-11-19: the
  *   bottom of the page is where a reader who has read everything decides,
@@ -38,13 +41,7 @@ const POPUP_BEFORE_FOOTER_PX = 320
  * region, not a dialog. `data-bottom-dock` lets the call-back card lift
  * itself above whichever of the two is showing.
  */
-export default function ProductStickyBar({
-  title,
-  sku,
-  datasheetUrl,
-  whatsappUrl,
-  emailUrl,
-}: Props) {
+export default function ProductStickyBar({ title, sku, datasheet, whatsappUrl, emailUrl }: Props) {
   const [phase, setPhase] = useState<Phase>('hidden')
   // A ref, not state: it only gates the next scroll update, and reading
   // sessionStorage lazily keeps it out of render.
@@ -171,16 +168,16 @@ export default function ProductStickyBar({
           </span>
         </div>
         <div className="flex shrink-0 gap-2">
-          {datasheetUrl && (
-            <a
-              href={datasheetUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 hidden h-10 items-center rounded-[var(--radius-md)] border px-4 text-[13px] transition-colors md:flex"
-            >
-              ↓ Datasheet
-            </a>
-          )}
+          <a
+            href={datasheet.href}
+            {...(datasheet.action === 'download'
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+            data-datasheet-action={datasheet.action}
+            className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 hidden h-10 items-center rounded-[var(--radius-md)] border px-4 text-[13px] transition-colors md:flex"
+          >
+            {datasheet.action === 'download' ? '↓ Datasheet' : 'Request datasheet'}
+          </a>
           <a
             href={emailUrl}
             aria-label="Enquire by email"

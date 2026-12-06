@@ -21,7 +21,6 @@ import {
   isStandardDesignation,
   NON_INTERMIX_BRANDS,
   offersStainlessOnRequest,
-  primaryDatasheet,
   productAvailability,
   type ProductAvailability,
   readFittingAttributes,
@@ -39,6 +38,8 @@ import RelatedReading from '../../../../components/blog/RelatedReading'
 import { getRelatedReadingForProduct } from '../../../../lib/related-reading'
 import ProductStickyBar from '../../../../components/ProductStickyBar'
 import { productEnquiryHref, whatsappHref } from '../../../../lib/enquiry-links'
+import { productDatasheetLink } from '../../../../lib/datasheet-link'
+import DatasheetCard from '../../../../components/DatasheetCard'
 import AnalyticsEvent from '../../../../components/AnalyticsEvent'
 import { staticParamsOrNone } from '../../../../lib/static-params'
 
@@ -304,14 +305,6 @@ export default async function ProductPage({ params }: Props) {
     categoryId: product.categoryId,
   })
 
-  // Every document is linkable by everyone; /api/documents/<id> decides at
-  // request time whether this visitor gets a URL or (for a gated, on-request
-  // document) a trip to /contact. The
-  // page therefore holds no session-dependent and no expiring value, which is
-  // what lets it prerender.
-  const firstDatasheet = primaryDatasheet(product.documents)
-  const datasheetUrl = firstDatasheet ? `/api/documents/${firstDatasheet.id}` : undefined
-
   const tabSpecGroups = Object.fromEntries(
     Object.entries(specGroups).map(([g, specs]) => [
       g,
@@ -434,6 +427,14 @@ export default async function ProductPage({ params }: Props) {
     url: productUrl,
   })
   const waHref = whatsappHref(settings.contactPhone, { title: product.title, url: productUrl })
+  // The standard datasheet action, on every PDP: a download when a datasheet
+  // is attached, a request to sales@ when not. Links go to
+  // /api/documents/<id>, never a signed URL, so the page holds no
+  // session-dependent or expiring value and still prerenders.
+  const datasheet = productDatasheetLink(
+    { sku: product.sku, title: product.title, url: productUrl },
+    product.documents
+  )
   // One source for what this page says about availability — the pill, the
   // delivery row and this Offer all read `productAvailability`, so a crawler
   // can never be told something the page does not show a buyer.
@@ -707,30 +708,8 @@ export default async function ProductPage({ params }: Props) {
               )}
             </div>
 
-            {/* Datasheet card */}
-            {product.documents[0] && (
-              <div className="border-ih-border bg-ih-surface mt-1 mb-6 flex items-center gap-3 rounded-lg border p-4">
-                <div className="border-ih-border bg-ih-surface-2 text-ih-accent grid h-11 w-9 shrink-0 place-items-center rounded-sm border font-mono text-[9px] font-medium">
-                  {product.documents[0].kind.toUpperCase().slice(0, 4)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-medium">
-                    {product.documents[0].title}
-                  </div>
-                  <div className="text-ih-muted mt-0.5 font-mono text-[11px]">
-                    {product.documents[0].kind} · {product.documents[0].language.toUpperCase()}
-                  </div>
-                </div>
-                <a
-                  href={`/api/documents/${product.documents[0].id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-ih-border-strong text-ih-ink hover:border-ih-accent hover:text-ih-accent flex h-8 shrink-0 items-center rounded-sm border px-3 font-mono text-[11px] transition-colors"
-                >
-                  {product.documents[0].isGated ? '🔒 Download' : '↓ Download'}
-                </a>
-              </div>
-            )}
+            {/* Datasheet — the same block on every product page. */}
+            <DatasheetCard sku={product.sku} link={datasheet} />
 
             {/*
               Assurance row. The artboard runs three bordered cards with a
@@ -920,7 +899,7 @@ export default async function ProductPage({ params }: Props) {
       <ProductStickyBar
         title={product.title}
         sku={product.sku}
-        datasheetUrl={datasheetUrl}
+        datasheet={datasheet}
         whatsappUrl={waHref}
         emailUrl={enquiryHref}
       />
