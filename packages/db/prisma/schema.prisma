@@ -3171,6 +3171,42 @@ model CallbackLead {
   @@map("callback_leads")
 }
 
+/// One product-page datasheet form (migration 202612062208_datasheet_leads).
+/// `documentId` is the datasheet opened; null when the visitor asked for one
+/// the product does not have yet. No relations: a lead outlives its listing.
+model DatasheetLead {
+  id           String             @id @default(uuid())
+  createdAt    DateTime           @default(now())
+  name         String
+  email        String
+  company      String
+  /// E.164 ("+971521234567").
+  phoneE164    String
+  /// ISO 3166-1 alpha-2 of the dial code the visitor picked.
+  phoneCountry String
+  productId    String?
+  sku          String
+  productTitle String?
+  documentId   String?
+  pageUrl      String?
+  referrer     String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  utmTerm      String?
+  utmContent   String?
+  /// SHA-256 of the client IP; never the raw address. The rate limit counts it.
+  ipHash       String?
+  userAgent    String?
+  status       CallbackLeadStatus @default(new)
+  notes        String?
+
+  @@index([createdAt])
+  @@index([email])
+  @@index([ipHash, createdAt])
+  @@map("datasheet_leads")
+}
+
 /// The website → Indus Operations outbox (S19, C25, ADR-23). The storefront writes one row in the same
 /// transaction as its own enquiry or call-back rows when StoreSettings.intakeRoute is not "admin"; Operations
 /// reads and marks it consumed through its own view. `payload` is the @indus/intake WebsiteSubmissionV1.

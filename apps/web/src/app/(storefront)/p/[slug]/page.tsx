@@ -328,7 +328,8 @@ export default async function ProductPage({ params }: Props) {
     kind: d.kind,
     language: d.language,
     isGated: d.isGated,
-    mediaUrl: `/api/documents/${d.id}`,
+    // A datasheet opens through the datasheet form, so its URL is not in the page.
+    mediaUrl: d.kind === 'datasheet' ? undefined : `/api/documents/${d.id}`,
   }))
 
   // Two kinds of reference. Family rows name a competitor family against the
@@ -427,14 +428,10 @@ export default async function ProductPage({ params }: Props) {
     url: productUrl,
   })
   const waHref = whatsappHref(settings.contactPhone, { title: product.title, url: productUrl })
-  // The standard datasheet action, on every PDP: a download when a datasheet
-  // is attached, a request to sales@ when not. Links go to
-  // /api/documents/<id>, never a signed URL, so the page holds no
-  // session-dependent or expiring value and still prerenders.
-  const datasheet = productDatasheetLink(
-    { sku: product.sku, title: product.title, url: productUrl },
-    product.documents
-  )
+  // The standard datasheet action, on every PDP: both buttons open the
+  // datasheet form, which opens the PDF when one is attached and records a
+  // request when not. The page carries no download URL for the datasheet.
+  const datasheet = productDatasheetLink(product.documents)
   // One source for what this page says about availability — the pill, the
   // delivery row and this Offer all read `productAvailability`, so a crawler
   // can never be told something the page does not show a buyer.
@@ -709,7 +706,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             {/* Datasheet — the same block on every product page. */}
-            <DatasheetCard sku={product.sku} link={datasheet} />
+            <DatasheetCard sku={product.sku} productTitle={product.title} link={datasheet} />
 
             {/*
               Assurance row. The artboard runs three bordered cards with a
@@ -754,6 +751,7 @@ export default async function ProductPage({ params }: Props) {
         {/* Tabs */}
         <ProductTabs
           sku={product.sku}
+          productTitle={product.title}
           productId={product.id}
           descriptionShort={product.descriptionShort}
           descriptionLong={product.descriptionLong}

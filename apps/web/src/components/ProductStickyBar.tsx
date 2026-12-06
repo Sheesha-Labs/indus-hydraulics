@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { DatasheetLink } from '../lib/datasheet-link'
+import DatasheetButton from './datasheet/DatasheetButton'
 
 type Props = {
   title: string
@@ -29,8 +30,8 @@ const POPUP_BEFORE_FOOTER_PX = 320
  * The PDP's enquiry dock.
  *
  * - Past the first screen: a slim bar with the part and its two routes
- *   (WhatsApp, email; on wide screens the datasheet — a download, or a
- *   request when none is attached).
+ *   (WhatsApp, email; on wide screens the datasheet, which opens the
+ *   datasheet form).
  * - Near the end of the page — related parts, footer — the bar becomes a
  *   pop-up card with the same two routes, larger (owner call, 2026-11-19: the
  *   bottom of the page is where a reader who has read everything decides,
@@ -168,16 +169,14 @@ export default function ProductStickyBar({ title, sku, datasheet, whatsappUrl, e
           </span>
         </div>
         <div className="flex shrink-0 gap-2">
-          <a
-            href={datasheet.href}
-            {...(datasheet.action === 'download'
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {})}
-            data-datasheet-action={datasheet.action}
-            className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 hidden h-10 items-center rounded-[var(--radius-md)] border px-4 text-[13px] transition-colors md:flex"
+          <DatasheetButton
+            sku={sku}
+            productTitle={title}
+            mode={datasheet.action}
+            className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 hidden h-10 cursor-pointer items-center rounded-[var(--radius-md)] border px-4 text-[13px] transition-colors md:flex"
           >
             {datasheet.action === 'download' ? '↓ Datasheet' : 'Request datasheet'}
-          </a>
+          </DatasheetButton>
           <a
             href={emailUrl}
             aria-label="Enquire by email"

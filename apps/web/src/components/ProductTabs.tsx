@@ -12,6 +12,7 @@ import {
   type VariantLike,
 } from '@indus/domain'
 import ProductSizeTable, { type SizeEquivalents } from './ProductSizeTable'
+import DatasheetButton from './datasheet/DatasheetButton'
 
 type Spec = {
   id: string
@@ -55,6 +56,8 @@ type Faq = {
 type Props = {
   sku: string
   productId: string
+  /** For the datasheet form's heading. */
+  productTitle: string
   descriptionShort?: string | null
   descriptionLong?: string | null
   specGroups: Record<string, Spec[]>
@@ -82,6 +85,8 @@ type Props = {
 }
 
 export default function ProductTabs({
+  sku,
+  productTitle,
   descriptionShort,
   descriptionLong,
   specGroups,
@@ -348,14 +353,26 @@ export default function ProductTabs({
                     this component no longer needs to know who is looking —
                     which is what keeps the PDP statically renderable.
                   */}
-                  <a
-                    href={doc.mediaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 flex h-8 shrink-0 items-center border px-4 font-mono text-[11px] transition-colors"
-                  >
-                    {doc.isGated ? '🔒 On request' : '↓ Download'}
-                  </a>
+                  {doc.kind === 'datasheet' ? (
+                    // A datasheet opens through the datasheet form, like the card above.
+                    <DatasheetButton
+                      sku={sku}
+                      productTitle={productTitle}
+                      mode={doc.isGated ? 'request' : 'download'}
+                      className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 flex h-8 shrink-0 cursor-pointer items-center border px-4 font-mono text-[11px] transition-colors"
+                    >
+                      {doc.isGated ? 'Request' : '↓ Download'}
+                    </DatasheetButton>
+                  ) : (
+                    <a
+                      href={doc.mediaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border-ih-border text-ih-ink-2 hover:bg-ih-surface-2 flex h-8 shrink-0 items-center border px-4 font-mono text-[11px] transition-colors"
+                    >
+                      {doc.isGated ? '🔒 On request' : '↓ Download'}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
