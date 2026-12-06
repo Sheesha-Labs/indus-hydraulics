@@ -393,7 +393,9 @@ export async function mailCompaniesPage(input: StagePageInput): Promise<StagePag
       customId: customId('finding_companies', t.id),
       params: {
         model: P1.MODEL,
-        maxTokens: 600,
+        // 600 cut a quarter of the 3-month import's answers off mid-JSON (2026-12-06): the signature and three
+        // evidence quotes can each run to 400 characters.
+        maxTokens: 1500,
         effort: 'low',
         system: P1.SYSTEM_PARTS,
         jsonSchema: schemaOf(P1.importClassifySchema),
@@ -640,17 +642,34 @@ async function submitImportBatch(
   return out.batchId
 }
 
-async function submitCompanyNaming(jobId: string): Promise<string | null> {
+/**
+ * The domain candidates of a job grouped by domain. A domain seen in both mailboxes has a candidate per mailbox
+ * (gmail_sales, gmail_purchase), and a batch refuses two requests with the same custom id, so naming asks once per
+ * domain with the signatures of every candidate and writes the answer to all of them.
+ */
+async function domainGroups(jobId: string) {
   const rows = await opsDb.importCandidate.findMany({
     where: { jobId, entity: 'company', status: 'pending', sourceKey: { startsWith: 'domain:' } },
-    select: { sourceKey: true, payload: true },
-    take: 2000,
+    select: { id: true, sourceKey: true, payload: true },
+    orderBy: { id: 'asc' },
   })
-  const requests = rows
-    .map((r) => ({
-      domain: r.sourceKey.slice(7),
-      signatures: (r.payload as DomainPayload).signatures ?? [],
-    }))
+  const groups = new Map<string, Array<{ id: string; payload: DomainPayload }>>()
+  for (const r of rows) {
+    const domain = r.sourceKey.slice(7)
+    groups.set(domain, [
+      ...(groups.get(domain) ?? []),
+      { id: r.id, payload: r.payload as DomainPayload },
+    ])
+  }
+  return groups
+}
+
+const signaturesOf = (cands: Array<{ payload: DomainPayload }>) =>
+  [...new Set(cands.flatMap((c) => c.payload.signatures ?? []))].slice(0, 8)
+
+async function submitCompanyNaming(jobId: string): Promise<string | null> {
+  const requests = [...(await domainGroups(jobId))]
+    .map(([domain, cands]) => ({ domain, signatures: signaturesOf(cands) }))
     .filter((r) => r.signatures.length)
     .map((r) => ({
       customId: customId('finding_enquiries', `co-${r.domain}`),
@@ -755,32 +774,35 @@ registerBatchResultHandler('company', async (jobId, b) => {
     ledger: importLedger(jobId),
     transport: t,
   })
-  // The custom id carries a hash of `co-<domain>`: match it against the job's pending domain candidates.
-  const pending = await opsDb.importCandidate.findMany({
-    where: { jobId, entity: 'company', status: 'pending', sourceKey: { startsWith: 'domain:' } },
-    select: { id: true, payload: true, sourceKey: true },
-  })
-  const byHash = new Map(pending.map((c) => [sourceKeyHash(`co-${c.sourceKey.slice(7)}`), c]))
+  // The custom id carries a hash of `co-<domain>`: match it against the job's pending domain candidates, all of
+  // them when the domain was read from both mailboxes.
+  const byHash = new Map(
+    [...(await domainGroups(jobId))].map(([domain, cands]) => [
+      sourceKeyHash(`co-${domain}`),
+      cands,
+    ])
+  )
   let handled = 0
   for (const r of out.results ?? []) {
     if (!r.ok) continue
     const hash = hashOfCustomId(r.customId)
-    const c = hash ? byHash.get(hash) : undefined
-    if (!c) continue
-    const p = c.payload as DomainPayload
+    const cands = hash ? byHash.get(hash) : undefined
+    if (!cands) continue
     // The name is kept only when the quote it came from is one of the signatures read from the mail.
-    if (
-      !(p.signatures ?? []).some(
-        (s) => s.includes(r.data.quote.trim()) || r.data.quote.includes(s.trim())
-      )
-    )
-      continue
-    await opsDb.importCandidate.update({
-      where: { id: c.id },
-      data: {
-        payload: json({ ...p, name: r.data.name, country: r.data.country, type: r.data.type }),
-      },
-    })
+    const quote = r.data.quote.trim()
+    if (!signaturesOf(cands).some((s) => s.includes(quote) || quote.includes(s.trim()))) continue
+    for (const c of cands)
+      await opsDb.importCandidate.update({
+        where: { id: c.id },
+        data: {
+          payload: json({
+            ...c.payload,
+            name: r.data.name,
+            country: r.data.country,
+            type: r.data.type,
+          }),
+        },
+      })
     handled += 1
   }
   return { handled }
