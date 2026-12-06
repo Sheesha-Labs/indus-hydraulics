@@ -7,6 +7,8 @@ import { z } from 'zod'
 import { db } from '@indus/db'
 import { primaryDatasheet } from '@indus/domain'
 import { sendEnquiryEmail } from '../lib/enquiry-email'
+import { dropsVisitorCc, getIntakeRoute } from '../lib/ops-intake'
+import { BASE_URL } from '../lib/seo'
 import { clientIp } from '../lib/request-origin'
 import { callbackCountries } from '../lib/callback/countries'
 import { displayPhone, toE164 } from '../lib/phone'
@@ -215,8 +217,12 @@ export async function requestDatasheet(fd: FormData): Promise<DatasheetResult> {
     console.error('[requestDatasheet] insert failed', err)
   }
 
-  // A download goes to the desk only: the visitor already has the sheet. A
-  // request copies the visitor in, as their record of what they asked for.
+  // The same enquiry email every other form sends: to sales@ and purchase@,
+  // the visitor in CC as their record (left out only once Operations
+  // acknowledges visitors itself, as for the other forms). The desk gets the
+  // part, the product page and a link to the sheet the visitor opened.
+  const route = await getIntakeRoute()
+  const sheetUrl = documentId ? `${BASE_URL}/api/documents/${documentId}` : null
   const mail = () =>
     sendEnquiryEmail({
       reference: null,
@@ -226,14 +232,15 @@ export async function requestDatasheet(fd: FormData): Promise<DatasheetResult> {
       company,
       details: [
         ['Phone', displayPhone(phoneE164, dial)],
-        ['Part', `${product.title} (${product.sku})`],
-        ['Datasheet', documentId ? 'Opened on the website' : 'None online yet — please send'],
+        ['Part', product.title],
+        ['Part number', product.sku],
+        ['Datasheet', sheetUrl ?? 'Not online yet — to be sent by email'],
       ],
       pageUrl,
-      dropVisitorCc: Boolean(documentId),
+      dropVisitorCc: dropsVisitorCc(route),
       nextStep: documentId
-        ? 'The visitor opened this datasheet on the website.'
-        : 'An engineer on our export desk will email you the datasheet, usually within 4 business hours.',
+        ? `Your datasheet for ${product.title} is open on our website. For a price, stock or a cross-reference, reply to this email and an engineer on our export desk will answer, usually within 4 business hours.`
+        : 'This part has no datasheet online yet. An engineer on our export desk will email it to you, usually within 4 business hours.',
     })
 
   // A request with neither a row nor a mail would be lost, so it waits for the mail.
