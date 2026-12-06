@@ -1,0 +1,2127 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Danfoss, Vickers, Char-Lynn, Eaton and HYDAC catalogues (accumulators)",
+ "imageDir": "",
+ "brandSlug": "danfoss",
+ "specTemplateSlug": "accumulator-spec",
+ "categories": [
+  {
+   "slug": "seals-accessories",
+   "name": "Seals & Accessories",
+   "parentSlug": null,
+   "position": 0,
+   "shortDescription": "",
+   "seoTitle": "Seals & Accessories",
+   "seoDescription": "",
+   "focusKeyword": "seals & accessories"
+  },
+  {
+   "slug": "hydraulic-accumulators",
+   "name": "Hydraulic Accumulators",
+   "parentSlug": "seals-accessories",
+   "position": 5,
+   "shortDescription": "",
+   "seoTitle": "Hydraulic Accumulators",
+   "seoDescription": "",
+   "focusKeyword": "hydraulic accumulators"
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-HY-ACCUMULATOR-ACCESSORIES",
+   "slug": "hydac-accumulator-safety-blocks-and-charging-units",
+   "title": "HYDAC Accumulator Safety Blocks and Charging Units",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac accumulator",
+   "descriptionShort": "HYDAC Accumulator Safety Blocks and Charging Units. Sizes SAF10, SAF20 and SAF32. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>Accumulator</strong> is an accumulator accessory: sizes SAF10, SAF20 and SAF32.</p><h3>Key features</h3><ul><li>SAF combines relief valve, main shut-off and manual or solenoid release in one block, replacing up to 10 fittings</li><li>FPU screws onto the gas valve to check or set nitrogen pre-charge from a standard bottle down to 20 bar residual</li><li>Mounting elements sized per accumulator type (bladder, piston, diaphragm)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> SAF10, SAF20, SAF32</li><li><strong>Nominal pressure:</strong> SAF relief settings 210 or 330 bar in standard part numbers</li><li><strong>Maximum pressure:</strong> SAF/DSV 400 bar; FPU-1 350 bar charging, FPU-2 800 bar</li><li><strong>Ports:</strong> SAF: accumulator S, pump P, tank T, gauge M1 G 1/4 (SAF10) or G 1/2, M2 G 1/4</li><li><strong>Actuation:</strong> SAF type M manual release valve; type E solenoid 2-way release valve (normally open Y / normally closed Z), 24 V DC 0.80 A or 230 V AC 0.11 A, 18 W, DIN 43650 connector</li><li><strong>Hydraulic fluid:</strong> Mineral oil to DIN 51524 parts 1 and 2</li><li><strong>Fluid temperature:</strong> –10 °C … +80 °C standard (E type ambient –10…+60 °C); low-temperature version –40 °C … +80 °C</li><li><strong>Viscosity:</strong> 10–380 mm²/s</li><li><strong>Filtration:</strong> ISO 4406 21/19/16 max (SAE AS4059 class 11); β20 ≥ 100 filter recommended</li><li><strong>Standards:</strong> DIN EN ISO 4413, European Pressure Equipment Directive (DB12 relief valve CE marked)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.551.25/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal size</th><th>Release type</th><th>Relief pressure rating (bar)</th></tr></thead><tbody><tr><td>SAF10</td><td>M (manual)</td><td>210 / 330</td></tr><tr><td>SAF10</td><td>E (solenoid release, 24 V DC / 230 V AC)</td><td>210 / 330</td></tr><tr><td>SAF20</td><td>M</td><td>210 / 330</td></tr><tr><td>SAF20</td><td>E</td><td>210 / 330</td></tr><tr><td>SAF32</td><td>M</td><td>210 / 330</td></tr><tr><td>SAF32</td><td>E</td><td>210 / 330</td></tr></tbody></table><p><strong>FPU charging and testing unit (EN 3.501.32/05.24)</strong></p><table><thead><tr><th>Model</th><th>Max. pre-charge pressure (bar)</th><th>Gauge ranges (bar)</th></tr></thead><tbody><tr><td>FPU-1-350</td><td>350</td><td>0–10, 0–25, 0–100, 0–250, 0–400</td></tr><tr><td>FPU-2-800 (high pressure)</td><td>800</td><td>0–1000</td></tr></tbody></table><h3>Options</h3><ul><li>Accumulator clamps, consoles with rubber support ring, mounting sets</li><li>Gas-side burst discs and temperature fuses (3.552)</li><li>Back-up nitrogen bottles to extend gas volume (3.553)</li><li>Pressure gauge adapters with shut-off and remote pre-charge monitoring</li><li>p0-Guard monitoring (3.506)</li><li>N2-Server charging units (2.201)</li></ul><h3>Reading the type code</h3><p>A typical Accumulator type code reads <strong>SAF20M12T330A; FPU-1-350/250F2.5G2A3DM200/100K</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>SAF size</strong> 10, 20, 32 nominal size</li><li><strong>M/E</strong> Manual or solenoid release</li><li><strong>T210/T330</strong> Relief valve setting, bar</li><li><strong>-S12/-S13/-S309</strong> Accumulator adapter</li><li><strong>FPU hose</strong> F 200 bar bottle W24.32x1/14, FW 300 bar bottle W30x2, FH 9/16-18UNF</li><li><strong>FPU adapter</strong> A3 = 7/8-14UNF (standard)</li></ul><h3>Applications</h3><ul><li>Code-compliant isolation and pressure relief of accumulator stations</li><li>Periodic pre-charge checks</li><li>Secure mounting against vibration</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.551.25/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC Accumulator Safety Blocks and Charging Units",
+   "seoDescription": "HYDAC Accumulator safety blocks and charging units: sizes SAF10, SAF20 and SAF32. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC Accumulator come in?",
+     "answer": "HYDAC lists the Accumulator in sizes SAF10, SAF20 and SAF32. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the Accumulator rated for?",
+     "answer": "HYDAC catalogue EN 3.551.25/05.24 (05.24) gives nominal SAF relief settings 210 or 330 bar in standard part numbers; maximum SAF/DSV 400 bar; FPU-1 350 bar charging, FPU-2 800 bar. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "How is the Accumulator actuated?",
+     "answer": "SAF type M manual release valve; type E solenoid 2-way release valve (normally open Y / normally closed Z), 24 V DC 0.80 A or 230 V AC 0.11 A, 18 W, DIN 43650 connector. The actuation and voltage are part of the type code."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the Accumulator?",
+     "answer": "The data sheet gives fluids: Mineral oil to DIN 51524 parts 1 and 2; fluid temperature –10 °C … +80 °C standard (E type ambient –10…+60 °C); low-temperature version –40 °C … +80 °C; viscosity 10–380 mm²/s; cleanliness ISO 4406 21/19/16 max (SAE AS4059 class 11); β20 ≥ 100 filter recommended. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an Accumulator type code?",
+     "answer": "A typical code is SAF20M12T330A; FPU-1-350/250F2.5G2A3DM200/100K. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing Accumulator on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact Accumulator build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC Accumulator units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Accumulator accessories: safety and shut-off blocks, charging and testing units, mounting elements, gas-side safety devices, back-up bottles",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "Accumulator",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.551.25/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "SAF10, SAF20, SAF32",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "SAF/DSV 400 bar; FPU-1 350 bar charging, FPU-2 800 bar",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "SAF: accumulator S, pump P, tank T, gauge M1 G 1/4 (SAF10) or G 1/2, M2 G 1/4",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oil to DIN 51524 parts 1 and 2",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 °C … +80 °C standard (E type ambient –10…+60 °C); low-temperature version –40 °C … +80 °C",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Viscosity",
+     "value": "10–380 mm²/s",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Filtration",
+     "value": "ISO 4406 21/19/16 max (SAE AS4059 class 11); β20 ≥ 100 filter recommended",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "DIN EN ISO 4413, European Pressure Equipment Directive (DB12 relief valve CE marked)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "2120323",
+    "2120371",
+    "2121346",
+    "Accumulator",
+    "EN 3.551.25/05.24",
+    "EN3.551.25/05.24",
+    "HYDAC Accumulator",
+    "SAF10M12T210A",
+    "SAF20M12T330A",
+    "SAF20M12T330A; FPU-1-350/250F2.5G2A3DM200/100K",
+    "SAF32E12Y1T330A"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF10-M-MANUAL",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "SAF10"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF10-E-SOLENOID-RELEASE-24-V-DC-230-V-AC",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "SAF10"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF20-M",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "SAF20"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF20-E",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "SAF20"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF32-M",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "SAF32"
+     }
+    },
+    {
+     "partNumber": "IH-HY-ACCUMULATOR-ACCESSORIES-SAF32-E",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "SAF32"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-DAMPERS",
+   "slug": "hydac-hydraulic-pulsation-and-shock-dampers",
+   "title": "HYDAC Hydraulic Pulsation and Shock Dampers",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac hydraulic",
+   "descriptionShort": "HYDAC Hydraulic Pulsation and Shock Dampers. 27 sizes (0.075 to 400); up to 550 bar. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>Hydraulic</strong> is a hydraulic damper: 27 sizes (0.075 to 400) and rated up to 550 bar.</p><h3>Key features</h3><ul><li>Pulsation dampers have two fluid ports and mount directly inline; flow is steered onto the bladder or diaphragm</li><li>Suction flow stabilisers use a baffle between inlet and outlet and an encapsulated bladder to improve NPSH and separate air</li><li>Shock absorbers (bladder, piston or diaphragm accumulators) limit pressure surges from valve closure or pump trips</li><li>Sizing by adiabatic formula or HYDAC ASP software</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.075, 0.16, 0.25, 0.32, 0.5, 0.6, 0.75, 1, 1.3, 1.4, 2, 2.5, 2.8, 3.5, 4, 5, 6, 10, 12, 13, 20, 24, 25, 32, 40, 100, 400</li><li><strong>Nominal pressure:</strong> Bladder pulsation dampers SB330P 330 bar, SB550P 550 bar; diaphragm SBO 50–500 bar; SB16S suction stabiliser 16 bar</li><li><strong>Maximum pressure:</strong> 550 bar (SB550P)</li><li><strong>Ports:</strong> Inline through-flow connection: ISO 228 threads G 1/4 – G 1 1/2, SAE 2 in 6000 psi flange (PH high flow); SB16S flanged DN 65–125</li><li><strong>Fluid temperature:</strong> –10 °C … +80 °C standard; stainless/PTFE damper –15…+80 °C; PVDF/PTFE damper –10…+65 °C</li><li><strong>Seals:</strong> Bladder/diaphragm: NBR, ECO, IIR, FKM (temperature ranges by material and type)</li><li><strong>Standards:</strong> European Pressure Equipment Directive (PED, CC U)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.701.18/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Eff. gas volume (l)</th><th>Inline connection J</th><th>Part no.</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>G 1 1/4</td><td>296114</td></tr><tr><td>1</td><td>—</td><td>—</td><td>3435597</td></tr><tr><td>2.5</td><td>2.4</td><td>G 1 1/4</td><td>3078967</td></tr><tr><td>2.5</td><td>2.5</td><td>—</td><td>3576155</td></tr><tr><td>4</td><td>3.7</td><td>—</td><td>3121155</td></tr><tr><td>4</td><td>—</td><td>G 1 1/2</td><td>—</td></tr><tr><td>5</td><td>4.9</td><td>G 1 1/4</td><td>4313259</td></tr><tr><td>6</td><td>5.7</td><td>—</td><td>3140558</td></tr><tr><td>6</td><td>—</td><td>G 1 1/2</td><td>—</td></tr><tr><td>10</td><td>9.3</td><td>G 1 1/2</td><td>3082257</td></tr><tr><td>10</td><td>—</td><td>SAE 2&quot; - 6000 psi</td><td>—</td></tr><tr><td>13</td><td>12</td><td>G 1 1/2</td><td>2107871</td></tr><tr><td>20</td><td>18.4</td><td>—</td><td>3084825</td></tr><tr><td>20</td><td>—</td><td>SAE 2&quot; - 6000 psi</td><td>—</td></tr><tr><td>24</td><td>23.6</td><td>G 1 1/2</td><td>3152980</td></tr><tr><td>32</td><td>33.9</td><td>—</td><td>3121154</td></tr><tr><td>32</td><td>—</td><td>SAE 2&quot; - 6000 psi</td><td>—</td></tr></tbody></table><p><strong>Pulsation damper – diaphragm accumulator type SBO...P (EN 3.701.18/05.24). Weight in brackets = alternate version as printed.</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Series / connection type</th><th>Max. pressure carbon steel (PED) (bar)</th><th>Max. pressure stainless (PED) (bar)</th><th>Thread ISO 228</th><th>Weight (kg)</th></tr></thead><tbody><tr><td>0.075</td><td>SBO250P (E1, screw-in)</td><td>250</td><td>–</td><td>G 1/4</td><td>0.9</td></tr><tr><td>0.16</td><td>SBO210P</td><td>210</td><td>180</td><td>—</td><td>1</td></tr><tr><td>0.32</td><td>SBO210P</td><td>210</td><td>160</td><td>G 1/2</td><td>2.6</td></tr><tr><td>0.5</td><td>SBO210P</td><td>210</td><td>–</td><td>—</td><td>3</td></tr><tr><td>0.6</td><td>SBO330P</td><td>330</td><td>–</td><td>G 1</td><td>5.6</td></tr><tr><td>0.75</td><td>SBO210P</td><td>210</td><td>140</td><td>—</td><td>5.1</td></tr><tr><td>1</td><td>SBO200P</td><td>200</td><td>–</td><td>—</td><td>6</td></tr><tr><td>1.4</td><td>SBO140P</td><td>140</td><td>–</td><td>—</td><td>6.2</td></tr><tr><td>1.4</td><td>SBO210P</td><td>210</td><td>–</td><td>—</td><td>7.7</td></tr><tr><td>1.4</td><td>SBO250P</td><td>250</td><td>–</td><td>—</td><td>8.2</td></tr><tr><td>2</td><td>SBO100P</td><td>100</td><td>100</td><td>—</td><td>6.3</td></tr><tr><td>2</td><td>SBO210P</td><td>210</td><td>–</td><td>—</td><td>8.9</td></tr><tr><td>3.5</td><td>SBO250P</td><td>250</td><td>–</td><td>—</td><td>13.5</td></tr><tr><td>4</td><td>SBO50P</td><td>–</td><td>50</td><td>—</td><td>7.9</td></tr><tr><td>4</td><td>SBO250P</td><td>—</td><td>180</td><td>—</td><td>13.5</td></tr><tr><td>0.25</td><td>SBO500P (A6, screw type)</td><td>500</td><td>350</td><td>G 1/2</td><td>5.2 (6.3)</td></tr><tr><td>0.6</td><td>SBO450P (A6)</td><td>450</td><td>250</td><td>G 1</td><td>8.9 (9.1)</td></tr><tr><td>1.3</td><td>SBO400P (A6)</td><td>400</td><td>–</td><td>—</td><td>13.8</td></tr><tr><td>2</td><td>SBO250P (A6)</td><td>250</td><td>180</td><td>—</td><td>15.6</td></tr><tr><td>2.8</td><td>SBO400P (A6)</td><td>400</td><td>–</td><td>—</td><td>24.6</td></tr><tr><td>4</td><td>SBO400P (A6)</td><td>—</td><td>–</td><td>—</td><td>36.6</td></tr></tbody></table><p><strong>Pulsation damper for aggressive media – stainless steel with PTFE-coated diaphragm</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Max. pressure (PED) (bar)</th><th>Thread</th><th>Weight (kg)</th><th>Part no.</th></tr></thead><tbody><tr><td>0.2</td><td>40</td><td>G 1</td><td>11</td><td>4328332</td></tr><tr><td>0.2</td><td>250</td><td>G 1</td><td>27</td><td>4328333</td></tr><tr><td>0.5</td><td>40</td><td>G 1</td><td>12</td><td>3091224</td></tr><tr><td>0.5</td><td>250</td><td>G 1</td><td>26</td><td>3091221</td></tr></tbody></table><p><strong>Pulsation damper for aggressive media – PVDF with PTFE-coated diaphragm</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Max. pressure (PED) (bar)</th><th>Weight (kg)</th><th>Part no.</th></tr></thead><tbody><tr><td>0.08</td><td>12</td><td>1.5</td><td>3655864</td></tr><tr><td>0.2</td><td>10</td><td>5.7</td><td>—</td></tr><tr><td>0.2</td><td>16</td><td>6.4</td><td>—</td></tr><tr><td>0.2</td><td>25</td><td>—</td><td>3357658</td></tr><tr><td>0.5</td><td>10</td><td>6</td><td>—</td></tr><tr><td>0.5</td><td>16</td><td>6.8</td><td>—</td></tr><tr><td>0.5</td><td>25</td><td>—</td><td>3357657</td></tr></tbody></table><h3>Options</h3><ul><li>Stainless steel or internally coated shells</li><li>PTFE-coated diaphragms for aggressive media</li><li>Silencers (separate sheet 3.702)</li></ul><h3>Reading the type code</h3><p>A typical Hydraulic type code reads <strong>See EN 3.701 model code: series SB/SBO + type code A</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>Type code</strong> A shock absorber, AH high-flow shock absorber, P pulsation damper, PH high-flow pulsation damper, S suction flow stabiliser</li></ul><h3>Applications</h3><ul><li>Piston and diaphragm pump discharge and suction lines</li><li>Chemical process circuits</li><li>Pipelines with quick-acting valves (water hammer)</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.701.18/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC Hydraulic Pulsation and Shock Dampers",
+   "seoDescription": "HYDAC Hydraulic pulsation and shock dampers: 27 sizes (0.075 to 400), up to 550 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC Hydraulic come in?",
+     "answer": "HYDAC lists the Hydraulic in 27 sizes (0.075 to 400). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the Hydraulic rated for?",
+     "answer": "HYDAC catalogue EN 3.701.18/05.24 (05.24) gives nominal Bladder pulsation dampers SB330P 330 bar, SB550P 550 bar; diaphragm SBO 50–500 bar; SB16S suction stabiliser 16 bar; maximum 550 bar (SB550P). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the Hydraulic?",
+     "answer": "The data sheet gives fluid temperature –10 °C … +80 °C standard; stainless/PTFE damper –15…+80 °C; PVDF/PTFE damper –10…+65 °C. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read a Hydraulic type code?",
+     "answer": "A typical code is See EN 3.701 model code: series SB/SBO + type code A. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing Hydraulic on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact Hydraulic build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC Hydraulic units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Hydraulic dampers: pulsation dampers (bladder and diaphragm), suction flow stabilisers, shock absorbers",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "Hydraulic",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.701.18/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "0.075, 0.16, 0.25, 0.32, 0.5, 0.6, 0.75, 1, 1.3, 1.4, 2, 2.5, 2.8, 3.5, 4, 5, 6, 10, 12, 13, 20, 24, 25, 32, 40, 100, 400",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "550 bar (SB550P)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "Bladder/diaphragm: NBR, ECO, IIR, FKM (temperature ranges by material and type)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Inline through-flow connection: ISO 228 threads G 1/4 – G 1 1/2, SAE 2 in 6000 psi flange (PH high flow); SB16S flanged DN 65–125",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 °C … +80 °C standard; stainless/PTFE damper –15…+80 °C; PVDF/PTFE damper –10…+65 °C",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "European Pressure Equipment Directive (PED, CC U)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "3082257",
+    "4313259",
+    "EN 3.701.18/05.24",
+    "EN3.701.18/05.24",
+    "HYDAC Hydraulic",
+    "Hydraulic",
+    "SB330P-10",
+    "SB550P-5",
+    "See EN 3.701 model code: series SB/SBO + type code A"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-DAMPERS-1-SB330P",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 11
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-1-SB550P",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SB550P",
+      "maxBar": 550,
+      "weightKg": 13
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-2-5-SB330P",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 16
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-2-5-SB550P",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "nominalSize": "SB550P",
+      "maxBar": 550,
+      "weightKg": 20
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-4-SB330P",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 18
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-4-SB330PH",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "nominalSize": "SB330PH",
+      "maxBar": 330,
+      "weightKg": 26
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-5",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 5,
+      "nominalSize": "SB550P",
+      "maxBar": 550,
+      "weightKg": 26
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-6-SB330P",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 6,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 20
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-6-SB330PH",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 6,
+      "nominalSize": "SB330PH",
+      "maxBar": 330,
+      "weightKg": 28
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-10-SB330P",
+     "position": 9,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 40
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-10-SB330PH",
+     "position": 10,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB330PH",
+      "maxBar": 330,
+      "weightKg": 50
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-13",
+     "position": 11,
+     "dimensions": {
+      "nominalVolumeL": 13,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 48
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-20-SB330P",
+     "position": 12,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 70
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-20-SB330PH",
+     "position": 13,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB330PH",
+      "maxBar": 330,
+      "weightKg": 80
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-24",
+     "position": 14,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 82
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-32-SB330P",
+     "position": 15,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB330P",
+      "maxBar": 330,
+      "weightKg": 100
+     }
+    },
+    {
+     "partNumber": "IH-HY-DAMPERS-32-SB330PH",
+     "position": 16,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB330PH",
+      "maxBar": 330,
+      "weightKg": 110
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-SM",
+   "slug": "hydac-sm-metal-bellows-accumulators",
+   "title": "HYDAC SM Metal Bellows Accumulators",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac sm",
+   "descriptionShort": "HYDAC SM Metal Bellows Accumulators. 8 sizes (0.17 to 6.5); up to 210 bar. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>SM</strong> is a metal bellows hydraulic accumulator: 8 sizes (0.17 to 6.5) and rated up to 210 bar.</p><h3>Key features</h3><ul><li>Gas and fluid separated by a stainless steel bellows instead of an elastomer, so gas permeation is practically eliminated</li><li>Corrugated (formed) bellows tolerate high differential pressure and contamination</li><li>Diaphragm (welded) bellows give large displacement in a compact body</li><li>Standard series rechargeable up to 0.38 l and above (detail E1) or non-rechargeable (E2)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.17, 0.38, 0.73, 1, 1.3, 2.6, 3.8, 6.5</li><li><strong>Nominal pressure:</strong> SM40 40 bar; SM210 210 bar</li><li><strong>Maximum pressure:</strong> 210 bar (standard series)</li><li><strong>Mounting:</strong> Preferably vertical, gas charging connection on top; HYDAC mounting elements required</li><li><strong>Ports:</strong> G 1/2 to G 1 1/2 (ISO 228) on standard series; gas side M28x1.5 or M16x1.5 rechargeable, or pre-set non-adjustable</li><li><strong>Fluid temperature:</strong> –40 °C … +120 °C</li><li><strong>Filtration:</strong> Diaphragm bellows: min. NAS 1638 class 6 / ISO 4406 17/15/12, no hard particles</li><li><strong>Seals:</strong> NBR, FKM, FFKM, other; or no seal</li><li><strong>Standards:</strong> European Pressure Equipment Directive (PED, CC U)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.304.7/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Max. displacement volume (l)</th><th>Fluid port ISO 228</th></tr></thead><tbody><tr><td>0.17</td><td>0.1</td><td>G 1/2</td></tr><tr><td>0.17</td><td>0.1</td><td>G 1/2</td></tr><tr><td>0.38</td><td>0.25</td><td>G 1/2</td></tr><tr><td>0.38</td><td>0.25</td><td>G 1/2</td></tr><tr><td>0.73</td><td>0.5</td><td>G 1/2</td></tr><tr><td>0.73</td><td>0.5</td><td>G 1/2</td></tr><tr><td>1</td><td>0.75</td><td>G 3/4</td></tr><tr><td>1</td><td>0.75</td><td>G 3/4</td></tr><tr><td>1.3</td><td>1</td><td>G 3/4</td></tr><tr><td>1.3</td><td>1</td><td>G 3/4</td></tr><tr><td>2.6</td><td>2</td><td>G 3/4</td></tr><tr><td>2.6</td><td>2</td><td>G 3/4</td></tr><tr><td>3.8</td><td>3</td><td>G 1 1/2</td></tr><tr><td>6.5</td><td>5</td><td>G 1 1/2</td></tr></tbody></table><h3>Options</h3><ul><li>Diverting block for damping (type P)</li><li>Carbon steel shells with coatings</li><li>Custom bellows and shell geometry</li></ul><h3>Reading the type code</h3><p>A typical SM type code reads <strong>SM50 P – 0,5 W E 1 / 116 U – 50 AAJ – 2,5</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>Series</strong> SM + pressure class</li><li><strong>Type code</strong> none = without diverting block; P with diverting block; L light-weight</li><li><strong>Volume</strong> Nominal volume, litres</li><li><strong>Version</strong> W corrugated bellows, M diaphragm bellows</li><li><strong>Shell</strong> A screw type, E weld type, G formed type</li><li><strong>Gas side</strong> 1 adjustable M28x1.5, 2 pre-set non-adjustable, 3 adjustable M16x1.5</li><li><strong>Material code</strong> Fluid port / shell / seal</li><li><strong>Certification</strong> U = PED</li><li><strong>Pressure</strong> Permitted operating pressure, bar</li><li><strong>p0</strong> Pre-charge pressure at 20 °C</li></ul><h3>Applications</h3><ul><li>Fuel-system pulsation damping on large diesel engines</li><li>Aviation flight-control hydraulics and suction stabilisers</li><li>Chemical/process pump suction stabilisation and thermal volume compensation</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.304.7/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC SM Metal Bellows Accumulators",
+   "seoDescription": "HYDAC SM metal bellows accumulators: 8 sizes (0.17 to 6.5), up to 210 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC SM come in?",
+     "answer": "HYDAC lists the SM in 8 sizes (0.17 to 6.5). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the SM rated for?",
+     "answer": "HYDAC catalogue EN 3.304.7/05.24 (05.24) gives nominal SM40 40 bar; SM210 210 bar; maximum 210 bar (standard series). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the SM?",
+     "answer": "The data sheet gives fluid temperature –40 °C … +120 °C; cleanliness Diaphragm bellows: min. NAS 1638 class 6 / ISO 4406 17/15/12, no hard particles. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an SM type code?",
+     "answer": "A typical code is SM50 P – 0,5 W E 1 / 116 U – 50 AAJ – 2,5. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing SM on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact SM build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC SM units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Metal bellows hydraulic accumulator (stainless steel corrugated or diaphragm bellows)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "SM",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.304.7/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "0.17, 0.38, 0.73, 1, 1.3, 2.6, 3.8, 6.5",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "210 bar (standard series)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "NBR, FKM, FFKM, other; or no seal",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "G 1/2 to G 1 1/2 (ISO 228) on standard series; gas side M28x1.5 or M16x1.5 rechargeable, or pre-set non-adjustable",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–40 °C … +120 °C",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Filtration",
+     "value": "Diaphragm bellows: min. NAS 1638 class 6 / ISO 4406 17/15/12, no hard particles",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "European Pressure Equipment Directive (PED, CC U)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "EN 3.304.7/05.24",
+    "EN3.304.7/05.24",
+    "HYDAC SM",
+    "SM",
+    "SM50 P – 0,5 W E 1 / 116 U – 50 AAJ – 2,5"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-SM-0-17-SM40",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 0.17,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 1.4
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-0-17-SM210",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 0.17,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 1.9
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-0-38-SM40",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 0.38,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 2.3
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-0-38-SM210",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 0.38,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 3.8
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-0-73-SM40",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 0.73,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 3.7
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-0-73-SM210",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 0.73,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 7.3
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-1-SM40",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 5.2
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-1-SM210",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 11.5
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-1-3-SM40",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 1.3,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 8.1
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-1-3-SM210",
+     "position": 9,
+     "dimensions": {
+      "nominalVolumeL": 1.3,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 18.3
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-2-6-SM40",
+     "position": 10,
+     "dimensions": {
+      "nominalVolumeL": 2.6,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 10.2
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-2-6-SM210",
+     "position": 11,
+     "dimensions": {
+      "nominalVolumeL": 2.6,
+      "nominalSize": "SM210",
+      "maxBar": 210,
+      "weightKg": 23.6
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-3-8",
+     "position": 12,
+     "dimensions": {
+      "nominalVolumeL": 3.8,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 19.7
+     }
+    },
+    {
+     "partNumber": "IH-HY-SM-6-5",
+     "position": 13,
+     "dimensions": {
+      "nominalVolumeL": 6.5,
+      "nominalSize": "SM40",
+      "maxBar": 40,
+      "weightKg": 50.3
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-SB690",
+   "slug": "hydac-sb690-high-pressure-bladder-accumulator",
+   "title": "HYDAC SB690 High-Pressure Bladder Accumulator",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac sb690",
+   "descriptionShort": "HYDAC SB690 High-Pressure Bladder Accumulator. 7 sizes (1 to 50); up to 690 bar. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>SB690</strong> is a high-pressure bladder accumulator: 7 sizes (1 to 50) and rated up to 690 bar.</p><h3>Key features</h3><ul><li>Seamless shell in high-tensile chrome-molybdenum steel</li><li>Check valve on the hydraulic connection</li><li>Pre-charge p0 ≤ 0.9·p1, ratio p2:p0 ≤ 4:1</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1, 2.5, 5, 10, 20, 32, 50</li><li><strong>Nominal pressure:</strong> 690 bar</li><li><strong>Maximum pressure:</strong> 690 bar (PED)</li><li><strong>Mounting:</strong> Vertical, horizontal or inclined (oil valve down); mounting elements 3.502 / ACCUSET SB 3.503</li><li><strong>Ports:</strong> Fluid: 1/2 NPTF (code D, ANSI B1.20.3) or 1/2 in BSP (code A); stainless steel fluid port. Gas: 7/8-14UNF (&lt;10 l), M50x1.5 / 7/8-14UNF (≥10 l)</li><li><strong>Hydraulic fluid:</strong> Mineral oil (MC 312 standard)</li><li><strong>Fluid temperature:</strong> –10 °C … +80 °C</li><li><strong>Seals:</strong> NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges</li><li><strong>Standards:</strong> European Pressure Equipment Directive (PED, CC U)</li><li><strong>Weight:</strong> 8.5–260 kg</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.203.9/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Eff. gas volume (l)</th><th>Fluid port</th><th>Part no.</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1/2 NPTF</td><td>3444800</td></tr><tr><td>2.5</td><td>2.5</td><td>1/2 NPTF</td><td>3129516</td></tr><tr><td>5</td><td>4.9</td><td>1/2 NPTF</td><td>3129515</td></tr><tr><td>10</td><td>9</td><td>1/2 NPTF</td><td>3436744</td></tr><tr><td>20</td><td>17</td><td>1/2 NPTF</td><td>3436795</td></tr><tr><td>32</td><td>33.5</td><td>1/2 NPTF</td><td>3436499</td></tr><tr><td>50</td><td>49.7</td><td>1/2 NPTF</td><td>4291199</td></tr></tbody></table><h3>Options</h3><ul><li>Internal chemical nickel plating or plastic coating</li><li>Offshore epoxy external finish</li><li>Low-temperature steel shell</li></ul><h3>Reading the type code</h3><p>A typical SB690 type code reads <strong>SB690 – 32 A 1 / 312 U – 690 D 320</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>Series</strong> SB690</li><li><strong>Volume</strong> Nominal volume, litres</li><li><strong>Fluid port</strong> A standard connection</li><li><strong>Gas side</strong> 1 standard, 9 special</li><li><strong>Material code</strong> 312 = stainless fluid port, carbon steel shell, NBR bladder</li><li><strong>Certification</strong> U = PED</li><li><strong>Pressure</strong> 690 bar</li><li><strong>Connection</strong> A 1/2 in BSP, D 1/2 NPTF</li><li><strong>p0</strong> Pre-charge pressure at 20 °C</li></ul><h3>Applications</h3><ul><li>High-pressure energy storage (e.g. subsea and offshore hydraulics, test rigs)</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.203.9/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC SB690 High-Pressure Bladder Accumulator",
+   "seoDescription": "HYDAC SB690 high-pressure bladder accumulator: 7 sizes (1 to 50), up to 690 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC SB690 come in?",
+     "answer": "HYDAC lists the SB690 in 7 sizes (1 to 50). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the SB690 rated for?",
+     "answer": "HYDAC catalogue EN 3.203.9/05.24 (05.24) gives nominal 690 bar; maximum 690 bar (PED). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the SB690?",
+     "answer": "The data sheet gives fluids: Mineral oil (MC 312 standard); fluid temperature –10 °C … +80 °C. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an SB690 type code?",
+     "answer": "A typical code is SB690 – 32 A 1 / 312 U – 690 D 320. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing SB690 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact SB690 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC SB690 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "High-pressure bladder accumulator (seamless chrome-moly steel shell)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "SB690",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.203.9/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "1, 2.5, 5, 10, 20, 32, 50",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "690 bar (PED)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "8.5–260 kg",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Fluid: 1/2 NPTF (code D, ANSI B1.20.3) or 1/2 in BSP (code A); stainless steel fluid port. Gas: 7/8-14UNF (<10 l), M50x1.5 / 7/8-14UNF (≥10 l)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oil (MC 312 standard)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 °C … +80 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "European Pressure Equipment Directive (PED, CC U)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "3436744",
+    "4291199",
+    "EN 3.203.9/05.24",
+    "EN3.203.9/05.24",
+    "HYDAC SB690",
+    "SB690",
+    "SB690 – 32 A 1 / 312 U – 690 D 320",
+    "SB690-10",
+    "SB690-50"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-SB690-1",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "maxBar": 690,
+      "weightKg": 8.5,
+      "item": "Nominal volume: 1 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-2-5",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "maxBar": 690,
+      "weightKg": 13.5,
+      "item": "Nominal volume: 2.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-5",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 5,
+      "maxBar": 690,
+      "weightKg": 23,
+      "item": "Nominal volume: 5 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-10",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "maxBar": 690,
+      "weightKg": 54,
+      "item": "Nominal volume: 10 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-20",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "maxBar": 690,
+      "weightKg": 114,
+      "item": "Nominal volume: 20 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-32",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "maxBar": 690,
+      "weightKg": 186,
+      "item": "Nominal volume: 32 l"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB690-50",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "maxBar": 690,
+      "weightKg": 260,
+      "item": "Nominal volume: 50 l"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-SB40-SB35-SB16",
+   "slug": "hydac-sb40-sb35-sb16-low-pressure-bladder-accumulators",
+   "title": "HYDAC SB40 / SB35 / SB16 Low-Pressure Bladder Accumulators",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac sb40 / sb35 / sb16",
+   "descriptionShort": "HYDAC SB40 / SB35 / SB16 Low-Pressure Bladder Accumulators. 16 sizes (2.5 to 450); up to 40 bar. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>SB40 / SB35 / SB16</strong> is a low-pressure bladder accumulator: 16 sizes (2.5 to 450) and rated up to 40 bar.</p><h3>Key features</h3><ul><li>Welded pressure vessel, closed elastomer bladder</li><li>Max pre-charge: SB40 20 bar (perforated-disc model), SB16/35A/AH 10 bar, SB35HB 10 bar</li><li>SB16/35A(H) large-volume units have a top-removable bladder</li><li>SB35HB fixed perforated disc gives a large free flow section</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 2.5, 5, 10, 20, 32, 50, 70, 100, 130, 150, 190, 200, 220, 300, 375, 450</li><li><strong>Nominal pressure:</strong> SB40 40 bar; SB35HB/SB35A/SB35AH 35 bar; SB16A/SB16AH 16 bar</li><li><strong>Maximum pressure:</strong> 40 bar</li><li><strong>Maximum flow:</strong> SB40 2.5–50 l: 7 l/s; SB35HB: 20 l/s at 2 bar Δp; SB40 70–220 l: 30 l/s</li><li><strong>Mounting:</strong> SB40 any position (oil valve down); SB16A/SB35A(H) vertical only, gas side up</li><li><strong>Ports:</strong> SB40 2.5–50 l: G 2 (ISO 228) with M100x2 body thread; SB35HB: DN 50 flange to EN 1092-1 PN40; SB40 70–220 l: G 2 1/2</li><li><strong>Fluid temperature:</strong> –10 °C … +80 °C for standard part numbers</li><li><strong>Seals:</strong> NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges</li><li><strong>Standards:</strong> European Pressure Equipment Directive (PED, CC U)</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.202.8/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Series</th><th>Eff. gas volume (l)</th><th>Fluid connection</th><th>Max. flow (l/s)</th><th>Part no. carbon steel/NBR</th><th>Part no. stainless/NBR</th></tr></thead><tbody><tr><td>SB40</td><td>2.5</td><td>G 2 (ISO 228); body M100x2</td><td>7</td><td>3114684</td><td>3130528</td></tr><tr><td>SB40</td><td>5</td><td>G 2</td><td>7</td><td>3113791</td><td>3118722</td></tr><tr><td>SB40</td><td>9.3</td><td>G 2</td><td>7</td><td>3111110</td><td>3125662</td></tr><tr><td>SB40</td><td>18</td><td>G 2</td><td>7</td><td>3125719</td><td>3130529</td></tr><tr><td>SB40</td><td>33.5</td><td>G 2</td><td>7</td><td>3130487</td><td>3130530</td></tr><tr><td>SB40</td><td>48.6</td><td>G 2</td><td>7</td><td>3119445</td><td>3130531</td></tr><tr><td>SB35HB</td><td>19.8</td><td>Flange DN 50 (EN 1092-1 PN40)</td><td>20</td><td>3130682</td><td>3130683</td></tr><tr><td>SB35HB</td><td>35</td><td>Flange DN 50</td><td>20</td><td>3130684</td><td>3130685</td></tr><tr><td>SB35HB</td><td>50</td><td>Flange DN 50</td><td>20</td><td>3130686</td><td>3130687</td></tr><tr><td>SB40</td><td>65</td><td>G 2 1/2</td><td>30</td><td>2127513</td><td>2127533</td></tr><tr><td>SB40</td><td>111</td><td>G 2 1/2</td><td>30</td><td>2127514</td><td>2127534</td></tr><tr><td>SB40</td><td>133</td><td>G 2 1/2</td><td>30</td><td>2127515</td><td>2127535</td></tr><tr><td>SB40</td><td>192</td><td>G 2 1/2</td><td>30</td><td>3182579</td><td>3182581</td></tr><tr><td>SB40</td><td>221</td><td>G 2 1/2</td><td>30</td><td>3182582</td><td>3182583</td></tr><tr><td>SB16A</td><td>149</td><td>—</td><td>—</td><td>4108288</td><td>4108241</td></tr><tr><td>SB16A</td><td>203</td><td>—</td><td>—</td><td>4108290</td><td>4093557</td></tr><tr><td>SB16A</td><td>288</td><td>—</td><td>—</td><td>4108291</td><td>4108242</td></tr><tr><td>SB16A</td><td>374</td><td>—</td><td>—</td><td>4108292</td><td>4108243</td></tr><tr><td>SB16A</td><td>453</td><td>—</td><td>—</td><td>4108294</td><td>4108244</td></tr><tr><td>SB35A</td><td>149</td><td>—</td><td>—</td><td>4108339</td><td>4108306</td></tr><tr><td>SB35A</td><td>203</td><td>—</td><td>—</td><td>4108341</td><td>4108307</td></tr><tr><td>SB35A</td><td>288</td><td>—</td><td>—</td><td>4108342</td><td>4108308</td></tr><tr><td>SB35A</td><td>374</td><td>—</td><td>—</td><td>4108355</td><td>4108312</td></tr><tr><td>SB35A</td><td>453</td><td>—</td><td>—</td><td>4108357</td><td>4108314</td></tr><tr><td>SB16AH</td><td>149</td><td>—</td><td>—</td><td>4108720</td><td>4108702</td></tr><tr><td>SB16AH</td><td>203</td><td>—</td><td>—</td><td>4108721</td><td>4108703</td></tr><tr><td>SB16AH</td><td>288</td><td>—</td><td>—</td><td>4108724</td><td>4108715</td></tr><tr><td>SB16AH</td><td>374</td><td>—</td><td>—</td><td>4108725</td><td>4108717</td></tr><tr><td>SB16AH</td><td>453</td><td>—</td><td>—</td><td>4108726</td><td>4108718</td></tr><tr><td>SB35AH</td><td>149</td><td>—</td><td>—</td><td>4108773</td><td>4108729</td></tr><tr><td>SB35AH</td><td>203</td><td>—</td><td>—</td><td>4108775</td><td>4108730</td></tr><tr><td>SB35AH</td><td>288</td><td>—</td><td>—</td><td>4108774</td><td>4108734</td></tr><tr><td>SB35AH</td><td>374</td><td>—</td><td>—</td><td>4108776</td><td>4108758</td></tr><tr><td>SB35AH</td><td>453</td><td>—</td><td>—</td><td>4108778</td><td>4108762</td></tr></tbody></table><h3>Options</h3><ul><li>Stainless steel shells (all standard sizes have a stainless part number)</li><li>Internal plastic coating or chemical nickel plating</li><li>Check valve on SB40 2.5–50 l on request (perforated disc standard)</li></ul><h3>Reading the type code</h3><p>A typical SB40 / SB35 / SB16 type code reads <strong>SB16 A – 150 F 7 / 112 U – 40 A</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>Series</strong> SB40, SB35, SB16</li><li><strong>Type code</strong> H high flow, N flow-optimised oil valve, A(H) shock absorber (high flow), B top-repairable, DA bladder integrity system</li><li><strong>Volume</strong> Nominal volume, litres</li><li><strong>Fluid port</strong> A, F, C, E, G, S</li><li><strong>Gas side</strong> 1 standard … 9 special</li><li><strong>Material code</strong> 112 carbon steel/NBR, 342 stainless/NBR</li><li><strong>Certification</strong> U = PED</li><li><strong>Pressure</strong> Permitted operating pressure, bar</li><li><strong>Connection</strong> Thread or flange standard</li></ul><h3>Applications</h3><ul><li>Shock absorption in pipelines (water hammer)</li><li>Low-pressure energy storage</li><li>Volume compensation</li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.202.8/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC SB40 / SB35 / SB16 Low-Pressure Bladder Accumulators",
+   "seoDescription": "HYDAC SB40 / SB35 / SB16 low-pressure bladder accumulators: 16 sizes (2.5 to 450), up to 40 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC SB40 / SB35 / SB16 come in?",
+     "answer": "HYDAC lists the SB40 / SB35 / SB16 in 16 sizes (2.5 to 450). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the SB40 / SB35 / SB16 rated for?",
+     "answer": "HYDAC catalogue EN 3.202.8/05.24 (05.24) gives nominal SB40 40 bar; SB35HB/SB35A/SB35AH 35 bar; SB16A/SB16AH 16 bar; maximum 40 bar. Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the SB40 / SB35 / SB16?",
+     "answer": "The data sheet gives fluid temperature –10 °C … +80 °C for standard part numbers. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an SB40 / SB35 / SB16 type code?",
+     "answer": "A typical code is SB16 A – 150 F 7 / 112 U – 40 A. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing SB40 / SB35 / SB16 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact SB40 / SB35 / SB16 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC SB40 / SB35 / SB16 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Low-pressure bladder accumulator (welded shell)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "SB40 / SB35 / SB16",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.202.8/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "2.5, 5, 10, 20, 32, 50, 70, 100, 130, 150, 190, 200, 220, 300, 375, 450",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "40 bar",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "SB40 2.5–50 l: G 2 (ISO 228) with M100x2 body thread; SB35HB: DN 50 flange to EN 1092-1 PN40; SB40 70–220 l: G 2 1/2",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 °C … +80 °C for standard part numbers",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "European Pressure Equipment Directive (PED, CC U)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "3119445",
+    "4108357",
+    "EN 3.202.8/05.24",
+    "EN3.202.8/05.24",
+    "HYDAC SB40 / SB35 / SB16",
+    "SB16 A – 150 F 7 / 112 U – 40 A",
+    "SB35A-450 carbon steel",
+    "SB40 / SB35 / SB16",
+    "SB40-50 carbon steel",
+    "SB40/SB35/SB16"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-2-5",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 2.5,
+      "maxBar": 40,
+      "weightKg": 9
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-5",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 5,
+      "maxBar": 40,
+      "weightKg": 13
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-10",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 10,
+      "maxBar": 40,
+      "weightKg": 14
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-20",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 20,
+      "maxBar": 40,
+      "weightKg": 23
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-32",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 32,
+      "maxBar": 40,
+      "weightKg": 38
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-50",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 50,
+      "maxBar": 40,
+      "weightKg": 52
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35HB-20",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "SB35HB",
+      "nominalVolumeL": 20,
+      "maxBar": 35,
+      "weightKg": 43
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35HB-32",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "SB35HB",
+      "nominalVolumeL": 32,
+      "maxBar": 35,
+      "weightKg": 56
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35HB-50",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "SB35HB",
+      "nominalVolumeL": 50,
+      "maxBar": 35,
+      "weightKg": 69
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-70",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 70,
+      "maxBar": 40,
+      "weightKg": 73
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-100",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 100,
+      "maxBar": 40,
+      "weightKg": 99
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-130",
+     "position": 11,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 130,
+      "maxBar": 40,
+      "weightKg": 130
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-190",
+     "position": 12,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 190,
+      "maxBar": 40,
+      "weightKg": 175
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB40-220",
+     "position": 13,
+     "dimensions": {
+      "nominalSize": "SB40",
+      "nominalVolumeL": 220,
+      "maxBar": 40,
+      "weightKg": 197
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16A-150",
+     "position": 14,
+     "dimensions": {
+      "nominalSize": "SB16A",
+      "nominalVolumeL": 150,
+      "maxBar": 16,
+      "weightKg": 127
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16A-200",
+     "position": 15,
+     "dimensions": {
+      "nominalSize": "SB16A",
+      "nominalVolumeL": 200,
+      "maxBar": 16,
+      "weightKg": 149
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16A-300",
+     "position": 16,
+     "dimensions": {
+      "nominalSize": "SB16A",
+      "nominalVolumeL": 300,
+      "maxBar": 16,
+      "weightKg": 178
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16A-375",
+     "position": 17,
+     "dimensions": {
+      "nominalSize": "SB16A",
+      "nominalVolumeL": 375,
+      "maxBar": 16,
+      "weightKg": 214
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16A-450",
+     "position": 18,
+     "dimensions": {
+      "nominalSize": "SB16A",
+      "nominalVolumeL": 450,
+      "maxBar": 16,
+      "weightKg": 244
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35A-150",
+     "position": 19,
+     "dimensions": {
+      "nominalSize": "SB35A",
+      "nominalVolumeL": 150,
+      "maxBar": 35,
+      "weightKg": 171
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35A-200",
+     "position": 20,
+     "dimensions": {
+      "nominalSize": "SB35A",
+      "nominalVolumeL": 200,
+      "maxBar": 35,
+      "weightKg": 208
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35A-300",
+     "position": 21,
+     "dimensions": {
+      "nominalSize": "SB35A",
+      "nominalVolumeL": 300,
+      "maxBar": 35,
+      "weightKg": 261
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35A-375",
+     "position": 22,
+     "dimensions": {
+      "nominalSize": "SB35A",
+      "nominalVolumeL": 375,
+      "maxBar": 35,
+      "weightKg": 315
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35A-450",
+     "position": 23,
+     "dimensions": {
+      "nominalSize": "SB35A",
+      "nominalVolumeL": 450,
+      "maxBar": 35,
+      "weightKg": 364
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16AH-150",
+     "position": 24,
+     "dimensions": {
+      "nominalSize": "SB16AH",
+      "nominalVolumeL": 150,
+      "maxBar": 16,
+      "weightKg": 135
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16AH-200",
+     "position": 25,
+     "dimensions": {
+      "nominalSize": "SB16AH",
+      "nominalVolumeL": 200,
+      "maxBar": 16,
+      "weightKg": 157
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16AH-300",
+     "position": 26,
+     "dimensions": {
+      "nominalSize": "SB16AH",
+      "nominalVolumeL": 300,
+      "maxBar": 16,
+      "weightKg": 186
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16AH-375",
+     "position": 27,
+     "dimensions": {
+      "nominalSize": "SB16AH",
+      "nominalVolumeL": 375,
+      "maxBar": 16,
+      "weightKg": 222
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB16AH-450",
+     "position": 28,
+     "dimensions": {
+      "nominalSize": "SB16AH",
+      "nominalVolumeL": 450,
+      "maxBar": 16,
+      "weightKg": 252
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35AH-150",
+     "position": 29,
+     "dimensions": {
+      "nominalSize": "SB35AH",
+      "nominalVolumeL": 150,
+      "maxBar": 35,
+      "weightKg": 180
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35AH-200",
+     "position": 30,
+     "dimensions": {
+      "nominalSize": "SB35AH",
+      "nominalVolumeL": 200,
+      "maxBar": 35,
+      "weightKg": 217
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35AH-300",
+     "position": 31,
+     "dimensions": {
+      "nominalSize": "SB35AH",
+      "nominalVolumeL": 300,
+      "maxBar": 35,
+      "weightKg": 270
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35AH-375",
+     "position": 32,
+     "dimensions": {
+      "nominalSize": "SB35AH",
+      "nominalVolumeL": 375,
+      "maxBar": 35,
+      "weightKg": 324
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB40-SB35-SB16-SB35AH-450",
+     "position": 33,
+     "dimensions": {
+      "nominalSize": "SB35AH",
+      "nominalVolumeL": 450,
+      "maxBar": 35,
+      "weightKg": 373
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-HY-SB330",
+   "slug": "hydac-sb330-sb400-sb500-bladder-accumulators",
+   "title": "HYDAC SB330 / SB400 / SB500 Bladder Accumulators",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "hydac",
+   "focusKeyword": "hydac sb330 / sb400 / sb500",
+   "descriptionShort": "HYDAC SB330 / SB400 / SB500 Bladder Accumulators. 18 sizes (0.5 to 200); up to 550 bar. Genuine HYDAC, quoted by model code or part number.",
+   "descriptionLong": "<p>The HYDAC <strong>SB330 / SB400 / SB500</strong> is a bladder accumulator: 18 sizes (0.5 to 200) and rated up to 550 bar.</p><h3>Key features</h3><ul><li>Seamless high-tensile steel shell with closed elastomer bladder and nitrogen pre-charge</li><li>Pre-charge limit p0 ≤ 0.9·p1 and pressure ratio p2:p0 ≤ 4:1</li><li>Max. flow figures assume vertical installation with ~10 % residual fluid</li><li>Spare bladder, seal and repair kits listed per volume</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.5, 1, 2.5, 4, 5, 6, 10, 13, 20, 24, 32, 50, 60, 80, 100, 130, 160, 200</li><li><strong>Nominal pressure:</strong> SB330 330 bar; SB400 400 bar; SB500 500 bar; SB550 550 bar; SB600 345 bar (ASME)</li><li><strong>Maximum pressure:</strong> 550 bar (SB550, 1–5 l)</li><li><strong>Maximum flow:</strong> up to 30 l/s (SB330H high flow, 60–200 l SB330)</li><li><strong>Mounting:</strong> Vertical, horizontal or inclined (oil valve down); mounting elements per 3.502 or ACCUSET SB 3.503</li><li><strong>Ports:</strong> Fluid side: ISO 228 thread standard (also metric, UN/SAE, NPT, EN 1092-1/ASME/SAE flanges). Gas side: 5/8-18UNF (&lt;1 l), 7/8-14UNF (&lt;50 l), M50x1.5 / 7/8-14UNF (≥50 l)</li><li><strong>Hydraulic fluid:</strong> Mineral oil standard (MC 112); other fluids with matching bladder material</li><li><strong>Fluid temperature:</strong> –10 °C … +80 °C for standard part numbers</li><li><strong>Seals:</strong> NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges</li><li><strong>Standards:</strong> European Pressure Equipment Directive (PED, CC U), ASME U stamp (SB600, CC S)</li><li><strong>Weight:</strong> 4–403 kg</li></ul><p>The table on this page lists every size with its rated figures, from HYDAC catalogue EN 3.201.32/05.24 (05.24).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Max. operating pressure (ASME, CC S) (bar)</th><th>Eff. gas volume (l)</th><th>Fluid port ISO 228</th><th>Max. flow (l/s)</th><th>Part no. (PED)</th></tr></thead><tbody><tr><td>0.5</td><td>–</td><td>0.5</td><td>G 3/4</td><td>4</td><td>3047163</td></tr><tr><td>1</td><td>–</td><td>1</td><td>G 3/4</td><td>4</td><td>3047162</td></tr><tr><td>1</td><td>–</td><td>—</td><td>G 1</td><td>6</td><td>3110531</td></tr><tr><td>2.5</td><td>–</td><td>2.4</td><td>G 1 1/4</td><td>10</td><td>3047165</td></tr><tr><td>2.5</td><td>–</td><td>2.5</td><td>G 1</td><td>6</td><td>3068916</td></tr><tr><td>4</td><td>–</td><td>3.7</td><td>G 1 1/4</td><td>10</td><td>3047166</td></tr><tr><td>4</td><td>–</td><td>—</td><td>—</td><td>—</td><td>3107905</td></tr><tr><td>5</td><td>–</td><td>4.9</td><td>G 1</td><td>6</td><td>3090654</td></tr><tr><td>6</td><td>–</td><td>5.7</td><td>G 1 1/4</td><td>10</td><td>3047168</td></tr><tr><td>10 (slimline)</td><td>–</td><td>9.3</td><td>G 1 1/4</td><td>10</td><td>3047170</td></tr><tr><td>10</td><td>262</td><td>9.3</td><td>G 2</td><td>15</td><td>3047172</td></tr><tr><td>10</td><td>–</td><td>—</td><td>—</td><td>25</td><td>3156632</td></tr><tr><td>10</td><td>–</td><td>9</td><td>G 2 1/2</td><td>30</td><td>3079081</td></tr><tr><td>10</td><td>290</td><td>9.3</td><td>G 2</td><td>15</td><td>3107393</td></tr><tr><td>10</td><td>–</td><td>8.8</td><td>—</td><td>—</td><td>3130252</td></tr><tr><td>10</td><td>345</td><td>—</td><td>—</td><td>—</td><td>332265 (ASME)</td></tr><tr><td>13</td><td>–</td><td>12</td><td>G 2</td><td>15</td><td>3047173</td></tr><tr><td>13</td><td>–</td><td>—</td><td>—</td><td>25</td><td>—</td></tr><tr><td>13</td><td>–</td><td>—</td><td>G 2 1/2</td><td>30</td><td>—</td></tr><tr><td>20</td><td>262</td><td>18.4</td><td>G 2</td><td>15</td><td>3047174</td></tr><tr><td>20</td><td>–</td><td>—</td><td>—</td><td>25</td><td>3162982</td></tr><tr><td>20</td><td>–</td><td>17.5</td><td>G 2 1/2</td><td>30</td><td>3092659</td></tr><tr><td>20</td><td>290</td><td>18.4</td><td>G 2</td><td>15</td><td>3115007</td></tr><tr><td>20</td><td>–</td><td>17</td><td>—</td><td>—</td><td>3118156</td></tr><tr><td>20</td><td>345</td><td>—</td><td>—</td><td>—</td><td>332266 (ASME)</td></tr><tr><td>24</td><td>–</td><td>23.6</td><td>G 2</td><td>15</td><td>3047175</td></tr><tr><td>24</td><td>–</td><td>—</td><td>—</td><td>25</td><td>—</td></tr><tr><td>24</td><td>–</td><td>24</td><td>G 2 1/2</td><td>30</td><td>—</td></tr><tr><td>32</td><td>262</td><td>33.9</td><td>G 2</td><td>15</td><td>3047176</td></tr><tr><td>32</td><td>–</td><td>—</td><td>—</td><td>25</td><td>3220899</td></tr><tr><td>32</td><td>–</td><td>32.5</td><td>G 2 1/2</td><td>30</td><td>3059515</td></tr><tr><td>32</td><td>290</td><td>33.9</td><td>G 2</td><td>15</td><td>3125141</td></tr><tr><td>32</td><td>–</td><td>33.5</td><td>—</td><td>—</td><td>3760577</td></tr><tr><td>32</td><td>345</td><td>—</td><td>—</td><td>—</td><td>332267 (ASME)</td></tr><tr><td>50</td><td>262</td><td>47.5</td><td>G 2</td><td>15</td><td>3047177</td></tr><tr><td>50</td><td>–</td><td>—</td><td>—</td><td>25</td><td>3185604</td></tr><tr><td>50</td><td>–</td><td>—</td><td>G 2 1/2</td><td>30</td><td>3089605</td></tr><tr><td>50</td><td>290</td><td>—</td><td>G 2</td><td>15</td><td>3114662</td></tr><tr><td>50</td><td>–</td><td>48.3</td><td>—</td><td>—</td><td>3130253</td></tr><tr><td>50</td><td>345</td><td>—</td><td>—</td><td>—</td><td>332268 (ASME)</td></tr><tr><td>60</td><td>–</td><td>60</td><td>G 2 1/2</td><td>30</td><td>3341217</td></tr><tr><td>80</td><td>–</td><td>85</td><td>G 2 1/2</td><td>30</td><td>—</td></tr><tr><td>100</td><td>–</td><td>105</td><td>G 2 1/2</td><td>30</td><td>3098489</td></tr><tr><td>130</td><td>–</td><td>133</td><td>G 2 1/2</td><td>30</td><td>—</td></tr><tr><td>160</td><td>–</td><td>170</td><td>G 2 1/2</td><td>30</td><td>—</td></tr><tr><td>200</td><td>–</td><td>201</td><td>G 2 1/2</td><td>30</td><td>—</td></tr></tbody></table><h3>Options</h3><ul><li>Top-repairable bladder (SB330B)</li><li>High-flow port (SB330H, 30 l/s)</li><li>Flow-optimised oil valve (SB330N, 25 l/s)</li><li>Back-up nitrogen bottle versions (3.553)</li><li>Chemical nickel plating, internal plastic coating, stainless steel</li><li>Gas-side pressure gauge adapters and remote monitoring</li><li>Fluid-side reducing adapters</li></ul><h3>Reading the type code</h3><p>A typical SB330 / SB400 / SB500 type code reads <strong>SB330</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>Series</strong> SB330, SB400, SB500, SB550, SB600</li><li><strong>Type code</strong> none = standard; H high flow; N flow-optimised oil valve; A shock absorber; P pulsation damper; B top-repairable bladder; E foam-filled bladder; DA bladder integrity system; L light-weight</li><li><strong>Volume</strong> Nominal volume, litres</li><li><strong>Fluid port</strong> A thread, F flange, C valve mounting by screws, E front sealing face, G external thread, S special</li><li><strong>Gas side</strong> 1 standard, 2 back-up version, 3–9 gas valve variants</li><li><strong>Material code</strong> Fluid port / shell / bladder material, 112 = carbon steel + NBR</li><li><strong>Certification</strong> U = PED; others per country</li><li><strong>Pressure</strong> Permitted operating pressure, bar</li><li><strong>Connection</strong> A ISO 228, B metric, C UN/SAE, D NPT; flanges A EN 1092-1, B ASME B16.5, C/D SAE 3000/6000 psi</li><li><strong>p0</strong> Pre-charge pressure at 20 °C</li></ul><h3>Applications</h3><ul><li>Energy storage</li><li>Pulsation damping</li><li>Maintaining constant pressure</li><li>Volume compensation</li></ul><h3>Related HYDAC products</h3><ul><li><a href=\"/p/hydac-sb690-high-pressure-bladder-accumulator\">HYDAC SB690 High-Pressure Bladder Accumulator</a></li></ul><h3>How to order</h3><p>Quote the full HYDAC model code, or the part number from the nameplate. Indus Hydraulics supplies genuine HYDAC units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: HYDAC catalogue EN 3.201.32/05.24 (05.24). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "HYDAC SB330 / SB400 / SB500 Bladder Accumulators",
+   "seoDescription": "HYDAC SB330 / SB400 / SB500 bladder accumulators: 18 sizes (0.5 to 200), up to 550 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the HYDAC SB330 / SB400 / SB500 come in?",
+     "answer": "HYDAC lists the SB330 / SB400 / SB500 in 18 sizes (0.5 to 200). Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the SB330 / SB400 / SB500 rated for?",
+     "answer": "HYDAC catalogue EN 3.201.32/05.24 (05.24) gives nominal SB330 330 bar; SB400 400 bar; SB500 500 bar; SB550 550 bar; SB600 345 bar (ASME); maximum 550 bar (SB550, 1–5 l). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the SB330 / SB400 / SB500?",
+     "answer": "The data sheet gives fluids: Mineral oil standard (MC 112); other fluids with matching bladder material; fluid temperature –10 °C … +80 °C for standard part numbers. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an SB330 / SB400 / SB500 type code?",
+     "answer": "A typical code is SB330. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the part number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing SB330 / SB400 / SB500 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact SB330 / SB400 / SB500 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine HYDAC SB330 / SB400 / SB500 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine HYDAC units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Bladder accumulator, standard design (seamless high-tensile steel shell)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "SB330 / SB400 / SB500",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "EN 3.201.32/05.24 (05.24)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "0.5, 1, 2.5, 4, 5, 6, 10, 13, 20, 24, 32, 50, 60, 80, 100, 130, 160, 200",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "550 bar (SB550, 1–5 l)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "NBR (codes 2: –15…+80 °C, 5: –50…+50 °C, 9: –30…+80 °C), ECO (–30…+120 °C), IIR (–50…+100 °C), FKM (–10…+150 °C) – bladder material ranges",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "4–403 kg",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Fluid side: ISO 228 thread standard (also metric, UN/SAE, NPT, EN 1092-1/ASME/SAE flanges). Gas side: 5/8-18UNF (<1 l), 7/8-14UNF (<50 l), M50x1.5 / 7/8-14UNF (≥50 l)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oil standard (MC 112); other fluids with matching bladder material",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–10 °C … +80 °C for standard part numbers",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "European Pressure Equipment Directive (PED, CC U), ASME U stamp (SB600, CC S)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "3047172",
+    "3047176",
+    "3047177",
+    "EN 3.201.32/05.24",
+    "EN3.201.32/05.24",
+    "HYDAC SB330 / SB400 / SB500",
+    "SB330",
+    "SB330 / SB400 / SB500",
+    "SB330-10 (PED)",
+    "SB330-32 (PED)",
+    "SB330-50 (PED)",
+    "SB330/SB400/SB500"
+   ],
+   "images": [],
+   "variants": [
+    {
+     "partNumber": "IH-HY-SB330-0-5",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 0.5,
+      "nominalSize": "SB400",
+      "maxBar": 400,
+      "weightKg": 4
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-1-SB330",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 7
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-1-SB550",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "nominalSize": "SB550",
+      "maxBar": 550,
+      "weightKg": 10
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-2-5-SB330",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 11
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-2-5-SB550",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "nominalSize": "SB550",
+      "maxBar": 550,
+      "weightKg": 14
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-4-SB330",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 15
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-4-SB400",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "nominalSize": "SB400",
+      "maxBar": 400
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-5",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 5,
+      "nominalSize": "SB550",
+      "maxBar": 550,
+      "weightKg": 27
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-6",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 6,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 18
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SLIMLINE",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 31
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB330",
+     "position": 10,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 33
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB330N",
+     "position": 11,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB330N",
+      "maxBar": 330,
+      "weightKg": 34
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB330H",
+     "position": 12,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 38
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB400",
+     "position": 13,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB400",
+      "maxBar": 400,
+      "weightKg": 41
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB500",
+     "position": 14,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB500",
+      "maxBar": 500,
+      "weightKg": 46
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-10-SB600",
+     "position": 15,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "nominalSize": "SB600"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-13-SB330",
+     "position": 16,
+     "dimensions": {
+      "nominalVolumeL": 13,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 46
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-13-SB330N",
+     "position": 17,
+     "dimensions": {
+      "nominalVolumeL": 13,
+      "nominalSize": "SB330N",
+      "maxBar": 330,
+      "weightKg": 47
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-13-SB330H",
+     "position": 18,
+     "dimensions": {
+      "nominalVolumeL": 13,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 45
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB330",
+     "position": 19,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 49
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB330N",
+     "position": 20,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB330N",
+      "maxBar": 330
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB330H",
+     "position": 21,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 62
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB400",
+     "position": 22,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB400",
+      "maxBar": 400,
+      "weightKg": 71
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB500",
+     "position": 23,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB500",
+      "maxBar": 500,
+      "weightKg": 77
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-20-SB600",
+     "position": 24,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "nominalSize": "SB600"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-24-SB330",
+     "position": 25,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 72
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-24-SB330N",
+     "position": 26,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "nominalSize": "SB330N",
+      "maxBar": 330,
+      "weightKg": 73
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-24-SB330H",
+     "position": 27,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 76
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB330",
+     "position": 28,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 80
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB330N",
+     "position": 29,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB330N",
+      "maxBar": 330,
+      "weightKg": 81
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB330H",
+     "position": 30,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 98
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB400",
+     "position": 31,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB400",
+      "maxBar": 400,
+      "weightKg": 104
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB500",
+     "position": 32,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB500",
+      "maxBar": 500,
+      "weightKg": 112
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-32-SB600",
+     "position": 33,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "nominalSize": "SB600"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB330",
+     "position": 34,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 114
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB330N",
+     "position": 35,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB330N",
+      "maxBar": 330,
+      "weightKg": 115
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB330H",
+     "position": 36,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB330H",
+      "maxBar": 330,
+      "weightKg": 128
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB400",
+     "position": 37,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB400",
+      "maxBar": 400,
+      "weightKg": 137
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB500",
+     "position": 38,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB500",
+      "maxBar": 500,
+      "weightKg": 167
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-50-SB600",
+     "position": 39,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "nominalSize": "SB600"
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-60",
+     "position": 40,
+     "dimensions": {
+      "nominalVolumeL": 60,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 160
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-80",
+     "position": 41,
+     "dimensions": {
+      "nominalVolumeL": 80,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 200
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-100",
+     "position": 42,
+     "dimensions": {
+      "nominalVolumeL": 100,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 234
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-130",
+     "position": 43,
+     "dimensions": {
+      "nominalVolumeL": 130,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 283
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-160",
+     "position": 44,
+     "dimensions": {
+      "nominalVolumeL": 160,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 345
+     }
+    },
+    {
+     "partNumber": "IH-HY-SB330-200",
+     "position": 45,
+     "dimensions": {
+      "nominalVolumeL": 200,
+      "nominalSize": "SB330",
+      "maxBar": 330,
+      "weightKg": 403
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": []
+}
