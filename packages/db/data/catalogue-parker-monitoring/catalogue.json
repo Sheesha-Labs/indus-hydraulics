@@ -1,0 +1,546 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Parker catalogues (monitoring)",
+ "imageDir": "",
+ "brandSlug": "parker",
+ "specTemplateSlug": "filter-spec",
+ "categories": [
+  {
+   "slug": "instrumentation-controls",
+   "name": "Instrumentation & Controls",
+   "parentSlug": null,
+   "position": 10,
+   "shortDescription": "",
+   "seoTitle": "Instrumentation & Controls",
+   "seoDescription": "",
+   "focusKeyword": "instrumentation & controls"
+  },
+  {
+   "slug": "fluid-condition-monitors",
+   "name": "Particle Counters & Condition Monitors",
+   "parentSlug": "instrumentation-controls",
+   "position": 16,
+   "shortDescription": "Online and portable particle counters and fluid condition monitors that report hydraulic oil cleanliness to ISO 4406, NAS 1638 and SAE AS4059.",
+   "seoTitle": "Hydraulic Particle Counters & Oil Condition Monitors",
+   "seoDescription": "Online and portable particle counters and condition monitors for hydraulic and lube oil, reporting ISO 4406 cleanliness codes. Request a quote.",
+   "focusKeyword": "hydraulic particle counter",
+   "bands": {
+    "hero": {
+     "intro": "Most hydraulic failures start with dirty oil. A particle counter measures the solid contamination in the fluid and reports it as a cleanliness code, so you can see a filter bypassing or a component wearing before it fails. Permanently installed monitors watch a system continuously; portable counters check many machines from one instrument."
+    },
+    "guidance": {
+     "eyebrow": "Choosing",
+     "heading": "Online or portable, then the reporting standard",
+     "body": "Fit an online monitor where a machine is critical and you want alarms or trends sent to the control system. Choose a portable counter to survey a fleet or a plant. Then check the working pressure, the fluid (mineral oil, water glycol, phosphate ester or fuel) and the codes you report against: ISO 4406, NAS 1638 or SAE AS4059. Tell us the system pressure, the fluid and how you want the data, and we confirm the model."
+    },
+    "faq": {
+     "heading": "Common questions",
+     "items": [
+      {
+       "q": "What does an ISO 4406 code mean?",
+       "a": "It is three numbers for the particle counts per millilitre at 4, 6 and 14 microns. Each step up roughly doubles the count, so a lower code means cleaner oil."
+      },
+      {
+       "q": "Can a monitor stay connected to the system?",
+       "a": "Yes. Online monitors connect to a pressure line or an offline loop and report continuously, with alarm outputs and digital interfaces for the control system."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-PK-SYSTEM20",
+   "slug": "parker-system-20-hydraulic-condition-monitoring-kit",
+   "title": "Parker System 20 Hydraulic Condition Monitoring Kit",
+   "category": "fluid-condition-monitors",
+   "brandSlug": "parker",
+   "focusKeyword": "parker system 20",
+   "descriptionShort": "Parker System 20 Hydraulic Condition Monitoring Kit. Sizes Sensor size 0, 1 and 2; up to 420 bar. Genuine Parker, quoted by model code or part number.",
+   "descriptionLong": "<p>The <strong>Parker System 20 Hydraulic Condition Monitoring Kit</strong> is an inline flow/pressure/temperature sensors with portable analogue or electronic monitors: sizes Sensor size 0, 1 and 2, rated up to 420 bar and flow up to 380 l/min (size 2 sensor).</p><h3>Key features</h3><ul><li>Flow accuracy ±2.5% FSD, repeatability ±1% FSD</li><li>Pressure drop 1.1 bar at max rated flow (30 cSt)</li><li>Sensors measure reverse flow</li><li>Analogue monitor needs no power: 3 dial gauges with hinged cover, dual bar/psi and °C/°F scales</li><li>Sensors also work with Parker contamination monitors and H2Oil</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> Sensor size 0, 1, 2</li><li><strong>Maximum pressure:</strong> 420 bar (6000 psi)</li><li><strong>Maximum flow:</strong> 380 l/min (size 2 sensor)</li><li><strong>Ports:</strong> Sensors: G3/8, G3/4, G1 1/4 (SAE threads available)</li><li><strong>Hydraulic fluid:</strong> Mineral oils, water, water/oil emulsions; aggressive-fluid sensors with EPDM seals</li><li><strong>Fluid temperature:</strong> Temperature reading -10 to +110 °C</li><li><strong>Seals:</strong> Fluorocarbon (standard), EPDM (aggressive fluids)</li><li><strong>Standards:</strong> CE</li><li><strong>Weight:</strong> Sensors 0.5–4.4 kg; monitors 1.4 kg</li></ul><p>The table on this page lists every size with its rated figures, from Parker catalogue FDHB200UK Section 36 (PDF 2007, modified 03/2015).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Item</th><th>Part number</th><th>Fluid / seals</th><th>Port</th></tr></thead><tbody><tr><td>Inline sensor</td><td>STI0144100</td><td>Mineral (oil, water, emulsions)</td><td>G3/8</td></tr><tr><td>Inline sensor</td><td>STI1144100</td><td>Mineral</td><td>G3/4</td></tr><tr><td>Inline sensor</td><td>STI2144100</td><td>Mineral</td><td>G1 1/4</td></tr><tr><td>Inline sensor</td><td>STI0148100</td><td>Aggressive (EPDM seals)</td><td>G3/8</td></tr><tr><td>Inline sensor</td><td>STI1148100</td><td>Aggressive (EPDM seals)</td><td>G3/4</td></tr><tr><td>Inline sensor</td><td>STI2148100</td><td>Aggressive (EPDM seals)</td><td>G1 1/4</td></tr><tr><td>EM20 electronic monitor</td><td>EM209000</td><td>oil / water / emulsions</td><td>hose to sensor</td></tr><tr><td>Analogue monitor, oil, l/min</td><td>STM6211110</td><td>oil</td><td>hose to sensor</td></tr><tr><td>Analogue monitor, oil, US GPM</td><td>STM6611110</td><td>oil</td><td>hose to sensor</td></tr><tr><td>Analogue monitor, water, l/min</td><td>STM6211120</td><td>water</td><td>hose to sensor</td></tr><tr><td>Analogue monitor, water, US GPM</td><td>STM6611120</td><td>water</td><td>hose to sensor</td></tr></tbody></table><h3>Options</h3><ul><li>Datum download software B84779</li><li>Monitor and sensor carrying case P653607</li><li>Dongle and cable assembly B85617</li><li>Metal sensor protective cap P653106</li><li>Mobile sensors (contact Parker)</li></ul><h3>Applications</h3><ul><li>Drilling and mining equipment</li><li>Grinding and conveying plant</li><li>Industrial hydraulics</li><li>Mobile machinery fleets</li></ul><h3>Related Parker products</h3><ul><li><a href=\"/p/parker-icountos-portable-particle-counter\">Parker iCountOS Portable Particle Counter</a></li></ul><h3>How to order</h3><p>Quote the full Parker model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Parker units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Parker catalogue FDHB200UK Section 36 (PDF 2007, modified 03/2015). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Parker System 20 Hydraulic Condition Monitoring Kit",
+   "seoDescription": "Parker System 20 hydraulic condition monitoring kit: sizes Sensor size 0, 1 and 2, up to 420 bar. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Parker System 20 come in?",
+     "answer": "Parker lists the System 20 in sizes Sensor size 0, 1 and 2. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the System 20 rated for?",
+     "answer": "Parker catalogue FDHB200UK Section 36 (PDF 2007, modified 03/2015) gives maximum 420 bar (6000 psi). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the System 20?",
+     "answer": "The data sheet gives fluids: Mineral oils, water, water/oil emulsions; aggressive-fluid sensors with EPDM seals; fluid temperature Temperature reading -10 to +110 °C. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing System 20 on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact System 20 build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Parker System 20 units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Parker units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Inline flow/pressure/temperature sensors with portable analogue or electronic monitors (hydraulic condition monitoring)",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "System 20",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "FDHB200UK Section 36 (PDF 2007, modified 03/2015)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "380 l/min (size 2 sensor)",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "420 bar (6000 psi)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "Sensors 0.5–4.4 kg; monitors 1.4 kg",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Sensors: G3/8, G3/4, G1 1/4 (SAE threads available)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils, water, water/oil emulsions; aggressive-fluid sensors with EPDM seals",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "Temperature reading -10 to +110 °C",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Fluorocarbon (standard), EPDM (aggressive fluids)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "CE",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "Analogue monitor, oil, US GPM 1 and 2",
+    "Analogue monitor, oil, l/min 1 and 2 (dual flow scale 100 / 380 l/min)",
+    "Analogue monitor, water, US GPM 1 and 2",
+    "Analogue monitor, water, l/min 1 and 2",
+    "EM20 electronic monitor all sizes (auto-calibrated)",
+    "EM209000",
+    "FDHB200UK Section 36",
+    "FDHB200UKSection36",
+    "Inline sensor 0",
+    "Inline sensor 1",
+    "Inline sensor 2",
+    "Parker System 20",
+    "STI0144100",
+    "STI0148100",
+    "STI1144100",
+    "STI1148100",
+    "STI2144100",
+    "STI2148100",
+    "STM6211110",
+    "STM6211120",
+    "STM6611110",
+    "STM6611120",
+    "System 20",
+    "System20"
+   ],
+   "images": [
+    {
+     "file": "ih-pk-system20-1.jpg",
+     "alt": "Parker System 20 monitor and inline sensors",
+     "caption": "Maker image, Parker (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI0144100",
+     "position": 0,
+     "dimensions": {
+      "nominalSize": "0",
+      "maxBar": 420,
+      "weightKg": 0.5
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI1144100",
+     "position": 1,
+     "dimensions": {
+      "nominalSize": "1",
+      "maxBar": 420,
+      "weightKg": 3.5
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI2144100",
+     "position": 2,
+     "dimensions": {
+      "nominalSize": "2",
+      "maxBar": 420,
+      "weightKg": 4.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI0148100",
+     "position": 3,
+     "dimensions": {
+      "nominalSize": "0",
+      "maxBar": 420,
+      "weightKg": 0.5
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI1148100",
+     "position": 4,
+     "dimensions": {
+      "nominalSize": "1",
+      "maxBar": 420,
+      "weightKg": 3.5
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-INLINE-SENSOR-STI2148100",
+     "position": 5,
+     "dimensions": {
+      "nominalSize": "2",
+      "maxBar": 420,
+      "weightKg": 4.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-EM20-ELECTRONIC-MONITOR",
+     "position": 6,
+     "dimensions": {
+      "nominalSize": "all sizes (auto-calibrated)",
+      "weightKg": 1.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-ANALOGUE-MONITOR-OIL-L-MIN",
+     "position": 7,
+     "dimensions": {
+      "nominalSize": "1 and 2 (dual flow scale 100 / 380 l/min)",
+      "maxBar": 420,
+      "weightKg": 1.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-ANALOGUE-MONITOR-OIL-US-GPM",
+     "position": 8,
+     "dimensions": {
+      "nominalSize": "1 and 2",
+      "maxBar": 420,
+      "weightKg": 1.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-ANALOGUE-MONITOR-WATER-L-MIN",
+     "position": 9,
+     "dimensions": {
+      "nominalSize": "1 and 2",
+      "maxBar": 420,
+      "weightKg": 1.4
+     }
+    },
+    {
+     "partNumber": "IH-PK-SYSTEM20-ANALOGUE-MONITOR-WATER-US-GPM",
+     "position": 10,
+     "dimensions": {
+      "nominalSize": "1 and 2",
+      "maxBar": 420,
+      "weightKg": 1.4
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-PK-ICOUNTOS",
+   "slug": "parker-icountos-portable-particle-counter",
+   "title": "Parker iCountOS Portable Particle Counter",
+   "category": "fluid-condition-monitors",
+   "brandSlug": "parker",
+   "focusKeyword": "parker icountos",
+   "descriptionShort": "Parker iCountOS Portable Particle Counter. Genuine Parker, quoted by model code or part number.",
+   "descriptionLong": "<p>The <strong>Parker iCountOS Portable Particle Counter</strong> is a portable laser particle counter / oil sampler for hydraulic oils and fuels.</p><h3>Key features</h3><ul><li>Rugged storm-case portable unit with on-board data storage</li><li>Online (direct system connection) or offline (tank / bottle) sampling</li><li>Internal pump controls sample flow</li><li>Reports ISO 4406 codes and moisture</li></ul><h3>Technical data</h3><ul><li><strong>Maximum pressure:</strong> 350 bar (2.5–350 bar; above 2.5 bar requires pressure reducing valve ACC6NN027)</li><li><strong>Maximum flow:</strong> Sample flow 40–140 ml/min, controlled at 60 ml/min by internal pump</li><li><strong>Ports:</strong> Inlet 6 mm push-fit, drain 4 mm push-fit; RJ45 (IP68) LAN, WiFi up to 20 m indoors</li><li><strong>Hydraulic fluid:</strong> Mineral oils; petroleum-based fuels (web page)</li><li><strong>Fluid temperature:</strong> +5 to +80 °C</li><li><strong>Viscosity:</strong> 1–300 cSt</li><li><strong>Seals:</strong> Fluorocarbon (web page)</li><li><strong>Standards:</strong> ISO 4406:1999 reporting, ISO 11171 calibration (MTD) via ISO 11943 principles, NAS 0-12, IP54 open / IP67 closed, EMC EN61000-6-3 / 6-2, EN61010-1, CE</li><li><strong>Weight:</strong> 5.5 kg (web page)</li></ul><p>The table on this page lists every size with its rated figures, from Parker catalogue FDCB615UK (11/2014).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Part number</th><th>Operation</th><th>WiFi</th><th>Fluid</th><th>Calibration</th><th>Power-supply region</th></tr></thead><tbody><tr><td>IOS1210EUR</td><td>Offline (bottle/tank sampling)</td><td>No</td><td>Mineral</td><td>MTD</td><td>EUR</td></tr><tr><td>IOS1220EUR</td><td>Online (system connection, PRV + HP hose)</td><td>No</td><td>Mineral</td><td>MTD</td><td>EUR</td></tr><tr><td>IOS1211EUR</td><td>Offline</td><td>Yes</td><td>Mineral</td><td>MTD</td><td>EUR</td></tr><tr><td>IOS1221EUR</td><td>Online</td><td>Yes</td><td>Mineral</td><td>MTD</td><td>EUR</td></tr><tr><td>IOS1210US</td><td>Offline</td><td>No</td><td>Mineral</td><td>MTD</td><td>US</td></tr><tr><td>IOS1220US</td><td>Online</td><td>No</td><td>Mineral</td><td>MTD</td><td>US</td></tr><tr><td>IOS1221US</td><td>Online</td><td>Yes</td><td>Mineral</td><td>MTD</td><td>US</td></tr></tbody></table><p><strong>Key technical data (FDCB615UK)</strong></p><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Principle</td><td>Laser diode optical detection</td></tr><tr><td>Range</td><td>Up to ISO 22 (±1 ISO code); NAS 0-12</td></tr><tr><td>Measurement</td><td>30 s default run; 15 s logging; start-up 10 s</td></tr><tr><td>Moisture sensor</td><td>5–100 %RH</td></tr><tr><td>Operating temperature (unit)</td><td>-30 to +80 °C</td></tr><tr><td>Storage temperature</td><td>-40 to +80 °C</td></tr><tr><td>Recalibration</td><td>Recommended every 12 months</td></tr><tr><td>Dimensions (web page)</td><td>195 x 248 x 299 mm</td></tr></tbody></table><p><strong>Accessories</strong></p><table><thead><tr><th>Item</th><th>Part number</th></tr></thead><tbody><tr><td>Pressure reducing valve (std with IOS 1220)</td><td>ACC6NN027</td></tr><tr><td>RJ45 LAN cable</td><td>ACC6NN028</td></tr><tr><td>Hose kit bag UK/EUR/US</td><td>ACC6NN029UK / ACC6NN029EUR / ACC6NN029US</td></tr><tr><td>Carry strap (order with unit)</td><td>ACC6NN030</td></tr><tr><td>Low-pressure hoses 4/6 mm</td><td>ACC6NN031</td></tr><tr><td>High-pressure hose assembly (std with IOS 1220)</td><td>ACC6NN034</td></tr><tr><td>Power pack UK / EUR / US</td><td>ACC6NN040 / ACC6NN041 / ACC6NN042</td></tr><tr><td>Verification fluid</td><td>SER.MISC.067</td></tr></tbody></table><h3>Options</h3><ul><li>WiFi version</li><li>Online kit with PRV and HP hose</li><li>Carry strap</li></ul><h3>Applications</h3><ul><li>Off-road machinery</li><li>Industrial hydraulics</li><li>Power generation and wind</li><li>Fuel systems</li></ul><h3>Related Parker products</h3><ul><li><a href=\"/p/parker-system-20-hydraulic-condition-monitoring-kit\">Parker System 20 Hydraulic Condition Monitoring Kit</a></li></ul><h3>How to order</h3><p>Quote the full Parker model code, or the part number from the nameplate. Indus Hydraulics supplies genuine Parker units from the UAE across the GCC, the Middle East and Africa, and confirms price and lead time with the quotation.</p><p><em>Technical data: Parker catalogue FDCB615UK (11/2014). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Parker iCountOS Portable Particle Counter",
+   "seoDescription": "Parker iCountOS portable particle counter. Supplied from the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What pressure is the iCountOS rated for?",
+     "answer": "Parker catalogue FDCB615UK (11/2014) gives maximum 350 bar (2.5–350 bar; above 2.5 bar requires pressure reducing valve ACC6NN027). Ratings can differ by size and version, so check the row for your size in the table."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the iCountOS?",
+     "answer": "The data sheet gives fluids: Mineral oils; petroleum-based fuels (web page); fluid temperature +5 to +80 °C; viscosity 1–300 cSt. For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "Can you replace an existing iCountOS on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the model code and part number. We match the exact iCountOS build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Parker iCountOS units in the UAE?",
+     "answer": "Yes. Indus Hydraulics supplies genuine Parker units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Portable laser particle counter / oil sampler for hydraulic oils and fuels",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "iCountOS",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "FDCB615UK (11/2014)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum flow",
+     "value": "Sample flow 40–140 ml/min, controlled at 60 ml/min by internal pump",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "flow_rate_max"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "350 bar (2.5–350 bar; above 2.5 bar requires pressure reducing valve ACC6NN027)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "5.5 kg (web page)",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Inlet 6 mm push-fit, drain 4 mm push-fit; RJ45 (IP68) LAN, WiFi up to 20 m indoors",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils; petroleum-based fuels (web page)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "+5 to +80 °C",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Viscosity",
+     "value": "1–300 cSt",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Construction",
+     "label": "Seals",
+     "value": "Fluorocarbon (web page)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "ISO 4406:1999 reporting, ISO 11171 calibration (MTD) via ISO 11943 principles, NAS 0-12, IP54 open / IP67 closed, EMC EN61000-6-3 / 6-2, EN61010-1, CE",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "FDCB615UK",
+    "IOS1210EUR",
+    "IOS1210US",
+    "IOS1211EUR",
+    "IOS1220EUR",
+    "IOS1220US",
+    "IOS1221EUR",
+    "IOS1221US",
+    "Offline (bottle/tank sampling) EUR",
+    "Offline US",
+    "Offline WiFi EUR",
+    "Online (system connection, PRV + HP hose) EUR",
+    "Online US",
+    "Online WiFi EUR",
+    "Online WiFi US",
+    "Parker iCountOS",
+    "iCountOS"
+   ],
+   "images": [
+    {
+     "file": "ih-pk-icountos-1.jpg",
+     "alt": "Parker iCountOS portable particle monitor",
+     "caption": "Maker image, Parker (2026-12-06)"
+    },
+    {
+     "file": "ih-pk-icountos-2.jpg",
+     "alt": "Parker iCountOS, alternate view",
+     "caption": "Maker image, Parker (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1210EUR",
+     "position": 0,
+     "dimensions": {
+      "item": "Part number: IOS1210EUR"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1220EUR",
+     "position": 1,
+     "dimensions": {
+      "item": "Part number: IOS1220EUR"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1211EUR",
+     "position": 2,
+     "dimensions": {
+      "item": "Part number: IOS1211EUR"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1221EUR",
+     "position": 3,
+     "dimensions": {
+      "item": "Part number: IOS1221EUR"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1210US",
+     "position": 4,
+     "dimensions": {
+      "item": "Part number: IOS1210US"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1220US",
+     "position": 5,
+     "dimensions": {
+      "item": "Part number: IOS1220US"
+     }
+    },
+    {
+     "partNumber": "IH-PK-ICOUNTOS-IOS1221US",
+     "position": 6,
+     "dimensions": {
+      "item": "Part number: IOS1221US"
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": []
+}
