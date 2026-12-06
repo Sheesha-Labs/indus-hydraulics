@@ -41,6 +41,10 @@
  * from the maker's stock, not held in Dubai; their pages show the product's own
  * `leadTimeDays`, or "contact for availability" until a lead time is recorded.
  *
+ * `cranes-crane-systems` is exempt since 2026-12-06, on the founder's instruction that
+ * cranes are made-to-order enquiry pages: overhead, jib and light crane systems and their
+ * components are configured per job (span, lift, runway) and built to order.
+ *
  * Branded third-party ranges are COVERED, by decision (founder, 2026-10-11): the
  * Parker, Tompkins, Stucchi, Enerpac and other maker-branded listings added from
  * 2026-10-11 keep the ex-stock claim, because the stock will be held or air-freighted
@@ -69,7 +73,7 @@ export type CatalogueStockPosture = {
 export const CATALOGUE_STOCK_POSTURE: CatalogueStockPosture = {
   exStock: true,
   deliveryDays: 3,
-  exemptCategories: ['butterfly-valves', 'below-the-hook-lifting'],
+  exemptCategories: ['butterfly-valves', 'below-the-hook-lifting', 'cranes-crane-systems'],
 }
 
 /** What a page needs to know about one product to state its availability. */

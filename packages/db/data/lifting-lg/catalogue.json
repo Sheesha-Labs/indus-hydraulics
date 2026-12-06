@@ -89636,126 +89636,6 @@
    "crossReferences": []
   },
   {
-   "sku": "IH-LR-HO-WRP",
-   "slug": "wire-rope-puller-steel",
-   "title": "Wire Rope Puller — Steel",
-   "category": "chain-blocks-manual-hoists",
-   "focusKeyword": "wire rope puller",
-   "descriptionShort": "Wire Rope Puller, in 3 sizes, 8.3 mm to 16 mm, WLL 0.8 to 3.2 t. Indus part numbers, manufacturer's test certificate.",
-   "descriptionLong": "<p>Manual chain hoists for lifting and positioning loads by hand.</p><h3>Sizes and ratings</h3><p>3 sizes, 8.3 mm to 16 mm. Working load limit 0.8 to 3.2 t. Every size has its own Indus part number in the table below, with the loads in the unit the manufacturer rates them in.</p><h3>Choosing a size</h3><p>Choose on rated capacity, the lift you need and the headroom you have. Standard lift is supplied; longer lifts are made to order.</p><h3>Ordering</h3><p>Quote the Indus part number from the size table, or send the size and rating you need. Each consignment ships with the manufacturer's test certificate; say on the RFQ if your site needs anything more.</p>",
-   "seoTitle": "Wire Rope Puller Steel",
-   "seoDescription": "Wire Rope Puller: 3 sizes, 8.3 mm to 16 mm, WLL 0.8 to 3.2 t. Indus part numbers. Request a quote.",
-   "faqs": [
-    {
-     "question": "What sizes does the wire rope puller come in?",
-     "answer": "3 sizes, 8.3 mm to 16 mm. The size table lists each one with its Indus part number, ratings and dimensions."
-    },
-    {
-     "question": "What is the working load limit?",
-     "answer": "0.8 to 3.2 t, depending on size, as the manufacturer rates it. The WLL is the most the part may carry in service; proof and breaking loads are test figures and never working limits."
-    },
-    {
-     "question": "What does \"standard lift\" mean?",
-     "answer": "It is the lift the hoist is supplied with. Longer lifts are made to order; the table gives the extra weight each additional metre of lift adds."
-    },
-    {
-     "question": "Do the parts come with a test certificate?",
-     "answer": "Yes. Each consignment ships with the manufacturer's test certificate. For third-party certification or witnessed proof testing, say so on the RFQ."
-    }
-   ],
-   "specs": [
-    {
-     "group": "Identification",
-     "label": "Product type",
-     "value": "Wire Rope Puller",
-     "unit": null,
-     "position": 0,
-     "isFilterable": false,
-     "templateKey": "product_type"
-    },
-    {
-     "group": "Dimensions",
-     "label": "Size range",
-     "value": "8.3 mm to 16 mm",
-     "unit": null,
-     "position": 1,
-     "isFilterable": true,
-     "templateKey": "size_range"
-    },
-    {
-     "group": "Performance",
-     "label": "Working load limit",
-     "value": "0.8 to 3.2 t",
-     "unit": null,
-     "position": 2,
-     "isFilterable": true,
-     "templateKey": "wll_range"
-    },
-    {
-     "group": "Identification",
-     "label": "Sizes",
-     "value": "3",
-     "unit": null,
-     "position": 3,
-     "isFilterable": false,
-     "templateKey": "sizes_count"
-    },
-    {
-     "group": "Compliance",
-     "label": "Certification",
-     "value": "Manufacturer's test certificate",
-     "unit": null,
-     "position": 4,
-     "isFilterable": false,
-     "templateKey": "certification"
-    }
-   ],
-   "searchAliases": [
-    "chain block",
-    "chain hoist",
-    "manual hoist",
-    "chain pulley block",
-    "Wire Rope Puller in Steel WPS Type"
-   ],
-   "images": [],
-   "variants": [
-    {
-     "partNumber": "IH-LR-HO-WRP-8P3MM",
-     "position": 0,
-     "dimensions": {
-      "size": "8.3 mm",
-      "ropeSize": "8.3 mm",
-      "wllT": 0.8,
-      "wllKn": 0.284,
-      "weightKg": 6.8
-     }
-    },
-    {
-     "partNumber": "IH-LR-HO-WRP-11MM",
-     "position": 1,
-     "dimensions": {
-      "size": "11 mm",
-      "ropeSize": "11 mm",
-      "wllT": 1.6,
-      "wllKn": 0.412,
-      "weightKg": 12.8
-     }
-    },
-    {
-     "partNumber": "IH-LR-HO-WRP-16MM",
-     "position": 2,
-     "dimensions": {
-      "size": "16 mm",
-      "ropeSize": "16 mm",
-      "wllT": 3.2,
-      "wllKn": 0.441,
-      "weightKg": 23.4
-     }
-    }
-   ],
-   "crossReferences": []
-  },
-  {
    "sku": "IH-LR-BP-SEB",
    "slug": "swivel-eye-block",
    "title": "Swivel Eye Block",
@@ -138896,48 +138776,6 @@
    "crossReferences": []
   },
   {
-   "sku": "IH-LR-LC-VPLCSPL",
-   "slug": "vertical-plate-lifting-clamp-single-plate-locking",
-   "title": "Vertical Plate Lifting Clamp, Single Plate, Locking",
-   "category": "lifting-beam-clamps",
-   "focusKeyword": "vertical plate lifting clamp, single plate, locking",
-   "descriptionShort": "Vertical Plate Lifting Clamp, Single Plate, Locking. Specification confirmed on quotation.",
-   "descriptionLong": "<p>Plate clamps lift steel plate without drilling it; beam clamps give a lifting point on a steel beam.</p><h3>Sizes</h3><p>The size range is confirmed on the quotation — tell us the size or rating you need.</p><h3>Choosing a size</h3><p>Choose a plate clamp for the plate thickness range it grips and the orientation of the lift; choose a beam clamp for the flange width it adjusts to.</p><h3>Ordering</h3><p>Send the size, quantity and any standard you need met, and we will confirm the specification and lead time on the quotation.</p>",
-   "seoTitle": "Vertical Plate Lifting Clamp, Single Plate, Locking",
-   "seoDescription": "Vertical Plate Lifting Clamp, Single Plate, Locking. Request a quote.",
-   "faqs": [
-    {
-     "question": "Can one plate clamp handle any plate?",
-     "answer": "No. Each clamp grips a range of plate thickness — the jaw opening in the table — and is rated for a particular orientation. Use a horizontal clamp for plates lifted flat and a universal clamp where the plate is lifted vertically or turned."
-    }
-   ],
-   "specs": [
-    {
-     "group": "Identification",
-     "label": "Product type",
-     "value": "Vertical Plate Lifting Clamp, Single Plate, Locking",
-     "unit": null,
-     "position": 0,
-     "isFilterable": false,
-     "templateKey": "product_type"
-    }
-   ],
-   "searchAliases": [
-    "plate clamp",
-    "lifting clamp",
-    "beam clamp",
-    "PDQ Single Steel Plate Clamp"
-   ],
-   "images": [
-    {
-     "file": "ih-lr-lc-vplcspl-drawing-1.jpg",
-     "alt": "Vertical Plate Lifting Clamp, Single Plate, Locking — dimension drawing"
-    }
-   ],
-   "variants": [],
-   "crossReferences": []
-  },
-  {
    "sku": "IH-LR-BM-MDBG554203",
    "slug": "marine-double-bollard-gb-t-554-type-c-2",
    "title": "Marine Double Bollard GB/T 554-2008 Type C",
@@ -142541,7 +142379,6 @@
   "IH-LR-G10-SHBKEYERT",
   "IH-LR-G10-SSHBKLRT",
   "IH-LR-HK-CCH70AS",
-  "IH-LR-LC-VPLCSPL",
   "IH-LR-LP-FLDRWC",
   "IH-LR-MF-MDB",
   "IH-LR-MF-MLR",
