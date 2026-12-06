@@ -120,11 +120,19 @@ describe('VARIANT_DIMENSION_COLUMNS', () => {
       'ratedPsi',
       'maxPsi',
       'contPsi',
+      // Metric data sheets (Bosch Rexroth) head them "nominal pressure",
+      // "maximum pressure", "nominal volume", "flow", "torque", "power".
+      'nominalBar',
+      'maxBar',
+      'nominalVolumeL',
       'flowGpm',
       'maxFlowGpm',
+      'flowLpm',
       'ratedRpm',
       'maxRpm',
       'torqueLbIn',
+      'shaftTorqueNm',
+      'powerKw',
       'columnLoadLbs',
       // Gearbox and winch catalogues head these the same way — "Stages",
       // "T2max", "Line pull 1st layer", "Rope speed", "Rope diameter", "Rope
@@ -173,6 +181,7 @@ describe('text columns', () => {
       'item',
       'half',
       'bodySize',
+      'nominalSize',
       'mount',
       'shaft',
       'ports',
@@ -1284,5 +1293,42 @@ describe('tube columns', () => {
         { partNumber: 'IH-LF-1', dimensions: { insideDia: '39 +1.5', wall: '4.5' } },
       ])
     ).not.toBe('tube')
+  })
+})
+
+describe('metric equipment ratings', () => {
+  it('reads a bar / L/min valve row as equipment and keeps its columns in rating order', () => {
+    const rows = [v({ dimensions: { nominalSize: '6', maxBar: 350, flowLpm: 80, weightKg: 1.5 } })]
+    expect(variantTableKind(rows)).toBe('equipment')
+    expect(variantDimensionColumns(rows).map((c) => c.key)).toEqual([
+      'maxBar',
+      'flowLpm',
+      'weightKg',
+    ])
+  })
+
+  it('orders a metric pump row: displacement, pressures, flow, speed, torque, power', () => {
+    const rows = [
+      v({
+        dimensions: {
+          powerKw: 30,
+          shaftTorqueNm: 100,
+          maxRpm: 3000,
+          flowLpm: 90,
+          maxBar: 450,
+          nominalBar: 400,
+          displacementCc: 28,
+        },
+      }),
+    ]
+    expect(variantDimensionColumns(rows).map((c) => c.key)).toEqual([
+      'displacementCc',
+      'nominalBar',
+      'maxBar',
+      'flowLpm',
+      'maxRpm',
+      'shaftTorqueNm',
+      'powerKw',
+    ])
   })
 })

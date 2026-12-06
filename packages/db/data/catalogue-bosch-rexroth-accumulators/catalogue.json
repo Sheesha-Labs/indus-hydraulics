@@ -1,0 +1,1028 @@
+{
+ "source": "Maker catalogue 2026-12-06 — Bosch Rexroth data sheets (accumulators)",
+ "imageDir": "",
+ "brandSlug": "bosch-rexroth",
+ "specTemplateSlug": "accumulator-spec",
+ "categories": [
+  {
+   "slug": "seals-accessories",
+   "name": "Seals & Accessories",
+   "parentSlug": null,
+   "position": 0,
+   "shortDescription": "",
+   "seoTitle": "Seals & Accessories",
+   "seoDescription": "",
+   "focusKeyword": "seals & accessories"
+  },
+  {
+   "slug": "hydraulic-accumulators",
+   "name": "Hydraulic Accumulators",
+   "parentSlug": "seals-accessories",
+   "position": 5,
+   "shortDescription": "Bladder and diaphragm accumulators and complete accumulator stations for energy storage, pulsation damping and emergency functions.",
+   "seoTitle": "Hydraulic Accumulators: Bladder, Diaphragm & Stations",
+   "seoDescription": "Bladder and diaphragm hydraulic accumulators and accumulator stations, with volumes and pressure ratings for every size. Request a quote.",
+   "focusKeyword": "hydraulic accumulator",
+   "bands": {
+    "hero": {
+     "intro": "An accumulator stores oil under nitrogen pressure and gives it back on demand. It covers peak flows so a smaller pump will do, damps pump pulsation and pressure shocks, makes up leakage, and keeps emergency functions working when the pump stops. Bladder accumulators cover large volumes. Diaphragm accumulators are compact and suit high pressure ratios. Accumulator stations come as a complete safety and shut-off block."
+    },
+    "guidance": {
+     "eyebrow": "Choosing",
+     "heading": "Volume, pressure and pre-charge",
+     "body": "Size the volume from the oil you need between the maximum and minimum working pressure. Pick a pressure rating above the system relief setting, and a pre-charge of about 90% of the minimum working pressure for energy storage. Accumulators are pressure vessels and must meet the rules of the country they are installed in. Tell us where the accumulator will go and we supply the right certification."
+    },
+    "faq": {
+     "heading": "Common questions",
+     "items": [
+      {
+       "q": "Bladder or diaphragm accumulator?",
+       "a": "Bladder accumulators cover larger volumes and high flow rates. Diaphragm accumulators are compact, tolerate higher ratios between maximum pressure and pre-charge, and suit small volumes and pulsation damping."
+      },
+      {
+       "q": "What gas is used to pre-charge an accumulator?",
+       "a": "Dry nitrogen only. Never use oxygen or compressed air: mixed with oil under pressure, they can ignite."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "products": [
+  {
+   "sku": "IH-RX-ABSBG",
+   "slug": "bosch-rexroth-absbg-accumulator-station-series-1x-2x",
+   "title": "Bosch Rexroth ABSBG Accumulator Station, Series 1X/2X",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth absbg",
+   "descriptionShort": "Bosch Rexroth ABSBG Accumulator Station, Series 1X/2X. 14 sizes (0.7 to 50.0); up to 350 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth ABSBG Accumulator Station, Series 1X/2X</strong> is an accumulator station: displacements of Accumulator volume 0.7 … 50 l, rated up to 350 bar and flows up to 900 L/min.</p><h3>Key features</h3><ul><li>Ready-assembled: accumulator, shut-off block with shut-off cock, type-examination-tested relief valve and drain valve, gauge, console</li><li>Glycerin-filled gauge marked red at the maximum permissible pressure</li><li>Console can be welded or bolted to the machine frame</li><li>Prepared for external equipotential bonding</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.7, 1.4, 2.0, 2.8, 3.5, 1.0, 2.5, 4.0, 6.0, 10.0, 20.0, 24.0, 32.0, 50.0</li><li><strong>Displacement:</strong> Accumulator volume 0.7 … 50 l</li><li><strong>Maximum pressure:</strong> 350 bar (shut-off block; accumulators 1–6 l bladder and 0.7–3.5 l diaphragm); 330 bar (bladder 10–50 l)</li><li><strong>Maximum flow:</strong> 900 l/min (bladder 10–50 l)</li><li><strong>Mounting:</strong> Console for welding or bolting (assembly kit A / clamp B for 2X; console K for 1X)</li><li><strong>Ports:</strong> Shut-off block ABZSS NG10/20/30 per RE 50131 (ports P, T, M1, M2)</li><li><strong>Actuation:</strong> Drain valve manual, or manual plus solenoid 24 V DC; IP65 with mating connector</li><li><strong>Hydraulic fluid:</strong> Hydraulic oil to DIN 51524 (HL, HLP); HETG, HEES, HEPG (VDMA 24568)</li><li><strong>Fluid temperature:</strong> –15 … +80 °C (NBR bladder), –32 … +80 °C (ECO bladder) for 2X; –10 … +80 °C (NBR diaphragm), –35 … +80 °C (ECO) for 1X; ambient –15 … +65 °C</li><li><strong>Filtration:</strong> Cleanliness class 20/18/15 to ISO 4406 (c)</li><li><strong>Seals:</strong> Shut-off block FKM (NBR on request); accumulator NBR</li><li><strong>Standards:</strong> PED 2014/68/EU, SELO (China), EAC (Russia, 2X) / GOST (1X), EN 60529 IP65, DIN 51524</li><li><strong>Weight:</strong> 14 … 170 kg (2X standard program)</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 50136 (2019-01).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Accumulator volume (l)</th><th>Accumulator</th><th>Relief valve settings (standard program) (bar)</th><th>Shut-off block DN</th><th>~Qmax DBDS relief valve (l/min)</th><th>Mounting type</th></tr></thead><tbody><tr><td>1.0</td><td>Bladder HAB (2X)</td><td>100 / 140 / 210 / 330</td><td>10</td><td>25 (100 bar) / 52</td><td>B</td></tr><tr><td>2.5</td><td>Bladder HAB (2X)</td><td>100 / 140 / 210 / 330</td><td>10</td><td>25 / 52</td><td>B</td></tr><tr><td>4.0</td><td>Bladder HAB (2X)</td><td>100 / 140 / 210 / 330</td><td>10</td><td>25 / 52</td><td>A</td></tr><tr><td>6.0</td><td>Bladder HAB (2X)</td><td>330</td><td>10</td><td>52</td><td>A</td></tr><tr><td>10.0</td><td>Bladder HAB (2X)</td><td>210 / 330</td><td>20</td><td>140</td><td>A</td></tr><tr><td>20.0</td><td>Bladder HAB (2X)</td><td>210 / 330</td><td>20</td><td>140</td><td>A</td></tr><tr><td>24.0</td><td>Bladder HAB (2X)</td><td>210 / 330</td><td>20</td><td>140</td><td>A</td></tr><tr><td>32.0</td><td>Bladder HAB (2X)</td><td>315</td><td>30</td><td>165</td><td>A</td></tr><tr><td>50.0</td><td>Bladder HAB (2X)</td><td>315</td><td>30</td><td>165</td><td>A</td></tr></tbody></table><p><strong>ABSBG-1X with diaphragm accumulator (RE 50135/2016-07)</strong></p><table><thead><tr><th>Accumulator volume (l)</th><th>Accumulator</th><th>Effective gas volume (l)</th><th>Max. flow (l/min)</th><th>Max. operating pressure (bar)</th></tr></thead><tbody><tr><td>0.7</td><td>Diaphragm HAD (1X)</td><td>0.75</td><td>40</td><td>350</td></tr><tr><td>1.4</td><td>Diaphragm HAD (1X)</td><td>1.4</td><td>40</td><td>350</td></tr><tr><td>2.0</td><td>Diaphragm HAD (1X)</td><td>1.95</td><td>60</td><td>350</td></tr><tr><td>2.8</td><td>Diaphragm HAD (1X)</td><td>2.7</td><td>60</td><td>350</td></tr><tr><td>3.5</td><td>Diaphragm HAD (1X)</td><td>3.5</td><td>60</td><td>350</td></tr></tbody></table><h3>Controls</h3><ul><li>M – manual unloading (drain valve)</li><li>E – manual and electro-magnetic unloading, 24 V DC (G24)</li></ul><h3>Options</h3><ul><li>Manual or electrically operated drain valve</li><li>Relief settings 100–330 bar</li><li>China (SELO) and Russia (EAC) acceptance variants</li><li>Bar/MPa or bar/psi gauge scale</li><li>High-flow stations (RE 50136 p.9)</li></ul><h3>Reading the type code</h3><p>A typical ABSBG type code reads <strong>ABSBG-2X/B32,0N-CE/30E315G24V/A6MDC</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> ABSBG – accumulator station</li><li><strong>02</strong> 2X (1X for diaphragm version)</li><li><strong>03</strong> B bladder accumulator to RE 50171 (M diaphragm to RE 50150 for 1X)</li><li><strong>04</strong> Accumulator volume in litres</li><li><strong>05</strong> N – NBR bladder</li><li><strong>06</strong> Acceptance: CE (2014/68/EU), 534 (SELO China), EAC (Russia), BA (operating instructions)</li><li><strong>07</strong> Shut-off block ABZSS: 10 (relief 6E), 20 (10E), 30 (20E), 31 (SO30, 30E)</li><li><strong>08</strong> Unloading: E manual + electro-magnetic; M manual</li><li><strong>09</strong> Relief valve setting: 100, 140, 210, 315, 330 bar</li><li><strong>10</strong> G24 – 24 V DC</li><li><strong>11</strong> V – FKM seals</li><li><strong>12</strong> Mounting: A assembly kit (console C), B clamp (2X); K console (1X)</li><li><strong>13</strong> 6 – ABZMM pressure gauge DN63 to RE 50205</li><li><strong>14</strong> Gauge scale: M bar/MPa, P bar/psi</li></ul><h3>Applications</h3><ul><li>Turn-key accumulator installation for industrial hydraulic power units</li><li>Energy storage and emergency reserve with code-compliant safety equipment</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-hab-bladder-accumulator-series-6x\">Bosch Rexroth HAB Bladder Accumulator, Series 6X</a></li><li><a href=\"/p/bosch-rexroth-had-diaphragm-accumulator-series-1x-2x\">Bosch Rexroth HAD Diaphragm Accumulator, Series 1X/2X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 50136 (2019-01). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth ABSBG Accumulator Station",
+   "seoDescription": "Bosch Rexroth ABSBG accumulator station: 14 sizes (0.7 to 50.0), up to 350 bar. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth ABSBG come in?",
+     "answer": "Bosch Rexroth lists the ABSBG in 14 sizes (0.7 to 50.0), covering Accumulator volume 0.7 … 50 l. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the ABSBG rated for?",
+     "answer": "Bosch Rexroth rates the ABSBG at 350 bar (shut-off block; accumulators 1–6 l bladder and 0.7–3.5 l diaphragm); 330 bar (bladder 10–50 l) maximum, per data sheet RE 50136 (2019-01). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which controls are available for the ABSBG?",
+     "answer": "Rexroth offers M – manual unloading (drain valve) and E – manual and electro-magnetic unloading, 24 V DC (G24). The control is part of the type code. Tell us what the machine needs and we confirm the build."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the ABSBG?",
+     "answer": "The data sheet gives fluids: Hydraulic oil to DIN 51524 (HL, HLP); HETG, HEES, HEPG (VDMA 24568); fluid temperature –15 … +80 °C (NBR bladder), –32 … +80 °C (ECO bladder) for 2X; –10 … +80 °C (NBR diaphragm), –35 … +80 °C (ECO) for 1X; ambient –15 … +65 °C; cleanliness Cleanliness class 20/18/15 to ISO 4406 (c). For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an ABSBG type code?",
+     "answer": "A typical code is ABSBG-2X/B32,0N-CE/30E315G24V/A6MDC. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing ABSBG on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the type code and material number. We match the exact ABSBG build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth ABSBG units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Accumulator station: hydro-pneumatic accumulator with ABZSS shut-off/safety block, pressure gauge and console",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "ABSBG, series 1X/2X",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 50136 (2019-01)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "0.7, 1.4, 2.0, 2.8, 3.5, 1.0, 2.5, 4.0, 6.0, 10.0, 20.0, 24.0, 32.0, 50.0",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "350 bar (shut-off block; accumulators 1–6 l bladder and 0.7–3.5 l diaphragm); 330 bar (bladder 10–50 l)",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "Shut-off block FKM (NBR on request); accumulator NBR",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "14 … 170 kg (2X standard program)",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Shut-off block ABZSS NG10/20/30 per RE 50131 (ports P, T, M1, M2)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Hydraulic oil to DIN 51524 (HL, HLP); HETG, HEES, HEPG (VDMA 24568)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–15 … +80 °C (NBR bladder), –32 … +80 °C (ECO bladder) for 2X; –10 … +80 °C (NBR diaphragm), –35 … +80 °C (ECO) for 1X; ambient –15 … +65 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Filtration",
+     "value": "Cleanliness class 20/18/15 to ISO 4406 (c)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "PED 2014/68/EU, SELO (China), EAC (Russia, 2X) / GOST (1X), EN 60529 IP65, DIN 51524",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "ABSBG",
+    "ABSBG-1X/M 1,4N-CE /10E330G 24V/K6M DC",
+    "ABSBG-1X/M 1,4N-CE /10M140 V/K6M DC",
+    "ABSBG-2X/B 1,0N-BA /10E330G 24V/B6M DC",
+    "ABSBG-2X/B 1,0N-BA /10M100 V/B6M DC",
+    "ABSBG-2X/B 1,0N-BA /10M330 V/B6M DC",
+    "ABSBG-2X/B 2,5N-CE /10M330 V/B6M DC",
+    "ABSBG-2X/B 4,0N-CE /10M330 V/A6M DC",
+    "ABSBG-2X/B 6,0N-CE /10M330 V/A6M DC",
+    "ABSBG-2X/B10,0N-CE /20E330G 24V/A6M DC",
+    "ABSBG-2X/B10,0N-CE /20M330 V/A6M DC",
+    "ABSBG-2X/B20,0N-CE /20M330 V/A6M DC",
+    "ABSBG-2X/B24,0N-CE /20M330 V/A6M DC",
+    "ABSBG-2X/B32,0N-CE /30E315G 24V/A6M DC",
+    "ABSBG-2X/B32,0N-CE /30M315 V/A6M DC",
+    "ABSBG-2X/B32,0N-CE/30E315G24V/A6MDC",
+    "ABSBG-2X/B50,0N-CE /30E315G 24V/A6M DC",
+    "ABSBG-2X/B50,0N-CE /30M315 V/A6M DC",
+    "R901280004",
+    "R901280013",
+    "R901450000",
+    "R901450003",
+    "R901450007",
+    "R901450011",
+    "R901450013",
+    "R901450015",
+    "R901450016",
+    "R901450017",
+    "R901450057",
+    "R901450067",
+    "R901450070",
+    "R901450071",
+    "R901450116",
+    "R901454612",
+    "RE 50136",
+    "RE50136",
+    "Rexroth ABSBG"
+   ],
+   "images": [
+    {
+     "file": "ih-rx-absbg-1.jpg",
+     "alt": "Bosch Rexroth ABSBG accumulator station, accumulator station: blue accumulator clamped in a steel console above a shut-off",
+     "caption": "Maker image, Bosch Rexroth (2026-12-06)"
+    },
+    {
+     "file": "ih-rx-absbg-2.jpg",
+     "alt": "Bosch Rexroth ABSBG-1X station with diaphragm accumulator, shut-off block and gauge",
+     "caption": "Maker image, Bosch Rexroth (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-RX-ABSBG-1-0",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "maxBar": 350,
+      "flowLpm": 240,
+      "weightKg": 14,
+      "item": "Accumulator volume: 1.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-2-5",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "maxBar": 350,
+      "flowLpm": 450,
+      "weightKg": 18,
+      "item": "Accumulator volume: 2.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-4-0",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "maxBar": 350,
+      "flowLpm": 450,
+      "weightKg": 28,
+      "item": "Accumulator volume: 4.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-6-0",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 6,
+      "maxBar": 350,
+      "flowLpm": 450,
+      "weightKg": 31,
+      "item": "Accumulator volume: 6.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-10-0",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "maxBar": 330,
+      "flowLpm": 900,
+      "weightKg": 49,
+      "item": "Accumulator volume: 10.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-20-0",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "maxBar": 330,
+      "flowLpm": 900,
+      "weightKg": 75,
+      "item": "Accumulator volume: 20.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-24-0",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "maxBar": 330,
+      "flowLpm": 900,
+      "weightKg": 83,
+      "item": "Accumulator volume: 24.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-32-0",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "maxBar": 330,
+      "flowLpm": 900,
+      "weightKg": 132,
+      "item": "Accumulator volume: 32.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-ABSBG-50-0",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "maxBar": 330,
+      "flowLpm": 900,
+      "weightKg": 170,
+      "item": "Accumulator volume: 50.0 l"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-HAB-6X",
+   "slug": "bosch-rexroth-hab-bladder-accumulator-series-6x",
+   "title": "Bosch Rexroth HAB Bladder Accumulator, Series 6X",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth hab",
+   "descriptionShort": "Bosch Rexroth HAB Bladder Accumulator, Series 6X. 9 sizes (1 to 50); up to 200 bar. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth HAB Bladder Accumulator, Series 6X</strong> is a bladder accumulator: displacements of Nominal volume 1 … 50 l, rated up to 200 bar and flows up to 900 L/min.</p><h3>Key features</h3><ul><li>Seamless high-strength steel shell with replaceable elastic bladder</li><li>Oil valve in the fluid port closes when gas pressure exceeds fluid pressure, protecting the bladder</li><li>Gas valve parts (cap, insert, body, O-ring) replaceable individually</li><li>Primed blue finish RAL 5010</li><li>Delivered without pre-charge as standard</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 1, 2.5, 4, 6, 10, 20, 24, 32, 50</li><li><strong>Displacement:</strong> Nominal volume 1 … 50 l</li><li><strong>Maximum pressure:</strong> 350 bar (1–6 l); 330 bar (10–50 l); low-pressure versions 10/20/30/50 bar on request</li><li><strong>Maximum flow:</strong> 900 l/min (10–50 l)</li><li><strong>Mounting:</strong> Clamping collars and console; fluid connection at bottom (other positions on request)</li><li><strong>Ports:</strong> G3/4, G1 1/4, G2 pipe thread with radial sealing surface; 2&quot; SAE high-pressure flange on request; gas valve ISO 4570 8V1 (5/8&quot;-18 UNF on request)</li><li><strong>Hydraulic fluid:</strong> Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG/HEES/HEPG (ISO 15380, FKM); HFDU/HFDR (ISO 12922, FKM); HFC (NBR, TNBR)</li><li><strong>Fluid temperature:</strong> NBR –15 … +80 °C; FKM –20 … +80 °C; TNBR –30 … +80 °C; ECO –32 … +80 °C</li><li><strong>Filtration:</strong> Cleanliness class 20/18/15 to ISO 4406 (c)</li><li><strong>Seals:</strong> Bladder NBR (standard), TNBR, ECO, FKM</li><li><strong>Standards:</strong> PED 2014/68/EU, NR13 (Brazil) option, ISO 4570 gas valve, ISO 4406, DIN 51524</li><li><strong>Weight:</strong> 7 … 123 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 50171 (2024-03).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Effective gas volume (l)</th><th>Max. operating pressure (preferred) (bar)</th><th>Fluid connection</th></tr></thead><tbody><tr><td>1</td><td>1.0</td><td>350</td><td>G3/4 (G05)</td></tr><tr><td>2.5</td><td>2.4</td><td>350</td><td>G1 1/4 (G07)</td></tr><tr><td>4</td><td>3.7</td><td>350</td><td>G1 1/4 (G07)</td></tr><tr><td>6</td><td>5.9</td><td>350</td><td>G1 1/4 (G07)</td></tr><tr><td>10</td><td>9.2</td><td>330</td><td>G2 (G09); 2&quot; SAE flange (S19) on request</td></tr><tr><td>20</td><td>18.1</td><td>330</td><td>G2 (G09); 2&quot; SAE flange (S19) on request</td></tr><tr><td>24</td><td>24.5</td><td>330</td><td>G2 (G09); 2&quot; SAE flange (S19) on request</td></tr><tr><td>32</td><td>33.4</td><td>330</td><td>G2 (G09); 2&quot; SAE flange (S19) on request</td></tr><tr><td>50</td><td>48.7</td><td>330</td><td>G2 (G09); 2&quot; SAE flange (S19) on request</td></tr></tbody></table><p><strong>Low-pressure versions (on request, RE 50171/2024-03)</strong></p><table><thead><tr><th>Max. operating pressure (bar)</th><th>Δpdyn (bar)</th></tr></thead><tbody><tr><td>50</td><td>36</td></tr><tr><td>30</td><td>21</td></tr><tr><td>20</td><td>14</td></tr><tr><td>10</td><td>7</td></tr></tbody></table><h3>Options</h3><ul><li>Bladder materials NBR, TNBR, ECO, FKM</li><li>SAE flange fluid connection for 10–50 l</li><li>Low-pressure versions 10–50 bar</li><li>Pre-charged on request</li><li>Clamps, consoles, charging and test device (accessories in data sheet)</li></ul><h3>Reading the type code</h3><p>A typical HAB type code reads <strong>HAB10-330-6X/0G09G-2N111-CE</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> HAB – bladder-type accumulator</li><li><strong>02</strong> Nominal volume 1, 2.5, 4, 6, 10, 20, 24, 32, 50 l</li><li><strong>03</strong> Max. operating pressure: 350 (1–6 l), 330 (10–50 l; 1–6 l on request), 50/30/20/10 bar on request</li><li><strong>04</strong> Component series 6X</li><li><strong>05</strong> Pre-filling pressure: 0 bar standard; &gt;0 on request</li><li><strong>06</strong> Fluid connection: G05 G3/4, G07 G1 1/4, G09 G2, S19 2&quot; SAE flange</li><li><strong>07</strong> G pipe thread with radial sealing surface; F flange with axial sealing surface</li><li><strong>08</strong> Gas port: 2 = ISO 4570 8V1; 3 = 5/8&quot;-18 UNF</li><li><strong>09</strong> Bladder: N NBR, T TNBR, E ECO, F FKM</li><li><strong>10–12</strong> Steel reservoir, uncoated inside, steel fluid connection (code 1)</li><li><strong>13</strong> Approval: CE (PED 2014/68/EU), CE+NR13; BA for 1 l</li><li><strong>14</strong> * plain-text details</li></ul><h3>Applications</h3><ul><li>Energy storage in intermittent-duty systems</li><li>Emergency energy reserve</li><li>Leakage compensation</li><li>Shock and vibration damping</li><li>Volume compensation for pressure/temperature changes</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-had-diaphragm-accumulator-series-1x-2x\">Bosch Rexroth HAD Diaphragm Accumulator, Series 1X/2X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 50171 (2024-03). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth HAB Bladder Accumulator",
+   "seoDescription": "Bosch Rexroth HAB bladder accumulator: 9 sizes (1 to 50), up to 200 bar. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth HAB come in?",
+     "answer": "Bosch Rexroth lists the HAB in 9 sizes (1 to 50), covering Nominal volume 1 … 50 l. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HAB rated for?",
+     "answer": "Bosch Rexroth rates the HAB at 350 bar (1–6 l); 330 bar (10–50 l); low-pressure versions 10/20/30/50 bar on request maximum, per data sheet RE 50171 (2024-03). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the HAB?",
+     "answer": "The data sheet gives fluids: Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG/HEES/HEPG (ISO 15380, FKM); HFDU/HFDR (ISO 12922, FKM); HFC (NBR, TNBR); fluid temperature NBR –15 … +80 °C; FKM –20 … +80 °C; TNBR –30 … +80 °C; ECO –32 … +80 °C; cleanliness Cleanliness class 20/18/15 to ISO 4406 (c). For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an HAB type code?",
+     "answer": "A typical code is HAB10-330-6X/0G09G-2N111-CE. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing HAB on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the type code and material number. We match the exact HAB build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth HAB units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Hydro-pneumatic bladder-type accumulator, seamless steel shell",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HAB, series 6X",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 50171 (2024-03)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "1, 2.5, 4, 6, 10, 20, 24, 32, 50",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "350 bar (1–6 l); 330 bar (10–50 l); low-pressure versions 10/20/30/50 bar on request",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "Bladder NBR (standard), TNBR, ECO, FKM",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "7 … 123 kg",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "G3/4, G1 1/4, G2 pipe thread with radial sealing surface; 2\" SAE high-pressure flange on request; gas valve ISO 4570 8V1 (5/8\"-18 UNF on request)",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG/HEES/HEPG (ISO 15380, FKM); HFDU/HFDR (ISO 12922, FKM); HFC (NBR, TNBR)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "NBR –15 … +80 °C; FKM –20 … +80 °C; TNBR –30 … +80 °C; ECO –32 … +80 °C",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Filtration",
+     "value": "Cleanliness class 20/18/15 to ISO 4406 (c)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "PED 2014/68/EU, NR13 (Brazil) option, ISO 4570 gas valve, ISO 4406, DIN 51524",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "HAB",
+    "HAB1-350-6X/0G05G-2N111-BA",
+    "HAB10-330-6X/0G09G-2N111-CE",
+    "HAB2.5-350-6X/0G07G-2N111-CE",
+    "HAB20-330-6X/0G09G-2N111-CE",
+    "HAB24-330-6X/0G09G-2N111-CE",
+    "HAB32-330-6X/0G09G-2N111-CE",
+    "HAB4-350-6X/0G07G-2N111-CE",
+    "HAB50-330-6X/0G09G-2N111-CE",
+    "HAB6-350-6X/0G07G-2N111-CE",
+    "R901435300",
+    "R901435301",
+    "R901435302",
+    "R901435303",
+    "R901435304",
+    "R901435305",
+    "R901435306",
+    "R901435307",
+    "R901435308",
+    "RE 50171",
+    "RE50171",
+    "Rexroth HAB"
+   ],
+   "images": [
+    {
+     "file": "ih-rx-hab-6x-1.jpg",
+     "alt": "Bosch Rexroth HAB bladder-type accumulator, tall cylindrical blue shell with gas valve on top",
+     "caption": "Maker image, Bosch Rexroth (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-RX-HAB-6X-1",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "maxBar": 200,
+      "flowLpm": 240,
+      "weightKg": 7,
+      "item": "Nominal volume: 1 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-2-5",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 2.5,
+      "maxBar": 200,
+      "flowLpm": 450,
+      "weightKg": 10,
+      "item": "Nominal volume: 2.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-4",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 4,
+      "maxBar": 200,
+      "flowLpm": 450,
+      "weightKg": 16.5,
+      "item": "Nominal volume: 4 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-6",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 6,
+      "maxBar": 200,
+      "flowLpm": 450,
+      "weightKg": 20,
+      "item": "Nominal volume: 6 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-10",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 10,
+      "maxBar": 125,
+      "flowLpm": 900,
+      "weightKg": 32,
+      "item": "Nominal volume: 10 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-20",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 20,
+      "maxBar": 125,
+      "flowLpm": 900,
+      "weightKg": 53,
+      "item": "Nominal volume: 20 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-24",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 24,
+      "maxBar": 125,
+      "flowLpm": 900,
+      "weightKg": 61,
+      "item": "Nominal volume: 24 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-32",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 32,
+      "maxBar": 125,
+      "flowLpm": 900,
+      "weightKg": 85,
+      "item": "Nominal volume: 32 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAB-6X-50",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 50,
+      "maxBar": 125,
+      "flowLpm": 900,
+      "weightKg": 123,
+      "item": "Nominal volume: 50 l"
+     }
+    }
+   ],
+   "crossReferences": []
+  },
+  {
+   "sku": "IH-RX-HAD",
+   "slug": "bosch-rexroth-had-diaphragm-accumulator-series-1x-2x",
+   "title": "Bosch Rexroth HAD Diaphragm Accumulator, Series 1X/2X",
+   "category": "hydraulic-accumulators",
+   "brandSlug": "bosch-rexroth",
+   "focusKeyword": "bosch rexroth had",
+   "descriptionShort": "Bosch Rexroth HAD Diaphragm Accumulator, Series 1X/2X. 11 sizes (0.075 to 3.5); 350 bar maximum. Genuine Rexroth, quoted by type code or material number.",
+   "descriptionLong": "<p>The <strong>Bosch Rexroth HAD Diaphragm Accumulator, Series 1X/2X</strong> is a diaphragm accumulator: displacements of Nominal volume 0.075 … 3.5 l and rated 350 bar maximum.</p><h3>Key features</h3><ul><li>Welded steel vessel with elastomer diaphragm and closing button separating gas and fluid sides</li><li>Gas side charged with nitrogen of at least class 4.0</li><li>Painted glossy black finish</li><li>Units up to 1.0 l need no CE declaration under PED 2014/68/EU; 1.4–3.5 l carry CE</li><li>Recommended maximum hydraulic pressure is four times the gas pre-charge (eight times on request with filler)</li></ul><h3>Technical data</h3><ul><li><strong>Sizes:</strong> 0.075, 0.16, 0.35, 0.5, 0.6, 0.7, 1.0, 1.4, 2.0, 2.8, 3.5</li><li><strong>Displacement:</strong> Nominal volume 0.075 … 3.5 l</li><li><strong>Maximum pressure:</strong> 350 bar</li><li><strong>Maximum flow:</strong> 60 l/min (recommended maximum, largest sizes)</li><li><strong>Mounting:</strong> With clamps or via stud end connectors; any installation position, preferably fluid connection at bottom</li><li><strong>Ports:</strong> Fluid connection M14×1.5 (Z04), M18×1.5 (Z06), M22×1.5 (Z08), G1/2 (G04), G3/4 (G05); gas port M28×1.5</li><li><strong>Hydraulic fluid:</strong> Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG, HEES, HEPG (ISO 15380, FKM); HFDU, HFDR (FKM); HFC (NBR)</li><li><strong>Fluid temperature:</strong> –15 … +80 °C (NBR); –35 … +80 °C (ECO); –10 … +80 °C (FKM)</li><li><strong>Filtration:</strong> Cleanliness class 20/18/15 to ISO 4406 (c)</li><li><strong>Seals:</strong> Diaphragm NBR (standard), ECO, FKM</li><li><strong>Standards:</strong> PED 2014/68/EU, ISO 4406, DIN 51524, EN ISO 4413</li><li><strong>Weight:</strong> ~0.7 … ~11.8 kg</li></ul><p>The table on this page lists every size with its rated figures, from Bosch Rexroth data sheet RE 50150 (2025-11-12).</p><p><strong>Further data by size</strong></p><table><thead><tr><th>Nominal volume (l)</th><th>Effective gas volume (l)</th><th>Max. operating pressure (bar)</th><th>Component series</th><th>Port code / type of mounting</th></tr></thead><tbody><tr><td>0.075</td><td>0.075</td><td>250</td><td>1X</td><td>G04 (G1/2) C / Z04 (M14×1.5) F</td></tr><tr><td>0.16</td><td>0.16</td><td>250</td><td>1X</td><td>Z06 (M18×1.5) A/F; G04 (G1/2) C</td></tr><tr><td>0.35</td><td>0.32</td><td>160</td><td>1X</td><td>Z06 A; G04 A</td></tr><tr><td>0.35</td><td>0.32</td><td>210</td><td>1X</td><td>Z06 C; G04 C</td></tr><tr><td>0.35</td><td>0.32</td><td>250</td><td>1X</td><td>G04 C</td></tr><tr><td>0.5</td><td>0.48</td><td>160</td><td>1X</td><td>Z06 C/A; G04 A</td></tr><tr><td>0.5</td><td>0.48</td><td>250</td><td>2X</td><td>Z06 C; G04 C</td></tr><tr><td>0.6</td><td>0.6</td><td>330</td><td>1X</td><td>G04 C</td></tr><tr><td>0.7</td><td>0.75</td><td>180</td><td>1X</td><td>Z06 C/A; G04 A</td></tr><tr><td>0.7</td><td>0.75</td><td>210</td><td>1X</td><td>G04 C/E</td></tr><tr><td>0.7</td><td>0.75</td><td>250</td><td>1X</td><td>G04 C/A/E; Z06 A</td></tr><tr><td>0.7</td><td>0.75</td><td>350</td><td>2X</td><td>G04 C/E</td></tr><tr><td>1.0</td><td>1.0</td><td>200</td><td>1X</td><td>G04 C/E; Z08 (M22×1.5) C</td></tr><tr><td>1.0</td><td>1.0</td><td>250</td><td>1X</td><td>G04 C</td></tr><tr><td>1.4</td><td>1.4</td><td>140</td><td>1X</td><td>G04 C/E</td></tr><tr><td>1.4</td><td>1.4</td><td>250</td><td>1X</td><td>G04 C/E; Z08 C</td></tr><tr><td>1.4</td><td>1.4</td><td>350</td><td>2X</td><td>G04 C/E</td></tr><tr><td>2.0</td><td>1.95</td><td>100</td><td>1X</td><td>G04 C; Z08 C; G05 (G3/4) E5</td></tr><tr><td>2.0</td><td>1.95</td><td>250</td><td>1X</td><td>G04 C; Z08 C; G05 C/E5</td></tr><tr><td>2.0</td><td>1.95</td><td>350</td><td>2X</td><td>G05 C/E5</td></tr><tr><td>2.8</td><td>2.7</td><td>70</td><td>1X</td><td>G04 C; Z08 C</td></tr><tr><td>2.8</td><td>2.7</td><td>250</td><td>2X</td><td>Z08 C; G05 C/E5</td></tr><tr><td>2.8</td><td>2.7</td><td>350</td><td>2X</td><td>G05 C/E5</td></tr><tr><td>3.5</td><td>3.5</td><td>55</td><td>2X</td><td>G05 C</td></tr><tr><td>3.5</td><td>3.5</td><td>250</td><td>2X</td><td>G05 C/E5</td></tr></tbody></table><p><strong>Preferred types (RE 50150/2025-11-12)</strong></p><table><thead><tr><th>Type</th><th>Material no.</th></tr></thead><tbody><tr><td>HAD0,075-250-1X/0G04C-1N111-BA</td><td>R901359266</td></tr><tr><td>HAD0,16-250-1X/0G04C-1N111-BA</td><td>R901359268</td></tr><tr><td>HAD0,35-250-1X/0G04C-1N111-BA</td><td>R901461019</td></tr><tr><td>HAD0,5-250-2X/0G04C-1N111-BA</td><td>R901463743</td></tr><tr><td>HAD0,6-330-1X/0G04C-1N111-BA</td><td>R901445989</td></tr><tr><td>HAD0,7-250-1X/0G04C-1N111-BA</td><td>R901463745</td></tr><tr><td>HAD1,0-250-1X/0G04C-1N111-BA</td><td>R901461023</td></tr><tr><td>HAD1,4-250-1X/0G04C-1N111-CE</td><td>R901463746</td></tr><tr><td>HAD2,0-250-1X/0G05C-1N111-CE</td><td>R901463747</td></tr><tr><td>HAD2,8-250-2X/0G05C-1N111-CE</td><td>R901463748</td></tr><tr><td>HAD3,5-250-2X/0G05C-1N111-CE</td><td>R901463764</td></tr></tbody></table><h3>Options</h3><ul><li>Diaphragm NBR, ECO (low temperature) or FKM (special fluids)</li><li>Pre-charged with nitrogen on request (e.g. 35 bar version R901468176)</li><li>Mounting clamps, mounting kits ZN10060-K for E/E5 mountings</li><li>Charging and test device 0538103012 (HAD) / 0538103014 (HAB/HAD)</li><li>Adapters for ABZSS accumulator shut-off blocks</li></ul><h3>Reading the type code</h3><p>A typical HAD type code reads <strong>HAD0,7-250-1X/0G04C-1N111-BA</strong>. The code fixes the complete build, so quote it in full from the nameplate.</p><ul><li><strong>01</strong> HAD – diaphragm accumulator</li><li><strong>02</strong> Nominal volume in litres (0.075 … 3.5)</li><li><strong>03</strong> Max. operating pressure in bar (55, 70, 100, 140, 160, 180, 200, 210, 250, 330, 350 – depends on volume)</li><li><strong>04</strong> Component series 1X or 2X (fixed by volume/pressure combination)</li><li><strong>05</strong> Gas filling pressure: 0 = unfilled; 1 … 250 bar on request</li><li><strong>06</strong> Fluid connection: Z04 M14×1.5, Z06 M18×1.5, Z08 M22×1.5, G04 G1/2, G05 G3/4</li><li><strong>07</strong> Mounting of fluid connection: A mounting cavity, C mounting cavity with external hexagon, F screw-in stud, E screw-in stud M33×1.5 with internal thread, E5 screw-in stud M45×1.5 with internal thread</li><li><strong>08</strong> Gas port: 1 = M28×1.5</li><li><strong>09</strong> Diaphragm material: N NBR, E ECO, F FKM</li><li><strong>10–12</strong> Reservoir steel / no internal coating / steel fluid connection (code 1 each)</li><li><strong>13</strong> Approval: BA (not required by PED, up to 1.0 l) or CE (PED 2014/68/EU, 1.4 l and up)</li><li><strong>14</strong> * further details in plain text</li></ul><h3>Applications</h3><ul><li>Energy storage in intermittent-duty systems</li><li>Emergency energy reserve</li><li>Shock and vibration (pulsation) damping</li><li>Volume compensation for pressure/temperature changes</li><li>Vehicle suspension elements</li></ul><h3>Related Bosch Rexroth products</h3><ul><li><a href=\"/p/bosch-rexroth-hab-bladder-accumulator-series-6x\">Bosch Rexroth HAB Bladder Accumulator, Series 6X</a></li></ul><h3>How to order</h3><p>Quote the full Bosch Rexroth type code, or the material number (R9…) from the nameplate. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine Rexroth units from the UAE across the GCC, the Middle East and Africa, and confirm price and lead time with the quotation.</p><p><em>Technical data: Bosch Rexroth data sheet RE 50150 (2025-11-12). Always check the current data sheet for final design values.</em></p>",
+   "seoTitle": "Bosch Rexroth HAD Diaphragm Accumulator",
+   "seoDescription": "Bosch Rexroth HAD diaphragm accumulator: 11 sizes (0.075 to 3.5), 350 bar maximum. Authorised distributor in the UAE. Request a quote.",
+   "faqs": [
+    {
+     "question": "What sizes does the Bosch Rexroth HAD come in?",
+     "answer": "Bosch Rexroth lists the HAD in 11 sizes (0.075 to 3.5), covering Nominal volume 0.075 … 3.5 l. Each size is a row in the table on this page with its rated figures."
+    },
+    {
+     "question": "What pressure is the HAD rated for?",
+     "answer": "Bosch Rexroth rates the HAD at 350 bar maximum, per data sheet RE 50150 (2025-11-12). Ratings can differ by size and version, so check the row for your size."
+    },
+    {
+     "question": "Which hydraulic fluids and operating conditions suit the HAD?",
+     "answer": "The data sheet gives fluids: Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG, HEES, HEPG (ISO 15380, FKM); HFDU, HFDR (FKM); HFC (NBR); fluid temperature –15 … +80 °C (NBR); –35 … +80 °C (ECO); –10 … +80 °C (FKM); cleanliness Cleanliness class 20/18/15 to ISO 4406 (c). For other fluids, seals or temperatures, ask us before ordering."
+    },
+    {
+     "question": "How do I read an HAD type code?",
+     "answer": "A typical code is HAD0,7-250-1X/0G04C-1N111-BA. Each position sets one feature of the build, such as size, series, rotation, control, shaft and ports. Send us the full code or the R9 material number from the nameplate and we quote the exact unit."
+    },
+    {
+     "question": "Can you replace an existing HAD on my machine?",
+     "answer": "Yes. Send a photo of the nameplate showing the type code and material number. We match the exact HAD build, or tell you what has changed if the series has been updated."
+    },
+    {
+     "question": "Do you supply genuine Bosch Rexroth HAD units in the UAE?",
+     "answer": "Yes. Indus Hydraulics is an authorised Bosch Rexroth distributor. We supply genuine units from the UAE to the GCC, the Middle East and Africa. Price and lead time are confirmed with each quotation."
+    }
+   ],
+   "specs": [
+    {
+     "group": "Identification",
+     "label": "Type",
+     "value": "Hydro-pneumatic diaphragm accumulator, welded steel vessel",
+     "unit": null,
+     "position": 0,
+     "isFilterable": true,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Family",
+     "value": "HAD, series 1X/2X",
+     "unit": null,
+     "position": 1,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Identification",
+     "label": "Data sheet",
+     "value": "RE 50150 (2025-11-12)",
+     "unit": null,
+     "position": 2,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Performance",
+     "label": "Nominal volume",
+     "value": "0.075, 0.16, 0.35, 0.5, 0.6, 0.7, 1.0, 1.4, 2.0, 2.8, 3.5",
+     "unit": null,
+     "position": 3,
+     "isFilterable": false,
+     "templateKey": "capacity_l"
+    },
+    {
+     "group": "Performance",
+     "label": "Maximum pressure",
+     "value": "350 bar",
+     "unit": null,
+     "position": 4,
+     "isFilterable": false,
+     "templateKey": "pressure_max"
+    },
+    {
+     "group": "Construction",
+     "label": "Separating element",
+     "value": "Diaphragm NBR (standard), ECO, FKM",
+     "unit": null,
+     "position": 5,
+     "isFilterable": false,
+     "templateKey": "bladder_material"
+    },
+    {
+     "group": "Physical",
+     "label": "Weight",
+     "value": "~0.7 … ~11.8 kg",
+     "unit": null,
+     "position": 6,
+     "isFilterable": false,
+     "templateKey": "weight"
+    },
+    {
+     "group": "Construction",
+     "label": "Ports",
+     "value": "Fluid connection M14×1.5 (Z04), M18×1.5 (Z06), M22×1.5 (Z08), G1/2 (G04), G3/4 (G05); gas port M28×1.5",
+     "unit": null,
+     "position": 7,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Hydraulic fluid",
+     "value": "Mineral oils HLP, HLPD, HVLP, HVLPD (DIN 51524); HETG, HEES, HEPG (ISO 15380, FKM); HFDU, HFDR (FKM); HFC (NBR)",
+     "unit": null,
+     "position": 8,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Fluid temperature",
+     "value": "–15 … +80 °C (NBR); –35 … +80 °C (ECO); –10 … +80 °C (FKM)",
+     "unit": null,
+     "position": 9,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Operating conditions",
+     "label": "Filtration",
+     "value": "Cleanliness class 20/18/15 to ISO 4406 (c)",
+     "unit": null,
+     "position": 10,
+     "isFilterable": false,
+     "templateKey": null
+    },
+    {
+     "group": "Compliance",
+     "label": "Standards",
+     "value": "PED 2014/68/EU, ISO 4406, DIN 51524, EN ISO 4413",
+     "unit": null,
+     "position": 11,
+     "isFilterable": false,
+     "templateKey": null
+    }
+   ],
+   "searchAliases": [
+    "HAD",
+    "HAD0,075-250-1X/0G04C-1N111-BA",
+    "HAD0,16-250-1X/0G04C-1N111-BA",
+    "HAD0,35-250-1X/0G04C-1N111-BA",
+    "HAD0,5-250-2X/0G04C-1N111-BA",
+    "HAD0,6-330-1X/0G04C-1N111-BA",
+    "HAD0,7-250-1X/0G04C-1N111-BA",
+    "HAD0,7-250-1X/35G04A-1N111-BA",
+    "HAD1,0-250-1X/0G04C-1N111-BA",
+    "HAD1,4-250-1X/0G04C-1N111-CE",
+    "HAD2,0-250-1X/0G05C-1N111-CE",
+    "HAD2,8-250-2X/0G05C-1N111-CE",
+    "HAD3,5-250-2X/0G05C-1N111-CE",
+    "R901359266",
+    "R901359268",
+    "R901445989",
+    "R901461019",
+    "R901461023",
+    "R901463743",
+    "R901463745",
+    "R901463746",
+    "R901463747",
+    "R901463748",
+    "R901463764",
+    "R901468176",
+    "RE 50150",
+    "RE50150",
+    "Rexroth HAD"
+   ],
+   "images": [
+    {
+     "file": "ih-rx-had-1.jpg",
+     "alt": "Bosch Rexroth HAD diaphragm accumulator, spherical black steel vessel with gas port on top",
+     "caption": "Maker image, Bosch Rexroth (2026-12-06)"
+    }
+   ],
+   "variants": [
+    {
+     "partNumber": "IH-RX-HAD-0-075",
+     "position": 0,
+     "dimensions": {
+      "nominalVolumeL": 0.075,
+      "item": "Nominal volume: 0.075 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-16",
+     "position": 1,
+     "dimensions": {
+      "nominalVolumeL": 0.16,
+      "item": "Nominal volume: 0.16 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-35-160",
+     "position": 2,
+     "dimensions": {
+      "nominalVolumeL": 0.35,
+      "item": "Nominal volume: 0.35 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-35-210",
+     "position": 3,
+     "dimensions": {
+      "nominalVolumeL": 0.35,
+      "item": "Nominal volume: 0.35 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-35-250",
+     "position": 4,
+     "dimensions": {
+      "nominalVolumeL": 0.35,
+      "item": "Nominal volume: 0.35 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-5-160",
+     "position": 5,
+     "dimensions": {
+      "nominalVolumeL": 0.5,
+      "item": "Nominal volume: 0.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-5-250",
+     "position": 6,
+     "dimensions": {
+      "nominalVolumeL": 0.5,
+      "item": "Nominal volume: 0.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-6",
+     "position": 7,
+     "dimensions": {
+      "nominalVolumeL": 0.6,
+      "item": "Nominal volume: 0.6 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-7-180",
+     "position": 8,
+     "dimensions": {
+      "nominalVolumeL": 0.7,
+      "item": "Nominal volume: 0.7 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-7-210",
+     "position": 9,
+     "dimensions": {
+      "nominalVolumeL": 0.7,
+      "item": "Nominal volume: 0.7 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-7-250",
+     "position": 10,
+     "dimensions": {
+      "nominalVolumeL": 0.7,
+      "item": "Nominal volume: 0.7 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-0-7-350",
+     "position": 11,
+     "dimensions": {
+      "nominalVolumeL": 0.7,
+      "item": "Nominal volume: 0.7 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-1-0-200",
+     "position": 12,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "item": "Nominal volume: 1.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-1-0-250",
+     "position": 13,
+     "dimensions": {
+      "nominalVolumeL": 1,
+      "item": "Nominal volume: 1.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-1-4-140",
+     "position": 14,
+     "dimensions": {
+      "nominalVolumeL": 1.4,
+      "item": "Nominal volume: 1.4 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-1-4-250",
+     "position": 15,
+     "dimensions": {
+      "nominalVolumeL": 1.4,
+      "item": "Nominal volume: 1.4 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-1-4-350",
+     "position": 16,
+     "dimensions": {
+      "nominalVolumeL": 1.4,
+      "item": "Nominal volume: 1.4 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-0-100",
+     "position": 17,
+     "dimensions": {
+      "nominalVolumeL": 2,
+      "item": "Nominal volume: 2.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-0-250",
+     "position": 18,
+     "dimensions": {
+      "nominalVolumeL": 2,
+      "item": "Nominal volume: 2.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-0-350",
+     "position": 19,
+     "dimensions": {
+      "nominalVolumeL": 2,
+      "item": "Nominal volume: 2.0 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-8-70",
+     "position": 20,
+     "dimensions": {
+      "nominalVolumeL": 2.8,
+      "item": "Nominal volume: 2.8 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-8-250",
+     "position": 21,
+     "dimensions": {
+      "nominalVolumeL": 2.8,
+      "item": "Nominal volume: 2.8 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-2-8-350",
+     "position": 22,
+     "dimensions": {
+      "nominalVolumeL": 2.8,
+      "item": "Nominal volume: 2.8 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-3-5-55",
+     "position": 23,
+     "dimensions": {
+      "nominalVolumeL": 3.5,
+      "item": "Nominal volume: 3.5 l"
+     }
+    },
+    {
+     "partNumber": "IH-RX-HAD-3-5-250",
+     "position": 24,
+     "dimensions": {
+      "nominalVolumeL": 3.5,
+      "item": "Nominal volume: 3.5 l"
+     }
+    }
+   ],
+   "crossReferences": []
+  }
+ ],
+ "hold": []
+}
