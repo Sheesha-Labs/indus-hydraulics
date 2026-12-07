@@ -56,6 +56,12 @@ import type { StagePart } from './compose'
  * Values (references, quantities) come from code reading the mail, never from a model's numbers.
  */
 const THREADS_PAGE = 100
+/**
+ * Threads per Finding enquiries page. Each page is one Message Batch and the run waits for it to end (the poll
+ * checks every 5 minutes), so the wait, not the work, sets the pace: 100 a page made ~70 waits for a 3-month
+ * sales@ (2026-12-07). Threads average two messages, so 500 stay well inside one step's memory and 300 s.
+ */
+const ENQUIRY_THREADS_PAGE = 500
 const NO_REPLY_DAYS = 30
 
 type MailboxPick = {
@@ -471,7 +477,8 @@ export async function mailEnquiriesPage(input: StagePageInput): Promise<StagePag
   const rows = await threadsPage(
     boxes.map((b) => b.id),
     sinceOf(input.job),
-    c.after
+    c.after,
+    ENQUIRY_THREADS_PAGE
   )
   const own = OWN()
   for (const b of boxes) own.add(b.address.split('@')[1] ?? '')
@@ -539,7 +546,7 @@ export async function mailEnquiriesPage(input: StagePageInput): Promise<StagePag
   }
   if (observations.length)
     await opsDb.externalNumberObservation.createMany({ data: observations, skipDuplicates: true })
-  const next = rows.length === THREADS_PAGE ? rows.at(-1)!.id : null
+  const next = rows.length === ENQUIRY_THREADS_PAGE ? rows.at(-1)!.id : null
   const waitForBatch = await submitImportBatch(
     input.job.id,
     'finding_enquiries',
