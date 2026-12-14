@@ -1,6 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
+import { LAYOUT_CACHE_SECONDS } from './cache-tags'
 import { db } from '@indus/db'
 import { asLogoStyle, DEFAULT_LOGO_STYLE, type LogoStyle } from './brand-identity'
 import { mediaUrl } from './media'
@@ -134,7 +135,7 @@ const loadStoreSettings = unstable_cache(
     }
   },
   ['store-settings'],
-  { revalidate: 3600, tags: ['store-settings'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['store-settings'] }
 )
 
 // React cache() outer for per-request de-duplication.

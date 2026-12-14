@@ -17,6 +17,7 @@ import { BASE_URL, ORG_ID, SITE_NAME } from '../../lib/seo'
 import { areasServed, OFFICES } from '../../lib/site-locations'
 import { getStoreSettings } from '../../lib/store-settings'
 import { getFooterSocials } from '../../lib/footer'
+import { LAYOUT_CACHE_SECONDS } from '../../lib/cache-tags'
 import { searchIconUrl } from '../../lib/brand-identity'
 
 /**
@@ -47,7 +48,7 @@ const getSeoSetting = unstable_cache(
       .findFirst({ select: { organizationJsonLd: true, websiteJsonLd: true } })
       .catch(() => null),
   ['seo-settings'],
-  { revalidate: 3600, tags: ['seo-settings'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['seo-settings'] }
 )
 
 /**

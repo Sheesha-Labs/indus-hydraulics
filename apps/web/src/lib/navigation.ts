@@ -1,12 +1,12 @@
 import 'server-only'
 import { cache } from 'react'
-// An hour, not a minute.
+// A day: LAYOUT_CACHE_SECONDS (lib/cache-tags.ts).
 //
 // SiteHeader renders these on every storefront page, and a route's revalidate
-// window is the SHORTEST of everything inside it — so a 60-second entry here
-// pinned the entire storefront to a one-minute window no matter what the pages
-// themselves declared. `/p/[slug]` asking for a day and reporting `1m` in the
-// build output was this.
+// window is the SHORTEST of everything inside it, so a short entry here caps
+// the entire storefront no matter what the pages themselves declare. At 60s
+// `/p/[slug]` reported `1m` in the build output; at 3600s it regenerated every
+// hour despite asking for a day.
 //
 // The timer is a backstop, not the freshness mechanism: every tag below is
 // purged by the admin action that changes it (see invalidateNavigation,
@@ -14,6 +14,7 @@ import { cache } from 'react'
 // is live immediately either way.
 
 import { unstable_cache } from 'next/cache'
+import { LAYOUT_CACHE_SECONDS } from './cache-tags'
 import { db } from '@indus/db'
 import {
   DESIGNED_INDUSTRY_PAGES,
@@ -23,13 +24,8 @@ import {
   type ResolvedNavMenu,
 } from '@indus/domain'
 
-// Persistent cross-request cache keyed per location, refreshed on a short TTL.
-// Admin and storefront are SEPARATE deployments with independent data caches and
-// no shared cache handler, so an admin mutation cannot invalidate this entry
-// in-process — propagation is purely time-based (see `revalidate` below). For
-// instant cross-app updates we'd need an on-demand revalidation webhook: a
-// storefront route that calls `revalidateTag('nav-menu')`, hit by admin after a
-// NavMenu mutation. Not wired today; the short TTL keeps staleness bounded.
+// Persistent cross-request cache keyed per location. Admin and storefront are
+// one app with one Data Cache, so the admin's purge helpers reach it directly.
 const loadRaw = unstable_cache(
   async (location: MenuLocation) => {
     return db.navMenu
@@ -54,7 +50,7 @@ const loadRaw = unstable_cache(
   },
   ['nav-menu'],
   // See the note on cache windows below.
-  { revalidate: 3600, tags: ['nav-menu'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['nav-menu'] }
 )
 
 type LoadedMenu = NonNullable<Awaited<ReturnType<typeof loadRaw>>>
@@ -151,7 +147,7 @@ const loadNavBrands = unstable_cache(
       .catch(() => [])
   },
   ['nav-brands'],
-  { revalidate: 3600, tags: ['nav-brands'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['nav-brands'] }
 )
 
 const loadNavIndustries = unstable_cache(
@@ -165,7 +161,7 @@ const loadNavIndustries = unstable_cache(
       .catch(() => [])
   },
   ['nav-industries'],
-  { revalidate: 3600, tags: ['nav-industries'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['nav-industries'] }
 )
 
 export const getNavBrands = cache(async (): Promise<NavListEntry[]> => {
