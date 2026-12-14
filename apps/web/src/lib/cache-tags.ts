@@ -30,6 +30,22 @@ import { revalidatePath, updateTag } from 'next/cache'
  * storefront actually registers appears in this map.
  */
 
+/**
+ * Timer for the cached reads that render on EVERY storefront page: the header's
+ * navigation, the footer, store settings and the layout's SEO row.
+ *
+ * A route's ISR window is the shortest window of everything it reads. These
+ * sit inside every page, so whatever they declare caps the whole storefront:
+ * at 3600 they held `/p/[slug]` (which asks for 86400) to an hour, and
+ * production served about 22k stale product pages a day, each one a
+ * background regeneration (Vercel usage alert, 2026-12-14).
+ *
+ * A day is safe because the timer is not how these change. Each tag has a
+ * purge helper below that the admin action calls, so an edit is live at once.
+ * Keep this at least as long as the longest page window, or it caps it again.
+ */
+export const LAYOUT_CACHE_SECONDS = 86400
+
 /** Every tag the storefront registers with `unstable_cache`. */
 export const STOREFRONT_TAGS = {
   /** Homepage brand rail + published-brand count. */
@@ -130,7 +146,7 @@ export function invalidateStoreSettings(): void {
  * four places: nav items in both footer menus, `store_settings`, and
  * `footer_socials` — which the storefront layout also reads for the
  * Organization JSON-LD's `sameAs`. Purging only the socials tag would leave a
- * corrected phone number sitting behind the 300s store-settings window, and
+ * corrected phone number sitting behind the day-long store-settings window, and
  * an editor who saves and sees nothing change is the failure this editor
  * exists to remove.
  */

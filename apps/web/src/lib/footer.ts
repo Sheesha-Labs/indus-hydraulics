@@ -1,6 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
 import { unstable_cache } from 'next/cache'
+import { LAYOUT_CACHE_SECONDS } from './cache-tags'
 import { db } from '@indus/db'
 import { asFooterSocialPlatform, type FooterSocialPlatform } from '@indus/domain'
 
@@ -36,7 +37,7 @@ const loadSocials = unstable_cache(
       .catch(() => [])
   },
   ['footer-socials'],
-  { revalidate: 3600, tags: ['footer-socials'] }
+  { revalidate: LAYOUT_CACHE_SECONDS, tags: ['footer-socials'] }
 )
 
 export const getFooterSocials = cache(async (): Promise<ResolvedFooterSocial[]> => {
