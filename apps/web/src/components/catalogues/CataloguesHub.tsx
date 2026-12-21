@@ -22,6 +22,10 @@ import CatalogueDownloadButton from './CatalogueDownloadButton'
  * Built from the same furniture as `/resources` (gutter, breadcrumb strip,
  * numbered section heads, the navy closing band) so the two hubs read as a set.
  *
+ * `#download` jumps straight to the catalogue cards (outreach emails link to
+ * `/catalogues#download`, so a click lands on the Download buttons, not the hero;
+ * the scroll margin clears the sticky site header).
+ *
  * HEADING TREE: H1 in the hero; one H2 per numbered section and the closing
  * band; each catalogue card is an H3. The only client boundary is the download
  * button, which opens the details form before the PDF.
@@ -140,8 +144,9 @@ export default function CataloguesHub({
 
       {/* ─── 01 · The catalogues ───────────────────────────────────────── */}
       <section
+        id="download"
         aria-label="The catalogues"
-        className={`bg-ih-bg py-14 lg:py-[72px] ${RESOURCE_GUTTER}`}
+        className={`bg-ih-bg scroll-mt-[84px] py-14 lg:scroll-mt-[68px] lg:py-[72px] ${RESOURCE_GUTTER}`}
       >
         <div className={RESOURCE_WIDTH}>
           <div className="border-ih-border border-b pb-[13px]">
