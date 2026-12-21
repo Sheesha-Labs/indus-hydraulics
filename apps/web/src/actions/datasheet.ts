@@ -12,7 +12,7 @@ import { BASE_URL } from '../lib/seo'
 import { clientIp } from '../lib/request-origin'
 import { callbackCountries } from '../lib/callback/countries'
 import { displayPhone, toE164 } from '../lib/phone'
-import { validateDatasheetFields, type DatasheetFieldErrors } from '../lib/datasheet-lead'
+import { validateDatasheetFields, type LeadFormResult } from '../lib/datasheet-lead'
 
 /**
  * The product page's datasheet form. The visitor gives name, email, company
@@ -28,10 +28,7 @@ import { validateDatasheetFields, type DatasheetFieldErrors } from '../lib/datas
  * at request time — the same route every other document uses.
  */
 
-export type DatasheetResult =
-  | { success: true; data: { url: string | null } }
-  | { success: false; error: 'invalid'; fieldErrors: DatasheetFieldErrors }
-  | { success: false; error: 'rate_limited' | 'failed' }
+export type DatasheetResult = LeadFormResult
 
 /** Per hashed IP. A buyer opening a dozen sheets is fine; a script is not. */
 const LIMIT_PER_HOUR = 20

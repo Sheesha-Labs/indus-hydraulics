@@ -11,18 +11,20 @@ import {
   ResourceCtaBand,
 } from '../resources/ResourceLayout'
 import type { ResourceContact, ResourceCtaCopy } from '../../lib/resources-content'
-import { catalogueDownloadPath } from '../../lib/catalogues'
+import CatalogueDownloadButton from './CatalogueDownloadButton'
 
 /**
  * The `/catalogues` hub: the two catalogues, what is inside each, and how a
- * part number is read, ahead of a download that goes through the tracked
- * `/catalogues/{slug}/download` redirect.
+ * part number is read. "Download PDF" asks for name, email, company and phone, then opens
+ * the tracked `/catalogues/{slug}/download` redirect in a new tab; outreach emails link
+ * to that redirect directly.
  *
  * Built from the same furniture as `/resources` (gutter, breadcrumb strip,
  * numbered section heads, the navy closing band) so the two hubs read as a set.
  *
  * HEADING TREE: H1 in the hero; one H2 per numbered section and the closing
- * band; each catalogue card is an H3. Nothing here is behind a client boundary.
+ * band; each catalogue card is an H3. The only client boundary is the download
+ * button, which opens the details form before the PDF.
  *
  * `available` is false until the PDFs are configured (CATALOGUE_FILES_BASE_URL):
  * the buttons then say "Request" and open an email, never a dead download.
@@ -174,12 +176,10 @@ export default function CataloguesHub({
                     />
                     <div className="mt-6 flex flex-wrap gap-2.5">
                       {available ? (
-                        <Button asChild kind="primary">
-                          <a href={catalogueDownloadPath(c.slug)}>
-                            <DocIcon />
-                            Download PDF
-                          </a>
-                        </Button>
+                        <CatalogueDownloadButton slug={c.slug} title={c.title} edition={c.edition}>
+                          <DocIcon />
+                          Download PDF
+                        </CatalogueDownloadButton>
                       ) : (
                         <Button asChild kind="primary">
                           <a href={requestHref(c.title)}>
