@@ -189,6 +189,8 @@ export const STATIC_SITEMAP_PATHS: StaticSitemapPath[] = [
   // The reference library. Same reasoning as the tools — evergreen, bookmarked,
   // cited — and the thread chart and pressure ratings carry the most searchable
   // data on the site after the catalogue itself.
+  // The downloadable catalogues. Evergreen and linked from every outreach email.
+  { path: '/catalogues', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/resources', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/resources/thread-chart', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/resources/fitting-pressure-ratings', priority: 0.7, changeFrequency: 'monthly' },
