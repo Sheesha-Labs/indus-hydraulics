@@ -2,6 +2,7 @@ import path from 'path'
 import type { NextConfig } from 'next'
 import { withSentryConfig } from '@sentry/nextjs/config'
 import { STATIC_STOREFRONT_REDIRECTS } from './src/lib/static-redirects'
+import { CATALOGUE_FILES_PREFIX, catalogueFileRewrites } from './src/lib/catalogues'
 
 const nextConfig: NextConfig = {
   /*
@@ -141,6 +142,30 @@ const nextConfig: NextConfig = {
       // optimizer cannot be pointed at anything else on the host.
       { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
     ],
+  },
+  /*
+   * The catalogue PDFs, served from our own domain. The files sit in public
+   * storage; this makes `/catalogues/files/<file>` proxy them at the edge, so
+   * a visitor's new tab shows indushydraulics.com, not the storage host.
+   * No function runs. See lib/catalogues.ts.
+   */
+  async rewrites() {
+    return catalogueFileRewrites(process.env.CATALOGUE_FILES_BASE_URL)
+  },
+  async headers() {
+    return [
+      {
+        source: `${CATALOGUE_FILES_PREFIX}/:file`,
+        headers: [
+          // An hour in browsers, a day at the edge: a new edition is live within a day, and the
+          // 30 MB file is not fetched from storage for every visitor.
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600',
+          },
+        ],
+      },
+    ]
   },
   async redirects() {
     return [
