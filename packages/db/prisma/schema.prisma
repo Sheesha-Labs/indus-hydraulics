@@ -3232,6 +3232,40 @@ model CatalogueDownload {
   @@map("catalogue_downloads")
 }
 
+/// One row per catalogue-download form on /catalogues: the visitor gave name, email, company and phone before the PDF
+/// opened. Same shape and rate limit as DatasheetLead; the desk is the sales email the action sends, and 
+/// reuses the call-back desk's enum. No foreign keys: a lead outlives the catalogue edition it asked for.
+model CatalogueLead {
+  id           String             @id @default(uuid())
+  createdAt    DateTime           @default(now())
+  /// hose | fittings (the registry's slug).
+  slug         String
+  name         String
+  email        String
+  company      String
+  /// E.164 ("+971521234567").
+  phoneE164    String
+  /// ISO 3166-1 alpha-2 of the dial code the visitor picked.
+  phoneCountry String
+  pageUrl      String?
+  referrer     String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  utmTerm      String?
+  utmContent   String?
+  /// SHA-256 of the client IP; never the raw address. The rate limit counts it.
+  ipHash       String?
+  userAgent    String?
+  status       CallbackLeadStatus @default(new)
+  notes        String?
+
+  @@index([createdAt])
+  @@index([email])
+  @@index([ipHash, createdAt])
+  @@map("catalogue_leads")
+}
+
 /// The website → Indus Operations outbox (S19, C25, ADR-23). The storefront writes one row in the same
 /// transaction as its own enquiry or call-back rows when StoreSettings.intakeRoute is not "admin"; Operations
 /// reads and marks it consumed through its own view. `payload` is the @indus/intake WebsiteSubmissionV1.

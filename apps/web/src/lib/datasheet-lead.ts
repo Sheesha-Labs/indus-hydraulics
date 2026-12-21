@@ -16,6 +16,12 @@ export const DATASHEET_MESSAGES = {
 export type DatasheetField = keyof typeof DATASHEET_MESSAGES
 export type DatasheetFieldErrors = Partial<Record<DatasheetField, string>>
 
+/** What a lead form's server action answers; the dialog acts on it. */
+export type LeadFormResult =
+  | { success: true; data: { url: string | null } }
+  | { success: false; error: 'invalid'; fieldErrors: DatasheetFieldErrors }
+  | { success: false; error: 'rate_limited' | 'failed' }
+
 /** Display order, and the order the form focuses the first bad field. */
 export const DATASHEET_FIELDS: readonly DatasheetField[] = ['name', 'email', 'company', 'phone']
 

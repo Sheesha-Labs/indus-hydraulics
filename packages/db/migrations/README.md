@@ -113,6 +113,7 @@ pnpm --filter @indus/db db:generate
 | `202612050042_drop_seo_health_scores.sql` | Drops `seo_health_scores`, the cache of the removed admin SEO Health scorer (`scoreEntity`, the SEO Health tab and the nightly `seo.health.recompute_all` job went in the same PR). No dependants; the `SeoEntityType` enum stays. | 2026-12-05 |
 | `202612062208_datasheet_leads.sql` | Creates `datasheet_leads` (one row per product-page datasheet form: name, email, company, E.164 phone and its country, the product's id, SKU and title as text, the datasheet opened or NULL for a request, page, first-touch UTMs, hashed IP) with the desk's `CallbackLeadStatus`. No foreign keys. Indexed for the per-IP rate limit. RLS on, no policies. Additive. | 2026-12-06 |
 | `202612211535_catalogue_downloads.sql` | Creates `catalogue_downloads` (one row per click on a `/catalogues/{slug}/download` link: slug, the recipient `ref` an outreach email carries, campaign UTMs, referrer, hashed IP, user agent). No foreign keys. RLS on, no policies. Additive. | yes (2026-12-21) |
+| `202612211643_catalogue_leads.sql` | Creates `catalogue_leads` (one row per catalogue-download form on `/catalogues`: slug, name, email, company, E.164 phone and its country, page, first-touch UTMs, hashed IP) with the desk's `CallbackLeadStatus`. Same shape as `datasheet_leads`. No foreign keys. RLS on, no policies. Additive. | no |
 
 > **Column-naming note:** Prisma in this repo does not use `@map` to snake_case
 > table columns, so the underlying Postgres columns are camelCase (e.g. `"descriptionShort"`,
