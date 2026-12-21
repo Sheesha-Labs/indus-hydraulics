@@ -3207,6 +3207,31 @@ model DatasheetLead {
   @@map("datasheet_leads")
 }
 
+/// One row per click on a catalogue download link (/catalogues/{slug}/download). `ref` is the recipient code an
+/// outreach email carries (?ref=AF-012), so a click can be tied back to the send-list row. Written after the
+/// redirect, best effort: a failed insert never blocks the download. Mail scanners and link prefetchers also click,
+/// so `userAgent` is kept to filter them out when counting.
+model CatalogueDownload {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  /// hose | fittings (the registry's slug).
+  slug        String
+  ref         String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmContent  String?
+  referrer    String?
+  /// SHA-256 of the client IP; never the raw address.
+  ipHash      String?
+  userAgent   String?
+
+  @@index([createdAt])
+  @@index([slug, createdAt])
+  @@index([ref])
+  @@map("catalogue_downloads")
+}
+
 /// The website → Indus Operations outbox (S19, C25, ADR-23). The storefront writes one row in the same
 /// transaction as its own enquiry or call-back rows when StoreSettings.intakeRoute is not "admin"; Operations
 /// reads and marks it consumed through its own view. `payload` is the @indus/intake WebsiteSubmissionV1.
