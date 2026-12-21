@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { catalogueDownloadPath, catalogueFileUrl, trackedParams } from './catalogues'
+import {
+  catalogueDownloadPath,
+  catalogueFilePath,
+  catalogueFileRewrites,
+  catalogueFileUrl,
+  trackedParams,
+} from './catalogues'
 
 afterEach(() => {
   delete process.env.CATALOGUE_FILES_BASE_URL
@@ -39,5 +45,19 @@ describe('trackedParams', () => {
 describe('catalogueDownloadPath', () => {
   it('points at the tracked route', () => {
     expect(catalogueDownloadPath('hose')).toBe('/catalogues/hose/download')
+  })
+})
+
+describe('catalogue files on our own domain', () => {
+  it('the visible path is on this site and encodes the file name', () => {
+    expect(catalogueFilePath({ fileName: 'a b.pdf' })).toBe('/catalogues/files/a%20b.pdf')
+  })
+
+  it('the rewrite points that path at the storage folder, and only when one is set', () => {
+    expect(catalogueFileRewrites(undefined)).toEqual([])
+    expect(catalogueFileRewrites('  ')).toEqual([])
+    expect(catalogueFileRewrites('https://store.example/catalogues/')).toEqual([
+      { source: '/catalogues/files/:file', destination: 'https://store.example/catalogues/:file' },
+    ])
   })
 })
