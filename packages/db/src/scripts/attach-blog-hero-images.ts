@@ -2210,6 +2210,42 @@ const HEROES: readonly { slug: string; alt: string; caption?: string }[] = [
     caption:
       'The part number is the fastest route to the right replacement; the figure, size and rating stamped on the iron confirm it.',
   },
+  // ── DEMCO part-number articles, 2026-12-24. Composed from our own DEMCO renders and photos.
+  {
+    slug: 'demco-dm-7500-major-repair-kit-part-numbers',
+    alt: 'Cutaway of a DEMCO DM 7500 2 in gate valve beside its repair kit parts: stem, stem screw, gate, seat and seals',
+    caption:
+      'Every loose part on the right has a seat in the cutaway: that is how a kit number is checked against a valve.',
+  },
+  {
+    slug: 'demco-dm-7500-3-inch-4-inch-spare-parts',
+    alt: 'DEMCO DM 7500 3 in gate valve cutaway with a slab gate, seat assembly, boxed stem packing and stem around it',
+    caption: 'One worn part does not always need a full kit. Each of these has its own number.',
+  },
+  {
+    slug: 'demco-dm-weld-end-gate-valves-xxh-nace',
+    alt: 'Three green DEMCO DM gate valves side by side: 2 in DM 5000, 3 in DM 7500 and 4 in DM 5000, flanged versions shown',
+    caption:
+      'The body and trim are the same family whichever ends are fitted; the first two suffix digits tell you which ends you have.',
+  },
+  {
+    slug: 'demco-ne-c-butterfly-valves-ex-stock-dubai',
+    alt: 'DEMCO NE-C butterfly valves: 6 in wafer and 8 in lug bodies with nickel-plated discs, plus handles and notch plates',
+    caption:
+      'Wafer on the left, lug beside it: the tapped lugs are what let you take the downstream pipe away.',
+  },
+  {
+    slug: 'demco-aluminium-bronze-marine-butterfly-valves',
+    alt: 'Two DEMCO lug butterfly valves with aluminium bronze discs beside a render of a gear-operated NF-C valve',
+    caption:
+      'The bronze disc shows at a glance; the number to look for is a 4 in the fourth suffix position.',
+  },
+  {
+    slug: 'demco-ne-d-butterfly-valve-cement-barite-silo',
+    alt: 'DEMCO NE-D 5 in wafer butterfly valve, its Cameron box label J022184-1115311 and a render with handle',
+    caption:
+      'The box label carries the full number and the trim. Read it before trusting a typed requisition.',
+  },
 ] as const
 
 /**
