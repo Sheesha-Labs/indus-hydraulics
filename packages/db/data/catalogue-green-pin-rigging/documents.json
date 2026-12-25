@@ -1,0 +1,1398 @@
+{
+ "source": "Supplier catalogue export 2026-12-25 — Green Pin rigging hardware",
+ "docDir": "",
+ "keyPrefix": "green-pin-rigging",
+ "caption": "Indus product data sheet (2026-12-25)",
+ "documents": [
+  {
+   "sku": "IH-GP-G4161",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4161 Bow Shackle, Screw Collar Pin data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4161_IH-GP-G4161.pdf",
+   "bytes": 533013,
+   "md5": "04b8843530f23035600a82254ff27bd2"
+  },
+  {
+   "sku": "IH-GP-G4163",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4163 Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4163_IH-GP-G4163.pdf",
+   "bytes": 548772,
+   "md5": "7964db87b584ff806cfafc82d6799433"
+  },
+  {
+   "sku": "IH-GP-G4143",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4143 Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4143_IH-GP-G4143.pdf",
+   "bytes": 547733,
+   "md5": "ca151e350b75675fa6747fb6fe3e399b"
+  },
+  {
+   "sku": "IH-GP-G4151",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4151 Dee Shackle, Screw Collar Pin data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4151_IH-GP-G4151.pdf",
+   "bytes": 506466,
+   "md5": "da6823400ae75ad2b49eaf7689d21cb8"
+  },
+  {
+   "sku": "IH-GP-G4153",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4153 Dee Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4153_IH-GP-G4153.pdf",
+   "bytes": 506072,
+   "md5": "2338f9ab375d4a527d70ba133c436565"
+  },
+  {
+   "sku": "IH-GP-G4133",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4133 Dee Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4133_IH-GP-G4133.pdf",
+   "bytes": 526684,
+   "md5": "a359847b941f8c96f4f8e1de43ff8b33"
+  },
+  {
+   "sku": "IH-GP-P6036",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6036 Heavy Duty Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6036_IH-GP-P6036.pdf",
+   "bytes": 516648,
+   "md5": "a9bde0ce53da8014721bf4cf81278b19"
+  },
+  {
+   "sku": "IH-GP-P6016",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6016 Heavy Duty Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6016_IH-GP-P6016.pdf",
+   "bytes": 465224,
+   "md5": "cf8305a3377f28c28acee4b6e5a33ac0"
+  },
+  {
+   "sku": "IH-GP-P6038",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6038 Heavy Duty Dee Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6038_IH-GP-P6038.pdf",
+   "bytes": 444334,
+   "md5": "108f6c89d7a9e907bc862655c3878a16"
+  },
+  {
+   "sku": "IH-GP-P6018",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6018 Heavy Duty Dee Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6018_IH-GP-P6018.pdf",
+   "bytes": 458544,
+   "md5": "3a9d764f5341fd41e0f7e8dbf64d8532"
+  },
+  {
+   "sku": "IH-GP-P6033",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6033 Sling Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6033_IH-GP-P6033.pdf",
+   "bytes": 557939,
+   "md5": "d5aa49df0cdd507bd426ab6c133f73a2"
+  },
+  {
+   "sku": "IH-GP-P6013",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6013 Sling Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6013_IH-GP-P6013.pdf",
+   "bytes": 489449,
+   "md5": "8c07af0ed98a538e46cb16fdcd630fb5"
+  },
+  {
+   "sku": "IH-GP-P6043",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6043 Power Sling Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6043_IH-GP-P6043.pdf",
+   "bytes": 495488,
+   "md5": "d18ae3b69d8ea6da9366f2e060dce5de"
+  },
+  {
+   "sku": "IH-GP-G5261",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-5261 Super Bow Shackle, Screw Collar Pin data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G5261_IH-GP-G5261.pdf",
+   "bytes": 499820,
+   "md5": "5116997e375617259c09b82831f1d6fd"
+  },
+  {
+   "sku": "IH-GP-G5263",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-5263 Super Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G5263_IH-GP-G5263.pdf",
+   "bytes": 518664,
+   "md5": "8a2fa8ab8c4a9eb97f45fc184146cfd2"
+  },
+  {
+   "sku": "IH-GP-G5243",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-5243 Super Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G5243_IH-GP-G5243.pdf",
+   "bytes": 537064,
+   "md5": "d97ff2b0419ef4105fde4a58bb24a011"
+  },
+  {
+   "sku": "IH-GP-G5163",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-5163 Polar Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G5163_IH-GP-G5163.pdf",
+   "bytes": 530735,
+   "md5": "eda881a5295c93364b31e64782f46f23"
+  },
+  {
+   "sku": "IH-GP-G5143",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-5143 Polar Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G5143_IH-GP-G5143.pdf",
+   "bytes": 550260,
+   "md5": "26dd3e41853f8d39ebda9e742305d45f"
+  },
+  {
+   "sku": "IH-GP-P6031",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6031 Polar Heavy Duty Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6031_IH-GP-P6031.pdf",
+   "bytes": 512863,
+   "md5": "e15d1690a3f411bb4a73bb3ae17c8294"
+  },
+  {
+   "sku": "IH-GP-P6011",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6011 Polar Heavy Duty Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6011_IH-GP-P6011.pdf",
+   "bytes": 460694,
+   "md5": "82517dd7900f7cf6f22f1bf0b9f0d6a2"
+  },
+  {
+   "sku": "IH-GP-G4263",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4263 BigMouth Bow Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4263_IH-GP-G4263.pdf",
+   "bytes": 478805,
+   "md5": "7efb25c4bbe8125e5ea1978499734b48"
+  },
+  {
+   "sku": "IH-GP-G4243",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4243 BigMouth Bow Shackle, Fixed Nut data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4243_IH-GP-G4243.pdf",
+   "bytes": 496141,
+   "md5": "870de8775ba6c7479ecbb02ebe376088"
+  },
+  {
+   "sku": "IH-GP-G4553",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4553 BigMouth Dee Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4553_IH-GP-G4553.pdf",
+   "bytes": 430577,
+   "md5": "b2787ec41cdaa16e0b2fab6bbc27a89f"
+  },
+  {
+   "sku": "IH-GP-G4463",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4463 BigMouth Towing Shackle, Safety Bolt data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4463_IH-GP-G4463.pdf",
+   "bytes": 448413,
+   "md5": "09749d5df0f32b2f64797222a00bce17"
+  },
+  {
+   "sku": "IH-GP-G4163H",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4163H Catch Shackle for Tethered Tools data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4163H_IH-GP-G4163H.pdf",
+   "bytes": 492406,
+   "md5": "91c486436c8d199366f7df642a49c8dd"
+  },
+  {
+   "sku": "IH-GP-P5461",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5461 Web Sling Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5461_IH-GP-P5461.pdf",
+   "bytes": 443071,
+   "md5": "cb5b9f052f1e540156459db6e23dc7c4"
+  },
+  {
+   "sku": "IH-GP-G4161T",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4161T Theatre Shackle, Black data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4161T_IH-GP-G4161T.pdf",
+   "bytes": 471382,
+   "md5": "ab0003e0b5b96c7827dd4318cc861b81"
+  },
+  {
+   "sku": "IH-GP-P6740",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6740 ROV Shank Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_P6740_IH-GP-P6740.pdf",
+   "bytes": 416108,
+   "md5": "decfbbbb335cec16bf0e2458936356b0"
+  },
+  {
+   "sku": "IH-GP-CSOROV",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CSOROV ROV Eye Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_CSOROV_IH-GP-CSOROV.pdf",
+   "bytes": 465105,
+   "md5": "7a413560abd2cf6e7e8ec99007dbbf90"
+  },
+  {
+   "sku": "IH-GP-P5363",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5363 Spring Pin ROV Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5363_IH-GP-P5363.pdf",
+   "bytes": 476711,
+   "md5": "ff53cf7271e51531c8efccfc9f04e6f7"
+  },
+  {
+   "sku": "IH-GP-P5365",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5365 Locking Clamp ROV Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5365_IH-GP-P5365.pdf",
+   "bytes": 501197,
+   "md5": "45f276fcd40c7e4d7179081dd74d0ebc"
+  },
+  {
+   "sku": "IH-GP-P6065",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6065 Locking Clamp ROV Sling Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P6065_IH-GP-P6065.pdf",
+   "bytes": 483560,
+   "md5": "6c477fca30d6027ccd0f53209d408137"
+  },
+  {
+   "sku": "IH-GP-P5367",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5367 Spring Release ROV Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5367_IH-GP-P5367.pdf",
+   "bytes": 475955,
+   "md5": "92a8373549a1c37b4d0b3566791b5118"
+  },
+  {
+   "sku": "IH-GP-P5368",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5368 Compression Tool for Spring Release Shackles data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5368_IH-GP-P5368.pdf",
+   "bytes": 410177,
+   "md5": "a1877a8a919e2158eb8ec94409e43479"
+  },
+  {
+   "sku": "IH-GP-P5361D",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5361D / P-5361F Tapered Pin ROV Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5361D_IH-GP-P5361D.pdf",
+   "bytes": 573040,
+   "md5": "f7e0461f58a30d2d428d5e10ff864e4e"
+  },
+  {
+   "sku": "IH-GP-P5362D",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5362D / P-5362F Guided Pin ROV Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5362D_IH-GP-P5362D.pdf",
+   "bytes": 524456,
+   "md5": "8eea6589d20daab57de2cdba280da666"
+  },
+  {
+   "sku": "IH-GP-P5396D",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-5396D Series ROV Shackle Handles data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_P5396D_IH-GP-P5396D.pdf",
+   "bytes": 566455,
+   "md5": "ad352865d1ac55ce8be9fd058c390f21"
+  },
+  {
+   "sku": "IH-GP-P6810",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6810 DNV Offshore Master Link data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_P6810_IH-GP-P6810.pdf",
+   "bytes": 435200,
+   "md5": "73982d77a5b94cd9ea9251c0de139aa9"
+  },
+  {
+   "sku": "IH-GP-P6820",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6820 DNV Offshore Master Link Assembly data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_P6820_IH-GP-P6820.pdf",
+   "bytes": 442869,
+   "md5": "ba6e910068c9e1e5a892ce8dfb25fb9f"
+  },
+  {
+   "sku": "IH-GP-P6815",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6815 Heavy Duty Master Link data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_P6815_IH-GP-P6815.pdf",
+   "bytes": 421719,
+   "md5": "3782d2ac4e0fbdf2d1e061c3e20df7ff"
+  },
+  {
+   "sku": "IH-GP-G6240",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6240 Wire Rope Clip data sheet",
+   "language": "en",
+   "file": "Wire Rope Clips/25122026_Indus_DataSheet_WireRopeClips_G6240_IH-GP-G6240.pdf",
+   "bytes": 534137,
+   "md5": "47fa35d34dd3e50e009b62b2f24e1d3e"
+  },
+  {
+   "sku": "IH-GP-G6411",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6411 Closed Spelter Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_G6411_IH-GP-G6411.pdf",
+   "bytes": 471659,
+   "md5": "47b1bbd08747057117f4952d24217eeb"
+  },
+  {
+   "sku": "IH-GP-G6412",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6412 / G-6422 Open Spelter Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_G6412_IH-GP-G6412.pdf",
+   "bytes": 595599,
+   "md5": "519ada9b4dd29c27820b362501fe06c7"
+  },
+  {
+   "sku": "IH-GP-G6413",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6413 / G-6423 Open Wedge Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_G6413_IH-GP-G6413.pdf",
+   "bytes": 567666,
+   "md5": "a43f35f855792c7808caee7d306b74a9"
+  },
+  {
+   "sku": "IH-GP-G6419",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6419 / G-6429 Long Wedge Socket with Clip data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_G6419_IH-GP-G6419.pdf",
+   "bytes": 538977,
+   "md5": "f34765dc5100d9f863ee94e08274ab16"
+  },
+  {
+   "sku": "IH-GP-G6416",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6416 Short Bow Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_G6416_IH-GP-G6416.pdf",
+   "bytes": 438368,
+   "md5": "574b46443ece273427a1f61eb65963b8"
+  },
+  {
+   "sku": "IH-GP-S6414",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin S-6414 Open Swage Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_S6414_IH-GP-S6414.pdf",
+   "bytes": 470937,
+   "md5": "8773aa9658759be4e1b914fe21ece0e3"
+  },
+  {
+   "sku": "IH-GP-S6415",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin S-6415 Closed Swage Socket data sheet",
+   "language": "en",
+   "file": "Sockets & Terminals/25122026_Indus_DataSheet_SocketsTerminals_S6415_IH-GP-S6415.pdf",
+   "bytes": 459801,
+   "md5": "23e61e94a812ad8b4a770951406ca538"
+  },
+  {
+   "sku": "IH-GP-G7713",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-7713 Eye and Eye Swivel data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_G7713_IH-GP-G7713.pdf",
+   "bytes": 447344,
+   "md5": "905b24721b3636e28e9b6df47abe9ca9"
+  },
+  {
+   "sku": "IH-GP-G7723",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-7723 / G-7733 Jaw and Eye Swivel data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_G7723_IH-GP-G7723.pdf",
+   "bytes": 594777,
+   "md5": "1b6ff905fb834a70c0505bb72fce4ddd"
+  },
+  {
+   "sku": "IH-GP-P7740",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-7740 Thrust Bearing Swivel, Eye and Eye data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_P7740_IH-GP-P7740.pdf",
+   "bytes": 392527,
+   "md5": "9d8daad3e3ee00ae886f1a7f3a3cb0e3"
+  },
+  {
+   "sku": "IH-GP-P6706A",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6706A Alloy Sliding Choker Hook data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_P6706A_IH-GP-P6706A.pdf",
+   "bytes": 414362,
+   "md5": "fa09b7a6f3d27855334b6e8fd7eee667"
+  },
+  {
+   "sku": "IH-GP-MS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MS Master Link, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_MS_IH-GP-MS.pdf",
+   "bytes": 429391,
+   "md5": "b57c3a0b358e203d029d4cd147c497cf"
+  },
+  {
+   "sku": "IH-GP-MTS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MTS Master Link Assembly, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_MTS_IH-GP-MTS.pdf",
+   "bytes": 447164,
+   "md5": "a946a9f748ee99259de705ab7f645924"
+  },
+  {
+   "sku": "IH-GP-MP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MP Pear Shaped Link, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_MP_IH-GP-MP.pdf",
+   "bytes": 443421,
+   "md5": "990be46637f13a8e17f79ff9ab026d9e"
+  },
+  {
+   "sku": "IH-GP-CO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CO Omega Link, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_CO_IH-GP-CO.pdf",
+   "bytes": 426329,
+   "md5": "765c5b60210ea6fb5002cc2491a97ee6"
+  },
+  {
+   "sku": "IH-GP-MJ",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MJ Connecting Link, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_MJ_IH-GP-MJ.pdf",
+   "bytes": 420989,
+   "md5": "f1084b45ca536aa7ca08c91904c3f942"
+  },
+  {
+   "sku": "IH-GP-CHAIN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CHAIN Lifting Chain, Grade 8 data sheet",
+   "language": "en",
+   "file": "Alloy Lifting Chain (G80-G100)/25122026_Indus_DataSheet_AlloyLiftingChainG80G100_CHAIN_IH-GP-CHAIN.pdf",
+   "bytes": 409810,
+   "md5": "7d2fba0ef9ab95dbe343cf04142eadca"
+  },
+  {
+   "sku": "IH-GP-CRO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CRO / CRC Grab Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_CRO_IH-GP-CRO.pdf",
+   "bytes": 540267,
+   "md5": "2f23cbb4b4d0497bd1adfef716b1b88d"
+  },
+  {
+   "sku": "IH-GP-GC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin GC Series Shortening Clutch, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_GC_IH-GP-GC.pdf",
+   "bytes": 630929,
+   "md5": "272be8f0a6510a0e2fa75177aca365fa"
+  },
+  {
+   "sku": "IH-GP-ELR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ELR Needle Bearing Swivel, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_ELR_IH-GP-ELR.pdf",
+   "bytes": 435051,
+   "md5": "4e8d29aa7ae73cb417add938ba9f8e97"
+  },
+  {
+   "sku": "IH-GP-CSO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CSO / CSC Sling Hook with Latch, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_CSO_IH-GP-CSO.pdf",
+   "bytes": 671182,
+   "md5": "82688bcb1a2acfd8c469e7fd0682123d"
+  },
+  {
+   "sku": "IH-GP-CSE",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CSE / CSECA Swivel Sling Hook with Latch, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_CSE_IH-GP-CSE.pdf",
+   "bytes": 617303,
+   "md5": "37b5b9f4b46985b8e3a218aff9b625a0"
+  },
+  {
+   "sku": "IH-GP-P6714A",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6714A Eye Hoist Hook with Latch, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_P6714A_IH-GP-P6714A.pdf",
+   "bytes": 491239,
+   "md5": "317e63c2a7767c79d9734212341bcc36"
+  },
+  {
+   "sku": "IH-GP-P6703A",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6703A Swivel Hoist Hook with Latch, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_P6703A_IH-GP-P6703A.pdf",
+   "bytes": 468706,
+   "md5": "ab79180a13f79c55a2ac3124a6ea8b32"
+  },
+  {
+   "sku": "IH-GP-P6731",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6731 Pipe Line Hook data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_P6731_IH-GP-P6731.pdf",
+   "bytes": 400536,
+   "md5": "4c8982fe8b2a620615b28c480d8ed956"
+  },
+  {
+   "sku": "IH-GP-XLO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin XLO / GKO Self-Locking Eye Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_XLO_IH-GP-XLO.pdf",
+   "bytes": 574633,
+   "md5": "e98c0449f8f3d4b48deab7980f01e170"
+  },
+  {
+   "sku": "IH-GP-XLC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin XLC / GKC Self-Locking Clevis Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_XLC_IH-GP-XLC.pdf",
+   "bytes": 568476,
+   "md5": "d51e8be8930f8ccf51c3accb063b9d26"
+  },
+  {
+   "sku": "IH-GP-XLE",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin XLE Series Self-Locking Swivel Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_XLE_IH-GP-XLE.pdf",
+   "bytes": 707339,
+   "md5": "14203a3732062ffbcee248dfa19424ba"
+  },
+  {
+   "sku": "IH-GP-GH",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin GH Weld-On Excavator Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_GH_IH-GP-GH.pdf",
+   "bytes": 434300,
+   "md5": "945fdf3fa132e66ba7a44881cab04216"
+  },
+  {
+   "sku": "IH-GP-CFO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CFO Foundry Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_CFO_IH-GP-CFO.pdf",
+   "bytes": 474186,
+   "md5": "30b45c521dc72f939e38e9790002842e"
+  },
+  {
+   "sku": "IH-GP-UMS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMS Master Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMS_IH-GP-UMS.pdf",
+   "bytes": 419925,
+   "md5": "b27e52c1b37b9175474d3931e009807f"
+  },
+  {
+   "sku": "IH-GP-UMTS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMTS Master Link Assembly, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMTS_IH-GP-UMTS.pdf",
+   "bytes": 426186,
+   "md5": "0747af4b9f42a645f0be71312d638569"
+  },
+  {
+   "sku": "IH-GP-UMSW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMSW Wider Master Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMSW_IH-GP-UMSW.pdf",
+   "bytes": 407562,
+   "md5": "067ba30886f559e0d3a801b5dc9df13c"
+  },
+  {
+   "sku": "IH-GP-UMTSW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMTSW Wider Master Link Assembly, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMTSW_IH-GP-UMTSW.pdf",
+   "bytes": 412125,
+   "md5": "85b15c75f0f283cd2019ad8d12090b95"
+  },
+  {
+   "sku": "IH-GP-UMP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMP Pear Shaped Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMP_IH-GP-UMP.pdf",
+   "bytes": 446641,
+   "md5": "1320cfe1ab67caecf5373d7ce4e90390"
+  },
+  {
+   "sku": "IH-GP-UCO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCO Omega Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UCO_IH-GP-UCO.pdf",
+   "bytes": 441687,
+   "md5": "17d98e20c1a74f09baed64cb31c04947"
+  },
+  {
+   "sku": "IH-GP-UMJ",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMJ Connecting Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMJ_IH-GP-UMJ.pdf",
+   "bytes": 430259,
+   "md5": "076931f98ff0e9e092182e85c63dd967"
+  },
+  {
+   "sku": "IH-GP-UCHAIN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCHAIN Lifting Chain, Grade 10 data sheet",
+   "language": "en",
+   "file": "Alloy Lifting Chain (G80-G100)/25122026_Indus_DataSheet_AlloyLiftingChainG80G100_UCHAIN_IH-GP-UCHAIN.pdf",
+   "bytes": 412872,
+   "md5": "3250a23d7f715dbbab4a352b28fd63ad"
+  },
+  {
+   "sku": "IH-GP-UCRO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCRO / UCRC Grab Hook, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UCRO_IH-GP-UCRO.pdf",
+   "bytes": 535036,
+   "md5": "1564ce567f2330481055c80d0ff9bc00"
+  },
+  {
+   "sku": "IH-GP-UGC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UGC Series Shortening Clutch, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UGC_IH-GP-UGC.pdf",
+   "bytes": 641994,
+   "md5": "1ec2a824a23e6193213d9d59f1b8f5e5"
+  },
+  {
+   "sku": "IH-GP-UELR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UELR Needle Bearing Swivel, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UELR_IH-GP-UELR.pdf",
+   "bytes": 443921,
+   "md5": "39d7fc871b67000c923fbdd7142f2d27"
+  },
+  {
+   "sku": "IH-GP-UCSO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCSO / UCSC Sling Hook with Latch, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UCSO_IH-GP-UCSO.pdf",
+   "bytes": 660674,
+   "md5": "a33a69407097f6f588aa90a3e5e48601"
+  },
+  {
+   "sku": "IH-GP-UXLO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UXLO / UXLORT Self-Locking Eye Hook, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UXLO_IH-GP-UXLO.pdf",
+   "bytes": 583366,
+   "md5": "5c5c4e1772185fd9c7e51d50b814cab9"
+  },
+  {
+   "sku": "IH-GP-UXLC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UXLC / UXLCRT Self-Locking Clevis Hook, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UXLC_IH-GP-UXLC.pdf",
+   "bytes": 589194,
+   "md5": "98baeee5acc53b2562daa68c0bc356c2"
+  },
+  {
+   "sku": "IH-GP-UXLE",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UXLE / UXLERT Self-Locking Swivel Hook, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UXLE_IH-GP-UXLE.pdf",
+   "bytes": 577031,
+   "md5": "6a17363f7a56c09e98f6b176b9f84f96"
+  },
+  {
+   "sku": "IH-GP-UCFO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCFO Foundry Hook, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UCFO_IH-GP-UCFO.pdf",
+   "bytes": 469615,
+   "md5": "79557732ccd6183643f8b7f219ded016"
+  },
+  {
+   "sku": "IH-GP-UMJT",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UMJT Tycan Connecting Link, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UMJT_IH-GP-UMJT.pdf",
+   "bytes": 424263,
+   "md5": "f17f85d8ec27c7dd32f01ff649df0a4d"
+  },
+  {
+   "sku": "IH-GP-FCHLIFT",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin FCHLIFT Tycan Lifting Chain, Dyneema data sheet",
+   "language": "en",
+   "file": "Alloy Lifting Chain (G80-G100)/25122026_Indus_DataSheet_AlloyLiftingChainG80G100_FCHLIFT_IH-GP-FCHLIFT.pdf",
+   "bytes": 405164,
+   "md5": "52b28745287feda913ddd30422cbc230"
+  },
+  {
+   "sku": "IH-GP-UCRCT",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UCRCT / UCSCT Tycan Clevis Hooks, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UCRCT_IH-GP-UCRCT.pdf",
+   "bytes": 556437,
+   "md5": "95a375f1d12b123e8e45e70bbcabddb4"
+  },
+  {
+   "sku": "IH-GP-FCHLASH",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin FCHLASH Tycan Lashing Chain, Dyneema data sheet",
+   "language": "en",
+   "file": "Load Binders/25122026_Indus_DataSheet_LoadBinders_FCHLASH_IH-GP-FCHLASH.pdf",
+   "bytes": 390344,
+   "md5": "b42d21593cf97ef56f2d1effd5ff5749"
+  },
+  {
+   "sku": "IH-GP-P7180",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-7180 Tycan Ratchet Load Binder, Grade 10 data sheet",
+   "language": "en",
+   "file": "Load Binders/25122026_Indus_DataSheet_LoadBinders_P7180_IH-GP-P7180.pdf",
+   "bytes": 381992,
+   "md5": "ed038b6c2233af31e0220e1e9bd4336f"
+  },
+  {
+   "sku": "IH-GP-P7190",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-7190 / P-7170 Ratchet Load Binder, EN 12195-3 data sheet",
+   "language": "en",
+   "file": "Load Binders/25122026_Indus_DataSheet_LoadBinders_P7190_IH-GP-P7190.pdf",
+   "bytes": 501348,
+   "md5": "f58ec65c5025b7120e8e01cbaf7a338e"
+  },
+  {
+   "sku": "IH-GP-P7150",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-7150 / P-7130 Ratchet Load Binder data sheet",
+   "language": "en",
+   "file": "Load Binders/25122026_Indus_DataSheet_LoadBinders_P7150_IH-GP-P7150.pdf",
+   "bytes": 484261,
+   "md5": "d9d5e910581eb4028a601cfe0eca6ac4"
+  },
+  {
+   "sku": "IH-GP-P7110",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-7110 Lever Load Binder data sheet",
+   "language": "en",
+   "file": "Load Binders/25122026_Indus_DataSheet_LoadBinders_P7110_IH-GP-P7110.pdf",
+   "bytes": 389879,
+   "md5": "5ffd271dd25e9ba07212c6ce4c5581e1"
+  },
+  {
+   "sku": "IH-GP-COS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin COS Round Web Sling Connector, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_COS_IH-GP-COS.pdf",
+   "bytes": 437754,
+   "md5": "f2389c6f1b587536e3e8f5cc70d90966"
+  },
+  {
+   "sku": "IH-GP-MJS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MJS Web Sling Connecting Link, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_MJS_IH-GP-MJS.pdf",
+   "bytes": 410051,
+   "md5": "53fc1b9ae96a2560c83cd14f3340823d"
+  },
+  {
+   "sku": "IH-GP-XLS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin XLS Flat Web Sling Safety Hook, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_XLS_IH-GP-XLS.pdf",
+   "bytes": 417021,
+   "md5": "b7bacd24872b6ea3831d1c7d531992c7"
+  },
+  {
+   "sku": "IH-GP-AL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin AL / ALUNC Lifting Eye Bolt, Grade 8 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_AL_IH-GP-AL.pdf",
+   "bytes": 533559,
+   "md5": "0ca38dfd4e82278861844b73ecdc0e2f"
+  },
+  {
+   "sku": "IH-GP-ALDIN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ALDIN Lifting Eye Bolt, DIN 580 Shank Length, Grade 8 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_ALDIN_IH-GP-ALDIN.pdf",
+   "bytes": 469438,
+   "md5": "7f314c152181e884042f51b2f2ce2c75"
+  },
+  {
+   "sku": "IH-GP-EL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin EL Eye Nut, Grade 8 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_EL_IH-GP-EL.pdf",
+   "bytes": 456834,
+   "md5": "3e16cb805cd3c323fb3295d3881548ba"
+  },
+  {
+   "sku": "IH-GP-ADA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ADA / ADAUNC Rotating Hoist Ring, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Points & Pad Eyes/25122026_Indus_DataSheet_LiftingPointsPadEyes_ADA_IH-GP-ADA.pdf",
+   "bytes": 611875,
+   "md5": "a79b2783805692d497b7bb542d09fbb3"
+  },
+  {
+   "sku": "IH-GP-ADAL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ADAL Long Rotating Hoist Ring, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Points & Pad Eyes/25122026_Indus_DataSheet_LiftingPointsPadEyes_ADAL_IH-GP-ADAL.pdf",
+   "bytes": 472466,
+   "md5": "8db772b064d507964d28defa2eb00cab"
+  },
+  {
+   "sku": "IH-GP-OL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin OL Small Lifting Eye, Grade 8 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_OL_IH-GP-OL.pdf",
+   "bytes": 473437,
+   "md5": "b8a4858cc29b455cf39f66fd2e0453a3"
+  },
+  {
+   "sku": "IH-GP-PAS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin PAS Weld-On Transport Ring, Grade 8 data sheet",
+   "language": "en",
+   "file": "Lifting Points & Pad Eyes/25122026_Indus_DataSheet_LiftingPointsPadEyes_PAS_IH-GP-PAS.pdf",
+   "bytes": 429352,
+   "md5": "5e59f9cc938eaa5212df00b5bf9fea9e"
+  },
+  {
+   "sku": "IH-GP-G8310",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-8310 Mooring Bolt with T Handle, NS 9415 data sheet",
+   "language": "en",
+   "file": "Anchor Chain Accessories/25122026_Indus_DataSheet_AnchorChainAccessories_G8310_IH-GP-G8310.pdf",
+   "bytes": 383078,
+   "md5": "e881985c256c0368203a3e7a4df82603"
+  },
+  {
+   "sku": "IH-GP-G6870",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6870 Mooring Master Link, NS 9415 data sheet",
+   "language": "en",
+   "file": "Anchor Chain Accessories/25122026_Indus_DataSheet_AnchorChainAccessories_G6870_IH-GP-G6870.pdf",
+   "bytes": 393348,
+   "md5": "cf2ae797fadd3b4bc88ff81c93c367d8"
+  },
+  {
+   "sku": "IH-GP-G4863",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4863 Mooring Bow Shackle, NS 9415 data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4863_IH-GP-G4863.pdf",
+   "bytes": 469299,
+   "md5": "1d6aca5db471c03b14772ee17f6843ba"
+  },
+  {
+   "sku": "IH-GP-G4139",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4139 Dee Shackle, Flush Pin, NS 9415 data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4139_IH-GP-G4139.pdf",
+   "bytes": 448333,
+   "md5": "94360575c6b3cfcacdfdd183491fe737"
+  },
+  {
+   "sku": "IH-GP-G4163BG",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4163BG Bow Shackle, Safety Bolt, NS 9415 data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4163BG_IH-GP-G4163BG.pdf",
+   "bytes": 508728,
+   "md5": "093d7856bb8f42c161169d3574cf0717"
+  },
+  {
+   "sku": "IH-GP-G4164",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4164 / G-4169 Fishing Bow Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4164_IH-GP-G4164.pdf",
+   "bytes": 637928,
+   "md5": "1e788927e043c96cb74500054e2900a8"
+  },
+  {
+   "sku": "IH-GP-G4154",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-4154 / G-4159 Fishing Dee Shackle data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_G4154_IH-GP-G4154.pdf",
+   "bytes": 606333,
+   "md5": "727f0dc766e2f5cb9fd72e261cc4e242"
+  },
+  {
+   "sku": "IH-GP-G6313",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6313 / G-6323 Jaw and Jaw Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6313_IH-GP-G6313.pdf",
+   "bytes": 750802,
+   "md5": "fde81c7747fb5704798369cadb5f9ba3"
+  },
+  {
+   "sku": "IH-GP-G6333",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6333 Polar Jaw and Jaw Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6333_IH-GP-G6333.pdf",
+   "bytes": 458309,
+   "md5": "bee7b6733b0cb6ea107683dff7746f80"
+  },
+  {
+   "sku": "IH-GP-G6311",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6311 Eye and Eye Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6311_IH-GP-G6311.pdf",
+   "bytes": 535231,
+   "md5": "98c86dd9edf0653ecc3399b82e0b4978"
+  },
+  {
+   "sku": "IH-GP-G6312",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6312 Hook and Hook Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6312_IH-GP-G6312.pdf",
+   "bytes": 444023,
+   "md5": "6f4c8693dba52d76a3d41738a873d80d"
+  },
+  {
+   "sku": "IH-GP-G6315",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6315 Eye and Jaw Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6315_IH-GP-G6315.pdf",
+   "bytes": 589988,
+   "md5": "49cb9b97cb7ce30cab0e9b6fb1314216"
+  },
+  {
+   "sku": "IH-GP-G6314",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin G-6314 Eye and Hook Turnbuckle data sheet",
+   "language": "en",
+   "file": "Turnbuckles & Rigging Screws/25122026_Indus_DataSheet_TurnbucklesRiggingScrews_G6314_IH-GP-G6314.pdf",
+   "bytes": 466799,
+   "md5": "6ca7d694609a769bd7d0a66cb754a0b3"
+  },
+  {
+   "sku": "IH-GP-P6615",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6615 / P-6616 Vertical Plate Lifting Clamp, V Type data sheet",
+   "language": "en",
+   "file": "Lifting & Beam Clamps/25122026_Indus_DataSheet_LiftingBeamClamps_P6615_IH-GP-P6615.pdf",
+   "bytes": 545226,
+   "md5": "f554b27a1337af8a5d53d94bb9f933b2"
+  },
+  {
+   "sku": "IH-GP-P6625",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6625 / P-6626 Universal Plate Lifting Clamp, U Type data sheet",
+   "language": "en",
+   "file": "Lifting & Beam Clamps/25122026_Indus_DataSheet_LiftingBeamClamps_P6625_IH-GP-P6625.pdf",
+   "bytes": 529819,
+   "md5": "1dc4bb973c616cb61158d386cc93765a"
+  },
+  {
+   "sku": "IH-GP-P6635",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6635 / P-6636 Horizontal Plate Lifting Clamp, H Type data sheet",
+   "language": "en",
+   "file": "Lifting & Beam Clamps/25122026_Indus_DataSheet_LiftingBeamClamps_P6635_IH-GP-P6635.pdf",
+   "bytes": 508169,
+   "md5": "d292a3d16112d6fbadbfef13f696451a"
+  },
+  {
+   "sku": "IH-GP-P6685",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6685 / P-6686 Beam Lifting Clamp, H Type data sheet",
+   "language": "en",
+   "file": "Lifting & Beam Clamps/25122026_Indus_DataSheet_LiftingBeamClamps_P6685_IH-GP-P6685.pdf",
+   "bytes": 528142,
+   "md5": "ff87c9b4cf1aa1612827b5d5cdf372ff"
+  },
+  {
+   "sku": "IH-GP-P6951",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6951 Snatch Block with Shackle data sheet",
+   "language": "en",
+   "file": "Snatch Blocks & Pulleys/25122026_Indus_DataSheet_SnatchBlocksPulleys_P6951_IH-GP-P6951.pdf",
+   "bytes": 545502,
+   "md5": "a70277cb384dd2aef0d26f21f2e97c41"
+  },
+  {
+   "sku": "IH-GP-P6952",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6952 Snatch Block with Hook data sheet",
+   "language": "en",
+   "file": "Snatch Blocks & Pulleys/25122026_Indus_DataSheet_SnatchBlocksPulleys_P6952_IH-GP-P6952.pdf",
+   "bytes": 486185,
+   "md5": "f6b2b1ca9a89abec154f40533b1cf746"
+  },
+  {
+   "sku": "IH-GP-P6953",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin P-6953 Snatch Block, Tail Board data sheet",
+   "language": "en",
+   "file": "Snatch Blocks & Pulleys/25122026_Indus_DataSheet_SnatchBlocksPulleys_P6953_IH-GP-P6953.pdf",
+   "bytes": 405222,
+   "md5": "4ee6e202b8856ae904e1e8a92a0e83a6"
+  },
+  {
+   "sku": "IH-GP-MSI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MSI Master Link, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_MSI_IH-GP-MSI.pdf",
+   "bytes": 388921,
+   "md5": "d3c9c8292e3b3471a4eed8a99a3a718f"
+  },
+  {
+   "sku": "IH-GP-MTSI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MTSI Master Link Assembly, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_MTSI_IH-GP-MTSI.pdf",
+   "bytes": 404250,
+   "md5": "f6eebb7711a5ef9ce50040af8174defd"
+  },
+  {
+   "sku": "IH-GP-COI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin COI Omega Link, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_COI_IH-GP-COI.pdf",
+   "bytes": 427185,
+   "md5": "445bbdff787918c52ba5eba34cc28cb8"
+  },
+  {
+   "sku": "IH-GP-MJI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MJI Connecting Link, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Master Links, Rings & Swivels/25122026_Indus_DataSheet_MasterLinksRingsSwivels_MJI_IH-GP-MJI.pdf",
+   "bytes": 404545,
+   "md5": "63b0d36a5d3c936d847d222d22686c72"
+  },
+  {
+   "sku": "IH-GP-CROI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CROI Grab Hook, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_CROI_IH-GP-CROI.pdf",
+   "bytes": 410425,
+   "md5": "3748a4c85deee5e650ba8dbcd00dae80"
+  },
+  {
+   "sku": "IH-GP-CHAINI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CHAINI Lifting Chain, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Stainless Steel Chain/25122026_Indus_DataSheet_StainlessSteelChain_CHAINI_IH-GP-CHAINI.pdf",
+   "bytes": 408993,
+   "md5": "b447710369dd67ff824d430b524f4142"
+  },
+  {
+   "sku": "IH-GP-CSOI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin CSOI Series Sling Hook with Latch, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Lifting Hooks/25122026_Indus_DataSheet_LiftingHooks_CSOI_IH-GP-CSOI.pdf",
+   "bytes": 739149,
+   "md5": "bcbd774324546b123920a77691a1cd8b"
+  },
+  {
+   "sku": "IH-GP-ALI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ALI / ALDINI Lifting Eye Bolt, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_ALI_IH-GP-ALI.pdf",
+   "bytes": 508381,
+   "md5": "6a6a35c4541dfbc4aba77c429d214b38"
+  },
+  {
+   "sku": "IH-GP-ELI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin ELI Eye Nut, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Eye Bolts & Eye Nuts/25122026_Indus_DataSheet_EyeBoltsEyeNuts_ELI_IH-GP-ELI.pdf",
+   "bytes": 430925,
+   "md5": "474354adae737ae13c3dde63467c0476"
+  },
+  {
+   "sku": "IH-GP-PASI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin PASI Weld-On Transport Ring, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Lifting Points & Pad Eyes/25122026_Indus_DataSheet_LiftingPointsPadEyes_PASI_IH-GP-PASI.pdf",
+   "bytes": 431783,
+   "md5": "bb24c578ea4462154b10312b42e551a1"
+  },
+  {
+   "sku": "IH-GP-MLVI",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin MLVI / MDVI Bow and Dee Shackle, Stainless Steel Grade 5 data sheet",
+   "language": "en",
+   "file": "Shackles/25122026_Indus_DataSheet_Shackles_MLVI_IH-GP-MLVI.pdf",
+   "bytes": 540710,
+   "md5": "1e0821228044682c5cf2b90806be3181"
+  },
+  {
+   "sku": "IH-GP-VR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin VR / VRRT Trigger Kits for Self-Locking Hooks data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_VR_IH-GP-VR.pdf",
+   "bytes": 467573,
+   "md5": "bff19bdd8596f7b2c1f70fea0e0df8b8"
+  },
+  {
+   "sku": "IH-GP-AC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin AC Series Spare Pins and Latches, Grade 8 data sheet",
+   "language": "en",
+   "file": "Grade 80 Chain Fittings/25122026_Indus_DataSheet_Grade80ChainFittings_AC_IH-GP-AC.pdf",
+   "bytes": 641365,
+   "md5": "c3f1b3fe1dd98ff77ef60adbbd93ff7e"
+  },
+  {
+   "sku": "IH-GP-UAC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Green Pin UAC Series Spare Pins and Latches, Grade 10 data sheet",
+   "language": "en",
+   "file": "Grade 100 Chain Fittings/25122026_Indus_DataSheet_Grade100ChainFittings_UAC_IH-GP-UAC.pdf",
+   "bytes": 631047,
+   "md5": "641c93a2ab673a5f68038a3bb7fe77bb"
+  }
+ ]
+}
