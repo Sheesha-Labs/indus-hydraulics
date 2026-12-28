@@ -1,0 +1,628 @@
+{
+ "source": "Supplier catalogue export 2026-12-28 — gas tank valves",
+ "docDir": "",
+ "keyPrefix": "gas-tank-valves",
+ "caption": "Indus product data sheet (2026-12-28)",
+ "documents": [
+  {
+   "sku": "IH-CTV-GLS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Socket Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GLS_IH-CTV-GLS.pdf",
+   "bytes": 493499,
+   "md5": "568a9d1cae1c175b5c09673f80ae2f17"
+  },
+  {
+   "sku": "IH-CTV-GLB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GLB_IH-CTV-GLB.pdf",
+   "bytes": 464199,
+   "md5": "3956b489f653e91319b19edd7929167b"
+  },
+  {
+   "sku": "IH-CTV-GHP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Weld Ends, PN 63 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GHP_IH-CTV-GHP.pdf",
+   "bytes": 597906,
+   "md5": "fe6690ab22cb1c209afb30e4aecbb8b8"
+  },
+  {
+   "sku": "IH-CTV-GLN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GLN_IH-CTV-GLN.pdf",
+   "bytes": 397481,
+   "md5": "974db43e9f92a94d2c2af8810528b0aa"
+  },
+  {
+   "sku": "IH-CTV-GNR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe and Non-Return Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GNR_IH-CTV-GNR.pdf",
+   "bytes": 413264,
+   "md5": "e95deb0b31113b2bd2189f4b51f6ecb5"
+  },
+  {
+   "sku": "IH-CTV-GSW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Short Stem Gas Globe Valve, Weld Ends, PN 40 and PN 63 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GSW_IH-CTV-GSW.pdf",
+   "bytes": 648514,
+   "md5": "98b321e466fdc592ccd50f8ed093a164"
+  },
+  {
+   "sku": "IH-CTV-GSN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Short Stem Gas Globe Valve, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GSN_IH-CTV-GSN.pdf",
+   "bytes": 399998,
+   "md5": "792664693341c16fe4ea0e3ef7858ab6"
+  },
+  {
+   "sku": "IH-CTV-GXB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Butt Weld, DN65 to DN150 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GXB_IH-CTV-GXB.pdf",
+   "bytes": 646351,
+   "md5": "1766e51e3bb567d53d53d51ccfb56ab8"
+  },
+  {
+   "sku": "IH-CTV-GXS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Socket Weld, DN65 to DN100 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GXS_IH-CTV-GXS.pdf",
+   "bytes": 498512,
+   "md5": "6cc12bc13a614669236fdbc6bc8ba072"
+  },
+  {
+   "sku": "IH-CTV-GXG",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Short Stem Gas Globe Valve, Weld Ends, DN65 to DN100 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GXG_IH-CTV-GXG.pdf",
+   "bytes": 549531,
+   "md5": "fcb2c038cffdb9c2ea80cd8a6bb13d40"
+  },
+  {
+   "sku": "IH-CTV-GAN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Angle Globe Valve, Socket Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GAN_IH-CTV-GAN.pdf",
+   "bytes": 444723,
+   "md5": "4bbb5bcb92ce3551f8b4414c5971b9e8"
+  },
+  {
+   "sku": "IH-CTV-GFL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Long Stem Cryogenic Globe Valve, Flanged, PN 40 and Class 150 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GFL_IH-CTV-GFL.pdf",
+   "bytes": 594328,
+   "md5": "111cd307c40d4a5a6564f11f3a8ddc3b"
+  },
+  {
+   "sku": "IH-CTV-GCP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Compact Cryogenic Globe Valve, Socket Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GCP_IH-CTV-GCP.pdf",
+   "bytes": 536724,
+   "md5": "ca58d02a4f6d92b865e5f5f281726368"
+  },
+  {
+   "sku": "IH-CTV-GBL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bronze Long Stem Cryogenic Globe Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GBL_IH-CTV-GBL.pdf",
+   "bytes": 558298,
+   "md5": "e6d6e99876f94d851ba7303efcf5aa22"
+  },
+  {
+   "sku": "IH-CTV-GBS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bronze Short Stem Gas Globe Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GBS_IH-CTV-GBS.pdf",
+   "bytes": 552727,
+   "md5": "72fa18c40df4469ac2f1efb26be87368"
+  },
+  {
+   "sku": "IH-CTV-GBN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bronze Cryogenic Globe Valve, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GBN_IH-CTV-GBN.pdf",
+   "bytes": 480897,
+   "md5": "e49c5698bfe94d7efe0fb92cad797c97"
+  },
+  {
+   "sku": "IH-CTV-GML",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Stainless Body, Brass Trim Long Stem Cryogenic Globe Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GML_IH-CTV-GML.pdf",
+   "bytes": 579944,
+   "md5": "c081a3d0c509f9c993a66d0857f86f21"
+  },
+  {
+   "sku": "IH-CTV-GMS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Stainless Body, Brass Trim Short Stem Gas Globe Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GMS_IH-CTV-GMS.pdf",
+   "bytes": 434540,
+   "md5": "8648c35ba80ee32bd9fc13aa73eaec0b"
+  },
+  {
+   "sku": "IH-CTV-GMN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Stainless Body, Brass Trim Cryogenic Globe Valve, NPT Threaded data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GMN_IH-CTV-GMN.pdf",
+   "bytes": 477108,
+   "md5": "158554b3e14f287b8f243b24694b5d34"
+  },
+  {
+   "sku": "IH-CTV-GC1",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Brass Liquid Cylinder Valve DN10, NPT and Pipe Stub data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GC1_IH-CTV-GC1.pdf",
+   "bytes": 534294,
+   "md5": "4237170a2965958a6885685609e2c171"
+  },
+  {
+   "sku": "IH-CTV-GC2",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Extended Stem Brass Cylinder Valve DN10, NPT and Pipe Stub data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_GC2_IH-CTV-GC2.pdf",
+   "bytes": 469471,
+   "md5": "c6acb77be632b26a0975ab500babd2ed"
+  },
+  {
+   "sku": "IH-CTV-G3W",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Three Way Cryogenic Globe Valve DN15 and DN25, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Globe Valves for Tanks & Cylinders/28122026_Indus_DataSheet_CryogenicGlobeValvesForTanksCylinders_G3W_IH-CTV-G3W.pdf",
+   "bytes": 610994,
+   "md5": "0935953f4f8055550907e3cba3c49cbb"
+  },
+  {
+   "sku": "IH-CTV-CSW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Lift Check Valve, Socket Weld, PN 40 and PN 63 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CSW_IH-CTV-CSW.pdf",
+   "bytes": 576894,
+   "md5": "4f1d8b2ddb1c88747ec1c87b036ee4f0"
+  },
+  {
+   "sku": "IH-CTV-CBW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Lift Check Valve, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CBW_IH-CTV-CBW.pdf",
+   "bytes": 431174,
+   "md5": "433b33b41feb6125ff1f3e279533de6e"
+  },
+  {
+   "sku": "IH-CTV-CNP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Lift Check Valve, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CNP_IH-CTV-CNP.pdf",
+   "bytes": 469086,
+   "md5": "144b412cfde9299190c0bc10483aadf7"
+  },
+  {
+   "sku": "IH-CTV-CSN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Swing Check Valve, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CSN_IH-CTV-CSN.pdf",
+   "bytes": 478074,
+   "md5": "b9e98eb5c2c03ce9cf90007010813a04"
+  },
+  {
+   "sku": "IH-CTV-CFL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Lift Check Valve, Flanged, DN20 to DN100 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CFL_IH-CTV-CFL.pdf",
+   "bytes": 509328,
+   "md5": "6b2e86955e7c07aed0f9b0dc7b253615"
+  },
+  {
+   "sku": "IH-CTV-CXL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Lift Check Valve, Weld Ends, DN65 to DN150 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CXL_IH-CTV-CXL.pdf",
+   "bytes": 673888,
+   "md5": "7185f4a6563bdb9b671c48aa69d5d7f8"
+  },
+  {
+   "sku": "IH-CTV-CIN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Inline Brass Cryogenic Check Valve, 1/2 in NPT, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CIN_IH-CTV-CIN.pdf",
+   "bytes": 452944,
+   "md5": "17e8bff6bbfb8ac2b1238654136288da"
+  },
+  {
+   "sku": "IH-CTV-CZB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bronze Cryogenic Lift Check Valve, Socket and Pipe Ends, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CZB_IH-CTV-CZB.pdf",
+   "bytes": 519912,
+   "md5": "916e678f16b69e33aff770272a284ac6"
+  },
+  {
+   "sku": "IH-CTV-CMB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Stainless Body, Brass Trim Cryogenic Lift Check Valve, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_CMB_IH-CTV-CMB.pdf",
+   "bytes": 483343,
+   "md5": "cc06d02173cbd201902f2eac45a45304"
+  },
+  {
+   "sku": "IH-CTV-SSW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Strainer, Socket Weld, PN 40 and PN 63 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SSW_IH-CTV-SSW.pdf",
+   "bytes": 564654,
+   "md5": "a9d1da6acada6879416141c2ec058268"
+  },
+  {
+   "sku": "IH-CTV-SBW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Strainer, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SBW_IH-CTV-SBW.pdf",
+   "bytes": 438153,
+   "md5": "a02d13b8f7a83eba6998f8e65c59613f"
+  },
+  {
+   "sku": "IH-CTV-SNP",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Strainer, NPT Threaded, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SNP_IH-CTV-SNP.pdf",
+   "bytes": 482136,
+   "md5": "c25c93482caf7be9c2ddb21748058b7a"
+  },
+  {
+   "sku": "IH-CTV-SXL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Strainer, Weld Ends, DN65 to DN100, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SXL_IH-CTV-SXL.pdf",
+   "bytes": 632707,
+   "md5": "2a618b553f60ea33d1bbe6a59254c651"
+  },
+  {
+   "sku": "IH-CTV-SFL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Strainer, Flanged, DN15 to DN50, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SFL_IH-CTV-SFL.pdf",
+   "bytes": 431272,
+   "md5": "5d430bbfb3b968ebc893c588d2fdfade"
+  },
+  {
+   "sku": "IH-CTV-SZB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bronze Cryogenic Strainer, Socket, Pipe and NPT Ends, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SZB_IH-CTV-SZB.pdf",
+   "bytes": 550871,
+   "md5": "c62d69fab09956de7ea452991aa00975"
+  },
+  {
+   "sku": "IH-CTV-SMB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Stainless Body Cryogenic Strainer with Brass Screen, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Check Valves & Strainers/28122026_Indus_DataSheet_CryogenicCheckValvesStrainers_SMB_IH-CTV-SMB.pdf",
+   "bytes": 495147,
+   "md5": "4a69302f3f530672520168d97435fe42"
+  },
+  {
+   "sku": "IH-CTV-ESW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Emergency Shut-Off Valve, Socket Weld, DN15 to DN50 data sheet",
+   "language": "en",
+   "file": "Cryogenic Emergency Shut-Off Valves/28122026_Indus_DataSheet_CryogenicEmergencyShutOffValves_ESW_IH-CTV-ESW.pdf",
+   "bytes": 767799,
+   "md5": "68c6c1b1ff5783cf11114fb0d2b2947a"
+  },
+  {
+   "sku": "IH-CTV-EBW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Emergency Shut-Off Valve, Butt Weld, DN15 to DN50 data sheet",
+   "language": "en",
+   "file": "Cryogenic Emergency Shut-Off Valves/28122026_Indus_DataSheet_CryogenicEmergencyShutOffValves_EBW_IH-CTV-EBW.pdf",
+   "bytes": 684744,
+   "md5": "c563a8c0129411e0c7c22813ce17526c"
+  },
+  {
+   "sku": "IH-CTV-EXL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Emergency Shut-Off Valve, Weld Ends, DN65 to DN100 data sheet",
+   "language": "en",
+   "file": "Cryogenic Emergency Shut-Off Valves/28122026_Indus_DataSheet_CryogenicEmergencyShutOffValves_EXL_IH-CTV-EXL.pdf",
+   "bytes": 679024,
+   "md5": "3a319d8d69f68cf2e0861d544d8e14fe"
+  },
+  {
+   "sku": "IH-CTV-EFL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Emergency Shut-Off Valve, Flanged, DN15 to DN100 data sheet",
+   "language": "en",
+   "file": "Cryogenic Emergency Shut-Off Valves/28122026_Indus_DataSheet_CryogenicEmergencyShutOffValves_EFL_IH-CTV-EFL.pdf",
+   "bytes": 652714,
+   "md5": "7531a58c2b2fd175bc6d0d6bac2fd766"
+  },
+  {
+   "sku": "IH-CTV-ENO",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Normally Open Cryogenic Shut-Off Valve, Pneumatic, DN15 to DN25 data sheet",
+   "language": "en",
+   "file": "Cryogenic Emergency Shut-Off Valves/28122026_Indus_DataSheet_CryogenicEmergencyShutOffValves_ENO_IH-CTV-ENO.pdf",
+   "bytes": 522719,
+   "md5": "8af17535ef8f49052217b9e520e49d26"
+  },
+  {
+   "sku": "IH-CTV-RB15",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pressure Building Regulator DN15, Threaded, Brass data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RB15_IH-CTV-RB15.pdf",
+   "bytes": 614638,
+   "md5": "e8f657f1a030ca6a47180bedb945af94"
+  },
+  {
+   "sku": "IH-CTV-RB20",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pressure Building Regulator DN20, Threaded, Stainless Steel data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RB20_IH-CTV-RB20.pdf",
+   "bytes": 522790,
+   "md5": "bed64526011a0844bdf1bcc572e951e5"
+  },
+  {
+   "sku": "IH-CTV-RB25",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pressure Building Regulator DN25, Union Weld Ends data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RB25_IH-CTV-RB25.pdf",
+   "bytes": 520932,
+   "md5": "6d75c40d095ac56a5e69e46f22b5d739"
+  },
+  {
+   "sku": "IH-CTV-RB40",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pressure Building Regulator DN40 and DN50, Union Weld Ends data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RB40_IH-CTV-RB40.pdf",
+   "bytes": 516662,
+   "md5": "7b69e24e35ea8bfeba0a8d2ef96f1b1e"
+  },
+  {
+   "sku": "IH-CTV-RBF",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pressure Building Regulator DN40 and DN50, Flanged data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RBF_IH-CTV-RBF.pdf",
+   "bytes": 513039,
+   "md5": "61511a5caa36b8fd54dfc44140c259b9"
+  },
+  {
+   "sku": "IH-CTV-EC15",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Economiser DN10 and DN15, Threaded data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_EC15_IH-CTV-EC15.pdf",
+   "bytes": 623298,
+   "md5": "2f4c0d684ad26a21958558a757fb5bc1"
+  },
+  {
+   "sku": "IH-CTV-EC25",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Economiser DN25 to DN50, Union Weld Ends data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_EC25_IH-CTV-EC25.pdf",
+   "bytes": 672503,
+   "md5": "d978cdd50bd68f874a404739993c212d"
+  },
+  {
+   "sku": "IH-CTV-ECF",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Economiser DN25, Flanged, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_ECF_IH-CTV-ECF.pdf",
+   "bytes": 415897,
+   "md5": "e85fedf06cdfc3f645eb6fcb839529e7"
+  },
+  {
+   "sku": "IH-CTV-RGL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Gas Line Pressure Regulator DN15 and DN25, Brass data sheet",
+   "language": "en",
+   "file": "Cryogenic Regulators & Economisers/28122026_Indus_DataSheet_CryogenicRegulatorsEconomisers_RGL_IH-CTV-RGL.pdf",
+   "bytes": 693128,
+   "md5": "6961032d04decd8f34fb1ede5af51d2d"
+  },
+  {
+   "sku": "IH-CTV-V08",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Thermal Relief Valve DN8 for Cryogenic Pipework, Brass data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_V08_IH-CTV-V08.pdf",
+   "bytes": 517603,
+   "md5": "323c3efb1be3dde280dd21d4b175a32f"
+  },
+  {
+   "sku": "IH-CTV-V10",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Low Lift Cryogenic Safety Valve DN10 to DN25, Angle Pattern data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_V10_IH-CTV-V10.pdf",
+   "bytes": 522287,
+   "md5": "c9d5a604f6b9234db5c4a4be5a585c37"
+  },
+  {
+   "sku": "IH-CTV-V15",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Full Lift Cryogenic Safety Valve DN10 to DN25, Threaded data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_V15_IH-CTV-V15.pdf",
+   "bytes": 727457,
+   "md5": "38b078b8d68047e5b3dbf0d6e1336bed"
+  },
+  {
+   "sku": "IH-CTV-V32",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Full Lift Cryogenic Safety Valve DN32 to DN50, Threaded data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_V32_IH-CTV-V32.pdf",
+   "bytes": 528749,
+   "md5": "0dcfc0faf6276ad3f18f16248868ef86"
+  },
+  {
+   "sku": "IH-CTV-VSS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Safety Valve DN10 to DN25, Stainless Nozzle data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_VSS_IH-CTV-VSS.pdf",
+   "bytes": 600296,
+   "md5": "3e99faac97a082589eb94442b260b218"
+  },
+  {
+   "sku": "IH-CTV-VBR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Safety Valve DN15 to DN25, NPT, Bronze, Stainless or Brass data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_VBR_IH-CTV-VBR.pdf",
+   "bytes": 420773,
+   "md5": "b3c5d50a9fd8cdb70108c9996128f33a"
+  },
+  {
+   "sku": "IH-CTV-D15",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Diverter Valve DN15 for Twin Safety Valves data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_D15_IH-CTV-D15.pdf",
+   "bytes": 777845,
+   "md5": "f355399820fa62c34ab07649a9b46177"
+  },
+  {
+   "sku": "IH-CTV-D25",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Diverter Valve DN25 for Twin Safety Valves data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_D25_IH-CTV-D25.pdf",
+   "bytes": 793370,
+   "md5": "e9627dc5e5f43e572c31c0b77a657e89"
+  },
+  {
+   "sku": "IH-CTV-D40",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Diverter Valve DN40 for Large Tanks data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_D40_IH-CTV-D40.pdf",
+   "bytes": 589699,
+   "md5": "4e53117c0de48bae28c995b10f97a09b"
+  },
+  {
+   "sku": "IH-CTV-DCV",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Diverter Valve with Test Ports, DN15 and DN25 data sheet",
+   "language": "en",
+   "file": "Cryogenic Safety & Diverter Valves/28122026_Indus_DataSheet_CryogenicSafetyDiverterValves_DCV_IH-CTV-DCV.pdf",
+   "bytes": 425234,
+   "md5": "29b081fb486e4e627070dbdf2a6b28b8"
+  }
+ ]
+}
