@@ -1,0 +1,568 @@
+{
+ "source": "Supplier catalogue export 2026-12-28 — cryogenic control, vacuum jacketed, high pressure and LNG valves",
+ "docDir": "",
+ "keyPrefix": "cryogenic-control-lng",
+ "caption": "Indus product data sheet (2026-12-28)",
+ "documents": [
+  {
+   "sku": "IH-CTV-KP1",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pneumatic Cryogenic Control Valve, -196 °C, DN20 to DN200, PN 40 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KP1_IH-CTV-KP1.pdf",
+   "bytes": 558503,
+   "md5": "85397035950e3fdfbdbf1fed32a1a9ec"
+  },
+  {
+   "sku": "IH-CTV-KP2",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pneumatic Cryogenic Control Valve, -196 °C, DN20 to DN200, PN 64 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KP2_IH-CTV-KP2.pdf",
+   "bytes": 626578,
+   "md5": "95e087e13e621a2fceec562a3b1b8f41"
+  },
+  {
+   "sku": "IH-CTV-KP3",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Low Temperature Control Valve, -100 °C to -60 °C, DN20 to DN200 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KP3_IH-CTV-KP3.pdf",
+   "bytes": 660325,
+   "md5": "3d8a5d0370de095c36d8adcced5c9507"
+  },
+  {
+   "sku": "IH-CTV-KPB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pneumatic Bellows Sealed Cryogenic Control Valve, DN15 to DN300 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KPB_IH-CTV-KPB.pdf",
+   "bytes": 360724,
+   "md5": "e369d1928d9a139cb504e148b9b298cc"
+  },
+  {
+   "sku": "IH-CTV-KE1",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Electric Cryogenic Control Valve, 4-20 mA, DN15 to DN300 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KE1_IH-CTV-KE1.pdf",
+   "bytes": 361746,
+   "md5": "1c4c9c6a8853206bced2cfc4dadc9807"
+  },
+  {
+   "sku": "IH-CTV-KEB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Electric Bellows Sealed Cryogenic Control Valve, DN15 to DN300 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KEB_IH-CTV-KEB.pdf",
+   "bytes": 363480,
+   "md5": "319c408a076281ad23ce3870522f9701"
+  },
+  {
+   "sku": "IH-CTV-KBV",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Pneumatic Cryogenic Ball Valve, Flanged, DN15 to DN200 data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KBV_IH-CTV-KBV.pdf",
+   "bytes": 377563,
+   "md5": "852ca8e1ee3e72f538d9cd5fcda1df4e"
+  },
+  {
+   "sku": "IH-CTV-KSV",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Solenoid Valve DN10, 3/8 in NPT, 24 V DC data sheet",
+   "language": "en",
+   "file": "Cryogenic Control Valves/28122026_Indus_DataSheet_CryogenicControlValves_KSV_IH-CTV-KSV.pdf",
+   "bytes": 465850,
+   "md5": "0e97f60285e6eb5f7be6c100953fc50e"
+  },
+  {
+   "sku": "IH-CTV-JGS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Cryogenic Globe Valve, Socket Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JGS_IH-CTV-JGS.pdf",
+   "bytes": 482972,
+   "md5": "973535d245d896255308a760b1c82bcd"
+  },
+  {
+   "sku": "IH-CTV-JGB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Cryogenic Globe Valve, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JGB_IH-CTV-JGB.pdf",
+   "bytes": 449905,
+   "md5": "a2ae7ff89d65735ce8e250c33827fa0f"
+  },
+  {
+   "sku": "IH-CTV-JGA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Angle Globe Valve, Socket Weld, DN40 and DN50 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JGA_IH-CTV-JGA.pdf",
+   "bytes": 407732,
+   "md5": "a707e467b0a408e891286f9949696ffe"
+  },
+  {
+   "sku": "IH-CTV-JGX",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Cryogenic Globe Valve DN65, Butt Weld data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JGX_IH-CTV-JGX.pdf",
+   "bytes": 505231,
+   "md5": "9c4e68c56b350f51468f0d7a022dcea3"
+  },
+  {
+   "sku": "IH-CTV-JCS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Cryogenic Check Valve, Socket Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JCS_IH-CTV-JCS.pdf",
+   "bytes": 463082,
+   "md5": "85a3ef143850f4f9fa97b2b2d0bccf00"
+  },
+  {
+   "sku": "IH-CTV-JCB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Cryogenic Check Valve, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JCB_IH-CTV-JCB.pdf",
+   "bytes": 443977,
+   "md5": "4e70a5b43438012f74cc41cf536d039d"
+  },
+  {
+   "sku": "IH-CTV-JCA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Angle Check Valve, DN40 and DN50, PN 40 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JCA_IH-CTV-JCA.pdf",
+   "bytes": 529131,
+   "md5": "3d8cc323d60c414bddd73015d2541eac"
+  },
+  {
+   "sku": "IH-CTV-JES",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Emergency Shut-Off Valve, Socket Weld, DN15 to DN50 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JES_IH-CTV-JES.pdf",
+   "bytes": 491899,
+   "md5": "9fde7a4080edc4e50d8c668897693b8d"
+  },
+  {
+   "sku": "IH-CTV-JEB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Emergency Shut-Off Valve, Butt Weld, DN25 to DN50 data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JEB_IH-CTV-JEB.pdf",
+   "bytes": 500791,
+   "md5": "03f9383d1471bbc683605bd12b5c6258"
+  },
+  {
+   "sku": "IH-CTV-JEX",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vacuum Jacketed Emergency Shut-Off Valve DN65, Butt Weld data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JEX_IH-CTV-JEX.pdf",
+   "bytes": 493813,
+   "md5": "0981d4ac0fec692214f0ba38450677b2"
+  },
+  {
+   "sku": "IH-CTV-JVV",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Bellows Sealed Vacuum Valve DN4, 1/8 in NPT, 316L data sheet",
+   "language": "en",
+   "file": "Vacuum Jacketed Cryogenic Valves/28122026_Indus_DataSheet_VacuumJacketedCryogenicValves_JVV_IH-CTV-JVV.pdf",
+   "bytes": 441418,
+   "md5": "1df3b6e9fca01734bf8fae1e6e75139d"
+  },
+  {
+   "sku": "IH-CTV-PGL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Globe Valve, Long Stem, Socket Weld, PN 320 data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PGL_IH-CTV-PGL.pdf",
+   "bytes": 526110,
+   "md5": "a1f19556ecaa75c9d1130fd3fa77bfe8"
+  },
+  {
+   "sku": "IH-CTV-PGS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Globe Valve, Short Stem, Socket Weld, PN 320 data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PGS_IH-CTV-PGS.pdf",
+   "bytes": 504581,
+   "md5": "3d1916997c3509a6fb87a41d6ed3ebeb"
+  },
+  {
+   "sku": "IH-CTV-PGB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Globe Valve DN20, Butt Weld, PN 320 data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PGB_IH-CTV-PGB.pdf",
+   "bytes": 390490,
+   "md5": "c20572bf0daf93d2eab5cb17d8b63c10"
+  },
+  {
+   "sku": "IH-CTV-PCK",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Check Valve, Socket Weld, PN 320 data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PCK_IH-CTV-PCK.pdf",
+   "bytes": 469608,
+   "md5": "679b9012d077dbdf858437252d1b676c"
+  },
+  {
+   "sku": "IH-CTV-PES",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Emergency Shut-Off Valve, PN 320, DN10 to DN25 data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PES_IH-CTV-PES.pdf",
+   "bytes": 488103,
+   "md5": "6d6f723be58782830a093b86795393f7"
+  },
+  {
+   "sku": "IH-CTV-PSM",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Safety Valve, Metric Thread, 50 to 280 Bar data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PSM_IH-CTV-PSM.pdf",
+   "bytes": 513874,
+   "md5": "ba4959e19d41946a8a581c78da621983"
+  },
+  {
+   "sku": "IH-CTV-PSN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "High Pressure Cryogenic Safety Valve DN15, 1/2 in NPT, 50 to 280 Bar data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PSN_IH-CTV-PSN.pdf",
+   "bytes": 444352,
+   "md5": "a8c5ce7d824cac93497a1c36c1303f68"
+  },
+  {
+   "sku": "IH-CTV-PSG",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "CNG Safety Valve DN15, 1/2 in NPT, 100 to 370 Bar data sheet",
+   "language": "en",
+   "file": "High Pressure Cryogenic Valves PN 320/28122026_Indus_DataSheet_HighPressureCryogenicValvesPN320_PSG_IH-CTV-PSG.pdf",
+   "bytes": 417305,
+   "md5": "8d070b2434255a969439437a4f45cb6c"
+  },
+  {
+   "sku": "IH-CTV-LFN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Fuelling Nozzle DN25 for Trucks and Buses, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LFN_IH-CTV-LFN.pdf",
+   "bytes": 590912,
+   "md5": "aa46ff25859c67c5d71690f02e7e4e35"
+  },
+  {
+   "sku": "IH-CTV-LR4",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Fuelling Receptacle DN25, 100 mm Flange, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LR4_IH-CTV-LR4.pdf",
+   "bytes": 555258,
+   "md5": "4f7f9b397737a20ec469b8d18503ee5f"
+  },
+  {
+   "sku": "IH-CTV-LR3",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Fuelling Receptacle DN25, Three Hole Flange, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LR3_IH-CTV-LR3.pdf",
+   "bytes": 544043,
+   "md5": "122b223695f45b8f39a729fe2743cbf5"
+  },
+  {
+   "sku": "IH-CTV-LVB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Vent Nozzle DN10, 90° Bend, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LVB_IH-CTV-LVB.pdf",
+   "bytes": 456354,
+   "md5": "cc49fe24f11e210dde8aa81f3b390e75"
+  },
+  {
+   "sku": "IH-CTV-LVT",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Vent Nozzle DN10, Straight with T Handle, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LVT_IH-CTV-LVT.pdf",
+   "bytes": 463570,
+   "md5": "14deddf89b5ad85bdc640938e91df4d3"
+  },
+  {
+   "sku": "IH-CTV-LVR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "LNG Vent Receptacle DN10 with Mounting Flange, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LVR_IH-CTV-LVR.pdf",
+   "bytes": 529622,
+   "md5": "b6b4e8d5ff607792578d11413c85666d"
+  },
+  {
+   "sku": "IH-CTV-LSN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Marine LNG Fuelling Nozzle, DN50 and DN65, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LSN_IH-CTV-LSN.pdf",
+   "bytes": 527218,
+   "md5": "dddf158abebcc3f2593a87ac102ddcb8"
+  },
+  {
+   "sku": "IH-CTV-LSR",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Marine LNG Fuelling Receptacle, DN50 and DN65, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LSR_IH-CTV-LSR.pdf",
+   "bytes": 608962,
+   "md5": "19309b6b867af65341b62e44718da090"
+  },
+  {
+   "sku": "IH-CTV-LBS",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Hose Breakaway Coupling, Straight, DN15 and DN25, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LBS_IH-CTV-LBS.pdf",
+   "bytes": 598668,
+   "md5": "942e246b1a230105b7f66d9b5b432f72"
+  },
+  {
+   "sku": "IH-CTV-LBA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Hose Breakaway Coupling, Angled, DN25, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LBA_IH-CTV-LBA.pdf",
+   "bytes": 494407,
+   "md5": "08b24f8dc26e5392c53d447dcd7ca219"
+  },
+  {
+   "sku": "IH-CTV-LBX",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Breakaway Coupling DN50, Butt Weld, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LBX_IH-CTV-LBX.pdf",
+   "bytes": 372236,
+   "md5": "7fc1a62291acd8f00b811f7e2a346cde"
+  },
+  {
+   "sku": "IH-CTV-LFA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Tank Fill Assembly DN40, Top and Bottom Fill, PN 40 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LFA_IH-CTV-LFA.pdf",
+   "bytes": 533726,
+   "md5": "ca73390de42d840dd15fef2ef423f6c8"
+  },
+  {
+   "sku": "IH-CTV-LCJ",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Tank Filling Joint DN40 with Cap, Flanged data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LCJ_IH-CTV-LCJ.pdf",
+   "bytes": 517222,
+   "md5": "ed2fccdb1def63178fdf5e5cd7953a17"
+  },
+  {
+   "sku": "IH-CTV-LQJ",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Filling Quick Joint DN40 for Hoses, Butt Weld data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LQJ_IH-CTV-LQJ.pdf",
+   "bytes": 425367,
+   "md5": "86984fce49bdc89543e72b4af7506e3c"
+  },
+  {
+   "sku": "IH-CTV-LAF",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vent Line Flame Arrester, Flanged, DN25 to DN50 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LAF_IH-CTV-LAF.pdf",
+   "bytes": 455093,
+   "md5": "75cfda70a0a94d01caa20c3b7012cada"
+  },
+  {
+   "sku": "IH-CTV-LAB",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Vent Line Flame Arrester, Butt Weld, DN25 to DN50 data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LAB_IH-CTV-LAB.pdf",
+   "bytes": 376831,
+   "md5": "b35e1895f95479e1f62bad35e2d81ae1"
+  },
+  {
+   "sku": "IH-CTV-LAC",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "End of Line Flame Arrester Cap DN50, Flanged data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LAC_IH-CTV-LAC.pdf",
+   "bytes": 345402,
+   "md5": "ec832da87f0c5a6cb7ada36dba116bad"
+  },
+  {
+   "sku": "IH-CTV-LOD",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Overfill Protection Device DN20, Float Type data sheet",
+   "language": "en",
+   "file": "LNG Fuelling & Tank Filling Equipment/28122026_Indus_DataSheet_LNGFuellingTankFillingEquipment_LOD_IH-CTV-LOD.pdf",
+   "bytes": 369556,
+   "md5": "8ae4c049fa3272f64ba0f71cbdacb131"
+  },
+  {
+   "sku": "IH-CTV-XFT",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Excess Flow Valve DN10, NPT and Tube Fitting data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFT_IH-CTV-XFT.pdf",
+   "bytes": 440597,
+   "md5": "a0fd0f477434f82a7ec37e156281566a"
+  },
+  {
+   "sku": "IH-CTV-XFU",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Excess Flow Valve DN10, NPT and Union Thread data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFU_IH-CTV-XFU.pdf",
+   "bytes": 456628,
+   "md5": "4cca8e42b98b4f94354f398d97ca68bc"
+  },
+  {
+   "sku": "IH-CTV-XFW",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Excess Flow Valve DN10, NPT and Pipe Stub data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFW_IH-CTV-XFW.pdf",
+   "bytes": 389399,
+   "md5": "cf01a0d74c32ef6412d1715da85ebe30"
+  },
+  {
+   "sku": "IH-CTV-XFN",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Excess Flow Valve DN10 and DN15, Threaded Both Ends data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFN_IH-CTV-XFN.pdf",
+   "bytes": 527116,
+   "md5": "e552bfb2825a895fcb8ad506dc24e849"
+  },
+  {
+   "sku": "IH-CTV-XFA",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Cryogenic Excess Flow Valve, Angle Pattern, DN6 and DN10 data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFA_IH-CTV-XFA.pdf",
+   "bytes": 473705,
+   "md5": "ef12ca55803f83e93481fe63dfb526d6"
+  },
+  {
+   "sku": "IH-CTV-XFG",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Excess Flow Valve DN15 for Pressure Building Gas Lines data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_XFG_IH-CTV-XFG.pdf",
+   "bytes": 364880,
+   "md5": "7dcb2fdce678a5c04fda15062da8afd7"
+  },
+  {
+   "sku": "IH-CTV-YR6",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Combined Pressure Building Regulator & Economiser DN6, 1/4 in NPT data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_YR6_IH-CTV-YR6.pdf",
+   "bytes": 641116,
+   "md5": "86c176c1c80088d61367ce2b68c3141f"
+  },
+  {
+   "sku": "IH-CTV-Y10",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Combined Pressure Building Regulator & Economiser DN10 data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_Y10_IH-CTV-Y10.pdf",
+   "bytes": 422768,
+   "md5": "ded4d4f0e684ec381264ce0353c6fa01"
+  },
+  {
+   "sku": "IH-CTV-Y4W",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Four Way Connector for Liquid Cylinders, 1/4 in NPT, DN10 data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_Y4W_IH-CTV-Y4W.pdf",
+   "bytes": 485326,
+   "md5": "da4a0ffdf23365c04635cb96eaff0056"
+  },
+  {
+   "sku": "IH-CTV-YC2",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Brass Cylinder Valve DN10, Pipe Stub on Both Ends, PN 40 data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_YC2_IH-CTV-YC2.pdf",
+   "bytes": 400301,
+   "md5": "d537a38b69392655763defeb20f166e4"
+  },
+  {
+   "sku": "IH-CTV-YCL",
+   "position": 0,
+   "kind": "datasheet",
+   "title": "Brass Cylinder Valve DN10, Left Hand NPT, for LNG, PN 40 data sheet",
+   "language": "en",
+   "file": "Liquid Cylinder Valves & Fittings/28122026_Indus_DataSheet_LiquidCylinderValvesFittings_YCL_IH-CTV-YCL.pdf",
+   "bytes": 394056,
+   "md5": "f84bd5e939f45389f3b06abbbccc5db4"
+  }
+ ]
+}
